@@ -8,6 +8,16 @@ const UA = 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/6
 const FEATS = ['balcony','parking','elevator','safe','storage','ac','garden','pool','basement','guest'];
 const PTYPES = ['apt','garden','penthouse','duplex','house','cottage','semi','studio','unit','land','office','shop','other'];
 
+// The key as pasted in Netlify, cleaned of quotes, spaces, "Bearer " or "OPENAI_API_KEY=" by mistake.
+function cleanKey(){
+  const raw = String(process.env.OPENAI_API_KEY || '');
+  const m = raw.match(/sk-[A-Za-z0-9_\-]{20,}/);
+  return m ? m[0] : raw.trim().replace(/^["']|["']$/g, '');
+}
+function keyInfo(){
+  const raw = String(process.env.OPENAI_API_KEY || ''), k = cleanKey();
+  return { present: !!raw, rawLength: raw.length, cleanLength: k.length, startsWith: k.slice(0, 8), looksRight: /^sk-[A-Za-z0-9_\-]{40,}$/.test(k), hadExtra: raw !== k, spacesInside: /\s/.test(raw.trim()) };
+}
 const H = { 'content-type': 'application/json', 'access-control-allow-origin': '*', 'access-control-allow-headers': 'content-type' };
 const out = (o, status = 200) => new Response(JSON.stringify(o), { status, headers: H });
 const err = (code, status = 400) => out({ error: code }, status);
@@ -15,7 +25,7 @@ const err = (code, status = 400) => out({ error: code }, status);
 async function oai(path, body, isForm) {
   const r = await fetch(OAI + path, {
     method: 'POST',
-    headers: isForm ? { authorization: 'Bearer ' + process.env.OPENAI_API_KEY } : { authorization: 'Bearer ' + process.env.OPENAI_API_KEY, 'content-type': 'application/json' },
+    headers: isForm ? { authorization: 'Bearer ' + cleanKey() } : { authorization: 'Bearer ' + cleanKey(), 'content-type': 'application/json' },
     body: isForm ? body : JSON.stringify(body)
   });
   const t = await r.text();
@@ -138,6 +148,7 @@ async function proxyImage(url) {
 export default async (req) => {
   if (req.method === 'OPTIONS') return new Response('', { headers: H });
   const q = new URL(req.url).searchParams;
+  if (req.method === 'GET' && q.get('check') === 'key') return out(keyInfo());
   if (req.method === 'GET' && q.get('img')) {
     if (!CODES.includes(q.get('code') || '')) return new Response('no', { status: 403 });
     try { return await proxyImage(q.get('img')); } catch { return new Response('bad', { status: 502 }); }
@@ -155,7 +166,7 @@ export default async (req) => {
     o.source = source;
     return out(o);
   } catch (e) {
-    console.log('read-listing', e.code || '', e.message);
+    console.log('read-listing', e.code || '', e.message, JSON.stringify(keyInfo()));
     return err(e.code || (e.status === 401 ? 'nokey' : 'fail'), e.code === 'blocked' ? 422 : 500);
   }
 };
