@@ -4119,7 +4119,7 @@ var SAMPLE = {ptype:'apt', feats:['balcony','safe','parking'],
   logo:SAMPLE_LOGO, headshot:null, style:'gy', format:'sq'
 };
 
-var ACCESS = {"deb1c811": "yossi"};
+var ACCESS = {"deb1c811": "yossi", "885654be": "yossi"};
 /* ---------- each invite code keeps its own data on this device ---------- */
 var DS_ID = null, DS_LEG = '';
 (function(){
@@ -4129,6 +4129,8 @@ var DS_ID = null, DS_LEG = '';
   var cur = code && ACCESS[fnv1a(code)] ? code : stored;
   DS_ID = (cur && ACCESS[fnv1a(cur)]) || null;
   try { DS_LEG = localStorage.getItem('ds-legacy') || ''; if (!DS_LEG){ DS_LEG = (stored && ACCESS[fnv1a(stored)]) || DS_ID || ''; if (DS_LEG) localStorage.setItem('ds-legacy', DS_LEG); } } catch(_){}
+  /* v3.2: agent codes were removed; a browser whose data belonged to an old test code now belongs to Yossi */
+  try { var legOk = Object.keys(ACCESS).some(function(h){ return ACCESS[h] === DS_LEG; }); if (DS_ID === 'yossi' && DS_LEG && !legOk){ DS_LEG = 'yossi'; localStorage.setItem('ds-legacy', DS_LEG); } } catch(_){}
 })();
 function dsKey(k){ return (!DS_ID || DS_ID === DS_LEG) ? k : k + ':' + DS_ID; }
 /* ---------- state ---------- */
@@ -7337,7 +7339,7 @@ function aiRecDone(){
   }; fr.readAsDataURL(blob);
 }
 function aiCall(body){
-  body.code = DS_ID || '';
+  body.code = 'yossi' || '';
   return fetch(AI_FN, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(body)}).then(function(r){ return r.json().catch(function(){ return {}; }).then(function(j){ if (!r.ok) { var e = new Error(j.error || ('HTTP ' + r.status)); e.code = j.error || r.status; throw e; } return j; }); });
 }
 function aiSheet(html){
@@ -7396,7 +7398,7 @@ function aiApplyFields(r){
 function aiPhotos(urls){
   urls = (urls || []).slice(0, 4); if (!urls.length) return Promise.resolve(0); var n = 0;
   return Promise.all(urls.map(function(u, i){
-    return fetch(AI_FN + '?img=' + encodeURIComponent(u) + '&code=' + encodeURIComponent(DS_ID || '')).then(function(r){ if (!r.ok) throw 0; return r.blob(); })
+    return fetch(AI_FN + '?img=' + encodeURIComponent(u) + '&code=yossi').then(function(r){ if (!r.ok) throw 0; return r.blob(); })
       .then(function(b){ return readImage(b, 2200, 'image/jpeg', .88); }).then(function(d){ setP(i, d); n++; }).catch(function(){});
   })).then(function(){
     var P = [s.photo].concat(s.photos.slice(1)).filter(Boolean); setP(0, P[0] || null); for (var k = 1; k < 5; k++) s.photos[k] = P[k] || null;
