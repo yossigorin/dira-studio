@@ -29,7 +29,7 @@ async function oai(path, body, isForm) {
     body: isForm ? body : JSON.stringify(body)
   });
   const t = await r.text();
-  if (!r.ok) { const e = new Error('oai ' + r.status + ' ' + t.slice(0, 300)); e.status = r.status; throw e; }
+  if (!r.ok) { const e = new Error('oai ' + r.status + ' ' + t.slice(0, 300)); e.status = r.status; if (r.status === 429 && /insufficient_quota|billing/i.test(t)) e.code = 'quota'; throw e; }
   return isForm ? t : JSON.parse(t);
 }
 
@@ -48,7 +48,7 @@ async function transcribe(dataUrl, lang) {
       f.append('response_format', 'text');
       if (lang === 'he' || lang === 'en' || lang === 'fr') f.append('language', lang);
       return (await oai('/audio/transcriptions', f, true)).trim();
-    } catch (e) { last = e; if (e.status === 401) break; }
+    } catch (e) { last = e; if (e.status === 401 || e.code === 'quota') break; }
   }
   throw last;
 }
@@ -82,9 +82,11 @@ async function readPage(url) {
 
 const SCHEMA = {
   type: 'object', additionalProperties: false,
-  required: ['deal','price','porq','rooms','baths','sqm','floor','plot','ptype','street','hood','city','headline','feats','photos'],
+  required: ['deal','price','oldprice','porq','rooms','baths','sqm','floor','plot','ptype','street','hood','city','headline','feats','photos','shots','ohDate','ohFrom','ohTo'],
   properties: {
-    deal: { type: 'string', enum: ['sale','rent','unknown'] },
+    deal: { type: 'string', enum: ['sale','rent','new','drop','sold','open','unknown'] },
+    oldprice: { type: ['number','null'] },
+    ohDate: { type: ['string','null'] }, ohFrom: { type: ['string','null'] }, ohTo: { type: ['string','null'] },
     price: { type: ['number','null'] }, porq: { type: 'boolean' },
     rooms: { type: ['number','null'] }, baths: { type: ['number','null'] },
     sqm: { type: ['number','null'] }, floor: { type: ['string','null'] }, plot: { type: ['number','null'] },
@@ -92,7 +94,8 @@ const SCHEMA = {
     street: { type: ['string','null'] }, hood: { type: ['string','null'] }, city: { type: ['string','null'] },
     headline: { type: ['string','null'] },
     feats: { type: 'array', items: { type: 'string', enum: FEATS } },
-    photos: { type: 'array', items: { type: 'string' } }
+    photos: { type: 'array', items: { type: 'string' } },
+    shots: { type: 'array', items: { type: 'integer' } }
   }
 };
 
@@ -101,22 +104,34 @@ function prompt(lang, imgs) {
   return `You read Israeli real estate listings and return structured fields for a listing card.
 Rules:
 - Only use facts that are in the input. Never guess. Use null when a value is missing.
-- deal: "sale" or "rent" only if the input says so or the price makes it obvious (monthly rent vs millions). Otherwise "unknown".
+- deal (the post type):
+  - "new" if it says new listing / just came in / new on the market / exclusive (חדש, נכס חדש, חדש בשוק, בלעדיות, חדש בבלעדיות).
+  - "drop" if the price was reduced (price drop, reduced, new price, was X now Y, ירד במחיר, ירידת מחיר, מחיר חדש). price = the new price, oldprice = the old price if given.
+  - "sold" if it was sold (sold, נמכר, נמכרה).
+  - "open" if it announces an open house / viewing day (open house, בית פתוח, יום פתוח). Fill ohDate as YYYY-MM-DD (today is ${new Date().toISOString().slice(0, 10)}; "Friday" means the next Friday) and ohFrom / ohTo as HH:MM.
+  - "rent" if it's for rent (להשכרה, monthly rent).
+  - "sale" if it says for sale (למכירה), or if the price is 100,000 or more (no rent is that high).
+  - Otherwise "unknown".
+- oldprice: only for a price drop, else null. ohDate/ohFrom/ohTo: only for an open house, else null.
 - price: a number in shekels (2.65 million = 2650000; 7,500 per month = 7500). porq true only if it says price on request.
 - rooms can be a half number (3.5). floor as written ("3", "ground", "3 of 8").
 - street, hood (neighborhood) and city in ${L}. Keep street names as people say them.
-- headline: one short selling line in ${L}, max 60 characters, from the listing's best real feature. No price, no rooms count, no exclamation marks, no made-up claims.
+- headline: one short selling line in ${L}, max 60 characters, from the listing's best real selling point (a view, a garden, renovated, quiet street, near a park…). It must NOT repeat the rooms, size, floor, price or address, and must not invent anything. If the input gives no real selling point, return null.
+- Never put phone numbers, names of agents or agencies, or links in any field.
+- floor: as a number string ("3"), or "0" for ground floor (קרקע / ground).
 - feats: only features clearly mentioned. "ממ\"ד" = safe, "מחסן" = storage, "מעלית" = elevator, "חניה" = parking, "מרפסת"/"מרפסת סוכה" = balcony, "מיזוג" = ac, "גינה" = garden, "בריכה" = pool, "מרתף" = basement, "יחידת הורים"/"יחידת אירוח" = guest.
 - ptype: apt (apartment), garden (garden apartment), penthouse, duplex, house (private house), cottage, semi (semi-detached), studio, unit (housing unit), land, office, shop, other.
+- shots: the attached images are numbered from 0 in order. List the numbers of images that are screenshots, social media posts, ads or mostly text/graphics (read their details). Plain photos of a property are not shots. Empty array if no images are attached.
 - photos: ${imgs && imgs.length ? 'pick up to 4 URLs from the candidate list that look like photos of this property (largest, not logos, not other listings). Best photo first.' : 'return an empty array.'}`;
 }
 
-async function extract({ text, image, lang, imgs }) {
+async function extract({ text, image, images, lang, imgs }) {
   const content = [];
-  let t = text ? 'Listing:\n' + text : 'Read the listing in the screenshot.';
+  let t = text ? 'Listing:\n' + text : 'Read the listing from the attached images.';
   if (imgs && imgs.length) t += '\n\nPhoto candidates:\n' + imgs.join('\n');
   content.push({ type: 'text', text: t });
   if (image) content.push({ type: 'image_url', image_url: { url: image, detail: 'high' } });
+  (images || []).forEach(u => content.push({ type: 'image_url', image_url: { url: u, detail: 'high' } }));
   let last;
   for (const model of CHAT) {
     try {
@@ -127,11 +142,62 @@ async function extract({ text, image, lang, imgs }) {
       });
       const o = JSON.parse(r.choices[0].message.content);
       o.photos = (o.photos || []).filter(p => imgs && imgs.includes(p)).slice(0, 4);
+      o.shots = (o.shots || []).filter(n => Number.isInteger(n) && n >= 0 && n < (images || []).length);
       if (o.headline && o.headline.length > 60) o.headline = o.headline.slice(0, 60).replace(/\s+\S*$/, '');
       return o;
-    } catch (e) { last = e; if (e.status === 401) break; }
+    } catch (e) { last = e; if (e.status === 401 || e.code === 'quota') break; }
   }
   throw last;
+}
+
+
+async function chatJSON(system, user, schema, name) {
+  let last;
+  for (const model of CHAT) {
+    try {
+      const r = await oai('/chat/completions', {
+        model, temperature: 0.4,
+        messages: [{ role: 'system', content: system }, { role: 'user', content: user }],
+        response_format: { type: 'json_schema', json_schema: { name, strict: true, schema } }
+      });
+      return JSON.parse(r.choices[0].message.content);
+    } catch (e) { last = e; if (e.status === 401 || e.code === 'quota') break; }
+  }
+  throw last;
+}
+const LANGS = { he: 'Hebrew', en: 'English', fr: 'French' };
+const NOFACTS = 'Use only the facts given. Never invent features, numbers or claims. No phone numbers, no agent or agency names, no links, no emojis except at most two in the Instagram caption.';
+
+async function writeCaption(listing, lang) {
+  const L = LANGS[lang] || 'English';
+  const o = await chatJSON(
+    `You write social media captions for Israeli real estate agents, in ${L}. ${NOFACTS}
+Write one caption for Instagram and Facebook: a short opening line with the post type and the best selling point, then 2-4 short lines with the key details (rooms, size, floor, area, price if given, main features), then a call to action to call or WhatsApp (without the number), then 3-6 relevant hashtags in ${L} on the last line (city or neighborhood, property type). Plain text with line breaks. Max 600 characters.`,
+    'Listing (JSON): ' + JSON.stringify(listing),
+    { type: 'object', additionalProperties: false, required: ['caption'], properties: { caption: { type: 'string' } } }, 'caption');
+  return { caption: String(o.caption || '').replace(/0\d{1,2}[-\s]?\d{3}[-\s]?\d{4}/g, '').slice(0, 900) };
+}
+
+async function suggestLines(listing, lang) {
+  const L = LANGS[lang] || 'English';
+  const o = await chatJSON(
+    `You write the one-line selling description on an Israeli real estate listing card, in ${L}. ${NOFACTS}
+Give 3 different options, each max 60 characters, each a real selling point from the listing (view, light, garden, renovated, quiet, location, layout…). Do not repeat the rooms count, size, floor, price or address. No exclamation marks. If the listing has very little, keep them simple and true.`,
+    'Listing (JSON): ' + JSON.stringify(listing),
+    { type: 'object', additionalProperties: false, required: ['options'], properties: { options: { type: 'array', items: { type: 'string' } } } }, 'options');
+  return { options: (o.options || []).map(x => String(x).trim().slice(0, 60)).filter(Boolean).slice(0, 3) };
+}
+
+async function translateFields(fields, to) {
+  const L = LANGS[to] || 'English';
+  const keys = Object.keys(fields || {}).filter(k => typeof fields[k] === 'string' && fields[k].trim()).slice(0, 12);
+  if (!keys.length) return { fields: {} };
+  const props = {}; keys.forEach(k => props[k] = { type: 'string' });
+  const o = await chatJSON(
+    `Translate real estate listing text into ${L}. Keep it natural for Israeli real estate. Street names and neighborhood names: write them the way people write them in ${L} (transliterate Hebrew names into English letters, e.g. "נחל דולב" → "Nahal Dolev", "רמת בית שמש א׳" → "Ramat Beit Shemesh A"; into Hebrew use the Hebrew name). Keep numbers, hashtags (translated), and line breaks. Don't add anything.`,
+    JSON.stringify(Object.fromEntries(keys.map(k => [k, fields[k]]))),
+    { type: 'object', additionalProperties: false, required: keys, properties: props }, 'translation');
+  return { fields: o };
 }
 
 async function proxyImage(url) {
@@ -148,7 +214,6 @@ async function proxyImage(url) {
 export default async (req) => {
   if (req.method === 'OPTIONS') return new Response('', { headers: H });
   const q = new URL(req.url).searchParams;
-  if (req.method === 'GET' && q.get('check') === 'key') return out(keyInfo());
   if (req.method === 'GET' && q.get('img')) {
     if (!CODES.includes(q.get('code') || '')) return new Response('no', { status: 403 });
     try { return await proxyImage(q.get('img')); } catch { return new Response('bad', { status: 502 }); }
@@ -159,14 +224,19 @@ export default async (req) => {
   if (!CODES.includes(b.code || '')) return err('code', 403);
   try {
     if (b.mode === 'audio') return out({ text: await transcribe(b.audio, b.lang) });
-    let text = (b.text || '').slice(0, 14000), imgs = null, source = b.image ? 'shot' : 'text';
+    const L = b.listing && typeof b.listing === 'object' ? b.listing : null;
+    if (b.mode === 'caption') { if (!L) return err('empty'); return out(await writeCaption(L, b.lang)); }
+    if (b.mode === 'suggest') { if (!L) return err('empty'); return out(await suggestLines(L, b.lang)); }
+    if (b.mode === 'translate') return out(await translateFields(b.fields, b.to));
+    const images = Array.isArray(b.images) ? b.images.filter(u => typeof u === 'string' && u.startsWith('data:image/')).slice(0, 5) : [];
+    let text = (b.text || '').slice(0, 14000), imgs = null, source = (b.image || images.length) ? 'shot' : 'text';
     if (b.url) { const p = await readPage(b.url); text = p.text; imgs = p.imgs; source = 'link'; }
-    if (!text && !b.image) return err('empty');
-    const o = await extract({ text, image: b.image, lang: b.lang, imgs });
+    if (!text && !b.image && !images.length) return err('empty');
+    const o = await extract({ text, image: b.image, images, lang: b.lang, imgs });
     o.source = source;
     return out(o);
   } catch (e) {
-    console.log('read-listing', e.code || '', e.message, JSON.stringify(keyInfo()));
-    return err(e.code || (e.status === 401 ? 'nokey' : 'fail'), e.code === 'blocked' ? 422 : 500);
+    console.log('read-listing', e.code || '', e.message);
+    return err(e.code || (e.status === 401 ? 'nokey' : 'fail'), e.code === 'blocked' ? 422 : e.code === 'quota' ? 402 : 500);
   }
 };
