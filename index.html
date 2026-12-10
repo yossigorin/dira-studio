@@ -3628,6 +3628,104 @@ html[dir=rtl] .mc-back .i{transform:scaleX(-1)}
 .sh32-b .btn{height:46px;justify-content:center}
 #sheet:not(.s32) #sh32{display:none}
 #sheet.s32 .sh-langs.s32-2 > [data-t=Formats],#sheet.s32 .sh-langs.s32-2 > .sh-fchips{display:none}
+
+
+/* v3.3 Billboard */
+.card.v4-bb{background:#e9ecf1;color:#fff}
+.card.v4-bb .v4-ph{position:absolute;inset:0}
+.card.v4-bb .bb-fade{position:absolute;inset:0 0 auto 0;height:470px;background:linear-gradient(#fff 0,#fff 30%,rgba(255,255,255,.75) 55%,rgba(255,255,255,0) 100%);pointer-events:none}
+.card.v4-bb.st .bb-fade{height:760px;background:linear-gradient(#fff 0,#fff 40%,rgba(255,255,255,.75) 62%,rgba(255,255,255,0) 100%)}
+.card.v4-bb .bb-top{position:absolute;left:60px;right:60px;top:64px;display:flex;flex-direction:column;align-items:center;text-align:center}
+.card.v4-bb.st .bb-top{top:220px}
+.card.v4-bb .bb-big{font-family:Archivo,Inter,sans-serif;font-weight:900;color:var(--nb);line-height:1;letter-spacing:-.01em;max-width:100%;font-size:150px}
+.card.v4-bb.rtl .bb-big{font-family:Heebo,sans-serif;letter-spacing:0}
+.card.v4-bb .bb-band{margin-top:22px;background:var(--nb);color:var(--onnb);font-weight:400;line-height:1.5;padding:4px 26px;max-width:100%;font-size:38px}
+.card.v4-bb .bb-pill{position:absolute;right:17px;bottom:270px;display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.92);border-radius:999px;padding:6px 26px 6px 6px;max-width:60%}
+.card.v4-bb.rtl .bb-pill{right:auto;left:17px;padding:6px 6px 6px 26px}
+.card.v4-bb.st .bb-pill{bottom:470px}
+.card.v4-bb .bb-pill .hs{width:72px;height:72px;border-radius:50%;object-fit:cover;flex:none}
+.card.v4-bb .bb-pill b{display:block;font-size:27px;color:#111;font-weight:600;line-height:1.1}
+.card.v4-bb .bb-pill span{display:block;font-size:30px;color:var(--nad,var(--na));font-weight:800;line-height:1.15}
+.card.v4-bb .bb-panel{position:absolute;left:17px;right:17px;bottom:10px;height:218px;display:flex;align-items:center;gap:30px;padding:0 28px;background:linear-gradient(to left,color-mix(in srgb,var(--nb) 78%,#000) 0%,var(--nb) 45%,color-mix(in srgb,var(--nb) 78%,#fff) 100%);color:var(--onnb)}
+.card.v4-bb.rtl .bb-panel{background:linear-gradient(to right,color-mix(in srgb,var(--nb) 78%,#000) 0%,var(--nb) 45%,color-mix(in srgb,var(--nb) 78%,#fff) 100%)}
+.card.v4-bb.st .bb-panel{bottom:210px;height:250px}
+.card.v4-bb .bb-logo{order:2;flex:none;width:300px;height:132px;border:3px solid var(--na);background:#fff;display:grid;place-items:center;padding:10px}
+.card.v4-bb.rtl .bb-logo{order:0}
+.card.v4-bb .bb-logo .logo{max-width:100%;max-height:100%}
+.card.v4-bb .bb-logo:empty{display:none}
+.card.v4-bb .bb-info{flex:1;min-width:0}
+.card.v4-bb .bb-ttl{font-size:50px;font-weight:800;line-height:1.1}
+.card.v4-bb .bb-sp{font-size:30px;margin-top:6px;opacity:.95}
+.card.v4-bb .bb-sp i{font-style:normal;opacity:.6;margin:0 12px}
+.card.v4-bb .bb-pr{display:flex;align-items:center;gap:22px;margin-top:16px}
+.card.v4-bb .bb-box{position:relative;border:2px solid var(--na);border-radius:10px;padding:2px 20px;font-size:52px;font-weight:900;line-height:1.25}
+.card.v4-bb .bb-box em{position:absolute;left:50%;top:-15px;transform:translateX(-50%);background:var(--na);color:#fff;font-style:normal;font-size:18px;font-weight:700;line-height:26px;padding:0 12px;border-radius:5px;white-space:nowrap}
+.card.v4-bb .bb-box .per{font-size:.55em;font-weight:600;margin-inline-start:6px}
+.card.v4-bb .bb-old{position:relative;font-size:44px;font-weight:700;color:var(--onnb);opacity:.8}
+.card.v4-bb .bb-old:after{content:"";position:absolute;left:-2px;right:-2px;top:54%;height:4px;background:#E53935;transform:rotate(-7deg)}
+.card.v4-bb .wm{position:absolute;bottom:0;left:0;right:0;text-align:center;font-size:14px;color:rgba(255,255,255,.7);line-height:10px}
+.card.v4-bb.st .wm{bottom:186px;color:rgba(0,0,0,.45)}
+.card.v4-bb .bb-pill.nohs{padding:12px 26px!important}
+.card.v4-bb .bb-pr.bb-drop{gap:16px}
+.card.v4-bb .bb-pr.bb-drop .bb-box{font-size:44px;padding:2px 16px}
+.card.v4-bb .bb-pr.bb-drop .bb-old{font-size:34px}
+.card.v4-bb:not(.rtl) .bb-box .cur.nis{font-size:.6em}
+.card.v4-bb .bb-box.bb-when{font-size:34px;font-weight:800;white-space:normal;line-height:1.2;padding:8px 18px}
+.edp .field.f-old{grid-column:auto!important}
+.mark,.gate-box .mark{background:#2F5BFF!important}
+.mark svg{width:58%;height:58%;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.aib-go{display:inline-flex;align-items:center;gap:7px}
+.aib-go .aib-st{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
+.aib-l svg{fill:none!important;stroke:#6941C6;stroke-width:2;stroke-linejoin:round}
+/* v3.3 */
+.aird-picks{display:grid;gap:10px;margin-top:6px}
+.aird-pick{display:flex;align-items:center;gap:14px;width:100%;border:1px solid #EAECF0;background:#fff;border-radius:12px;padding:12px 14px;font:inherit;font-size:17px;color:#101828;text-align:start;cursor:pointer}
+.aird-pick:active{background:#F2F4F7}
+.aird-ico{flex:none;width:44px;height:44px;border-radius:10px;display:grid;place-items:center}
+.aird-ico svg,.aird-ico .i{width:22px;height:22px}
+.aird-ok.aird-sec{background:#fff;color:#344054;border:1px solid #D0D5DD;margin-top:10px}
+.addprice{color:#98A2B3!important}
+.exp .addprice{display:none!important}
+.field.miss33 input{border-color:#F79009!important}.field.miss33 input::placeholder{color:transparent!important}
+.miss33n{margin-inline-start:8px;font-size:12px;font-weight:600;color:#B54708}
+.miss33n[hidden]{display:none}
+.lnk{border:0;background:none;padding:0;font:inherit;color:#2F5BFF;font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+.hl-ai{display:inline-flex;align-items:center;gap:6px;margin-top:8px;text-decoration:none;font-size:14px}
+.hl-ai .i{width:16px;height:16px}
+.hl-ai:disabled{color:#98A2B3}
+.hl-opts{display:grid;gap:8px;margin-top:8px}
+.hl-opts[hidden]{display:none}
+.hl-opts button{border:1px solid #D0D5DD;background:#fff;border-radius:10px;padding:10px 12px;font:inherit;font-size:15px;color:#101828;text-align:start;cursor:pointer}
+.hl-opts button:active{background:#EEF2FF;border-color:#2F5BFF}
+.cap-ai{display:inline-flex;align-items:center;gap:6px}
+.cap-ai .i{width:17px;height:17px}
+.cap-ai[hidden]{display:none}
+.xp-acts{display:flex;gap:8px;margin-bottom:12px}
+.xp-btn{position:relative;display:inline-flex;align-items:center;gap:7px;height:40px;padding:0 14px;cursor:pointer}
+.xp-btn input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}
+.xp-btn .i{width:18px;height:18px}
+.aib-x{color:#344054}
+.aib-stop .i{width:17px;height:17px;stroke:#fff}
+.acct-back{display:none}
+.hsnote{display:flex;align-items:flex-start;gap:10px;background:#EEF2FF;border:1px solid #C7D2FE;border-radius:12px;padding:10px 10px 10px 12px;font-size:13.5px;line-height:1.4;color:#1D2939;margin-bottom:14px}
+.hsnote .i{width:18px;height:18px;flex:none;stroke:#2F5BFF;margin-top:1px}
+.hsnote b{font-weight:600}
+.hsnote button{margin-inline-start:auto;border:0;background:none;font-size:20px;line-height:1;color:#667085;padding:0 2px;cursor:pointer}
+@media (max-width:900px){
+.hm-in .aib-n{text-align:center;max-width:340px;margin-left:auto;margin-right:auto;text-wrap:balance}
+.hm-in .aib #aibt{min-height:52px}
+.hm-list .chrow{transition:background .12s}
+.hm-list .chrow:active{background:#F2F4F7!important}
+html.acct-page .controls{z-index:65!important;top:0!important;bottom:0!important;max-height:none!important;height:100%!important;border-radius:0!important}
+html.acct-page .edgrab{display:none!important}
+html.acct-page .edhead{position:relative}html.acct-page .edttl{padding-inline-start:56px;padding-inline-end:56px}html.acct-page .acct-back{display:grid;place-items:center;width:40px;height:40px;border:1px solid #D0D5DD;border-radius:10px;background:#fff;flex:none;cursor:pointer;position:absolute;inset-inline-start:16px;top:50%;transform:translateY(-50%)}
+html.acct-page .acct-back .i{width:20px;height:20px}
+html[dir=rtl].acct-page .acct-back .i{transform:scaleX(-1)}
+
+html.dt-sub .dtools{display:none}
+.dtools{grid-template-columns:repeat(3,1fr)!important}
+.dtb{aspect-ratio:auto!important;height:76px!important;min-height:0!important;flex-direction:column;justify-content:center;gap:6px!important;padding:8px 6px!important}
+}
 /* v3.2 Home + AI input */
 @media (max-width:900px){
 html.v2.home #home{overflow-y:auto;-webkit-overflow-scrolling:touch}
@@ -3702,7 +3800,7 @@ html.v2.home #home{overflow-y:auto;-webkit-overflow-scrolling:touch}
 .aibar-x{border:0;background:none;font-size:20px;line-height:1;color:#667085;padding:0 2px;cursor:pointer}
 html.home .aibar,html.ed-open .aibar{display:none!important}
 .field.ai-fill input,.field.ai-fill select{background:#F5F8FF!important;border-color:#9DB2FF!important}
-.field.ai-fill>.l:after,.field.ai-fill>label.l:after{content:"AI";margin-inline-start:8px;font-size:10.5px;font-weight:700;color:#6941C6;background:#F4F3FF;border-radius:999px;padding:2px 6px;vertical-align:1px}
+.field.ai-fill>.l:after,.field.ai-fill>label.l:after{content:"✦ AI";margin-inline-start:8px;font-size:10.5px;font-weight:700;color:#6941C6;background:#F4F3FF;border-radius:999px;padding:2px 6px;vertical-align:1px}
 /* v3.2 Design tab tools */
 .dtools{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;padding:4px 0 8px}
 .dtools[hidden]{display:none!important}
@@ -3726,7 +3824,7 @@ html[dir=rtl] .dtback .i{transform:scaleX(-1)}
 <body>
 
 <header class="app">
-  <div class="brand"><div class="mark">DS</div>Dira Studio <small>by Dira Deals</small> <span class="badge">Beta</span></div>
+  <div class="brand"><div class="mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7"/><path d="M6 10v9h12v-9"/></svg></div>Dira Studio <small>by Dira Deals</small> <span class="badge">Beta</span></div>
   <div class="hdr-right">
     <div class="hdr-note">Social media posts for real estate agents</div>
     <div class="seg-mini" id="langtog" role="group" aria-label="Language"><button type="button" data-lang="en">EN</button><button type="button" data-lang="he" lang="he">עב</button><button type="button" data-lang="fr">FR</button></div>
@@ -3813,6 +3911,7 @@ html[dir=rtl] .dtback .i{transform:scaleX(-1)}
         <label class="l" for="price" id="price-label">Price</label>
         <div class="pre"><span>₪</span><input type="text" id="price" data-k="price" inputmode="numeric" placeholder="3,450,000" autocomplete="off"></div>
       </div>
+      <div class="field f-old" data-show="listing" id="oldf"><label class="l" for="oldPrice">Old price</label><div class="pre"><span>₪</span><input type="text" id="oldPrice" data-k="oldPrice" inputmode="numeric" placeholder="3,650,000" autocomplete="off"></div></div>
       <div class="field" data-show="listing"><label class="l" for="ptype">Property type</label><select id="ptype" data-k="ptype"><option value="apt">Apartment</option><option value="garden">Garden apartment</option><option value="pent">Penthouse</option><option value="duplex">Duplex</option><option value="house">Private house / Cottage</option><option value="semi">Semi-detached</option><option value="villa">Villa</option><option value="plot">Plot</option></select></div>
       <label class="porq" id="porqrow" data-show="listing"><input type="checkbox" id="porq"><span>Price on request</span></label>
       <div class="row3" data-show="listing">
@@ -4051,7 +4150,7 @@ html[dir=rtl] .dtback .i{transform:scaleX(-1)}
 </div>
 <div class="gate" id="gate" hidden>
   <div class="gate-box">
-    <div class="mark">DS</div>
+    <div class="mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7"/><path d="M6 10v9h12v-9"/></svg></div>
     <h1>Dira Studio is in private beta</h1>
     <p>It's open to invited agents only for now. If you got a personal link, open that link on this phone.</p>
     <p class="gate-sub">Want to try it? Ask Yossi for an invite.</p>
@@ -4064,8 +4163,8 @@ html[dir=rtl] .dtback .i{transform:scaleX(-1)}
 'use strict';
 
 /* ---------- constants ---------- */
-var CARD_HE = {"Price on request": "מחיר לפי בקשה", "New Listing": "נכס חדש", "Price Drop": "ירידת מחיר", "Sold": "נמכר", "Coming Soon": "בקרוב", "For Sale": "למכירה", "Open House": "בית פתוח", "For Rent": "להשכרה", "Price on request": "מחיר לפי פנייה", "/mo": " לחודש", " /mo": " לחודש", "Add a photo": "הוסיפו תמונה", "Neighborhood Spotlight": "שכונה בפוקוס", "Our Neighborhood": "השכונה שלנו", "Shabbat Shalom": "שבת שלום", "Client looking to buy": "לקוח מחפש לקנות", "Client looking to rent": "לקוח מחפש לשכור", "A home": "בית", "Area": "אזור", "Budget": "תקציב", "Must have": "חובה שיהיה", "Have something that fits? Let’s talk.": "יש לכם נכס מתאים? דברו איתי.", "Have something that fits?": "יש לכם נכס מתאים?", "Call ": "התקשרו ", "Up to ₪": "עד ₪", "Meet your agent": "נעים להכיר", "Your Name": "השם שלך"};
-var CARD_FR = {"Price on request": "Prix sur demande", "New Listing": "Nouvelle annonce", "Price Drop": "Baisse de prix", "Sold": "Vendu", "Coming Soon": "Bientôt disponible", "For Sale": "À vendre", "Open House": "Portes ouvertes", "For Rent": "À louer", "Price on request": "Prix sur demande", "/mo": " /mois", " /mo": " /mois", "Add a photo": "Ajoutez une photo", "Neighborhood Spotlight": "Focus quartier", "Our Neighborhood": "Notre quartier", "Shabbat Shalom": "Chabbat Chalom", "Client looking to buy": "Client cherche à acheter", "Client looking to rent": "Client cherche à louer", "A home": "Un logement", "Area": "Secteur", "Budget": "Budget", "Must have": "Indispensable", "Have something that fits? Let’s talk.": "Vous avez un bien qui correspond ? Parlons-en.", "Have something that fits?": "Vous avez un bien qui correspond ?", "Call ": "Appelez le ", "Up to ₪": "Jusqu’à ", "Meet your agent": "Faisons connaissance", "Your Name": "Votre nom"};
+var CARD_HE = {"New price":"מחיר חדש","Price on request": "מחיר לפי בקשה", "New Listing": "נכס חדש", "Price Drop": "ירידת מחיר", "Sold": "נמכר", "Coming Soon": "בקרוב", "For Sale": "למכירה", "Open House": "בית פתוח", "For Rent": "להשכרה", "Price on request": "מחיר לפי פנייה", "/mo": " לחודש", " /mo": " לחודש", "Add a photo": "הוסיפו תמונה", "Neighborhood Spotlight": "שכונה בפוקוס", "Our Neighborhood": "השכונה שלנו", "Shabbat Shalom": "שבת שלום", "Client looking to buy": "לקוח מחפש לקנות", "Client looking to rent": "לקוח מחפש לשכור", "A home": "בית", "Area": "אזור", "Budget": "תקציב", "Must have": "חובה שיהיה", "Have something that fits? Let’s talk.": "יש לכם נכס מתאים? דברו איתי.", "Have something that fits?": "יש לכם נכס מתאים?", "Call ": "התקשרו ", "Up to ₪": "עד ₪", "Meet your agent": "נעים להכיר", "Your Name": "השם שלך"};
+var CARD_FR = {"New price":"Nouveau prix","Price on request": "Prix sur demande", "New Listing": "Nouvelle annonce", "Price Drop": "Baisse de prix", "Sold": "Vendu", "Coming Soon": "Bientôt disponible", "For Sale": "À vendre", "Open House": "Portes ouvertes", "For Rent": "À louer", "Price on request": "Prix sur demande", "/mo": " /mois", " /mo": " /mois", "Add a photo": "Ajoutez une photo", "Neighborhood Spotlight": "Focus quartier", "Our Neighborhood": "Notre quartier", "Shabbat Shalom": "Chabbat Chalom", "Client looking to buy": "Client cherche à acheter", "Client looking to rent": "Client cherche à louer", "A home": "Un logement", "Area": "Secteur", "Budget": "Budget", "Must have": "Indispensable", "Have something that fits? Let’s talk.": "Vous avez un bien qui correspond ? Parlons-en.", "Have something that fits?": "Vous avez un bien qui correspond ?", "Call ": "Appelez le ", "Up to ₪": "Jusqu’à ", "Meet your agent": "Faisons connaissance", "Your Name": "Votre nom"};
 Object.assign(CARD_HE, {"Asking price": "מחיר מבוקש", "New price": "מחיר חדש", "Sold for": "נמכר ב", "Monthly rent": "שכירות חודשית", "Book a viewing": "לתיאום צפייה", "For details & viewings": "לפרטים ולתיאום צפייה", "Location": "מיקום", "Open House": "בית פתוח"}); Object.assign(CARD_FR, {"Asking price": "Prix demandé", "New price": "Nouveau prix", "Sold for": "Vendu à", "Monthly rent": "Loyer mensuel", "Book a viewing": "Réserver une visite", "For details & viewings": "Infos et visites", "Location": "Emplacement", "Open House": "Portes ouvertes"});
 Object.assign(CARD_HE, {"Rooms": "חדרים", "Size": "גודל", "Floor": "קומה", "Message me for details & viewings": "שלחו הודעה לפרטים ולתיאום צפייה"}); Object.assign(CARD_FR, {"Rooms": "Pièces", "Size": "Surface", "Floor": "Étage", "Message me for details & viewings": "Écrivez-moi pour infos et visites"});
 var CARD_T = {he: CARD_HE, fr: CARD_FR};
@@ -4209,6 +4308,7 @@ function priceHTML(){
   if (p && s.lang !== 'he') return '<bdi dir="ltr">' + p + '\u00a0<span class="cur nis">NIS</span></bdi>' + (s.deal === 'rent' ? '<span class="per">' + L('/mo') + '</span>' : '');
   if (p) return '<bdi dir="ltr"><span class="cur">₪</span>' + p + '</bdi>' + (s.deal === 'rent' ? '<span class="per">' + L('/mo') + '</span>' : '');
   var ad = esc(String(s.street||'').trim() || String(s.hood||'').trim()); if (ad) return '<span class="adhl">' + ad + '</span>';
+  if (s.deal !== 'sold' && !s.porq) return '<span class="addprice">' + esc(tUI('Add price')) + '</span>';
   return s.deal === 'sold' ? L('Sold') : L('Price on request');
 }
 function roomsText(){ var r = String(s.rooms||'').trim().replace(',', '.'); if (!r) return ''; if (s.lang === 'he') return r === '1' ? 'חדר אחד' : r + ' חדרים'; if (s.lang === 'fr') return r + (r === '1' ? ' pièce' : ' pièces'); return r + (r === '1' ? ' Room' : ' Rooms'); }
@@ -4601,9 +4701,9 @@ function fitRows(root){
 }
 
 /* ---------- themes, photo layouts, brand colors ---------- */
-var THEMES = ['nb','ann','lux','gy','fm'];
+var THEMES = ['nb','ann','lux','gy','fm','bb'];
 var NEW_TH = {neo:1, cln:1, frame:1, banner:1, navy:1, ban:1, mid:1, gal:1, clean:1};
-var THEME_NAMES = {nb:'Spotlight', gy:'Gallery', fm:'Classic', ann:'Headline', abc:'Cover', abf:'Banner', neo:'Gallery', ban:'Classic', cln:'Clean', lux:'Luxury', bold:'Bold', ref:'Refined', banner:'Bold Banner', navy:'Classic', mid:'Dark Luxury', gal:'Elegant', clean:'Minimal', frame:'Framed'};
+var THEME_NAMES = {bb:'Billboard', nb:'Spotlight', gy:'Gallery', fm:'Classic', ann:'Headline', abc:'Cover', abf:'Banner', neo:'Gallery', ban:'Classic', cln:'Clean', lux:'Luxury', bold:'Bold', ref:'Refined', banner:'Bold Banner', navy:'Classic', mid:'Dark Luxury', gal:'Elegant', clean:'Minimal', frame:'Framed'};
 var THEME_LAYOUT = {neo:'one', ban:'one', cln:'one', lux:'one', bold:'one', ref:'one', banner:'below', navy:'one', mid:'one', gal:'grid', clean:'one', frame:'one'};
 var TH_DEF = {neo:['#45303A','#C9A35B'], ban:['#1C3A2E','#C08A3E'], cln:['#1F48E0','#101828'], lux:['#8C7046','#24221F'], bold:[null,'#FFFFFF'], ref:[null,null], banner:['#12306B','#D21F3C'], navy:['#13284A','#5AB4C9'], mid:['#0F1D38','#D4A657'], gal:['#10213F','#B08D57'], clean:['#111111','#111111'], frame:['#1D1C1A','#9A7A4A']};
 function lum(hex){
@@ -4945,7 +5045,7 @@ var SKETCH = {
   frame: ['#667085', [[10,9,80,48,'#fff'],[13,12,74,42,'#D0D5DD'],[10,65,44,6,'#fff'],[10,75,60,4,'#D0D5DD']]],
   clean: ['#FFFFFF', [[8,7,20,5.5,'#111'],[8,16,72,7,'#111'],[8,26,46,3,'#9A9A9A'],[8,34,84,48,'#CDD3DA'],[12,68,32,10,'#fff'],[8,87,8,8,'#D9D9D9'],[19,88,28,3,'#111'],[19,92,20,2.5,'#9A9A9A']]]
 };
-var SKETCH_SVG = {"ann": "<rect class=\"card cr\" x=\"0\" y=\"0\" width=\"100\" height=\"100\"/><rect class=\"p\" x=\"0\" y=\"0\" width=\"100\" height=\"52\"/><g class=\"ic\" transform=\"translate(50 24) scale(1)\"><rect x=\"-5\" y=\"-4\" width=\"10\" height=\"8\" rx=\"1.2\"/><path d=\"M-4 3l3-3 2 2 1.5-1.5L4 3\"/><circle cx=\"1.8\" cy=\"-1.6\" r=\".9\"/></g><rect class=\"h solid\" x=\"8\" y=\"46\" width=\"84\" height=\"10\" rx=\"1\"/><rect class=\"b\" x=\"32\" y=\"62\" width=\"36\" height=\"3\" rx=\"1.2\"/><rect class=\"b2\" x=\"16\" y=\"70\" width=\"68\" height=\"13\" rx=\"1.6\"/><rect class=\"b\" x=\"30\" y=\"88\" width=\"40\" height=\"3\" rx=\"1.2\"/>", "abc": "<rect class=\"card dk\" x=\"0\" y=\"0\" width=\"100\" height=\"100\"/><rect class=\"p\" x=\"0\" y=\"0\" width=\"100\" height=\"36\"/><g class=\"ic\" transform=\"translate(50 16) scale(.8)\"><rect x=\"-5\" y=\"-4\" width=\"10\" height=\"8\" rx=\"1.2\"/><path d=\"M-4 3l3-3 2 2 1.5-1.5L4 3\"/><circle cx=\"1.8\" cy=\"-1.6\" r=\".9\"/></g><circle class=\"h solid\" cx=\"50\" cy=\"38\" r=\"12\"/><circle class=\"w\" cx=\"50\" cy=\"38\" r=\"10\"/><rect class=\"w\" x=\"32\" y=\"54\" width=\"36\" height=\"5\" rx=\"1.2\"/><rect class=\"w2\" x=\"37\" y=\"62\" width=\"26\" height=\"3\" rx=\"1.2\"/><rect class=\"h solid\" x=\"24\" y=\"69\" width=\"52\" height=\"6\" rx=\"1\"/><rect class=\"w2\" x=\"26\" y=\"79\" width=\"48\" height=\"3\" rx=\"1.2\"/><rect class=\"w\" x=\"35\" y=\"89\" width=\"30\" height=\"5\" rx=\"1.2\"/>", "abf": "<rect class=\"card dk\" x=\"0\" y=\"0\" width=\"100\" height=\"100\"/><circle class=\"w\" cx=\"15\" cy=\"13\" r=\"7\"/><rect class=\"w\" x=\"26\" y=\"9\" width=\"30\" height=\"4\" rx=\"1.2\"/><rect class=\"w2\" x=\"26\" y=\"15\" width=\"20\" height=\"3\" rx=\"1.2\"/><rect class=\"p\" x=\"9\" y=\"25\" width=\"82\" height=\"38\"/><g class=\"ic\" transform=\"translate(50 42) scale(1)\"><rect x=\"-5\" y=\"-4\" width=\"10\" height=\"8\" rx=\"1.2\"/><path d=\"M-4 3l3-3 2 2 1.5-1.5L4 3\"/><circle cx=\"1.8\" cy=\"-1.6\" r=\".9\"/></g><rect class=\"h solid\" x=\"24\" y=\"59\" width=\"52\" height=\"6\" rx=\"1\"/><rect class=\"w2\" x=\"26\" y=\"71\" width=\"48\" height=\"3\" rx=\"1.2\"/><rect class=\"w\" x=\"35\" y=\"88\" width=\"30\" height=\"5\" rx=\"1.2\"/>", "cln": "<rect class=\"card\" x=\"0\" y=\"0\" width=\"100\" height=\"100\"/><rect class=\"p\" x=\"0\" y=\"0\" width=\"100\" height=\"54\"/><g class=\"ic\" transform=\"translate(50 27) scale(1)\"><rect x=\"-5\" y=\"-4\" width=\"10\" height=\"8\" rx=\"1.2\"/><path d=\"M-4 3l3-3 2 2 1.5-1.5L4 3\"/><circle cx=\"1.8\" cy=\"-1.6\" r=\".9\"/></g><rect class=\"h\" x=\"8\" y=\"60\" width=\"54\" height=\"10\" rx=\"1.6\"/><rect class=\"b\" x=\"8\" y=\"75\" width=\"46\" height=\"3\" rx=\"1.2\"/><rect class=\"b\" x=\"8\" y=\"81\" width=\"62\" height=\"3\" rx=\"1.2\"/><circle class=\"d\" cx=\"12\" cy=\"92\" r=\"3.6\"/><rect class=\"d\" x=\"18\" y=\"90.5\" width=\"22\" height=\"3\" rx=\"1.2\"/>", "navy": "<rect class=\"card\" x=\"0\" y=\"0\" width=\"100\" height=\"100\"/><rect class=\"p\" x=\"0\" y=\"0\" width=\"100\" height=\"50\"/><g class=\"ic\" transform=\"translate(50 25) scale(1)\"><rect x=\"-5\" y=\"-4\" width=\"10\" height=\"8\" rx=\"1.2\"/><path d=\"M-4 3l3-3 2 2 1.5-1.5L4 3\"/><circle cx=\"1.8\" cy=\"-1.6\" r=\".9\"/></g><rect class=\"h solid\" x=\"0\" y=\"50\" width=\"100\" height=\"50\"/><rect class=\"w\" x=\"9\" y=\"57\" width=\"44\" height=\"5\" rx=\"1.2\"/><rect class=\"w\" x=\"9\" y=\"66\" width=\"62\" height=\"3\" rx=\"1.2\"/><rect class=\"w\" x=\"9\" y=\"73\" width=\"38\" height=\"6\" rx=\"1.2\"/><circle class=\"w\" cx=\"13\" cy=\"90\" r=\"3.6\"/><rect class=\"w\" x=\"19\" y=\"88.5\" width=\"22\" height=\"3\" rx=\"1.2\"/>", "frame": "<rect class=\"card dk\" x=\"0\" y=\"0\" width=\"100\" height=\"100\"/><rect class=\"h solid\" x=\"9\" y=\"7\" width=\"82\" height=\"52\" rx=\".6\"/><rect class=\"p\" x=\"13\" y=\"11\" width=\"74\" height=\"44\"/><g class=\"ic\" transform=\"translate(50 33) scale(1)\"><rect x=\"-5\" y=\"-4\" width=\"10\" height=\"8\" rx=\"1.2\"/><path d=\"M-4 3l3-3 2 2 1.5-1.5L4 3\"/><circle cx=\"1.8\" cy=\"-1.6\" r=\".9\"/></g><rect class=\"w\" x=\"9\" y=\"65\" width=\"40\" height=\"5\" rx=\"1.2\"/><rect class=\"w\" x=\"60\" y=\"65\" width=\"31\" height=\"5\" rx=\"1.2\"/><rect class=\"w2\" x=\"9\" y=\"74\" width=\"58\" height=\"3\" rx=\"1.2\"/><circle class=\"w\" cx=\"13\" cy=\"90\" r=\"3.6\"/><rect class=\"w\" x=\"19\" y=\"88.5\" width=\"22\" height=\"3\" rx=\"1.2\"/>", "lux": "<rect class=\"card cr\" x=\"0\" y=\"0\" width=\"100\" height=\"100\"/><rect class=\"h\" x=\"13\" y=\"9\" width=\"74\" height=\"44\" rx=\".6\"/><rect class=\"p\" x=\"16\" y=\"12\" width=\"68\" height=\"38\"/><g class=\"ic\" transform=\"translate(50 31) scale(1)\"><rect x=\"-5\" y=\"-4\" width=\"10\" height=\"8\" rx=\"1.2\"/><path d=\"M-4 3l3-3 2 2 1.5-1.5L4 3\"/><circle cx=\"1.8\" cy=\"-1.6\" r=\".9\"/></g><rect class=\"b2\" x=\"30\" y=\"59\" width=\"40\" height=\"5\" rx=\"1.2\"/><rect class=\"b\" x=\"38\" y=\"67\" width=\"24\" height=\"3\" rx=\"1.2\"/><rect class=\"b\" x=\"24\" y=\"73\" width=\"52\" height=\"3\" rx=\"1.2\"/><circle class=\"d\" cx=\"17\" cy=\"90\" r=\"3.6\"/><rect class=\"d\" x=\"23\" y=\"88.5\" width=\"20\" height=\"3\" rx=\"1.2\"/>", "bold": "<rect class=\"p\" x=\"0\" y=\"0\" width=\"100\" height=\"100\"/><g class=\"ic\" transform=\"translate(50 26) scale(1)\"><rect x=\"-5\" y=\"-4\" width=\"10\" height=\"8\" rx=\"1.2\"/><path d=\"M-4 3l3-3 2 2 1.5-1.5L4 3\"/><circle cx=\"1.8\" cy=\"-1.6\" r=\".9\"/></g><rect class=\"fade\" x=\"0\" y=\"40\" width=\"100\" height=\"42\"/><rect class=\"w\" x=\"9\" y=\"53\" width=\"30\" height=\"4\" rx=\"1.2\"/><rect class=\"w\" x=\"9\" y=\"61\" width=\"62\" height=\"8\" rx=\"1.2\"/><rect class=\"w2\" x=\"9\" y=\"72\" width=\"46\" height=\"3\" rx=\"1.2\"/><rect class=\"h solid\" x=\"0\" y=\"82\" width=\"100\" height=\"18\"/><circle class=\"w\" cx=\"13\" cy=\"91\" r=\"3.6\"/><rect class=\"w\" x=\"19\" y=\"89.5\" width=\"22\" height=\"3\" rx=\"1.2\"/>", "ref": "<rect class=\"p\" x=\"0\" y=\"0\" width=\"100\" height=\"100\"/><g class=\"ic\" transform=\"translate(50 24) scale(1)\"><rect x=\"-5\" y=\"-4\" width=\"10\" height=\"8\" rx=\"1.2\"/><path d=\"M-4 3l3-3 2 2 1.5-1.5L4 3\"/><circle cx=\"1.8\" cy=\"-1.6\" r=\".9\"/></g><rect class=\"fade\" x=\"0\" y=\"38\" width=\"100\" height=\"62\"/><path class=\"hl\" d=\"M38 10H10V76H90V10H62\"/><rect class=\"h\" x=\"39\" y=\"6.5\" width=\"22\" height=\"7\" rx=\"1\"/><rect class=\"w\" x=\"33\" y=\"48\" width=\"34\" height=\"5\" rx=\"1.2\"/><rect class=\"w\" x=\"27\" y=\"57\" width=\"46\" height=\"7\" rx=\"1.2\"/><rect class=\"w2\" x=\"32\" y=\"67\" width=\"36\" height=\"3\" rx=\"1.2\"/><circle class=\"w\" cx=\"13\" cy=\"90\" r=\"3.6\"/><rect class=\"w\" x=\"19\" y=\"88.5\" width=\"22\" height=\"3\" rx=\"1.2\"/>"};
+var SKETCH_SVG = {"bb": "<rect class=\"card cr\" x=\"0\" y=\"0\" width=\"100\" height=\"100\"/><rect class=\"p\" x=\"0\" y=\"0\" width=\"100\" height=\"100\"/><rect class=\"card\" x=\"0\" y=\"0\" width=\"100\" height=\"30\"/><rect class=\"b2\" x=\"20\" y=\"7\" width=\"60\" height=\"10\" rx=\"1.6\"/><rect class=\"b\" x=\"30\" y=\"20\" width=\"40\" height=\"4\" rx=\"1.2\"/><rect class=\"b2\" x=\"4\" y=\"74\" width=\"92\" height=\"22\" rx=\"1.6\"/><rect class=\"card\" x=\"66\" y=\"78\" width=\"26\" height=\"14\" rx=\"1\"/>", "ann": "<rect class=\"card cr\" x=\"0\" y=\"0\" width=\"100\" height=\"100\"/><rect class=\"p\" x=\"0\" y=\"0\" width=\"100\" height=\"52\"/><g class=\"ic\" transform=\"translate(50 24) scale(1)\"><rect x=\"-5\" y=\"-4\" width=\"10\" height=\"8\" rx=\"1.2\"/><path d=\"M-4 3l3-3 2 2 1.5-1.5L4 3\"/><circle cx=\"1.8\" cy=\"-1.6\" r=\".9\"/></g><rect class=\"h solid\" x=\"8\" y=\"46\" width=\"84\" height=\"10\" rx=\"1\"/><rect class=\"b\" x=\"32\" y=\"62\" width=\"36\" height=\"3\" rx=\"1.2\"/><rect class=\"b2\" x=\"16\" y=\"70\" width=\"68\" height=\"13\" rx=\"1.6\"/><rect class=\"b\" x=\"30\" y=\"88\" width=\"40\" height=\"3\" rx=\"1.2\"/>", "abc": "<rect class=\"card dk\" x=\"0\" y=\"0\" width=\"100\" height=\"100\"/><rect class=\"p\" x=\"0\" y=\"0\" width=\"100\" height=\"36\"/><g class=\"ic\" transform=\"translate(50 16) scale(.8)\"><rect x=\"-5\" y=\"-4\" width=\"10\" height=\"8\" rx=\"1.2\"/><path d=\"M-4 3l3-3 2 2 1.5-1.5L4 3\"/><circle cx=\"1.8\" cy=\"-1.6\" r=\".9\"/></g><circle class=\"h solid\" cx=\"50\" cy=\"38\" r=\"12\"/><circle class=\"w\" cx=\"50\" cy=\"38\" r=\"10\"/><rect class=\"w\" x=\"32\" y=\"54\" width=\"36\" height=\"5\" rx=\"1.2\"/><rect class=\"w2\" x=\"37\" y=\"62\" width=\"26\" height=\"3\" rx=\"1.2\"/><rect class=\"h solid\" x=\"24\" y=\"69\" width=\"52\" height=\"6\" rx=\"1\"/><rect class=\"w2\" x=\"26\" y=\"79\" width=\"48\" height=\"3\" rx=\"1.2\"/><rect class=\"w\" x=\"35\" y=\"89\" width=\"30\" height=\"5\" rx=\"1.2\"/>", "abf": "<rect class=\"card dk\" x=\"0\" y=\"0\" width=\"100\" height=\"100\"/><circle class=\"w\" cx=\"15\" cy=\"13\" r=\"7\"/><rect class=\"w\" x=\"26\" y=\"9\" width=\"30\" height=\"4\" rx=\"1.2\"/><rect class=\"w2\" x=\"26\" y=\"15\" width=\"20\" height=\"3\" rx=\"1.2\"/><rect class=\"p\" x=\"9\" y=\"25\" width=\"82\" height=\"38\"/><g class=\"ic\" transform=\"translate(50 42) scale(1)\"><rect x=\"-5\" y=\"-4\" width=\"10\" height=\"8\" rx=\"1.2\"/><path d=\"M-4 3l3-3 2 2 1.5-1.5L4 3\"/><circle cx=\"1.8\" cy=\"-1.6\" r=\".9\"/></g><rect class=\"h solid\" x=\"24\" y=\"59\" width=\"52\" height=\"6\" rx=\"1\"/><rect class=\"w2\" x=\"26\" y=\"71\" width=\"48\" height=\"3\" rx=\"1.2\"/><rect class=\"w\" x=\"35\" y=\"88\" width=\"30\" height=\"5\" rx=\"1.2\"/>", "cln": "<rect class=\"card\" x=\"0\" y=\"0\" width=\"100\" height=\"100\"/><rect class=\"p\" x=\"0\" y=\"0\" width=\"100\" height=\"54\"/><g class=\"ic\" transform=\"translate(50 27) scale(1)\"><rect x=\"-5\" y=\"-4\" width=\"10\" height=\"8\" rx=\"1.2\"/><path d=\"M-4 3l3-3 2 2 1.5-1.5L4 3\"/><circle cx=\"1.8\" cy=\"-1.6\" r=\".9\"/></g><rect class=\"h\" x=\"8\" y=\"60\" width=\"54\" height=\"10\" rx=\"1.6\"/><rect class=\"b\" x=\"8\" y=\"75\" width=\"46\" height=\"3\" rx=\"1.2\"/><rect class=\"b\" x=\"8\" y=\"81\" width=\"62\" height=\"3\" rx=\"1.2\"/><circle class=\"d\" cx=\"12\" cy=\"92\" r=\"3.6\"/><rect class=\"d\" x=\"18\" y=\"90.5\" width=\"22\" height=\"3\" rx=\"1.2\"/>", "navy": "<rect class=\"card\" x=\"0\" y=\"0\" width=\"100\" height=\"100\"/><rect class=\"p\" x=\"0\" y=\"0\" width=\"100\" height=\"50\"/><g class=\"ic\" transform=\"translate(50 25) scale(1)\"><rect x=\"-5\" y=\"-4\" width=\"10\" height=\"8\" rx=\"1.2\"/><path d=\"M-4 3l3-3 2 2 1.5-1.5L4 3\"/><circle cx=\"1.8\" cy=\"-1.6\" r=\".9\"/></g><rect class=\"h solid\" x=\"0\" y=\"50\" width=\"100\" height=\"50\"/><rect class=\"w\" x=\"9\" y=\"57\" width=\"44\" height=\"5\" rx=\"1.2\"/><rect class=\"w\" x=\"9\" y=\"66\" width=\"62\" height=\"3\" rx=\"1.2\"/><rect class=\"w\" x=\"9\" y=\"73\" width=\"38\" height=\"6\" rx=\"1.2\"/><circle class=\"w\" cx=\"13\" cy=\"90\" r=\"3.6\"/><rect class=\"w\" x=\"19\" y=\"88.5\" width=\"22\" height=\"3\" rx=\"1.2\"/>", "frame": "<rect class=\"card dk\" x=\"0\" y=\"0\" width=\"100\" height=\"100\"/><rect class=\"h solid\" x=\"9\" y=\"7\" width=\"82\" height=\"52\" rx=\".6\"/><rect class=\"p\" x=\"13\" y=\"11\" width=\"74\" height=\"44\"/><g class=\"ic\" transform=\"translate(50 33) scale(1)\"><rect x=\"-5\" y=\"-4\" width=\"10\" height=\"8\" rx=\"1.2\"/><path d=\"M-4 3l3-3 2 2 1.5-1.5L4 3\"/><circle cx=\"1.8\" cy=\"-1.6\" r=\".9\"/></g><rect class=\"w\" x=\"9\" y=\"65\" width=\"40\" height=\"5\" rx=\"1.2\"/><rect class=\"w\" x=\"60\" y=\"65\" width=\"31\" height=\"5\" rx=\"1.2\"/><rect class=\"w2\" x=\"9\" y=\"74\" width=\"58\" height=\"3\" rx=\"1.2\"/><circle class=\"w\" cx=\"13\" cy=\"90\" r=\"3.6\"/><rect class=\"w\" x=\"19\" y=\"88.5\" width=\"22\" height=\"3\" rx=\"1.2\"/>", "lux": "<rect class=\"card cr\" x=\"0\" y=\"0\" width=\"100\" height=\"100\"/><rect class=\"h\" x=\"13\" y=\"9\" width=\"74\" height=\"44\" rx=\".6\"/><rect class=\"p\" x=\"16\" y=\"12\" width=\"68\" height=\"38\"/><g class=\"ic\" transform=\"translate(50 31) scale(1)\"><rect x=\"-5\" y=\"-4\" width=\"10\" height=\"8\" rx=\"1.2\"/><path d=\"M-4 3l3-3 2 2 1.5-1.5L4 3\"/><circle cx=\"1.8\" cy=\"-1.6\" r=\".9\"/></g><rect class=\"b2\" x=\"30\" y=\"59\" width=\"40\" height=\"5\" rx=\"1.2\"/><rect class=\"b\" x=\"38\" y=\"67\" width=\"24\" height=\"3\" rx=\"1.2\"/><rect class=\"b\" x=\"24\" y=\"73\" width=\"52\" height=\"3\" rx=\"1.2\"/><circle class=\"d\" cx=\"17\" cy=\"90\" r=\"3.6\"/><rect class=\"d\" x=\"23\" y=\"88.5\" width=\"20\" height=\"3\" rx=\"1.2\"/>", "bold": "<rect class=\"p\" x=\"0\" y=\"0\" width=\"100\" height=\"100\"/><g class=\"ic\" transform=\"translate(50 26) scale(1)\"><rect x=\"-5\" y=\"-4\" width=\"10\" height=\"8\" rx=\"1.2\"/><path d=\"M-4 3l3-3 2 2 1.5-1.5L4 3\"/><circle cx=\"1.8\" cy=\"-1.6\" r=\".9\"/></g><rect class=\"fade\" x=\"0\" y=\"40\" width=\"100\" height=\"42\"/><rect class=\"w\" x=\"9\" y=\"53\" width=\"30\" height=\"4\" rx=\"1.2\"/><rect class=\"w\" x=\"9\" y=\"61\" width=\"62\" height=\"8\" rx=\"1.2\"/><rect class=\"w2\" x=\"9\" y=\"72\" width=\"46\" height=\"3\" rx=\"1.2\"/><rect class=\"h solid\" x=\"0\" y=\"82\" width=\"100\" height=\"18\"/><circle class=\"w\" cx=\"13\" cy=\"91\" r=\"3.6\"/><rect class=\"w\" x=\"19\" y=\"89.5\" width=\"22\" height=\"3\" rx=\"1.2\"/>", "ref": "<rect class=\"p\" x=\"0\" y=\"0\" width=\"100\" height=\"100\"/><g class=\"ic\" transform=\"translate(50 24) scale(1)\"><rect x=\"-5\" y=\"-4\" width=\"10\" height=\"8\" rx=\"1.2\"/><path d=\"M-4 3l3-3 2 2 1.5-1.5L4 3\"/><circle cx=\"1.8\" cy=\"-1.6\" r=\".9\"/></g><rect class=\"fade\" x=\"0\" y=\"38\" width=\"100\" height=\"62\"/><path class=\"hl\" d=\"M38 10H10V76H90V10H62\"/><rect class=\"h\" x=\"39\" y=\"6.5\" width=\"22\" height=\"7\" rx=\"1\"/><rect class=\"w\" x=\"33\" y=\"48\" width=\"34\" height=\"5\" rx=\"1.2\"/><rect class=\"w\" x=\"27\" y=\"57\" width=\"46\" height=\"7\" rx=\"1.2\"/><rect class=\"w2\" x=\"32\" y=\"67\" width=\"36\" height=\"3\" rx=\"1.2\"/><circle class=\"w\" cx=\"13\" cy=\"90\" r=\"3.6\"/><rect class=\"w\" x=\"19\" y=\"88.5\" width=\"22\" height=\"3\" rx=\"1.2\"/>"};
 Object.assign(SKETCH_SVG, {"neo": "<rect style=\"fill:#fff\" x=\"0\" y=\"0\" width=\"100\" height=\"100\"/><rect style=\"fill:#D0D5DD\" x=\"8\" y=\"8\" width=\"84\" height=\"48\" rx=\"3\"/><rect style=\"fill:var(--tm)\" x=\"13\" y=\"51\" width=\"30\" height=\"9\"/><rect style=\"fill:var(--ta)\" x=\"15\" y=\"53\" width=\"2\" height=\"5\"/><rect style=\"fill:#475467\" x=\"13\" y=\"67\" width=\"48\" height=\"7\" rx=\"1.5\"/><rect style=\"fill:#D0D5DD\" x=\"13\" y=\"79\" width=\"34\" height=\"3\" rx=\"1.2\"/><circle style=\"fill:#D0D5DD\" cx=\"16\" cy=\"91\" r=\"3.4\"/><rect style=\"fill:#D0D5DD\" x=\"22\" y=\"89.5\" width=\"20\" height=\"3\" rx=\"1.2\"/>", "ban": "<rect style=\"fill:#D0D5DD\" x=\"0\" y=\"0\" width=\"100\" height=\"56\"/><rect style=\"fill:var(--tm)\" x=\"0\" y=\"56\" width=\"100\" height=\"44\"/><rect style=\"fill:var(--ta)\" x=\"10\" y=\"52\" width=\"26\" height=\"8\" rx=\"1\"/><rect style=\"fill:#fff\" x=\"10\" y=\"69\" width=\"46\" height=\"7\" rx=\"2\"/><rect style=\"fill:#fff;fill-opacity:.5\" x=\"10\" y=\"82\" width=\"30\" height=\"3.5\" rx=\"1.5\"/>", "frame": "<rect style=\"fill:var(--tm)\" x=\"0\" y=\"0\" width=\"100\" height=\"100\"/><rect style=\"fill:#fff\" x=\"10\" y=\"9\" width=\"80\" height=\"54\" rx=\"1\"/><rect style=\"fill:#D0D5DD\" x=\"14\" y=\"13\" width=\"72\" height=\"38\"/><rect style=\"fill:var(--taw)\" x=\"38\" y=\"55\" width=\"24\" height=\"3\" rx=\"1.5\"/><rect style=\"fill:#fff\" x=\"10\" y=\"72\" width=\"46\" height=\"7\" rx=\"2\"/><rect style=\"fill:#fff;fill-opacity:.5\" x=\"10\" y=\"85\" width=\"30\" height=\"3.5\" rx=\"1.5\"/>", "bold": "<defs><linearGradient id=\"bdg\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#98A2B3\"/><stop offset=\"1\" stop-color=\"#1D2939\"/></linearGradient></defs><rect style=\"fill:url(#bdg)\" x=\"0\" y=\"0\" width=\"100\" height=\"84\"/><polygon style=\"fill:var(--ta)\" points=\"62,0 76,0 100,24 100,38\"/><rect style=\"fill:#fff\" x=\"10\" y=\"58\" width=\"52\" height=\"9\" rx=\"2\"/><rect style=\"fill:#fff;fill-opacity:.55\" x=\"10\" y=\"72\" width=\"32\" height=\"3.5\" rx=\"1.5\"/><rect style=\"fill:var(--tm)\" x=\"0\" y=\"84\" width=\"100\" height=\"16\"/>", "lux": "<rect style=\"fill:#FAF8F3\" x=\"0\" y=\"0\" width=\"100\" height=\"100\"/><rect style=\"fill:#D0D5DD\" x=\"14\" y=\"9\" width=\"72\" height=\"44\"/><rect style=\"fill:var(--tal)\" x=\"30\" y=\"61.5\" width=\"12\" height=\"1.2\"/><rect style=\"fill:var(--tal)\" x=\"58\" y=\"61.5\" width=\"12\" height=\"1.2\"/><rect style=\"fill:var(--tal)\" x=\"44\" y=\"60.5\" width=\"12\" height=\"3.2\" rx=\"1.2\"/><rect style=\"fill:#475467\" x=\"28\" y=\"70\" width=\"44\" height=\"7\" rx=\"2\"/><rect style=\"fill:#D0D5DD\" x=\"36\" y=\"83\" width=\"28\" height=\"3.5\" rx=\"1.5\"/>"});
 function thumbColors(){
   var host = $('#tstyles'); if (!host) return; var keep = s.style;
@@ -6406,7 +6506,7 @@ function v4Tip(){
 $$('.cc,.ac').forEach(function(b){ var n = b.getAttribute('aria-label'); if (n) b.title = n; });
 
 /* ---------- account screen: details, language, appearance, feedback ---------- */
-var APP_VERSION = '3.2.0', FEEDBACK_WA = '972527458200';
+var APP_VERSION = '3.3.0', FEEDBACK_WA = '972527458200';
 function saveLangs(){ var a = [s.lang]; (s.langsX || []).forEach(function(l){ if (a.indexOf(l) < 0 && /^(en|he|fr)$/.test(l)) a.push(l); }); return a; }
 function syncXL(){ var LS = saveLangs(); $$('[data-lt]').forEach(function(b){ b.setAttribute('aria-pressed', LS.indexOf(b.dataset.lt) > -1); }); if (typeof syncPvTog === 'function') syncPvTog(); setTimeout(function(){ try { placeFab(); } catch(_){} }, 30); $$('.pre > span').forEach(function(sp){ if (/₪|NIS/.test(sp.textContent)) sp.textContent = s.lang === 'he' ? '₪' : 'NIS'; sp.parentNode.classList.toggle('nis', s.lang !== 'he'); }); $$('[data-xl]').forEach(function(b){ var l = b.dataset.xl; b.hidden = l === s.lang; b.setAttribute('aria-pressed', (s.langsX || []).indexOf(l) > -1 && l !== s.lang); }); var n = $('#xl-note'); if (n) n.hidden = saveLangs().length < 2; }
 var LANG_TAG = {en:'EN', he:'עב', fr:'FR'}, sheetLabels = null, sheetCap = null;
@@ -6424,12 +6524,19 @@ function genAllLangs(){
   langs.forEach(function(l){
     chain = chain.then(function(){
       var hl = null;
-      var st0 = null, nm0 = null;
-      if (l !== s.lang){ setLang(l); if (TX_CARRY.headline){ hl = s.headline; s.headline = ''; } if (TX_CARRY.street){ st0 = s.street; s.street = ''; } }
+      var st0 = null, nm0 = null, prev = {}, trCap = '', capSrc = (l !== orig && AI_CAP && AI_CAP.lang === orig) ? AI_CAP.text : '';
+      var txp = Promise.resolve();
+      if (l !== s.lang){ setLang(l);
+        var tk = ['headline','street','hood'].filter(function(k){ return TX_CARRY[k] && String(s[k] || '').trim(); });
+        tk.forEach(function(k){ prev[k] = s[k]; });
+        var ask = {}; tk.forEach(function(k){ ask[k] = s[k]; }); if (capSrc) ask.caption = capSrc;
+        txp = aiTx(ask, l).then(function(tr){ tk.forEach(function(k){ s[k] = tr[k] || (k === 'hood' ? s[k] : ''); }); trCap = tr.caption || ''; })
+          .catch(function(){ tk.forEach(function(k){ if (k !== 'hood') s[k] = ''; }); });
+      }
       if (s.names && s.names[l] && String(s.names[l]).trim()){ nm0 = s.name; s.name = String(s.names[l]).trim(); }
-      if (hl != null || st0 != null || nm0 != null) render();
-      return new Promise(function(res){ setTimeout(res, 150); }).then(genCurrent).then(function(items){
-        caps.push(capText(capTab));
+      return txp.then(function(){ render(); return new Promise(function(res){ setTimeout(res, 150); }); }).then(genCurrent).then(function(items){
+        caps.push(trCap ? (capTab === 'ig' ? trCap : trCap.replace(/\n*(#\S+\s*)+$/, '').trim()) : capText(capTab));
+        Object.keys(prev).forEach(function(k){ s[k] = prev[k]; });
         items.forEach(function(it){ it.name = it.name.replace(/\.png$/, '-' + l + '.png'); it.label = (it.label ? it.label + ' · ' : '') + LANG_TAG[l]; out.push(it); });
         if (hl != null){ s.headline = hl; } if (st0 != null){ s.street = st0; } if (nm0 != null){ s.name = nm0; }
       });
@@ -6663,7 +6770,7 @@ function edSyncTabs(){
   try { var _lst = s.kind === 'listing', _hasPh = !!(s.photo || (s.photos || []).some(function(x){ return x; })), _hasPr = !!(String(s.price || '').trim() || s.porq || s.deal === 'open');
     var _pb = document.querySelector('[data-edt="photos"]'), _db = document.querySelector('[data-edt="details"]');
     if (_pb) _pb.classList.toggle('edt-miss', _lst && !_hasPh); if (_db) _db.classList.toggle('edt-miss', _lst && !_hasPr); } catch(_){}
-  var _acf = document.getElementById('abcovf'), _php = document.querySelector('[data-edp="photos"]'); if (_acf && _php && _acf.parentNode !== _php) _php.appendChild(_acf);
+  try { v33Labels(); } catch(_){} var _acf = document.getElementById('abcovf'), _php = document.querySelector('[data-edp="photos"]'); if (_acf && _php && _acf.parentNode !== _php) _php.appendChild(_acf);
   edSyncChip(); setTimeout(edCue, 30);
   ED_TABS.forEach(function(k){
     var pane = document.querySelector('[data-edp="' + k + '"]'); if (!pane) return;
@@ -6695,6 +6802,7 @@ function edShow(k){
   $$('.edp').forEach(function(p){ p.hidden = p.dataset.edp !== k; });
   $$('[data-edt]').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.edt === k); });
   document.documentElement.classList.toggle('ed-open', !!k);
+  document.documentElement.classList.toggle('acct-page', k === 'agent' && window.innerWidth <= 900);
   document.documentElement.classList.toggle('ed-t-style', k === 'style');
   document.documentElement.classList.toggle('ed-choose', k === 'choose');
   if (k !== 'style' || k !== edPrevK) DT = null; edPrevK = k;
@@ -6785,7 +6893,7 @@ function swapPlaces(lang){
 var tt;
 
 /* ---------- start a new card ---------- */
-var NEW_BLANK = {porq:false, photo:null, photos:[null,null,null,null,null], porig:[null,null,null,null], pedit:[null,null,null,null], pfocus:[null,null,null,null], layout:null,
+var NEW_BLANK = {oldPrice:'', porq:false, photo:null, photos:[null,null,null,null,null], porig:[null,null,null,null], pedit:[null,null,null,null], pfocus:[null,null,null,null], layout:null,
   tx:{}, street:'', hood:'', price:'', rooms:'', baths:'', sqm:'', floor:'', plot:'', ptype:'apt', feats:[], featX:'', headline:'', caption:'',
   wWhat:'', wArea:'', wBudget:'', wNeeds:'', sList:'', histId:null};
 var undoSnap = null;
@@ -6944,12 +7052,12 @@ function dtSync(){
 }
 window.addEventListener('resize', function(){ try { dtSync(); } catch(_){} });
 /* ---------- v3.1: new styles (Bold, Gallery, Framed), photo layouts, divider, font ---------- */
-var V4 = {nb:1, gy:1, fm:1};
-var V4_LAY = {nb:[1], ann:[1,2], lux:[1,2,3], gy:[2,4], fm:[1]};
+var V4 = {nb:1, gy:1, fm:1, bb:1};
+var V4_LAY = {nb:[1], ann:[1,2], lux:[1,2,3], gy:[2,4], fm:[1], bb:[1]};
 var V4_GAP = [0, 12, 28, 48];
 var V4_FONTS = {en:[['Inter',0],['Prata',400],['Oswald',600],['Poppins',700],['Playfair Display',700]], he:[['Heebo',0],['Frank Ruhl Libre',700],['Suez One',400],['Rubik',700],['Bellefair',400]]};
 var V4_FDEF = {nb:0, ann:0, gy:0, fm:0, lux:1};
-function v4Style(st){ return ({ban:'gy', cln:'gy', ref:'gy', neo:'gy', navy:'gy', frame:'fm', bold:'nb'})[st] || (/^(nb|ann|lux|gy|fm)$/.test(st) ? st : 'gy'); }
+function v4Style(st){ return ({ban:'gy', cln:'gy', ref:'gy', neo:'gy', navy:'gy', frame:'fm', bold:'nb'})[st] || (/^(nb|ann|lux|gy|fm|bb)$/.test(st) ? st : 'gy'); }
 function v4Opts(st){ return V4_LAY[st || s.style] || [1]; }
 function v4Max(st){ var o = v4Opts(st); return o[o.length - 1]; }
 function v4Avail(){ return Math.min(4, photoList().length); }
@@ -6993,7 +7101,32 @@ function v4Agent(){
   return '<div class="v4-ag">' + hsHTML() + '<div class="agent">' + (s.name ? '<div class="nm nw" dir="auto">' + esc(s.name) + '</div>' : '') +
     (s.phone ? '<div class="ofl nw">' + esc(L('Call or WhatsApp')) + '</div><div class="tel nw" dir="ltr">' + esc(s.phone) + '</div>' : '') + '</div></div>';
 }
+function bbTitle(){
+  var r = String(s.rooms || '').trim().replace(',', '.'), pt = ptypeText();
+  if (s.lang === 'he'){ if (!r) return pt || ''; var t = r === '1' ? 'חדר אחד' : r + ' חדרים'; return (pt ? pt + ' ' : 'דירת ') + t; }
+  if (s.lang === 'fr'){ return [pt || (r ? 'Appartement' : ''), r ? r + (r === '1' ? ' pièce' : ' pièces') : ''].filter(Boolean).join(' '); }
+  if (!r) return pt || ''; return r + '-room ' + (pt ? pt.toLowerCase() : 'apartment');
+}
+function bbSpecs(){ return [sqmText(), ptFloor()].concat(featList().slice(0, 2)).filter(Boolean).map(esc).join('<i>|</i>'); }
+function bbPrice(){
+  if (s.deal === 'open' && whenText()) return '<div class="bb-box bb-when" dir="auto">' + esc(whenText()) + '</div>';
+  var old = s.deal === 'drop' ? digits(s.oldPrice || '') : '';
+  var oldTxt = old ? (s.lang === 'he' ? '₪' + Number(old).toLocaleString('en-US') : Number(old).toLocaleString('en-US') + '\u00a0NIS') : '';
+  return (oldTxt ? '<span class="bb-old nw" dir="ltr">' + esc(oldTxt) + '</span>' : '') + '<div class="bb-box nw">' + (oldTxt ? '<em>' + esc(L('New price')) + '</em>' : '') + priceHTML() + '</div>';
+}
 var V4T = {
+  bb: function(){
+    var ad = [String(s.street || '').trim(), String(s.hood || '').trim() || String(s.city || '').trim()].filter(Boolean).join(', ');
+    var big = s.lang === 'he' ? dealName() : dealName().toUpperCase();
+    return '<div class="v4-ph">' + v4Grid('fill') + '</div><div class="bb-fade"></div>' +
+      '<div class="bb-top"><div class="bb-big nw" dir="auto" ' + F(150, 160, 60) + '>' + esc(big) + '</div>' + (ad ? '<div class="bb-band nw" dir="auto" ' + F(38, 42, 24) + '>' + esc(ad) + '</div>' : '') + '</div>' +
+      ((s.name || s.phone) ? '<div class="bb-pill' + (s.headshot ? '' : ' nohs') + '">' + hsHTML() + '<div>' + (s.name ? '<b class="nw" dir="auto">' + esc(s.name) + '</b>' : '') + (s.phone ? '<span class="nw" dir="ltr">' + esc(s.phone) + '</span>' : '') + '</div></div>' : '') +
+      '<div class="bb-panel"><div class="bb-logo">' + logoHTML(40, 52) + '</div><div class="bb-info">' +
+        (bbTitle() ? '<div class="bb-ttl nw" dir="auto" ' + F(50, 56, 30) + '>' + esc(bbTitle()) + '</div>' : '') +
+        (bbSpecs() ? '<div class="bb-sp nw" dir="auto" ' + F(30, 34, 20) + '>' + bbSpecs() + '</div>' : '') +
+        '<div class="bb-pr' + (s.deal === 'drop' && digits(s.oldPrice || '') ? ' bb-drop' : '') + '">' + bbPrice() + '</div></div></div>' +
+      '<div class="wm">' + WM + '</div>';
+  },
   nb: function(){
     return '<div class="v4-ph">' + v4Grid('fill') + '</div><div class="v4-shade"></div>' +
       '<div class="v4-top">' + v4Lab() + logoHTML(40, 52) + '</div>' +
@@ -7031,7 +7164,7 @@ function v4Sync(){
   var lst = s.kind === 'listing', st = s.style, max = v4Max(st), av = v4Avail(), n = v4N(st);
   for (var i = 0; i < 4; i++){ var xs = $('#xs-' + i); if (xs) xs.hidden = lst && i >= max; }
   var cnt = $('#xp-max'); if (cnt) cnt.hidden = true;
-  var pl = $('#xp-lim'); if (pl){ pl.hidden = !lst; pl.textContent = tUI(max === 1 ? 'This style allows 1 photo.' : 'This style allows up to ' + max + ' photos.'); }
+  var pl = $('#xp-lim'); if (pl){ pl.hidden = !lst; pl.innerHTML = esc(tUI(max === 1 ? 'This style allows 1 photo.' : 'This style allows up to ' + max + ' photos.')) + (max < 4 ? ' <button type="button" class="lnk" data-chstyle>' + esc(tUI('Change style')) + '</button>' : ''); }
   var lf = $('#v4-lay-f'), gf = $('#v4-gap-f'), ff = $('#v4-font-f'), o = v4Opts(st);
   var xn = $('.xphotos') && $('.xphotos').parentNode.querySelector('.xnote'); if (xn) xn.hidden = av < 2;
   if (lf){ lf.hidden = !lst || o.length < 2 || av < 2;
@@ -7214,17 +7347,17 @@ function homeBuild(){
   var hm = document.createElement('div'); hm.id = 'home';
   var MIC = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>';
   var IMG = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg>';
-  var SPK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l1.8 5.6L19.5 9.5l-5.7 1.9L12 17l-1.8-5.6L4.5 9.5l5.7-1.9z"/><path d="M19 15l.8 2.2 2.2.8-2.2.8L19 21l-.8-2.2-2.2-.8 2.2-.8z"/></svg>';
+  var SPK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c.8 5.5 4.5 9.2 10 10-5.5.8-9.2 4.5-10 10-.8-5.5-4.5-9.2-10-10 5.5-.8 9.2-4.5 10-10z"/></svg>';
   var ic = function(k, deal){ var b = document.querySelector('#kind [data-kind="' + k + '"]' + (deal ? '[data-deal="' + deal + '"]' : '')); var x = b && b.querySelector('.ic'); return x ? x.innerHTML : ''; };
   var row = function(r){ return '<button type="button" class="chrow" data-hpick="' + r[0] + ':' + r[1] + '" style="--chb:' + r[4] + ';--chi:' + r[5] + '"><span class="chic">' + ic(r[0], r[1]) + '</span><span class="chtx"><b>' + r[2] + '</b><small>' + r[3] + '</small></span></button>'; };
   hm.innerHTML = '<div class="hm-in"><p class="hm-date" id="hmdate"></p><h1 class="hm-q" id="hmq"></h1>' +
     '<div class="aib" id="aib"><div class="aib-l">' + SPK + '<span>Make a card with AI</span></div>' +
       '<div class="aib-rec" id="aibrec" hidden><div class="aib-recl">Listening… just describe the property</div><div class="aib-live" id="aiblive" dir="auto"></div><div class="aib-recrow"><span class="aib-dot"></span><canvas id="aibwave" height="34"></canvas><span class="aib-time" id="aibtime">0:00</span></div></div>' +
-      '<textarea id="aibt" rows="2" dir="auto" placeholder="Paste a link, type or record your listing"></textarea>' +
+      '<textarea id="aibt" rows="2" dir="auto" placeholder="Describe the property, or paste a link"></textarea>' +
       '<div class="aib-tags" id="aibtags"></div>' +
       '<div class="aib-r"><button type="button" class="aib-ic" id="aibmic" aria-label="Record">' + MIC + '</button><button type="button" class="aib-up" id="aibshot">' + IMG + '<span>Screenshot</span></button><input type="file" accept="image/*" id="aibfile" hidden>' +
-      '<button type="button" class="aib-stop" id="aibstop" hidden><i></i><span>Stop</span></button><button type="button" class="aib-go" id="aibgo" disabled>Make card</button></div></div>' +
-    '<p class="aib-n">From Yad2, Madlan, your website, WhatsApp or Facebook.</p>' +
+      '<button type="button" class="aib-ic aib-x" id="aibcancel" hidden aria-label="Cancel recording"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><button type="button" class="aib-stop" id="aibstop" hidden><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Done</span></button><button type="button" class="aib-go" id="aibgo" disabled><svg class="aib-st" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c.8 5.5 4.5 9.2 10 10-5.5.8-9.2 4.5-10 10-.8-5.5-4.5-9.2-10-10 5.5-.8 9.2-4.5 10-10z"/></svg><span>Make card</span></button></div></div>' +
+    '<p class="aib-n">Include price, address, rooms, size, floor and features. The more you add, the less you’ll fill in later.</p>' +
     '<div class="hm-or"><span>or start from scratch</span></div>' +
     '<div class="hm-list" id="hmlist">' + CHOOSE_ROWS.map(row).join('') + '</div>' +
     '<div class="hm-rec" id="hmrec" hidden><div class="hm-t"><span>Recent cards</span><button type="button" id="hmall">See all</button></div><div class="hm-row" id="hmrow"></div></div>' +
@@ -7251,7 +7384,7 @@ function homeBuild(){
 }
 function homeRow(){
   hAll().then(function(a){ var r = $('#hmrec'), row = $('#hmrow'); if (!r) return;
-    a = a.slice(0, 10); r.hidden = !a.length; var hf = $('#hmfirst'); if (hf){ hf.hidden = !!a.length; var sm = hf.querySelector('.hm-sam'), tf = document.querySelector('#tstyles .tcard[data-style="gy"] .tframe'); if (sm && tf && !sm.dataset.ok){ sm.innerHTML = '<span class="tframe">' + tf.innerHTML + '</span><b>' + esc(tUI('Sample')) + '</b>'; sm.dataset.ok = 1; } }
+    a = a.slice(0, 10); r.hidden = !a.length; var hf = $('#hmfirst'); if (hf){ hf.hidden = !!a.length; var sm = hf.querySelector('.hm-sam'), tf = document.querySelector('#tstyles .tcard[data-style="gy"] .tframe'); if (sm && tf && !sm.dataset.ok){ sm.innerHTML = '<span class="tframe">' + tf.innerHTML + '</span>'; sm.dataset.ok = 1; } }
     row.innerHTML = a.map(function(o){ var st = o.state && o.state.format === 'st' && !(o.state.both); return '<button type="button" class="hm-it' + (st ? ' st' : '') + '" data-hrid="' + o.id + '"><img src="' + o.thumb + '" alt=""></button>'; }).join('');
   });
 }
@@ -7268,8 +7401,9 @@ function homeShow(on){
 var AI_FN = '/.netlify/functions/read-listing';
 function uiLang(){ var t = tUI('Recent cards'); return t === 'כרטיסים אחרונים' ? 'he' : (t === 'Cartes récentes' ? 'fr' : 'en'); }
 function homeHead(){
+  try { v33Labels(); } catch(_){}
   var d = $('#hmdate'), q = $('#hmq'); if (!d) return; var L = uiLang();
-  try { d.textContent = new Date().toLocaleDateString(L === 'he' ? 'he-IL' : (L === 'fr' ? 'fr-FR' : 'en-GB'), {weekday:'long', day:'numeric', month:'long'}); } catch(_){ d.textContent = ''; }
+  try { var nd = new Date(); d.textContent = L === 'en' ? nd.toLocaleDateString('en-GB', {weekday:'long'}) + ', ' + nd.toLocaleDateString('en-GB', {day:'numeric', month:'long'}) : nd.toLocaleDateString(L === 'he' ? 'he-IL' : 'fr-FR', {weekday:'long', day:'numeric', month:'long'}); } catch(_){ d.textContent = ''; }
   var fn = String(s.name || '').trim().split(/\s+/)[0] || '';
   if (sampleAgent && sampleAgent()) fn = '';
   q.textContent = fn ? tUI('What are you posting today, {n}?').replace('{n}', fn) : tUI('What are you posting today?');
@@ -7292,13 +7426,13 @@ function aiBind(){
     readImage(f, 1600, 'image/jpeg', .85).then(function(d){ AI.shot = d; aiTags(); aiCanGo(); $('#aib').classList.add('on'); }).catch(function(){ toast('That image could not be opened. Try a JPG or PNG.'); }); });
   $('#aibtags').addEventListener('click', function(e){ var b = e.target.closest('[data-aix]'); if (!b) return; AI.shot = null; aiTags(); aiCanGo(); });
   $('#aibmic').addEventListener('click', aiRecStart);
-  $('#aibstop').addEventListener('click', aiRecStop);
+  $('#aibstop').addEventListener('click', aiRecStop); var _cx = $('#aibcancel'); if (_cx) _cx.addEventListener('click', function(){ AI.cancel = true; aiRecStop(); });
   $('#aibgo').addEventListener('click', aiGo);
   aiTags(); aiCanGo();
 }
 function aiRecUI(on){
   $('#aib').classList.toggle('rec', on); $('#aibrec').hidden = !on; $('#aibt').hidden = on; $('#aibtags').hidden = on || !$('#aibtags').innerHTML;
-  $('#aibmic').hidden = on; $('#aibshot').hidden = on; $('#aibgo').hidden = on; $('#aibstop').hidden = !on;
+  $('#aibmic').hidden = on; $('#aibshot').hidden = on; $('#aibgo').hidden = on; $('#aibstop').hidden = !on; var cx = $('#aibcancel'); if (cx) cx.hidden = !on;
   $('.aib-l').hidden = on;
 }
 function aiRecStart(){
@@ -7330,12 +7464,13 @@ function aiRecDone(){
   try { AI.stream.getTracks().forEach(function(x){ x.stop(); }); } catch(_){}
   cancelAnimationFrame(AI.raf); try { AI.an && AI.an.ac.close(); } catch(_){} AI.an = null; AI.sr = null;
   var blob = new Blob(AI.chunks, {type: (AI.rec && AI.rec.mimeType) || 'audio/webm'});
+  if (AI.cancel){ AI.cancel = false; aiRecUI(false); aiGrow(); aiTags(); aiCanGo(); return; }
   aiRecUI(false); var t = $('#aibt'), live = $('#aiblive').textContent; t.value = live; aiGrow();
   $('#aib').classList.add('busy'); t.placeholder = tUI('Writing down what you said…'); AI.busy = true; aiCanGo();
   var fr = new FileReader(); fr.onload = function(){
     aiCall({mode:'audio', audio: fr.result, lang: uiLang()}).then(function(r){ t.value = (r && r.text) || live || ''; AI.src = 'voice'; AI.dur = dur; })
       .catch(function(){ if (!live) toast('The recording could not be read. Try again or type the listing.'); else { AI.src = 'voice'; AI.dur = dur; } })
-      .then(function(){ AI.busy = false; $('#aib').classList.remove('busy'); t.placeholder = tUI('Paste a link, type or record your listing'); aiGrow(); aiTags(); aiCanGo(); $('#aib').classList.toggle('on', !!t.value.trim()); });
+      .then(function(){ AI.busy = false; $('#aib').classList.remove('busy'); t.placeholder = tUI('Describe the property, or paste a link'); aiGrow(); aiTags(); aiCanGo(); $('#aib').classList.toggle('on', !!t.value.trim()); });
   }; fr.readAsDataURL(blob);
 }
 function aiCall(body){
@@ -7357,7 +7492,7 @@ function aiGo(){
   AI.busy = true; aiCanGo();
   aiSheet('<h3>' + esc(tUI('Reading your listing…')) + '</h3><p>' + esc(tUI('This takes a few seconds.')) + '</p><div class="aird-bar"><i></i></div>');
   aiCall(body).then(function(r){ AI_RES = r; AI_RES._src = url ? 'link' : (AI.shot && !t ? 'shot' : (AI.src === 'voice' ? 'voice' : 'text')); AI_RES._host = url ? (url.match(/https?:\/\/(?:www\.)?([^\/]+)/i) || [,''])[1] : ''; aiShowFound(); })
-    .catch(function(e){ var msg = e && e.code === 'blocked' ? 'That site didn’t let us read the page. Paste the listing text or upload a screenshot instead.' : (e && e.code === 'nokey' ? 'AI reading isn’t set up yet.' : 'Something went wrong reading the listing. Try again, or paste the text instead.');
+    .catch(function(e){ var msg = e && e.code === 'blocked' ? 'That site didn’t let us read the page. Paste the listing text or upload a screenshot instead.' : (e && e.code === 'quota' ? 'AI credits ran out. You can still fill in the details yourself.' : e && e.code === 'nokey' ? 'AI reading isn’t set up yet.' : 'Something went wrong reading the listing. Try again, or paste the text instead.');
       aiSheet('<h3>' + esc(tUI('Couldn’t read that')) + '</h3><p>' + esc(tUI(msg)) + '</p><button type="button" class="aird-ok" data-airclose>' + esc(tUI('OK')) + '</button>'); $('#aird [data-airclose]').addEventListener('click', aiSheetClose); })
     .then(function(){ AI.busy = false; aiCanGo(); });
 }
@@ -7372,11 +7507,10 @@ function aiList(r){
   return it;
 }
 function aiShowFound(){
-  var r = AI_RES, it = aiList(r), dealOk = r.deal === 'sale' || r.deal === 'rent';
-  var h = '<h3>' + esc(tUI('Here’s what we found')) + '</h3><ul class="aird-l">' + it.map(function(x){ return '<li class="' + (x[0] ? '' : 'no') + '"><i></i><span dir="auto">' + esc(x[1]) + '</span></li>'; }).join('') + '</ul>';
-  if (!dealOk) h += '<div class="aird-q"><b>' + esc(tUI('Is this a sale or a rental?')) + '</b><small>' + esc(tUI('The listing doesn’t say. Pick one to continue.')) + '</small><div><button type="button" data-aideal="sale">' + esc(tUI('For sale')) + '</button><button type="button" data-aideal="rent">' + esc(tUI('For rent')) + '</button></div></div>';
-  else h += '<button type="button" class="aird-ok" data-aideal="' + r.deal + '">' + esc(tUI('Make card')) + '</button>';
-  aiSheet(h);
+  var r = AI_RES;
+  if (['sale','rent','new','drop','sold','open'].indexOf(r.deal) > -1){ aiSheetClose(); aiApplyStart(); return; }
+  var row = function(k){ var c = CHOOSE_ROWS.filter(function(x){ return x[1] === k; })[0]; var src = document.querySelector('#hmlist [data-hpick="listing:' + k + '"] .chic'); return '<button type="button" class="aird-pick" data-aideal="' + k + '"><span class="aird-ico" style="background:' + c[4] + ';color:' + c[5] + '">' + (src ? src.innerHTML : '') + '</span><b>' + esc(tUI(c[2])) + '</b></button>'; };
+  aiSheet('<h3>' + esc(tUI('Sale or rent?')) + '</h3><div class="aird-picks">' + row('sale') + row('rent') + '</div>');
   $$('#aird [data-aideal]').forEach(function(b){ b.addEventListener('click', function(){ AI_RES.deal = b.dataset.aideal; aiSheetClose(); aiApplyStart(); }); });
 }
 var AI_PENDING = null;
@@ -7388,11 +7522,13 @@ function aiApplyFields(r){
   if (r.porq) { s.porq = true; AI_FILLED.push('price'); } else if (r.price) set('price', String(Math.round(+r.price)).replace(/\B(?=(\d{3})+(?!\d))/g, ','));
   var ROOMS = ['1','1.5','2','2.5','3','3.5','4','4.5','5','5.5','6','6.5','7','7.5','8','9','10'];
   if (r.rooms && ROOMS.indexOf(String(+r.rooms)) > -1) set('rooms', String(+r.rooms));
-  set('sqm', r.sqm); set('floor', r.floor); set('plot', r.plot);
+  set('sqm', r.sqm); set('floor', /^(ground|קרקע)$/i.test(String(r.floor||'').trim()) ? '0' : r.floor); set('plot', r.plot);
   if (r.baths) set('baths', String(+r.baths));
   if (r.ptype && ['apt','garden','pent','duplex','house','semi','villa','plot'].indexOf(r.ptype) > -1) set('ptype', r.ptype);
   set('street', r.street); set('hood', r.hood); set('city', r.city);
   if (r.headline) set('headline', String(r.headline).slice(0, 60));
+  if (r.oldprice) set('oldPrice', String(Math.round(+r.oldprice)).replace(/\B(?=(\d{3})+(?!\d))/g, ','));
+  if (r.ohDate && /^\d{4}-\d\d-\d\d$/.test(r.ohDate)) set('ohDate', r.ohDate); if (r.ohFrom && /^\d\d:\d\d$/.test(r.ohFrom)) set('ohFrom', r.ohFrom); if (r.ohTo && /^\d\d:\d\d$/.test(r.ohTo)) set('ohTo', r.ohTo);
   if (r.feats && r.feats.length){ var ok = FEATS.map(function(f){ return f[0]; }); s.feats = r.feats.filter(function(f){ return ok.indexOf(f) > -1; }); if (s.feats.length) AI_FILLED.push('feats'); }
 }
 function aiPhotos(urls){
@@ -7411,16 +7547,12 @@ function aiAfterNew(){
   if (np >= 4 || np === 0) s.style = 'gy'; else if (np === 3) s.style = 'lux'; else if (np === 2) s.style = 'gy'; else s.style = 'nb';
   syncInputs(); render(); try { edShow(null); } catch(_){}
   $('#aibt').value = ''; AI.shot = null; AI.src = ''; AI.dur = 0; aiTags(); aiGrow(); aiCanGo(); $('#aib').classList.remove('on');
-  var src = r._src, from = src === 'link' ? tUI('Filled from your listing.') : (src === 'voice' ? tUI('Filled from your recording.') : (src === 'shot' ? tUI('Filled from your screenshot.') : tUI('Filled from your text.')));
   var go = function(n){
     if (n && s.style === 'gy' && n < 4 && n !== 2) s.style = n === 1 ? 'nb' : (n === 3 ? 'lux' : 'gy');
-    render(); aiMark();
-    var miss = [];
-    if (!(s.photo || s.photos.some(Boolean))) miss.push(['photos', 'Add photos to finish the card.']);
-    if (!s.porq && !String(s.price || '').trim()) miss.push(['details', 'Add the price.']);
-    aiBar(from, miss);
+    if (!n) s.style = 'gy';
+    AI_MISS = true; render(); aiMark(); missSync(); aiCaption(false);
   };
-  if (np) { aiBar(tUI('Adding photos from your listing…'), []); aiPhotos(r.photos).then(go); } else go(0);
+  if (np) { aiPhotos(r.photos).then(go); } else go(0);
 }
 function aiBar(lead, miss){
   var b = $('#aibar'); if (!b){ b = document.createElement('div'); b.id = 'aibar'; b.className = 'aibar'; document.body.appendChild(b); }
@@ -7513,6 +7645,7 @@ function shSync(){ var n = shPicked().length, b = $('#sheet-share'), sv = $('#sh
 var _openSheet = openSheet;
 openSheet = function(result, file, mode, files){
   _openSheet(result, file, mode, files);
+  try { if (s.kind === 'listing' && AI_CAP !== undefined) aiCaption(false); } catch(_){}
   var sh = $('#sheet'), on = shSimple(), cx = $('#sheet-close'); if (!cx.dataset.ih) cx.dataset.ih = cx.innerHTML; sh.classList.toggle('s32', on); if (!on){ cx.innerHTML = cx.dataset.ih; cx.classList.remove('sh-done'); return; }
   var fs = lastFiles, pair = $('#sheet-pair');
   if (fs.length === 1){ pair.innerHTML = ''; var u = URL.createObjectURL(fs[0]), fg = document.createElement('figure'); fg.innerHTML = '<img alt=""><figcaption></figcaption>'; fg.firstChild.src = u; fg.lastChild.textContent = tUI(/story/.test(fs[0].name) ? 'Story' : 'Post'); pair.appendChild(fg); }
@@ -7533,6 +7666,135 @@ openSheet = function(result, file, mode, files){
 (function(){ var b = $('#sheet-share'); if (!b) return; b.addEventListener('click', function(e){ if (!$('#sheet').classList.contains('s32')) return; e.stopImmediatePropagation(); var f = shPicked(); if (!f.length) return; var txt = sheetCap || capValue(), data = {files:f}; if (txt){ copyText(txt); if (isAndroid) data.text = txt; } navigator.share(data).then(function(){ toast('Ready to post'); }).catch(function(){}); }, true); })();
 Object.assign(HE_UI, {"Post + story": "פוסט + סטורי", "Today": "היום", "Yesterday": "אתמול", "This week": "השבוע", "Earlier": "קודם", "All": "הכל", "New": "חדש", "Search street or neighborhood": "חיפוש רחוב או שכונה", "No cards match.": "אין כרטיסים מתאימים.", "Edit card": "עריכת הכרטיס", "Share": "שיתוף", "Price drop": "ירידה במחיר", "New card, same listing": "כרטיס חדש, אותו נכס", "Mark as sold": "סמן כנמכר", "Copy": "העתק", "Delete": "מחיקה", "Delete this card?": "למחוק את הכרטיס?", "Enter the new price": "הזינו את המחיר החדש", "Copy made. Edit it and share.": "נוצר עותק. ערכו ושתפו.", "Pick WhatsApp, Instagram or Facebook, then paste the caption.": "בחרו WhatsApp, Instagram או Facebook, ואז הדביקו את הכיתוב.", "Save images": "שמירת התמונות", "Save image": "שמירת התמונה", "Caption · copied when you share": "כיתוב · מועתק כשמשתפים", "Edit": "עריכה", "New listing": "נכס חדש", "Sold": "נמכר"});
 Object.assign(FR_UI, {"Post + story": "Post + story", "Today": "Aujourd’hui", "Yesterday": "Hier", "This week": "Cette semaine", "Earlier": "Plus tôt", "All": "Toutes", "New": "Nouvelle", "Search street or neighborhood": "Rechercher une rue ou un quartier", "No cards match.": "Aucune carte ne correspond.", "Edit card": "Modifier la carte", "Price drop": "Baisse de prix", "New card, same listing": "Nouvelle carte, même bien", "Mark as sold": "Marquer comme vendu", "Copy": "Copier", "Delete this card?": "Supprimer cette carte ?", "Enter the new price": "Saisissez le nouveau prix", "Copy made. Edit it and share.": "Copie créée. Modifiez-la et partagez.", "Pick WhatsApp, Instagram or Facebook, then paste the caption.": "Choisissez WhatsApp, Instagram ou Facebook, puis collez la légende.", "Save images": "Enregistrer les images", "Save image": "Enregistrer l’image", "Caption · copied when you share": "Légende · copiée au partage", "Edit": "Modifier"});
+
+/* ---------- v3.3: AI captions, translation, description ideas, missing check, photos, + to Home, account page, Home Screen note ---------- */
+var AI_CAP = null, AI_MISS = false, AI_TXC = {};
+function capSig(){ return JSON.stringify([s.kind, s.deal, s.price, s.oldPrice, s.porq, s.rooms, s.sqm, s.floor, s.ptype, s.street, s.hood, s.city, s.headline, (s.feats || []).join(','), s.ohDate, s.ohFrom, s.ohTo, s.lang]); }
+function aiListing(){
+  var fl = (s.feats || []).map(function(k){ var f = FEATS.filter(function(x){ return x[0] === k; })[0]; return f ? tUI(f[1]) : k; });
+  return {postType: s.kind === 'listing' ? (DEAL[s.deal] || s.deal) : 'About the agent', price: s.porq ? 'on request' : (digits(s.price) || null), oldPrice: digits(s.oldPrice || '') || null,
+    rooms: s.rooms || null, size_sqm: s.sqm || null, floor: s.floor === '0' ? 'ground' : (s.floor || null), propertyType: s.ptype || null,
+    street: s.street || null, neighborhood: s.hood || null, city: s.city || null, description: s.headline || null, features: fl,
+    openHouse: s.deal === 'open' ? [s.ohDate, s.ohFrom, s.ohTo].filter(Boolean).join(' ') : null};
+}
+function aiCaption(force, cb){
+  if (s.kind !== 'listing') return;
+  var sig = capSig(); if (!force && AI_CAP && AI_CAP.sig === sig) return;
+  aiCall({mode:'caption', listing: aiListing(), lang: s.lang}).then(function(r){
+    if (r && r.caption){ AI_CAP = {sig: sig, lang: s.lang, text: r.caption}; capEdited = false; try { syncCap(); } catch(_){} }
+    cb && cb(null);
+  }).catch(function(e){ cb && cb(e); });
+}
+var _capText0 = capText;
+capText = function(tab){
+  if (AI_CAP && AI_CAP.sig === capSig()){ var t = AI_CAP.text; return tab === 'ig' ? t : t.replace(/\n*(#\S+\s*)+$/, '').trim(); }
+  return _capText0(tab);
+};
+function aiTx(fields, to){
+  var keys = Object.keys(fields), need = {}, out = {};
+  keys.forEach(function(k){ var c = AI_TXC[to + '|' + fields[k]]; if (c) out[k] = c; else need[k] = fields[k]; });
+  if (!Object.keys(need).length) return Promise.resolve(out);
+  return aiCall({mode:'translate', fields: need, to: to}).then(function(r){ var f = (r && r.fields) || {}; Object.keys(f).forEach(function(k){ out[k] = f[k]; AI_TXC[to + '|' + need[k]] = f[k]; }); return out; });
+}
+/* "Write with AI" next to the caption */
+(function(){
+  var row = $('#cap-reset') && $('#cap-reset').parentNode; if (!row || $('#cap-ai')) return;
+  var b = document.createElement('button'); b.type = 'button'; b.className = 'btn ghost cap-ai'; b.id = 'cap-ai';
+  b.innerHTML = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg><span></span>';
+  row.insertBefore(b, row.firstChild);
+  b.addEventListener('click', function(){ if (b.disabled) return; b.disabled = true; b.querySelector('span').textContent = tUI('Writing…');
+    aiCaption(true, function(e){ b.disabled = false; b.querySelector('span').textContent = tUI('Write with AI'); if (e) toast(e.code === 'quota' ? 'AI credits ran out. You can still fill in the details yourself.' : 'Couldn’t write the caption. Try again.'); }); });
+})();
+function capAiLabel(){ var b = $('#cap-ai'); if (b && !b.disabled){ b.querySelector('span').textContent = tUI('Write with AI'); b.hidden = s.kind !== 'listing'; } }
+/* three description ideas */
+(function(){
+  var inp = $('#headline'); if (!inp || $('#hl-ai')) return; var host = inp.closest('.field') || inp.parentNode;
+  var b = document.createElement('button'); b.type = 'button'; b.className = 'lnk hl-ai'; b.id = 'hl-ai';
+  b.innerHTML = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/></svg><span></span>';
+  var box = document.createElement('div'); box.className = 'hl-opts'; box.id = 'hl-opts'; box.hidden = true;
+  host.appendChild(b); host.appendChild(box);
+  b.addEventListener('click', function(){ if (b.disabled) return; b.disabled = true; b.querySelector('span').textContent = tUI('Thinking…');
+    aiCall({mode:'suggest', listing: aiListing(), lang: s.lang}).then(function(r){
+      var o = (r && r.options) || []; box.innerHTML = o.map(function(x){ return '<button type="button" dir="auto">' + esc(x) + '</button>'; }).join(''); box.hidden = !o.length;
+    }).catch(function(e){ toast(e && e.code === 'quota' ? 'AI credits ran out. You can still fill in the details yourself.' : 'Couldn’t get ideas. Try again.'); })
+      .then(function(){ b.disabled = false; b.querySelector('span').textContent = tUI('Suggest with AI'); });
+  });
+  box.addEventListener('click', function(e){ var o = e.target.closest('button'); if (!o) return; inp.value = o.textContent; inp.dispatchEvent(new Event('input', {bubbles:true})); box.hidden = true; });
+})();
+function hlAiLabel(){ var b = $('#hl-ai'); if (b && !b.disabled) b.querySelector('span').textContent = tUI('Suggest with AI'); }
+/* missing price / address */
+function missList(){ if (s.kind !== 'listing' || s.deal === 'sold') return []; var m = [];
+  if (!s.porq && !digits(s.price || '') && !(s.deal === 'open')) m.push('price');
+  if (!String(s.street || '').trim() && !String(s.hood || '').trim()) m.push('address'); return m; }
+function missSync(){
+  var m = AI_MISS ? missList() : [];
+  [['price','price'],['street','address'],['hood','address']].forEach(function(x){ var el = $('#' + x[0]); if (!el) return; var f = el.closest('.field') || el.parentNode; var on = m.indexOf(x[1]) > -1;
+    f.classList.toggle('miss33', on); var n = f.querySelector('.miss33n');
+    if (on && !n){ var l = f.querySelector('label.l, .l'); if (l){ n = document.createElement('span'); n.className = 'miss33n'; l.appendChild(n); } }
+    if (n){ n.hidden = !on; n.textContent = tUI('Missing'); } });
+}
+document.addEventListener('input', function(e){ if (e.target && /^(price|street|hood)$/.test(e.target.id)) setTimeout(missSync, 0); }, true);
+var MISS_OK = false;
+document.addEventListener('click', function(e){
+  var b = e.target.closest && e.target.closest('[data-dl]'); if (!b || MISS_OK) return;
+  var m = missList(); if (!m.length || !(s.photo || (s.photos || []).some(Boolean))) return;
+  e.preventDefault(); e.stopImmediatePropagation();
+  var nm = m.map(function(k){ return tUI(k === 'price' ? 'price' : 'address'); }).join(', ');
+  aiSheet('<h3>' + esc(tUI('Missing: {x}').replace('{x}', nm)) + '</h3><p>' + esc(tUI('Buyers look for these first. Add them now, or share the card without them.')) + '</p><button type="button" class="aird-ok" data-mfill>' + esc(tUI('Fill in')) + '</button><button type="button" class="aird-ok aird-sec" data-many>' + esc(tUI('Share anyway')) + '</button>');
+  $('#aird [data-mfill]').addEventListener('click', function(){ aiSheetClose(); AI_MISS = true; missSync(); edShow('details'); setTimeout(function(){ var el = $('#' + (m[0] === 'price' ? 'price' : 'street')); if (el){ el.scrollIntoView({block:'center'}); el.focus(); } }, 350); });
+  $('#aird [data-many]').addEventListener('click', function(){ aiSheetClose(); MISS_OK = true; try { b.click(); } finally { MISS_OK = false; } });
+}, true);
+/* + in the editor opens Home with the AI box (phones) */
+document.addEventListener('click', function(e){
+  var b = e.target.closest && e.target.closest('[data-newcard]'); if (!b || !isMob() || document.documentElement.classList.contains('home')) return;
+  if (b.closest('#sheet')) return;
+  e.preventDefault(); e.stopImmediatePropagation();
+  try { edShow(null); } catch(_){}
+  keepPrev().then(function(){ homeShow(true); });
+}, true);
+/* Change style link */
+document.addEventListener('click', function(e){ var b = e.target.closest && e.target.closest('[data-chstyle]'); if (!b) return; e.preventDefault(); edShow('style'); setTimeout(function(){ var t = document.querySelector('.dtb[data-dt="style"]'); if (t) t.click(); }, 60); });
+/* Photos: pick several at once + camera */
+(function(){
+  var grid = $('.xphotos'); if (!grid || $('#xp-add')) return;
+  var bar = document.createElement('div'); bar.className = 'xp-acts'; bar.id = 'xp-add';
+  bar.innerHTML = '<label class="btn ghost xp-btn"><input type="file" accept="image/*" multiple id="xp-multi"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 8"/></svg><span></span></label>' +
+    '<label class="btn ghost xp-btn"><input type="file" accept="image/*" capture="environment" id="xp-cam"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span></span></label>';
+  grid.parentNode.insertBefore(bar, grid);
+  var addFiles = function(files){ files = Array.prototype.slice.call(files || [], 0, 4); if (!files.length) return;
+    if (!photoTouched){ photoTouched = true; clearSampleExtras(); }
+    var free = []; for (var i = 0; i < 4; i++){ var has = i === 0 ? s.photo : s.photos[i]; if (!has) free.push(i); }
+    if (!free.length) free = [0,1,2,3];
+    Promise.all(files.slice(0, free.length).map(function(f, j){ return readImage(f, 2200, 'image/jpeg', .88).then(function(d){ var i = free[j]; if (i === 0) s.histId = null; setP(i, d); s.porig[i] = null; s.pedit[i] = null; }).catch(function(){}); }))
+      .then(function(){ schedule(); try { v4Sync(); } catch(_){} try { edSyncTabs(); } catch(_){} });
+  };
+  ['xp-multi','xp-cam'].forEach(function(id){ var inp = $('#' + id); inp.addEventListener('change', function(){ addFiles(inp.files); inp.value = ''; }); });
+})();
+function xpLabels(){ var a = $$('#xp-add .xp-btn span'); if (a.length){ a[0].textContent = tUI('Choose photos'); a[1].textContent = tUI('Camera'); } }
+/* Your account opens as a full page on phones */
+function acctBack(){
+  var ttl = document.querySelector('.edhead .edttl'); if (!ttl || $('#acctback')) return;
+  var b = document.createElement('button'); b.type = 'button'; b.id = 'acctback'; b.className = 'acct-back'; b.setAttribute('aria-label', 'Back');
+  b.innerHTML = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>'; ttl.insertBefore(b, ttl.firstChild);
+  b.addEventListener('click', function(){ edShow(null); });
+}
+/* Home Screen note (iPhone Safari, once) + ask the browser to keep data */
+try { if (navigator.storage && navigator.storage.persist) navigator.storage.persisted().then(function(p){ if (!p) navigator.storage.persist(); }); } catch(_){}
+function hsNote(){
+  var ios = /iPhone|iPad|iPod/.test(navigator.userAgent), standalone = window.navigator.standalone || (window.matchMedia && matchMedia('(display-mode: standalone)').matches);
+  var seen = false; try { seen = !!localStorage.getItem('ds-hsnote'); } catch(_){}
+  var n = $('#hsnote'); if (!ios || standalone || seen){ if (n) n.remove(); return; }
+  var inn = $('.hm-in'); if (!inn) return;
+  if (!n){ n = document.createElement('div'); n.id = 'hsnote'; n.className = 'hsnote'; inn.insertBefore(n, inn.firstChild);
+    n.addEventListener('click', function(e){ if (e.target.closest('[data-hsx]')){ try { localStorage.setItem('ds-hsnote', '1'); } catch(_){} n.remove(); } }); }
+  n.innerHTML = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span dir="auto"><b>' + esc(tUI('Add Dira Studio to your Home Screen so your cards stay saved.')) + '</b> ' + esc(tUI('Tap Share, then Add to Home Screen.')) + '</span><button type="button" data-hsx aria-label="Close">×</button>';
+}
+function v33Labels(){ var of = $('#oldf'); if (of) of.hidden = !(s.kind === 'listing' && s.deal === 'drop'); acctBack(); capAiLabel(); hlAiLabel(); xpLabels(); missSync(); try { hsNote(); } catch(_){} }
+setTimeout(function(){ try { v33Labels(); } catch(_){} }, 0);
+Object.assign(HE_UI, {"Describe the property, or paste a link": "תארו את הנכס, או הדביקו קישור", "Include price, address, rooms, size, floor and features. The more you add, the less you’ll fill in later.": "כתבו מחיר, כתובת, חדרים, גודל, קומה ומאפיינים. ככל שתפרטו יותר, תשלימו פחות אחר כך.", "Done": "סיום", "Sale or rent?": "למכירה או להשכרה?", "AI credits ran out. You can still fill in the details yourself.": "נגמרו קרדיטי ה-AI. אפשר עדיין למלא את הפרטים בעצמכם.", "Add price": "הוסיפו מחיר", "Change style": "החלפת תבנית", "Write with AI": "כתיבה עם AI", "Writing…": "כותבים…", "Couldn’t write the caption. Try again.": "לא הצלחנו לכתוב את הכיתוב. נסו שוב.", "Suggest with AI": "הצעות מ-AI", "Thinking…": "חושבים…", "Couldn’t get ideas. Try again.": "לא הצלחנו להציע. נסו שוב.", "Missing": "חסר", "Missing: {x}": "חסר: {x}", "price": "מחיר", "address": "כתובת", "Buyers look for these first. Add them now, or share the card without them.": "קונים מחפשים את אלה קודם. הוסיפו עכשיו, או שתפו את הכרטיס בלעדיהם.", "Fill in": "השלמה", "Share anyway": "שיתוף בכל זאת", "Choose photos": "בחירת תמונות", "Camera": "מצלמה", "Add Dira Studio to your Home Screen so your cards stay saved.": "הוסיפו את Dira Studio למסך הבית כדי שהכרטיסים יישמרו.", "Tap Share, then Add to Home Screen.": "הקישו שיתוף, ואז הוספה למסך הבית."});
+Object.assign(FR_UI, {"Describe the property, or paste a link": "Décrivez le bien, ou collez un lien", "Include price, address, rooms, size, floor and features. The more you add, the less you’ll fill in later.": "Indiquez prix, adresse, pièces, surface, étage et atouts. Plus vous en mettez, moins vous compléterez ensuite.", "Done": "Terminé", "Sale or rent?": "Vente ou location ?", "AI credits ran out. You can still fill in the details yourself.": "Crédits IA épuisés. Vous pouvez remplir les détails vous-même.", "Add price": "Ajouter le prix", "Change style": "Changer de style", "Write with AI": "Écrire avec l’IA", "Writing…": "Rédaction…", "Suggest with AI": "Suggestions IA", "Thinking…": "Réflexion…", "Missing": "Manquant", "Missing: {x}": "Manquant : {x}", "price": "prix", "address": "adresse", "Fill in": "Compléter", "Share anyway": "Partager quand même", "Choose photos": "Choisir des photos", "Camera": "Appareil photo"});
+Object.assign(HE_UI, {"Billboard": "בילבורד", "New price": "מחיר חדש", "Old price": "מחיר קודם"});
+Object.assign(FR_UI, {"Billboard": "Affiche", "New price": "Nouveau prix", "Old price": "Ancien prix"});
 Object.assign(HE_UI, {"What are you posting today, {n}?": "מה מפרסמים היום, {n}?", "What are you posting today?": "מה מפרסמים היום?", "Make a card with AI": "יצירת כרטיס עם AI", "Paste a link, type or record your listing": "הדביקו קישור, הקלידו או הקליטו את הנכס", "Screenshot": "צילום מסך", "Make card": "יצירת כרטיס", "Stop": "עצירה", "Listening… just describe the property": "מקשיבים… פשוט תארו את הנכס", "From Yad2, Madlan, your website, WhatsApp or Facebook.": "מיד2, ממדלן, מהאתר שלכם, מוואטסאפ או מפייסבוק.", "or start from scratch": "או התחילו מאפס", "Your cards": "הכרטיסים שלכם", "Sample": "דוגמה", "Cards you make are saved here, so you can edit them or post them again.": "הכרטיסים שתיצרו נשמרים כאן, כדי לערוך אותם או לפרסם שוב.", "From your recording": "מההקלטה שלכם", "Writing down what you said…": "כותבים את מה שאמרתם…", "Reading your listing…": "קוראים את הנכס…", "This takes a few seconds.": "זה לוקח כמה שניות.", "Here’s what we found": "זה מה שמצאנו", "Is this a sale or a rental?": "זה למכירה או להשכרה?", "The listing doesn’t say. Pick one to continue.": "זה לא כתוב בנכס. בחרו כדי להמשיך.", "Price": "מחיר", "rooms": "חדרים", "Floor": "קומה", "Rooms and size": "חדרים וגודל", "Address": "כתובת", "1 photo": "תמונה אחת", "{n} photos": "{n} תמונות", "No photos found": "לא נמצאו תמונות", "Filled from your listing.": "מולא מהמודעה שלכם.", "Filled from your recording.": "מולא מההקלטה שלכם.", "Filled from your screenshot.": "מולא מצילום המסך.", "Filled from your text.": "מולא מהטקסט שלכם.", "Adding photos from your listing…": "מוסיפים תמונות מהמודעה…", "Add photos to finish the card.": "הוסיפו תמונות כדי לסיים את הכרטיס.", "Add the price.": "הוסיפו מחיר.", "Check the details before sharing.": "בדקו את הפרטים לפני השיתוף.", "Add": "הוספה", "Check": "בדיקה", "Couldn’t read that": "לא הצלחנו לקרוא", "That site didn’t let us read the page. Paste the listing text or upload a screenshot instead.": "האתר לא אפשר לקרוא את הדף. הדביקו את טקסט המודעה או העלו צילום מסך.", "AI reading isn’t set up yet.": "קריאה עם AI עוד לא מוגדרת.", "Something went wrong reading the listing. Try again, or paste the text instead.": "משהו השתבש בקריאת הנכס. נסו שוב או הדביקו את הטקסט.", "OK": "אישור", "Recording is not available in this browser. Type or paste the listing instead.": "אי אפשר להקליט בדפדפן הזה. הקלידו או הדביקו את הנכס.", "Allow the microphone to record, or type the listing instead.": "אשרו גישה למיקרופון כדי להקליט, או הקלידו את הנכס.", "The recording could not be read. Try again or type the listing.": "לא הצלחנו לקרוא את ההקלטה. נסו שוב או הקלידו.", "Price on request": "מחיר לפי בקשה", "For sale": "למכירה", "For rent": "להשכרה"});
 Object.assign(FR_UI, {"What are you posting today, {n}?": "Que publiez-vous aujourd’hui, {n} ?", "What are you posting today?": "Que publiez-vous aujourd’hui ?", "Make a card with AI": "Créer une carte avec l’IA", "Paste a link, type or record your listing": "Collez un lien, écrivez ou enregistrez votre annonce", "Screenshot": "Capture", "Make card": "Créer la carte", "Stop": "Arrêter", "Listening… just describe the property": "On écoute… décrivez simplement le bien", "From Yad2, Madlan, your website, WhatsApp or Facebook.": "Depuis Yad2, Madlan, votre site, WhatsApp ou Facebook.", "or start from scratch": "ou partez de zéro", "Your cards": "Vos cartes", "Sample": "Exemple", "Cards you make are saved here, so you can edit them or post them again.": "Vos cartes sont enregistrées ici pour les modifier ou les republier.", "From your recording": "De votre enregistrement", "Reading your listing…": "Lecture de l’annonce…", "This takes a few seconds.": "Cela prend quelques secondes.", "Here’s what we found": "Voici ce que nous avons trouvé", "Is this a sale or a rental?": "Vente ou location ?", "Add photos to finish the card.": "Ajoutez des photos pour terminer la carte.", "Add": "Ajouter", "Check": "Vérifier"});
 Object.assign(HE_UI, {"Beta":"בטא","Create a branded post or story in under a minute.":"צרו פוסט או סטורי ממותג בפחות מדקה.","Recent cards":"כרטיסים אחרונים","See all":"הכל","Your account":"החשבון שלך"});
