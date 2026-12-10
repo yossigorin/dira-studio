@@ -3677,6 +3677,14 @@ html[dir=rtl] .mc-back .i{transform:scaleX(-1)}
 .aib-go{display:inline-flex;align-items:center;gap:7px}
 .aib-go .aib-st{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
 .aib-l svg{fill:none!important;stroke:#6941C6;stroke-width:2;stroke-linejoin:round}
+.aib-ths{display:flex;gap:8px;flex-wrap:wrap;width:100%}
+.aib-th{position:relative;width:60px;height:60px;border-radius:10px;overflow:hidden;background:#F2F4F7;flex:none;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.aib-th img{pointer-events:none;-webkit-touch-callout:none}
+.aib-th.drag{z-index:5;opacity:.85;box-shadow:0 6px 16px rgba(16,24,40,.25);transition:none}
+.aib-th.dto{outline:2px solid #2F5BFF;outline-offset:2px}
+.aib-th img{width:100%;height:100%;object-fit:cover;display:block}
+.aib-th b{position:absolute;left:4px;bottom:4px;font-size:10px;font-weight:700;color:#fff;background:rgba(16,24,40,.75);border-radius:5px;padding:1px 5px}
+.aib-th button{position:absolute;top:3px;inset-inline-end:3px;width:20px;height:20px;border-radius:50%;border:0;background:rgba(16,24,40,.7);color:#fff;font-size:14px;line-height:20px;padding:0;cursor:pointer}
 /* v3.3 */
 .aird-picks{display:grid;gap:10px;margin-top:6px}
 .aird-pick{display:flex;align-items:center;gap:14px;width:100%;border:1px solid #EAECF0;background:#fff;border-radius:12px;padding:12px 14px;font:inherit;font-size:17px;color:#101828;text-align:start;cursor:pointer}
@@ -7353,9 +7361,9 @@ function homeBuild(){
   hm.innerHTML = '<div class="hm-in"><p class="hm-date" id="hmdate"></p><h1 class="hm-q" id="hmq"></h1>' +
     '<div class="aib" id="aib"><div class="aib-l">' + SPK + '<span>Make a card with AI</span></div>' +
       '<div class="aib-rec" id="aibrec" hidden><div class="aib-recl">Listening… just describe the property</div><div class="aib-live" id="aiblive" dir="auto"></div><div class="aib-recrow"><span class="aib-dot"></span><canvas id="aibwave" height="34"></canvas><span class="aib-time" id="aibtime">0:00</span></div></div>' +
-      '<textarea id="aibt" rows="2" dir="auto" placeholder="Describe the property, or paste a link"></textarea>' +
+      '<textarea id="aibt" rows="2" dir="auto" placeholder="Describe the property, paste a link, or add photos"></textarea>' +
       '<div class="aib-tags" id="aibtags"></div>' +
-      '<div class="aib-r"><button type="button" class="aib-ic" id="aibmic" aria-label="Record">' + MIC + '</button><button type="button" class="aib-up" id="aibshot">' + IMG + '<span>Screenshot</span></button><input type="file" accept="image/*" id="aibfile" hidden>' +
+      '<div class="aib-r"><button type="button" class="aib-ic" id="aibmic" aria-label="Record">' + MIC + '</button><button type="button" class="aib-up" id="aibshot">' + IMG + '<span>Photos</span></button><input type="file" accept="image/*" id="aibfile" multiple hidden>' +
       '<button type="button" class="aib-ic aib-x" id="aibcancel" hidden aria-label="Cancel recording"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><button type="button" class="aib-stop" id="aibstop" hidden><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Done</span></button><button type="button" class="aib-go" id="aibgo" disabled><svg class="aib-st" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c.8 5.5 4.5 9.2 10 10-5.5.8-9.2 4.5-10 10-.8-5.5-4.5-9.2-10-10 5.5-.8 9.2-4.5 10-10z"/></svg><span>Make card</span></button></div></div>' +
     '<p class="aib-n">Include price, address, rooms, size, floor and features. The more you add, the less you’ll fill in later.</p>' +
     '<div class="hm-or"><span>or start from scratch</span></div>' +
@@ -7409,22 +7417,36 @@ function homeHead(){
   q.textContent = fn ? tUI('What are you posting today, {n}?').replace('{n}', fn) : tUI('What are you posting today?');
 }
 var AI = {text:'', shot:null, src:'', dur:0, busy:false, rec:null, stream:null, chunks:[], t0:0, timer:null, an:null, raf:null, sr:null};
-function aiCanGo(){ var t = String($('#aibt').value || '').trim(); $('#aibgo').disabled = AI.busy || !(t || AI.shot); }
+function aiCanGo(){ var t = String($('#aibt').value || '').trim(); $('#aibgo').disabled = AI.busy || !(t || (AI.imgs || []).length); }
 function aiTags(){
   var h = '';
-  if (AI.shot) h += '<span class="aib-tag"><img src="' + AI.shot + '" alt="">' + esc(tUI('Screenshot')) + '<button type="button" data-aix="shot" aria-label="Remove">×</button></span>';
+  var th = (AI.imgs || []).map(function(o, i){ return '<span class="aib-th"><img src="' + o.sm + '" alt="">' + (i === 0 ? '<b>' + esc(tUI('Main')) + '</b>' : '') + '<button type="button" data-aix="' + i + '" aria-label="Remove">×</button></span>'; }).join('');
+  if (th) h += '<div class="aib-ths">' + th + '</div>';
   if (AI.src === 'voice' && AI.dur) h += '<span class="aib-tag">' + esc(tUI('From your recording')) + ' · ' + Math.floor(AI.dur / 60) + ':' + ('0' + (AI.dur % 60)).slice(-2) + '</span>';
-  $('#aibtags').innerHTML = h; $('#aibtags').hidden = !h;
+  $('#aibtags').innerHTML = h; $('#aibtags').hidden = !h; $('#aib').classList.toggle('on', !!String($('#aibt').value || '').trim() || !!(AI.imgs || []).length);
 }
 function aiGrow(){ var t = $('#aibt'); t.style.height = 'auto'; t.style.height = Math.min(220, Math.max(52, t.scrollHeight)) + 'px'; }
 function aiBind(){
   var t = $('#aibt'); if (!t) return;
-  t.addEventListener('input', function(){ if (AI.src === 'voice' && !t.value.trim()) { AI.src = ''; AI.dur = 0; aiTags(); } aiGrow(); aiCanGo(); $('#aib').classList.toggle('on', !!t.value.trim() || !!AI.shot); });
+  t.addEventListener('input', function(){ if (AI.src === 'voice' && !t.value.trim()) { AI.src = ''; AI.dur = 0; aiTags(); } aiGrow(); aiCanGo(); $('#aib').classList.toggle('on', !!t.value.trim() || !!(AI.imgs || []).length); });
   t.addEventListener('focus', function(){ $('#aib').classList.add('foc'); }); t.addEventListener('blur', function(){ $('#aib').classList.remove('foc'); });
   $('#aibshot').addEventListener('click', function(){ $('#aibfile').click(); });
-  $('#aibfile').addEventListener('change', function(){ var f = this.files && this.files[0]; this.value = ''; if (!f) return;
-    readImage(f, 1600, 'image/jpeg', .85).then(function(d){ AI.shot = d; aiTags(); aiCanGo(); $('#aib').classList.add('on'); }).catch(function(){ toast('That image could not be opened. Try a JPG or PNG.'); }); });
-  $('#aibtags').addEventListener('click', function(e){ var b = e.target.closest('[data-aix]'); if (!b) return; AI.shot = null; aiTags(); aiCanGo(); });
+  $('#aibfile').addEventListener('change', function(){ var fs = Array.prototype.slice.call(this.files || []); this.value = ''; if (!fs.length) return;
+    AI.imgs = AI.imgs || []; var room = Math.max(0, 5 - AI.imgs.length); if (fs.length > room) toast('Up to 5 images: 4 photos and a screenshot'); fs = fs.slice(0, room); if (!fs.length) return;
+    Promise.all(fs.map(function(f){ return readImage(f, 2200, 'image/jpeg', .88).then(function(d){ return readImage(f, 1024, 'image/jpeg', .8).then(function(sm){ return {d:d, sm:sm}; }); }).catch(function(){ return null; }); }))
+      .then(function(a){ var ok = a.filter(Boolean); if (ok.length < a.length) toast('That image could not be opened. Try a JPG or PNG.'); AI.imgs = AI.imgs.concat(ok); aiTags(); aiCanGo(); }); });
+  $('#aibtags').addEventListener('click', function(e){ var b = e.target.closest('[data-aix]'); if (!b) return; AI.imgs.splice(+b.dataset.aix, 1); aiTags(); aiCanGo(); });
+  var dg = null;
+  $('#aibtags').addEventListener('pointerdown', function(e){ var th = e.target.closest('.aib-th'); if (!th || e.target.closest('button')) return;
+    dg = {from: [].indexOf.call(th.parentNode.children, th), to: -1, el: th, x: e.clientX, y: e.clientY, on: false}; });
+  document.addEventListener('pointermove', function(e){ if (!dg) return;
+    if (!dg.on && Math.abs(e.clientX - dg.x) + Math.abs(e.clientY - dg.y) < 6) return;
+    dg.on = true; e.preventDefault(); dg.el.classList.add('drag'); dg.el.style.transform = 'translate(' + (e.clientX - dg.x) + 'px,' + (e.clientY - dg.y) + 'px)';
+    $$('.aib-th').forEach(function(x){ x.classList.remove('dto'); }); dg.to = -1;
+    $$('.aib-th').forEach(function(x, i){ if (x === dg.el) return; var r = x.getBoundingClientRect(); if (e.clientX > r.left && e.clientX < r.right && e.clientY > r.top && e.clientY < r.bottom){ x.classList.add('dto'); dg.to = i; } }); }, {passive: false});
+  document.addEventListener('pointerup', function(){ if (!dg) return; var d = dg; dg = null; d.el.style.transform = ''; d.el.classList.remove('drag');
+    if (d.on && d.to > -1){ var it = AI.imgs.splice(d.from, 1)[0]; AI.imgs.splice(d.to, 0, it); } aiTags(); });
+  document.addEventListener('pointercancel', function(){ if (dg){ dg.el.style.transform = ''; dg = null; aiTags(); } });
   $('#aibmic').addEventListener('click', aiRecStart);
   $('#aibstop').addEventListener('click', aiRecStop); var _cx = $('#aibcancel'); if (_cx) _cx.addEventListener('click', function(){ AI.cancel = true; aiRecStop(); });
   $('#aibgo').addEventListener('click', aiGo);
@@ -7443,7 +7465,7 @@ function aiRecStart(){
     AI.rec = new MediaRecorder(st, mt ? {mimeType: mt} : undefined);
     AI.rec.ondataavailable = function(e){ if (e.data && e.data.size) AI.chunks.push(e.data); };
     AI.rec.onstop = aiRecDone;
-    AI.rec.start(250); AI.t0 = Date.now(); $('#aiblive').textContent = ''; aiRecUI(true);
+    AI.rec.start(250); AI.prev = String($('#aibt').value || '').trim(); AI.t0 = Date.now(); $('#aiblive').textContent = ''; aiRecUI(true);
     AI.timer = setInterval(function(){ var sec = Math.floor((Date.now() - AI.t0) / 1000); $('#aibtime').textContent = Math.floor(sec / 60) + ':' + ('0' + sec % 60).slice(-2); if (sec >= 120) aiRecStop(); }, 250);
     try { var ac = new (window.AudioContext || window.webkitAudioContext)(), src = ac.createMediaStreamSource(st), an = ac.createAnalyser(); an.fftSize = 512; src.connect(an); AI.an = {ac: ac, an: an}; aiWave(); } catch(_){}
     try { var SR = window.SpeechRecognition || window.webkitSpeechRecognition; if (SR){ var r = new SR(); r.lang = uiLang() === 'he' ? 'he-IL' : (uiLang() === 'fr' ? 'fr-FR' : 'en-US'); r.interimResults = true; r.continuous = true;
@@ -7464,13 +7486,13 @@ function aiRecDone(){
   try { AI.stream.getTracks().forEach(function(x){ x.stop(); }); } catch(_){}
   cancelAnimationFrame(AI.raf); try { AI.an && AI.an.ac.close(); } catch(_){} AI.an = null; AI.sr = null;
   var blob = new Blob(AI.chunks, {type: (AI.rec && AI.rec.mimeType) || 'audio/webm'});
-  if (AI.cancel){ AI.cancel = false; aiRecUI(false); aiGrow(); aiTags(); aiCanGo(); return; }
-  aiRecUI(false); var t = $('#aibt'), live = $('#aiblive').textContent; t.value = live; aiGrow();
+  if (AI.cancel){ AI.cancel = false; if (AI.prev != null) $('#aibt').value = AI.prev; AI.prev = ''; aiRecUI(false); aiGrow(); aiTags(); aiCanGo(); return; }
+  aiRecUI(false); var t = $('#aibt'), live = $('#aiblive').textContent, pv = AI.prev || ''; AI.prev = ''; function jn(x){ x = String(x || '').trim(); return pv && x ? pv + (/[.!?…]$/.test(pv) ? ' ' : '. ') + x : (pv || x); } t.value = jn(live); aiGrow();
   $('#aib').classList.add('busy'); t.placeholder = tUI('Writing down what you said…'); AI.busy = true; aiCanGo();
   var fr = new FileReader(); fr.onload = function(){
-    aiCall({mode:'audio', audio: fr.result, lang: uiLang()}).then(function(r){ t.value = (r && r.text) || live || ''; AI.src = 'voice'; AI.dur = dur; })
+    aiCall({mode:'audio', audio: fr.result, lang: uiLang()}).then(function(r){ t.value = jn((r && r.text) || live || ''); AI.src = 'voice'; AI.dur = (pv ? (AI.dur || 0) : 0) + dur; })
       .catch(function(){ if (!live) toast('The recording could not be read. Try again or type the listing.'); else { AI.src = 'voice'; AI.dur = dur; } })
-      .then(function(){ AI.busy = false; $('#aib').classList.remove('busy'); t.placeholder = tUI('Describe the property, or paste a link'); aiGrow(); aiTags(); aiCanGo(); $('#aib').classList.toggle('on', !!t.value.trim()); });
+      .then(function(){ AI.busy = false; $('#aib').classList.remove('busy'); t.placeholder = tUI('Describe the property, paste a link, or add photos'); aiGrow(); aiTags(); aiCanGo(); $('#aib').classList.toggle('on', !!t.value.trim()); });
   }; fr.readAsDataURL(blob);
 }
 function aiCall(body){
@@ -7488,10 +7510,10 @@ function aiGo(){
   var t = String($('#aibt').value || '').trim(), url = '';
   var m = t.match(/https?:\/\/\S+/i); if (m && t.replace(m[0], '').trim().length < 20) url = m[0];
   var body = {mode:'read', lang: (s.lang || 'en'), ui: uiLang()};
-  if (url) body.url = url; else if (t) body.text = t; if (AI.shot) body.image = AI.shot;
+  if (url) body.url = url; else if (t) body.text = t; if ((AI.imgs || []).length) body.images = AI.imgs.map(function(o){ return o.sm; });
   AI.busy = true; aiCanGo();
   aiSheet('<h3>' + esc(tUI('Reading your listing…')) + '</h3><p>' + esc(tUI('This takes a few seconds.')) + '</p><div class="aird-bar"><i></i></div>');
-  aiCall(body).then(function(r){ AI_RES = r; AI_RES._src = url ? 'link' : (AI.shot && !t ? 'shot' : (AI.src === 'voice' ? 'voice' : 'text')); AI_RES._host = url ? (url.match(/https?:\/\/(?:www\.)?([^\/]+)/i) || [,''])[1] : ''; aiShowFound(); })
+  aiCall(body).then(function(r){ AI_RES = r; AI_RES._src = url ? 'link' : ((AI.imgs || []).length && !t ? 'shot' : (AI.src === 'voice' ? 'voice' : 'text')); AI_RES._host = url ? (url.match(/https?:\/\/(?:www\.)?([^\/]+)/i) || [,''])[1] : ''; aiShowFound(); })
     .catch(function(e){ var msg = e && e.code === 'blocked' ? 'That site didn’t let us read the page. Paste the listing text or upload a screenshot instead.' : (e && e.code === 'quota' ? 'AI credits ran out. You can still fill in the details yourself.' : e && e.code === 'nokey' ? 'AI reading isn’t set up yet.' : 'Something went wrong reading the listing. Try again, or paste the text instead.');
       aiSheet('<h3>' + esc(tUI('Couldn’t read that')) + '</h3><p>' + esc(tUI(msg)) + '</p><button type="button" class="aird-ok" data-airclose>' + esc(tUI('OK')) + '</button>'); $('#aird [data-airclose]').addEventListener('click', aiSheetClose); })
     .then(function(){ AI.busy = false; aiCanGo(); });
@@ -7543,16 +7565,21 @@ function aiPhotos(urls){
 function aiAfterNew(){
   var r = AI_PENDING; AI_PENDING = null; if (!r) return;
   aiApplyFields(r);
-  var np = (r.photos || []).length;
+  var shots = r.shots || [], loc = (AI.imgs || []).filter(function(o, i){ return shots.indexOf(i) < 0; }).map(function(o){ return o.d; }).slice(0, 5);
+  var hadShot = shots.length > 0; AI.imgs = [];
+  if (loc.length){ for (var q = 0; q < 5; q++) setP(q, loc[q] || null); r.photos = []; if (typeof photoTouched !== 'undefined') photoTouched = true; }
+  var np = loc.length || (r.photos || []).length;
   if (np >= 4 || np === 0) s.style = 'gy'; else if (np === 3) s.style = 'lux'; else if (np === 2) s.style = 'gy'; else s.style = 'nb';
   syncInputs(); render(); try { edShow(null); } catch(_){}
-  $('#aibt').value = ''; AI.shot = null; AI.src = ''; AI.dur = 0; aiTags(); aiGrow(); aiCanGo(); $('#aib').classList.remove('on');
+  $('#aibt').value = ''; AI.src = ''; AI.dur = 0; aiTags(); aiGrow(); aiCanGo(); $('#aib').classList.remove('on');
   var go = function(n){
     if (n && s.style === 'gy' && n < 4 && n !== 2) s.style = n === 1 ? 'nb' : (n === 3 ? 'lux' : 'gy');
     if (!n) s.style = 'gy';
     AI_MISS = true; render(); aiMark(); missSync(); aiCaption(false);
+    var msg = hadShot && !n ? 'Details read from your screenshot. Add photos separately for best quality.' : n ? 'Style picked for your photos. You can change the style and photos anytime.' : '';
+    if (msg) setTimeout(function(){ toast(msg); clearTimeout(window.tt); window.tt = setTimeout(function(){ $('#toast').classList.remove('on'); }, 4500); }, 600);
   };
-  if (np) { aiPhotos(r.photos).then(go); } else go(0);
+  if (loc.length) go(loc.length); else if (np) { aiPhotos(r.photos).then(go); } else go(0);
 }
 function aiBar(lead, miss){
   var b = $('#aibar'); if (!b){ b = document.createElement('div'); b.id = 'aibar'; b.className = 'aibar'; document.body.appendChild(b); }
@@ -7795,6 +7822,8 @@ Object.assign(HE_UI, {"Describe the property, or paste a link": "תארו את �
 Object.assign(FR_UI, {"Describe the property, or paste a link": "Décrivez le bien, ou collez un lien", "Include price, address, rooms, size, floor and features. The more you add, the less you’ll fill in later.": "Indiquez prix, adresse, pièces, surface, étage et atouts. Plus vous en mettez, moins vous compléterez ensuite.", "Done": "Terminé", "Sale or rent?": "Vente ou location ?", "AI credits ran out. You can still fill in the details yourself.": "Crédits IA épuisés. Vous pouvez remplir les détails vous-même.", "Add price": "Ajouter le prix", "Change style": "Changer de style", "Write with AI": "Écrire avec l’IA", "Writing…": "Rédaction…", "Suggest with AI": "Suggestions IA", "Thinking…": "Réflexion…", "Missing": "Manquant", "Missing: {x}": "Manquant : {x}", "price": "prix", "address": "adresse", "Fill in": "Compléter", "Share anyway": "Partager quand même", "Choose photos": "Choisir des photos", "Camera": "Appareil photo"});
 Object.assign(HE_UI, {"Billboard": "בילבורד", "New price": "מחיר חדש", "Old price": "מחיר קודם"});
 Object.assign(FR_UI, {"Billboard": "Affiche", "New price": "Nouveau prix", "Old price": "Ancien prix"});
+Object.assign(HE_UI, {"Photos": "תמונות", "Main": "ראשית", "Describe the property, paste a link, or add photos": "תארו את הנכס, הדביקו קישור או הוסיפו תמונות", "Details read from your screenshot. Add photos separately for best quality.": "הפרטים נקראו מצילום המסך. הוסיפו תמונות בנפרד לאיכות הטובה ביותר.", "Style picked for your photos. You can change the style and photos anytime.": "התבנית נבחרה לפי התמונות. אפשר לשנות תבנית ותמונות בכל עת.", "Up to 5 images: 4 photos and a screenshot": "עד 5 תמונות: 4 תמונות וצילום מסך"});
+Object.assign(FR_UI, {"Photos": "Photos", "Main": "Principale", "Describe the property, paste a link, or add photos": "Décrivez le bien, collez un lien ou ajoutez des photos", "Details read from your screenshot. Add photos separately for best quality.": "Détails lus depuis votre capture. Ajoutez les photos séparément pour une meilleure qualité.", "Style picked for your photos. You can change the style and photos anytime.": "Style choisi selon vos photos. Vous pouvez changer le style et les photos à tout moment.", "Up to 5 images: 4 photos and a screenshot": "Jusqu’à 5 images : 4 photos et une capture"});
 Object.assign(HE_UI, {"What are you posting today, {n}?": "מה מפרסמים היום, {n}?", "What are you posting today?": "מה מפרסמים היום?", "Make a card with AI": "יצירת כרטיס עם AI", "Paste a link, type or record your listing": "הדביקו קישור, הקלידו או הקליטו את הנכס", "Screenshot": "צילום מסך", "Make card": "יצירת כרטיס", "Stop": "עצירה", "Listening… just describe the property": "מקשיבים… פשוט תארו את הנכס", "From Yad2, Madlan, your website, WhatsApp or Facebook.": "מיד2, ממדלן, מהאתר שלכם, מוואטסאפ או מפייסבוק.", "or start from scratch": "או התחילו מאפס", "Your cards": "הכרטיסים שלכם", "Sample": "דוגמה", "Cards you make are saved here, so you can edit them or post them again.": "הכרטיסים שתיצרו נשמרים כאן, כדי לערוך אותם או לפרסם שוב.", "From your recording": "מההקלטה שלכם", "Writing down what you said…": "כותבים את מה שאמרתם…", "Reading your listing…": "קוראים את הנכס…", "This takes a few seconds.": "זה לוקח כמה שניות.", "Here’s what we found": "זה מה שמצאנו", "Is this a sale or a rental?": "זה למכירה או להשכרה?", "The listing doesn’t say. Pick one to continue.": "זה לא כתוב בנכס. בחרו כדי להמשיך.", "Price": "מחיר", "rooms": "חדרים", "Floor": "קומה", "Rooms and size": "חדרים וגודל", "Address": "כתובת", "1 photo": "תמונה אחת", "{n} photos": "{n} תמונות", "No photos found": "לא נמצאו תמונות", "Filled from your listing.": "מולא מהמודעה שלכם.", "Filled from your recording.": "מולא מההקלטה שלכם.", "Filled from your screenshot.": "מולא מצילום המסך.", "Filled from your text.": "מולא מהטקסט שלכם.", "Adding photos from your listing…": "מוסיפים תמונות מהמודעה…", "Add photos to finish the card.": "הוסיפו תמונות כדי לסיים את הכרטיס.", "Add the price.": "הוסיפו מחיר.", "Check the details before sharing.": "בדקו את הפרטים לפני השיתוף.", "Add": "הוספה", "Check": "בדיקה", "Couldn’t read that": "לא הצלחנו לקרוא", "That site didn’t let us read the page. Paste the listing text or upload a screenshot instead.": "האתר לא אפשר לקרוא את הדף. הדביקו את טקסט המודעה או העלו צילום מסך.", "AI reading isn’t set up yet.": "קריאה עם AI עוד לא מוגדרת.", "Something went wrong reading the listing. Try again, or paste the text instead.": "משהו השתבש בקריאת הנכס. נסו שוב או הדביקו את הטקסט.", "OK": "אישור", "Recording is not available in this browser. Type or paste the listing instead.": "אי אפשר להקליט בדפדפן הזה. הקלידו או הדביקו את הנכס.", "Allow the microphone to record, or type the listing instead.": "אשרו גישה למיקרופון כדי להקליט, או הקלידו את הנכס.", "The recording could not be read. Try again or type the listing.": "לא הצלחנו לקרוא את ההקלטה. נסו שוב או הקלידו.", "Price on request": "מחיר לפי בקשה", "For sale": "למכירה", "For rent": "להשכרה"});
 Object.assign(FR_UI, {"What are you posting today, {n}?": "Que publiez-vous aujourd’hui, {n} ?", "What are you posting today?": "Que publiez-vous aujourd’hui ?", "Make a card with AI": "Créer une carte avec l’IA", "Paste a link, type or record your listing": "Collez un lien, écrivez ou enregistrez votre annonce", "Screenshot": "Capture", "Make card": "Créer la carte", "Stop": "Arrêter", "Listening… just describe the property": "On écoute… décrivez simplement le bien", "From Yad2, Madlan, your website, WhatsApp or Facebook.": "Depuis Yad2, Madlan, votre site, WhatsApp ou Facebook.", "or start from scratch": "ou partez de zéro", "Your cards": "Vos cartes", "Sample": "Exemple", "Cards you make are saved here, so you can edit them or post them again.": "Vos cartes sont enregistrées ici pour les modifier ou les republier.", "From your recording": "De votre enregistrement", "Reading your listing…": "Lecture de l’annonce…", "This takes a few seconds.": "Cela prend quelques secondes.", "Here’s what we found": "Voici ce que nous avons trouvé", "Is this a sale or a rental?": "Vente ou location ?", "Add photos to finish the card.": "Ajoutez des photos pour terminer la carte.", "Add": "Ajouter", "Check": "Vérifier"});
 Object.assign(HE_UI, {"Beta":"בטא","Create a branded post or story in under a minute.":"צרו פוסט או סטורי ממותג בפחות מדקה.","Recent cards":"כרטיסים אחרונים","See all":"הכל","Your account":"החשבון שלך"});
