@@ -121,7 +121,7 @@ Rules:
 - floor: as a number string ("3"), or "0" for ground floor (קרקע / ground).
 - feats: only features clearly mentioned. "ממ\"ד" = safe, "מחסן" = storage, "מעלית" = elevator, "חניה" = parking, "מרפסת"/"מרפסת סוכה" = balcony, "מיזוג" = ac, "גינה" = garden, "בריכה" = pool, "מרתף" = basement, "יחידת הורים"/"יחידת אירוח" = guest.
 - ptype: apt (apartment), garden (garden apartment), penthouse, duplex, house (private house), cottage, semi (semi-detached), studio, unit (housing unit), land, office, shop, other.
-- shots: the attached images are numbered from 0 in order. List the numbers of images that are screenshots, social media posts, ads or mostly text/graphics (read their details). Plain photos of a property are not shots. Empty array if no images are attached.
+- shots: the attached images are numbered from 0 in order. List the number of EVERY image that is not a clean, plain photo of a room or building: screenshots, social media posts, ads, flyers, collages of several photos, images with any overlaid text, prices, phone numbers, logos, icons, frames or app interface. Read their details. Only a single, clean photo with no added text or graphics is not a shot. When unsure, list it as a shot. Empty array if no images are attached.
 - photos: ${imgs && imgs.length ? 'pick up to 4 URLs from the candidate list that look like photos of this property (largest, not logos, not other listings). Best photo first.' : 'return an empty array.'}`;
 }
 
