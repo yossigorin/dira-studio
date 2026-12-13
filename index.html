@@ -4023,6 +4023,67 @@ html.v2.home header.app #hist-open>span:not(#hist-n){font-size:13px!important}
 .postnote [data-pn-add]{background:#2F5BFF;color:#fff}
 .postnote .pn-x{color:#475467}
 .bbseg button{font-size:14px!important;white-space:nowrap!important}
+html.acct-page .controls,html.acct-x .controls{transition:none!important;animation:none!important}
+.mc-tx small{align-items:center}
+.mc-more{display:grid;place-items:center;width:28px;height:24px;margin:-4px -6px -4px 0;border-radius:8px;color:#475467}
+.mc-more svg{width:18px;height:18px;fill:currentColor}
+.mc-c:active .mc-more{background:#F2F4F7}
+.card.v4-vb .vb-gr{background:linear-gradient(to bottom,transparent 72%,var(--nb) 100%)!important}
+.aib #aibt{box-shadow:none!important;border-radius:0!important}
+/* v3.4 next-step bar */
+.nxbar{display:flex;flex-direction:column;gap:10px;flex:none;width:calc(100% - 32px);margin:auto 16px 10px;padding:10px 12px 12px;background:#fff;border:1px solid #EAECF0;border-radius:14px;box-shadow:0 2px 8px rgba(16,24,40,.06);font:inherit;color:#101828;text-align:start;cursor:pointer;box-sizing:border-box}
+.nxbar[hidden]{display:none!important}
+.nxbar:active{background:#F9FAFB}
+.aib{overflow:hidden;flex:none}
+header.app .brand .mark{flex:none}
+@media (max-width:374px){html.v2.home body header.app:has(.hdr-saved) .brand span.badge,html.v2.home body header.app .brand span.badge.badge{display:none!important}}
+.aib-ss{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px -14px -10px;padding:12px 14px;background:#F9FAFB;border-top:1px solid #EAECF0;font-size:13.5px;color:#475467;line-height:1.35}
+.aib-ss .lnk{font-size:13.5px;font-weight:600;text-decoration:none!important;white-space:nowrap;flex:none;padding:0;min-height:0}
+.aib.rec .aib-ss{display:none}
+header.app .brand,.hdr-right,.hdr-right > *{white-space:nowrap}
+.hm-in .aib-n{margin:12px auto 28px!important}
+body.dark .aib-ss{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.08);color:#98A2B3}
+.mc-dr{font-style:normal;display:inline-block;font-size:11px;font-weight:600;color:#B54708;background:#FFFAEB;border-radius:6px;padding:1px 6px;margin-inline-end:6px;line-height:1.5}
+.hm-it{position:relative}.hm-dr{position:absolute;top:4px;inset-inline-start:4px;font-style:normal;font-size:10px;font-weight:700;color:#B54708;background:#FFFAEB;border-radius:5px;padding:1px 5px}
+.shcel{position:fixed;inset:0;z-index:95;background:rgba(16,24,40,.45);display:flex;align-items:flex-end;justify-content:center;opacity:0;transition:opacity .25s;overflow:hidden}
+.shcel.on{opacity:1}
+.shcel-conf{position:absolute;inset:0;pointer-events:none}
+.shcel-conf i{position:absolute;top:-20px;border-radius:2px;transform:rotate(var(--r));animation-name:shconf;animation-timing-function:cubic-bezier(.3,.6,.6,1);animation-fill-mode:forwards}
+@keyframes shconf{0%{top:-20px;opacity:1}85%{opacity:1}100%{top:70%;transform:rotate(calc(var(--r) + 540deg));opacity:0}}
+.shcel-b{position:relative;background:#fff;width:calc(100% - 32px);max-width:420px;margin:0 16px calc(24px + env(safe-area-inset-bottom));border-radius:20px;padding:24px 20px 16px;text-align:center;box-shadow:0 12px 30px rgba(0,0,0,.25);box-sizing:border-box}
+.shcel-ok{width:56px;height:56px;border-radius:50%;background:#ECFDF3;margin:0 auto 12px;display:grid;place-items:center}
+.shcel-ok svg{width:28px;height:28px;fill:none;stroke:#067647;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.shcel h3{margin:0;font-size:20px;font-weight:800;color:#101828}.shcel p{margin:6px 0 0;font-size:14.5px;color:#475467;line-height:1.45}
+.shcel .aird-ok{margin-top:18px}
+.shcel-x{display:block;width:100%;margin-top:6px;background:none;border:0;font:inherit;font-size:15px;color:#475467;padding:12px;cursor:pointer}
+.pf-f{display:flex;flex-direction:column;gap:6px;margin-top:14px;font-size:14px;font-weight:600;color:#344054}
+.pf-f input{height:48px;border:1px solid #D0D5DD;border-radius:12px;padding:0 14px;font:inherit;font-size:16px;font-weight:400;color:#101828;box-sizing:border-box;width:100%}
+.pf-f input:focus{outline:0;border-color:#2F5BFF;box-shadow:0 0 0 4px #EEF2FF}
+.pf-f input.bad{border-color:#F04438;box-shadow:0 0 0 4px #FEE4E2}
+.aird p.pf-n{margin:12px 0 0;text-align:center;font-size:13px}
+.tour{position:fixed;inset:0;z-index:96}
+.tour-hole{position:fixed;box-shadow:0 0 0 3000px rgba(16,24,40,.62);transition:all .25s;pointer-events:none}
+.tour-tip{position:fixed;left:16px;right:16px;background:#fff;border-radius:16px;padding:14px 16px;box-shadow:0 12px 30px rgba(0,0,0,.25);transition:top .25s}
+.tour-n{display:block;font-size:12px;font-weight:700;color:#2F5BFF}
+.tour-t{margin:4px 0 12px;font-size:16px;font-weight:600;color:#101828;line-height:1.4}
+.tour-r{display:flex;align-items:center;justify-content:space-between}
+.tour-skip{background:none;border:0;font:inherit;font-size:14px;color:#667085;padding:8px 0;cursor:pointer}
+.tour-go{background:#2F5BFF;color:#fff;border:0;border-radius:10px;padding:10px 18px;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.tour-again{display:block;margin:24px auto 8px;font-size:14px;font-weight:600;text-decoration:none!important}
+@media (min-width:901px){.tour-again{display:none}}
+.toast{width:max-content;max-width:calc(100vw - 32px);box-sizing:border-box}
+@media (max-width:900px){html.nx-on:not(.home) .toast{bottom:calc(196px + env(safe-area-inset-bottom))}}
+.nx-segs{display:flex;gap:6px}.nx-segs i{flex:1;height:4px;border-radius:2px;background:#EAECF0}
+.nx-segs i.done{background:#2F5BFF}.nx-segs i.now{background:#A9BCFF}.nx-segs i.ok{background:#12B76A}
+.nx-row{display:flex;align-items:center;gap:12px}
+.nx-ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex:none}
+.nx-ic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.nx-det .nx-ic{background:#EEF2FF;color:#2F5BFF}.nx-pho .nx-ic{background:#EEF2FF;color:#2F5BFF}.nx-ok .nx-ic{background:#ECFDF3;color:#067647}
+.nx-tx{flex:1;min-width:0;display:flex;flex-direction:column}.nx-tx b{font-size:15px;font-weight:700;line-height:1.3}.nx-tx small{font-size:12.5px;color:#667085;line-height:1.35}
+.nx-chev{width:20px;height:20px;fill:none;stroke:#667085;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.edt.edt-done{position:relative}
+.edt.edt-done::after{content:"";position:absolute;top:6px;inset-inline-start:calc(50% + 8px);width:16px;height:16px;border-radius:50%;background:#12B76A url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12 5 5 9-10'/%3E%3C/svg%3E") center/10px no-repeat;box-shadow:0 0 0 2px #fff}
+.ed-share.nx-ready{box-shadow:0 0 0 4px #C7D2FE!important}
 /* v3.3 */
 .aird-picks{display:grid;gap:10px;margin-top:6px}
 .aird-pick{display:flex;align-items:center;gap:14px;width:100%;border:1px solid #EAECF0;background:#fff;border-radius:12px;padding:12px 14px;font:inherit;font-size:17px;color:#101828;text-align:start;cursor:pointer}
@@ -4557,7 +4618,7 @@ var SAMPLE = {ptype:'apt', feats:['balcony','safe','parking'],
   sList:'Nahal Dolev · 5 rooms | 3,450,000 NIS\nNahal Lachish · Garden apartment | 3,900,000 NIS\nNahar HaYarden · 4 rooms | 2,780,000 NIS\nNahal Sorek · 4 rooms | 2,690,000 NIS\nNahal Ayalon · Penthouse | ₪4,250,000\nNahal Zohar · 3 rooms | ₪1,950,000',
   iTitle:'', iBio:'I help families buy and sell homes in Ramat Beit Shemesh, in English and Hebrew, from the first viewing to the keys in hand.',
   kind:'listing', caption:'Quiet streets, parks, ten minutes to the train', message:'Shabbat Shalom', sub:'Wishing you and your family a peaceful Shabbat',
-  street:'Nahal Dolev', photo:null, deal:'new', price:'3450000', rooms:'5', sqm:'128', floor:'Ground',
+  street:'Nahal Dolev', photo:null, deal:'sale', price:'3450000', rooms:'5', sqm:'128', floor:'Ground',
   hood:'Ramat Beit Shemesh Aleph', city:'Beit Shemesh',
   headline:'Garden apartment with a private sukkah balcony',
   name:'Dana Levi', phone:'052-555-0148', agency:'Cedar Gate Realty',
@@ -4828,7 +4889,8 @@ function ctaHTML(m){
   if (m.cta && s.phone) return '<div class="cta"><span>'+L('Have something that fits?')+'</span><b>'+L('Call ')+'<bdi dir="ltr">'+esc(s.phone)+'</bdi></b></div>';
   return '<div class="note">'+esc(m.note)+'</div>';
 }
-function initials(){ return String(s.name||'').trim().split(/\s+/).slice(0,2).map(function(w){ return w.charAt(0).toUpperCase(); }).join('') || '•'; }
+function agName(){ var n = s.names && s.names[uiL()]; return String(n || '').trim() || String(s.name || '').trim(); }
+function initials(){ return String(agName()||'').trim().split(/\s+/).slice(0,2).map(function(w){ return w.charAt(0).toUpperCase(); }).join('') || '•'; }
 function avatarHTML(){ return s.headshot ? '<img class="av" src="'+s.headshot+'"'+posOf(s.headshot)+' alt="">' : ''; }
 function refTop(tag){ return '<div class="bg solid"></div><div class="tbar"><div class="tl"></div>'+(tag ? '<div class="tag"><i></i>'+esc(tag)+'</div>' : '')+'<div class="tr"></div></div>'; }
 function refBar(center, fit){
@@ -5658,7 +5720,7 @@ function layout(){
   if (ED){ var _cd = document.getElementById('card'); if (_cd && _cd.offsetHeight > 500 && _cd.offsetHeight < 2100) H = _cd.offsetHeight; try { pvArrowsBuild(); pvStyleName(); var _pt = $('.pv-tog'), _rw2 = $('#pvrow'); if (_pt && _rw2 && _pt.parentNode !== _rw2){ _rw2.insertBefore(_pt, _rw2.firstChild); var _sp2 = _rw2.querySelector('.pvsp'); if (_sp2) _sp2.remove(); } } catch(_){} }
   var mobile = window.innerWidth <= 900;
   var availW = wrap.clientWidth || 360;
-  if (ED){ var cv = $('#canvas'); var aw = Math.max(120, cv.clientWidth - (mobile ? 24 : 64)), ah = Math.max(120, cv.clientHeight - (mobile ? 20 : 56) - ($('#edact') ? $('#edact').offsetHeight + 8 : 0)); var pmx = mobile && document.documentElement.classList.contains('pv-max'); var _rw = $('#pvrow'); if (_rw && _rw.offsetHeight) ah -= _rw.offsetHeight + 8; if (mobile) aw -= 104; if (pmx){ ah -= 56; } var _fab = 0; ah -= _fab; try { var _cr = cv.getBoundingClientRect(), _vv = window.visualViewport, _vb = _vv ? _vv.offsetTop + _vv.height : window.innerHeight, _eb = $('#edbar'), _bt = (_eb && !pmx) ? _eb.getBoundingClientRect().top : _vb; if (_bt < _cr.top + 60) _bt = _vb; var _lim = Math.min(_vb, _bt) - Math.max(_cr.top, _vv ? _vv.offsetTop : 0) - (mobile ? 20 : 56) - (_rw && _rw.offsetHeight ? _rw.offsetHeight + 8 : 0) - (pmx ? 56 : 0) - _fab; if (_lim > 60) ah = Math.min(ah, _lim); } catch(_){} var k = Math.min(aw / 1080, ah / H); if (pmx){ var _v2 = window.visualViewport, _vh = _v2 ? _v2.height : window.innerHeight; k = Math.min(cv.clientWidth / 1080, Math.min(cv.clientHeight, _vh) / H); } cv.style.paddingBottom = _fab ? _fab + 'px' : ''; scaler.style.transform = 'scale(' + k + ')'; stage.style.width = Math.round(1080 * k) + 'px'; stage.style.height = Math.round(H * k) + 'px'; return; }
+  if (ED){ var cv = $('#canvas'); var aw = Math.max(120, cv.clientWidth - (mobile ? 24 : 64)), ah = Math.max(120, cv.clientHeight - (mobile ? 20 : 56) - ($('#edact') ? $('#edact').offsetHeight + 8 : 0) - ($('#nxbar') && !$('#nxbar').hidden ? $('#nxbar').offsetHeight + 10 : 0)); var pmx = mobile && document.documentElement.classList.contains('pv-max'); var _rw = $('#pvrow'); if (_rw && _rw.offsetHeight) ah -= _rw.offsetHeight + 8; if (mobile) aw -= 104; if (pmx){ ah -= 56; } var _fab = 0; ah -= _fab; try { var _cr = cv.getBoundingClientRect(), _vv = window.visualViewport, _vb = _vv ? _vv.offsetTop + _vv.height : window.innerHeight, _eb = $('#edbar'), _bt = (_eb && !pmx) ? _eb.getBoundingClientRect().top : _vb; if (_bt < _cr.top + 60) _bt = _vb; var _lim = Math.min(_vb, _bt) - Math.max(_cr.top, _vv ? _vv.offsetTop : 0) - (mobile ? 20 : 56) - (_rw && _rw.offsetHeight ? _rw.offsetHeight + 8 : 0) - (pmx ? 56 : 0) - _fab; if (_lim > 60) ah = Math.min(ah, _lim); } catch(_){} var k = Math.min(aw / 1080, ah / H); if (pmx){ var _v2 = window.visualViewport, _vh = _v2 ? _v2.height : window.innerHeight; k = Math.min(cv.clientWidth / 1080, Math.min(cv.clientHeight, _vh) / H); } cv.style.paddingBottom = _fab ? _fab + 'px' : ''; scaler.style.transform = 'scale(' + k + ')'; stage.style.width = Math.round(1080 * k) + 'px'; stage.style.height = Math.round(H * k) + 'px'; return; }
   var mini = mobile && !document.getElementById('preview').classList.contains('open');
   var maxH = mini ? (pip ? miniH() - 12 : Math.max(90, miniH() - (typing ? 36 : 24))) : mobile ? Math.max(220, window.innerHeight - ['.pv-head','.pv-top','.pv-bar','.minirow','.pv-actions'].reduce(function(a, q){ var e = $(q); return a + (e ? e.offsetHeight : 0); }, 0) - 40) : Math.max(260, window.innerHeight - 190 - ['.pv-bar','.pv-top','.pv-actions'].reduce(function(a, q){ var e = $(q); return a + (e ? e.offsetHeight : 0); }, 0));
   var sc = Math.min(availW / 1080, maxH / H);
@@ -5669,6 +5731,7 @@ function layout(){
 function syncControls(){
   setTimeout(applyLang, 0); document.documentElement.dataset.sty = s.style;
   $$('[data-kind]').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.kind === s.kind && (!b.dataset.deal || b.dataset.deal === s.deal)); });
+  try { kindVis(); } catch(_){}
   $$('[data-show]').forEach(function(el){
     var hide = el.dataset.show.split(' ').indexOf(s.kind) < 0;
     if (!hide && el.dataset.dealShow) hide = el.dataset.dealShow.split(' ').indexOf(s.deal) < 0;
@@ -6234,7 +6297,7 @@ $('#sheet-share').addEventListener('click', function(){
   if (!lastFile) return;
   var txt = sheetCap || capValue(), data = {files:lastFiles || [lastFile]};
   if (txt){ copyText(txt); if (isAndroid) data.text = txt; }
-  navigator.share(data).then(function(){ toast('Ready to post'); }).catch(function(){});
+  navigator.share(data).then(function(){ shareDone(data.files); }).catch(function(){});
 });
 
 function setBusy(on){
@@ -6589,6 +6652,7 @@ var draftT = 0, draftReady = false;
 function draftSave(){ if (!draftReady) return; clearTimeout(draftT); draftT = setTimeout(function(){ try { hPut({id:'__draft', t:Date.now(), state:snapState()}); } catch(_){} }, 700); }
 function draftGet(){ return hstore('readonly').then(function(st){ return new Promise(function(res){ var q = st.get('__draft'); q.onsuccess = function(){ res(q.result || null); }; q.onerror = function(){ res(null); }; }); }).catch(function(){ return null; }); }
 function hPut(o){ return hstore('readwrite').then(function(st){ return new Promise(function(res){ var q = st.put(o); q.onsuccess = q.onerror = function(){ res(); }; }); }).catch(function(){}); }
+function hGet(id){ return hstore('readonly').then(function(st){ return new Promise(function(res){ var q = st.get(id); q.onsuccess = function(){ res(q.result || null); }; q.onerror = function(){ res(null); }; }); }).catch(function(){ return null; }); }
 function hDel(id){ return hstore('readwrite').then(function(st){ return new Promise(function(res){ var q = st.delete(id); q.onsuccess = q.onerror = function(){ res(); }; }); }).catch(function(){}); }
 var SKIP_SNAP = {lang:1, theme:1, histId:1, ui:1};
 function snapState(){ var o = {}; Object.keys(s).forEach(function(k){ if (AGENT_KEYS.indexOf(k) < 0 && !SKIP_SNAP[k]) o[k] = s[k]; }); return JSON.parse(JSON.stringify(o)); }
@@ -6643,7 +6707,7 @@ function histSave(canvas){
     c.getContext('2d').drawImage(canvas, 0, 0, w, h);
     if (!s.histId) s.histId = 'c' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
     var st0 = snapState(); lastHistSig = JSON.stringify(st0);
-    hPut({id:s.histId, t:Date.now(), kind:s.kind, deal:s.deal, title:histTitle(), thumb:c.toDataURL('image/jpeg', .8), state:st0}).then(histCount);
+    hPut({id:s.histId, t:Date.now(), kind:s.kind, deal:s.deal, title:histTitle(), thumb:c.toDataURL('image/jpeg', .8), state:st0, shared:true}).then(histCount);
   } catch(e){ if (window.console) console.error(e); }
 }
 function histCount(){ hAll().then(function(a){ var b = $('#hist-open'); b.hidden = false; $('#hist-n').textContent = a.length || ''; $('#hist-n').hidden = !a.length; }); }
@@ -6852,7 +6916,7 @@ function v4Tip(){
 $$('.cc,.ac').forEach(function(b){ var n = b.getAttribute('aria-label'); if (n) b.title = n; });
 
 /* ---------- account screen: details, language, appearance, feedback ---------- */
-var APP_VERSION = '3.3.1', FEEDBACK_WA = '972527458200';
+var APP_VERSION = '3.4', FEEDBACK_WA = '972527458200';
 function saveLangs(){ var a = [s.lang]; (s.langsX || []).forEach(function(l){ if (a.indexOf(l) < 0 && /^(en|he|fr)$/.test(l)) a.push(l); }); return a; }
 function syncXL(){ var LS = saveLangs(); $$('[data-lt]').forEach(function(b){ b.setAttribute('aria-pressed', LS.indexOf(b.dataset.lt) > -1); }); if (typeof syncPvTog === 'function') syncPvTog(); setTimeout(function(){ try { placeFab(); } catch(_){} }, 30); $$('.pre > span').forEach(function(sp){ if (/₪|NIS/.test(sp.textContent)) sp.textContent = s.lang === 'he' ? '₪' : 'NIS'; sp.parentNode.classList.toggle('nis', s.lang !== 'he'); }); $$('[data-xl]').forEach(function(b){ var l = b.dataset.xl; b.hidden = l === s.lang; b.setAttribute('aria-pressed', (s.langsX || []).indexOf(l) > -1 && l !== s.lang); }); var n = $('#xl-note'); if (n) n.hidden = saveLangs().length < 2; }
 var LANG_TAG = {en:'EN', he:'עב', fr:'FR'}, sheetLabels = null, sheetCap = null;
@@ -7051,7 +7115,7 @@ function v2Head(){
   document.documentElement.classList.toggle('v2-wiz', !!(w && i > -1));
   go.classList.toggle('v2txt', !(w && i > -1));
   if (w && i > -1){ go.textContent = tUI(i === w.length - 1 ? 'Done' : 'Next'); st.textContent = tUI('Step') + ' ' + (i + 1) + ' ' + tUI('of') + ' ' + w.length; st.hidden = false; }
-  else { var PF = pfList(), pi = PF.indexOf(edOpen); go.textContent = tUI(plusFlow && pi > -1 && pi < PF.length - 1 ? 'Next' : 'Done'); if (plusFlow && pi > -1){ st.textContent = tUI('Step') + ' ' + (pi + 1) + ' ' + tUI('of') + ' ' + PF.length; st.hidden = false; } else st.hidden = true; }
+  else { var PF = pfList(), pi = PF.indexOf(edOpen); go.textContent = tUI(plusFlow && pi > -1 && pi < PF.length - 1 ? 'Next' : 'Done'); if (plusFlow && pi > -1 && s.kind !== 'listing'){ st.textContent = tUI('Step') + ' ' + (pi + 1) + ' ' + tUI('of') + ' ' + PF.length; st.hidden = false; } else st.hidden = true; }
   go.hidden = !mob && !v2ret && !(w && i > -1);
   var back = !!v2ret, close = (v2pick && edOpen === 'type');
   if (v2pick && edOpen === 'type'){ go.hidden = true; }
@@ -7115,7 +7179,8 @@ function edSyncTabs(){
   if (!ED) return;
   try { var _lst = s.kind === 'listing', _hasPh = !!(s.photo || (s.photos || []).some(function(x){ return x; })), _hasPr = !!(String(s.price || '').trim() || s.porq || s.deal === 'open');
     var _pb = document.querySelector('[data-edt="photos"]'), _db = document.querySelector('[data-edt="details"]');
-    if (_pb) _pb.classList.toggle('edt-miss', _lst && !_hasPh); if (_db) _db.classList.toggle('edt-miss', _lst && !_hasPr); } catch(_){}
+    if (_pb) _pb.classList.toggle('edt-done', _lst && _hasPh); if (_db) _db.classList.toggle('edt-done', _lst && !nxMissing().length); if (_pb) _pb.classList.remove('edt-miss'); if (_db) _db.classList.remove('edt-miss'); } catch(_){}
+  try { nxSync(); } catch(_){}
   try { v33Labels(); } catch(_){} var _acf = document.getElementById('abcovf'), _php = document.querySelector('[data-edp="photos"]'); if (_acf && _php && _acf.parentNode !== _php) _php.appendChild(_acf);
   edSyncChip(); setTimeout(edCue, 30);
   ED_TABS.forEach(function(k){
@@ -7144,6 +7209,7 @@ function edShow(k){
   if (V2 && k === 'type') v2PlaceType('type'); else if (V2 && k === 'details') v2PlaceType('details');
   if (k !== edOpen) edMoreFor = null;
   if (!k || k === 'style') edTall = false;
+  if (edOpen === 'agent' && k !== 'agent'){ var dex = document.documentElement; dex.classList.add('acct-x'); setTimeout(function(){ dex.classList.remove('acct-x'); }, 450); }
   edOpen = k;
   $$('.edp').forEach(function(p){ p.hidden = p.dataset.edp !== k; });
   $$('[data-edt]').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.edt === k); });
@@ -7255,7 +7321,7 @@ function cardReady(){ var imgs = Array.prototype.slice.call(card.querySelectorAl
 function blankCanvas(cv){ try { var c = document.createElement('canvas'); c.width = 24; c.height = 24; var x = c.getContext('2d'); x.drawImage(cv, 0, 0, 24, 24); var d = x.getImageData(0, 0, 24, 24).data, lit = 0;
   for (var i = 0; i < d.length; i += 4) if (d[i + 3] > 10 && (d[i] + d[i + 1] + d[i + 2]) > 60) lit++; return lit < 20; } catch(_){ return false; } }
 function keepPrev(){
-  if (isBlank() || s.kind !== 'listing' && s.kind !== 'intro') return Promise.resolve();
+  if ((isBlank() && !(s.photo || (s.photos || []).some(Boolean))) || s.kind !== 'listing' && s.kind !== 'intro') return Promise.resolve();
   var st = snapState(), sig = JSON.stringify(st);
   if (sig === lastHistSig) return Promise.resolve();
   return cardReady().then(generate).then(function(r){
@@ -7263,7 +7329,9 @@ function keepPrev(){
     var cv = r.canvas, w = 240, h = Math.round(cv.height * w / cv.width), c = document.createElement('canvas'); c.width = w; c.height = h;
     c.getContext('2d').drawImage(cv, 0, 0, w, h);
     var id = s.histId || 'c' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); s.histId = id; lastHistSig = sig;
-    return hPut({id:id, t:Date.now(), kind:s.kind, deal:s.deal, title:histTitle(), thumb:c.toDataURL('image/jpeg', .8), state:st}).then(histCount);
+    var th = c.toDataURL('image/jpeg', .8);
+    return hGet(id).then(function(ex){ var sh = !!ex && ex.shared !== false;
+      return hPut({id:id, t:Date.now(), kind:s.kind, deal:s.deal, title:histTitle(), thumb:th, state:st, shared:sh}).then(function(){ histCount(); if (!sh) draftToast(id); }); });
   }).catch(function(){});
 }
 var newBusy = false;
@@ -7701,13 +7769,21 @@ var ABOUT = {
 
 /* ---------- chooser after + New card ---------- */
 var PICK = null;
-var CHOOSE_ROWS = [['listing','new','New listing','A property that just came in','#E8EFFF','#2F5BFF'],['listing','sale','For sale','A property you are selling','#E3F3EF','#0F766E'],['listing','rent','For rent','A property for rent','#EEEAFB','#6447D1'],['listing','drop','Price drop','A lower price on a listing','#FBEEE3','#B5541C'],['intro','','About me','Who you are, what you do, where you work','#EEF0F3','#475467']];
+var CHOOSE_ALL = [['listing','new','New listing','A property that just came in','#E8EFFF','#2F5BFF'],['listing','sale','For sale','A property you are selling','#E3F3EF','#0F766E'],['listing','rent','For rent','A property for rent','#EEEAFB','#6447D1'],['listing','drop','Price drop','A lower price on a listing','#FBEEE3','#B5541C'],['intro','','About me','Introduce yourself and the areas you cover','#EEF0F3','#475467']];
+/* v3.4: post types are For sale, For rent and About me (New listing and Price drop become stickers later) */
+var CHOOSE_ROWS = [CHOOSE_ALL[1], CHOOSE_ALL[2], CHOOSE_ALL[4]];
+function kindVis(){
+  var kd = $('#kind'); if (!kd) return; var intro = s.kind !== 'listing';
+  $$('#kind [data-kind]').forEach(function(b){ var on = b.getAttribute('aria-pressed') === 'true';
+    b.hidden = intro ? true : !(b.dataset.kind === 'listing' && (b.dataset.deal === 'sale' || b.dataset.deal === 'rent' || on)); });
+  kd.hidden = intro; var lb = $('#v2tlab'); if (lb && lb.parentNode === kd.parentNode) lb.hidden = intro || kd.parentNode !== document.querySelector('[data-edp="details"]');
+}
 function chooserBuild(){
   if (document.querySelector('[data-edp="choose"]')) return;
   var d = document.createElement('div'); d.className = 'edp'; d.dataset.edp = 'choose'; d.hidden = true;
   var ic = function(k, deal){ var b = document.querySelector('#kind [data-kind="' + k + '"]' + (deal ? '[data-deal="' + deal + '"]' : '')); var i = b && b.querySelector('.ic'); return i ? i.innerHTML : ''; };
   var row = function(r){ return '<button type="button" class="chrow" data-pick="' + r[0] + ':' + r[1] + '" style="--chb:' + r[4] + ';--chi:' + r[5] + '"><span class="chic">' + ic(r[0], r[1]) + '</span><span class="chtx"><b>' + r[2] + '</b><small>' + r[3] + '</small></span></button>'; };
-  d.innerHTML = '<div class="chgrp">A property</div>' + CHOOSE_ROWS.slice(0, 4).map(row).join('') + '<div class="chgrp chgrp2">You</div>' + row(CHOOSE_ROWS[4]);
+  d.innerHTML = '<div class="chgrp">A property</div>' + CHOOSE_ROWS.slice(0, 2).map(row).join('') + '<div class="chgrp chgrp2">You</div>' + row(CHOOSE_ROWS[2]);
   $('.controls').appendChild(d);
   d.addEventListener('click', function(e){ var b = e.target.closest('[data-pick]'); if (!b) return; var p = b.dataset.pick.split(':'); PICK = {kind: p[0], deal: p[1]}; chPrev = null; newCard(); });
   ED_TITLE.choose = 'New card';
@@ -7715,7 +7791,7 @@ function chooserBuild(){
 }
 var chPrev = null;
 function chooseOpen(){ chooserBuild(); if (edOpen !== 'choose') chPrev = {k: edOpen, pf: plusFlow, sec: typeof curSec !== 'undefined' ? curSec : null}; plusFlow = false; edShow('choose'); }
-function pfList(){ return ['details','photos','style'].filter(function(k){ var b = document.querySelector('[data-edt="' + k + '"]'); return b && !b.hidden; }); }
+function pfList(){ return (s.kind === 'listing' ? ['details','photos'] : ['details','photos','style']).filter(function(k){ var b = document.querySelector('[data-edt="' + k + '"]'); return b && !b.hidden; }); }
 
 /* ---------- About me fields in Details, Brand by in Profile ---------- */
 function abFieldsBuild(){
@@ -7811,16 +7887,15 @@ function homeBuild(){
       '<textarea id="aibt" rows="2" dir="auto" placeholder="Describe the property, paste a link, or add photos"></textarea>' +
       '<div class="aib-tags" id="aibtags"></div>' +
       '<div class="aib-r"><button type="button" class="aib-ic" id="aibmic" aria-label="Record">' + MIC + '</button><button type="button" class="aib-ic" id="aibshot" aria-label="Add photos">' + IMG + '</button><input type="file" accept="image/*" id="aibfile" multiple hidden>' +
-      '<button type="button" class="aib-ic aib-x" id="aibcancel" hidden aria-label="Cancel recording"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><button type="button" class="aib-stop" id="aibstop" hidden><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Done</span></button><button type="button" class="aib-go" id="aibgo" disabled><svg class="aib-st" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c.8 5.5 4.5 9.2 10 10-5.5.8-9.2 4.5-10 10-.8-5.5-4.5-9.2-10-10 5.5-.8 9.2-4.5 10-10z"/></svg><span>Make card</span></button></div></div>' +
-    '<p class="aib-n">Include price, address, rooms, size, floor and features. The more you add, the less you’ll fill in later.</p>' +
-    '<p class="aib-old"><button type="button" class="lnk" id="aibold">Create a card from an old post</button></p>' +
+      '<button type="button" class="aib-ic aib-x" id="aibcancel" hidden aria-label="Cancel recording"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><button type="button" class="aib-stop" id="aibstop" hidden><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Done</span></button><button type="button" class="aib-go" id="aibgo" disabled><svg class="aib-st" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c.8 5.5 4.5 9.2 10 10-5.5.8-9.2 4.5-10 10-.8-5.5-4.5-9.2-10-10 5.5-.8 9.2-4.5 10-10z"/></svg><span>Make card</span></button></div>' +
+      '<div class="aib-ss" id="aibss"><span>Already posted it on social?</span><button type="button" class="lnk" id="aibold">Upload a screenshot</button></div></div>' +
+    '<p class="aib-n">Tip: price, address, rooms and size make a better card.</p>' +
     '<div class="hm-or"><span>or start from scratch</span></div>' +
     '<div class="hm-list" id="hmlist">' + CHOOSE_ROWS.map(row).join('') + '</div>' +
     '<div class="hm-rec" id="hmrec" hidden><div class="hm-t"><span>Recent cards</span><button type="button" id="hmall">See all</button></div><div class="hm-row" id="hmrow"></div></div>' +
     '<div class="hm-rec hm-first" id="hmfirst" hidden><div class="hm-t"><span>Your cards</span></div><div class="hm-emp"><div class="hm-sam"><span class="sk sk2">' + (typeof SKETCH_SVG !== 'undefined' && SKETCH_SVG.gy ? SKETCH_SVG.gy : '') + '</span><b>Sample</b></div><p>Cards you make are saved here, so you can edit them or post them again.</p></div></div></div>';
   document.body.appendChild(hm);
   $('#hmall').addEventListener('click', function(){ histOpen(); });
-  var hol = hm.querySelector('.aib-old'), hli = $('#hmlist'); if (hol && hli) hli.parentNode.insertBefore(hol, hli.nextSibling);
   $('#hmlist').addEventListener('click', function(e){ var b = e.target.closest('[data-hpick]'); if (!b) return; var pp = b.dataset.hpick.split(':'); PICK = {kind: pp[0], deal: pp[1]}; chPrev = null; newCard(); window.NEW_FRESH = true; });
   aiBind();
   $('#hmrow').addEventListener('click', function(e){ var b = e.target.closest('[data-hrid]'); if (!b) return; var id = b.dataset.hrid; hAll().then(function(a){ var o = a.filter(function(x){ return x.id === id; })[0]; if (o) histLoad(o, false); }); });
@@ -7842,7 +7917,7 @@ function homeBuild(){
 function homeRow(){
   hAll().then(function(a){ var r = $('#hmrec'), row = $('#hmrow'); if (!r) return;
     a = a.slice(0, 10); r.hidden = !a.length; var hf = $('#hmfirst'); if (hf){ hf.hidden = !!a.length; var sm = hf.querySelector('.hm-sam'), tf = document.querySelector('#tstyles .tcard[data-style="gy"] .tframe'); if (sm && tf && !sm.dataset.ok){ sm.innerHTML = '<span class="tframe">' + tf.innerHTML + '</span>'; sm.dataset.ok = 1; } }
-    row.innerHTML = a.map(function(o){ var st = o.state && o.state.format === 'st' && !(o.state.both); return '<button type="button" class="hm-it' + (st ? ' st' : '') + '" data-hrid="' + o.id + '"><img src="' + o.thumb + '" alt=""></button>'; }).join('');
+    row.innerHTML = a.map(function(o){ var st = o.state && o.state.format === 'st' && !(o.state.both); return '<button type="button" class="hm-it' + (st ? ' st' : '') + '" data-hrid="' + o.id + '"><img src="' + o.thumb + '" alt="">' + (o.shared === false ? '<i class="hm-dr">' + esc(tUI('Draft')) + '</i>' : '') + '</button>'; }).join('');
   });
 }
 function homeShow(on){
@@ -7861,7 +7936,7 @@ function homeHead(){
   try { v33Labels(); } catch(_){}
   var d = $('#hmdate'), q = $('#hmq'); if (!d) return; var L = uiLang();
   try { var nd = new Date(); d.textContent = L === 'en' ? nd.toLocaleDateString('en-GB', {weekday:'long'}) + ', ' + nd.toLocaleDateString('en-GB', {day:'numeric', month:'long'}) : nd.toLocaleDateString(L === 'he' ? 'he-IL' : 'fr-FR', {weekday:'long', day:'numeric', month:'long'}); } catch(_){ d.textContent = ''; }
-  var fn = String(s.name || '').trim().split(/\s+/)[0] || '';
+  var fn = String(agName() || '').trim().split(/\s+/)[0] || '';
   if (sampleAgent && sampleAgent()) fn = '';
   q.textContent = fn ? tUI('What are you posting today, {n}?').replace('{n}', fn) : tUI('What are you posting today?');
 }
@@ -7963,6 +8038,7 @@ function aiGo(){
   var m = t.match(/https?:\/\/\S+/i); if (m && t.replace(m[0], '').trim().length < 20) url = m[0];
   var body = {mode:'read', lang: (s.lang || 'en'), ui: uiLang()};
   if (url) body.url = url; else if (t) body.text = t; var pis = (AI.imgs || []).filter(function(o){ return o.post; }); if (pis.length) body.images = pis.map(function(o){ return o.sm; });
+  if (!url && !t && !pis.length && (AI.imgs || []).length){ AI_RES = {deal:'unknown', photos:[], feats:[], _src:'photos'}; aiShowFound(); return; }
   AI.busy = true; aiCanGo();
   aiSheet('<h3>' + esc(tUI('Reading your listing…')) + '</h3><p>' + esc(tUI('This takes a few seconds.')) + '</p><div class="aird-bar"><i></i></div>');
   aiCall(body).then(function(r){ AI_RES = r; AI_RES._src = url ? 'link' : ((AI.imgs || []).length && !t ? 'shot' : (AI.src === 'voice' ? 'voice' : 'text')); AI_RES._host = url ? (url.match(/https?:\/\/(?:www\.)?([^\/]+)/i) || [,''])[1] : ''; aiShowFound(); })
@@ -7983,7 +8059,7 @@ function aiList(r){
 function aiShowFound(){
   var r = AI_RES;
   if (['sale','rent','new','drop','sold','open'].indexOf(r.deal) > -1){ aiSheetClose(); aiApplyStart(); return; }
-  var row = function(k){ var c = CHOOSE_ROWS.filter(function(x){ return x[1] === k; })[0]; var src = document.querySelector('#hmlist [data-hpick="listing:' + k + '"] .chic'); return '<button type="button" class="aird-pick" data-aideal="' + k + '"><span class="aird-ico" style="background:' + c[4] + ';color:' + c[5] + '">' + (src ? src.innerHTML : '') + '</span><b>' + esc(tUI(c[2])) + '</b></button>'; };
+  var row = function(k){ var c = CHOOSE_ALL.filter(function(x){ return x[1] === k; })[0]; var src = document.querySelector('#hmlist [data-hpick="listing:' + k + '"] .chic'); return '<button type="button" class="aird-pick" data-aideal="' + k + '"><span class="aird-ico" style="background:' + c[4] + ';color:' + c[5] + '">' + (src ? src.innerHTML : '') + '</span><b>' + esc(tUI(c[2])) + '</b></button>'; };
   aiSheet('<h3>' + esc(tUI('Sale or rent?')) + '</h3><div class="aird-picks">' + row('sale') + row('rent') + '</div>');
   $$('#aird [data-aideal]').forEach(function(b){ b.addEventListener('click', function(){ AI_RES.deal = b.dataset.aideal; aiSheetClose(); aiApplyStart(); }); });
 }
@@ -8028,8 +8104,7 @@ function aiAfterNew(){
     if (n && s.style === 'gy' && n < 4 && n !== 2) s.style = n === 1 ? 'nb' : (n === 3 ? 'lux' : 'gy');
     if (!n) s.style = 'gy';
     AI_MISS = true; render(); aiMark(); missSync(); aiCaption(false);
-    if (hadShot && !n) setTimeout(postNote, 600);
-    else if (n) setTimeout(function(){ toast('Style picked for your photos. You can change the style and photos anytime.'); clearTimeout(window.tt); window.tt = setTimeout(function(){ $('#toast').classList.remove('on'); }, 4500); }, 600);
+    setTimeout(function(){ try { edSyncTabs(); } catch(_){} }, 300);
   };
   if (loc.length) go(loc.length); else if (np) { aiPhotos(r.photos).then(go); } else go(0);
 }
@@ -8095,16 +8170,16 @@ function mcRender(){
   if (!list.length){ body.innerHTML = '<p class="mc-emp">' + esc(tUI('No cards match.')) + '</p>'; return; }
   var wk = Date.now() - 7 * 864e5, g1 = list.filter(function(o){ return o.t >= wk; }), g2 = list.filter(function(o){ return o.t < wk; });
   function grid(arr){ return '<div class="mc-grid">' + arr.map(function(o){ var st = o.state && o.state.format === 'st' && !o.state.both;
-    return '<button type="button" class="mc-c' + (o.deal === 'sold' && o.kind === 'listing' ? ' sold' : '') + '" data-mcid="' + o.id + '"><span class="mc-im' + (st ? ' st' : '') + '"><img src="' + o.thumb + '" alt=""><b class="mc-p">' + esc(mcPill(o)) + '</b></span><span class="mc-tx"><b dir="auto">' + esc(mcTitle(o)) + '</b><small><span>' + esc(mcFmt(o)) + '</span><span>' + esc(mcWhen(o.t)) + '</span></small></span></button>'; }).join('') + '</div>'; }
+    return '<button type="button" class="mc-c' + (o.deal === 'sold' && o.kind === 'listing' ? ' sold' : '') + '" data-mcid="' + o.id + '"><span class="mc-im' + (st ? ' st' : '') + '"><img src="' + o.thumb + '" alt=""><b class="mc-p">' + esc(mcPill(o)) + '</b></span><span class="mc-tx"><b dir="auto">' + esc(mcTitle(o)) + '</b><small><span>' + (o.shared === false ? '<i class="mc-dr">' + esc(tUI('Draft')) + '</i>' : '') + esc(mcWhen(o.t)) + '</span><span class="mc-more" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="12" cy="19" r="1.7"/></svg></span></small></span></button>'; }).join('') + '</div>'; }
   body.innerHTML = (g1.length ? '<h3>' + esc(tUI('This week')) + '</h3>' + grid(g1) : '') + (g2.length ? '<h3>' + esc(tUI('Earlier')) + '</h3>' + grid(g2) : '');
 }
 var MC_CUR = null;
 var MCI = {edit:'<path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/>', share:'<path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><path d="M16 6l-4-4-4 4"/><path d="M12 2v13"/>', drop:'<path d="M3 7l6 6 4-4 8 8"/><path d="M15 17h6v-6"/>', sold:'<circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/>', copy:'<rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/>', del:'<path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/>'};
 function mcActOpen(id){
   var o = MC_ALL.filter(function(x){ return x.id === id; })[0]; if (!o) return; MC_CUR = o;
-  var L = o.kind === 'listing', row = function(k, t, sub){ return '<button type="button" class="mca-r' + (k === 'del' ? ' del' : '') + '" data-mca="' + k + '"><svg class="i" viewBox="0 0 24 24" aria-hidden="true">' + MCI[k] + '</svg><span>' + esc(tUI(t)) + '</span>' + (sub ? '<small>' + esc(tUI(sub)) + '</small>' : '') + '</button>'; };
-  $('#mcact .aird-b').innerHTML = '<div class="mca-h"><img src="' + o.thumb + '" alt=""><div><b dir="auto">' + esc(mcTitle(o)) + '</b><small>' + esc(mcPill(o) + ' · ' + mcFmt(o) + ' · ' + mcWhen(o.t)) + '</small></div></div>' +
-    row('edit', 'Edit card') + row('share', 'Share') + (L && o.deal !== 'sold' && o.deal !== 'rent' ? row('drop', 'Price drop', 'New card, same listing') : '') + (L && o.deal !== 'sold' ? row('sold', 'Mark as sold') : '') + row('copy', 'Copy') + row('del', 'Delete');
+  var D = o.shared === false, L = o.kind === 'listing' && !D, row = function(k, t, sub){ return '<button type="button" class="mca-r' + (k === 'del' ? ' del' : '') + '" data-mca="' + k + '"><svg class="i" viewBox="0 0 24 24" aria-hidden="true">' + MCI[k] + '</svg><span>' + esc(tUI(t)) + '</span>' + (sub ? '<small>' + esc(tUI(sub)) + '</small>' : '') + '</button>'; };
+  $('#mcact .aird-b').innerHTML = '<div class="mca-h"><img src="' + o.thumb + '" alt=""><div><b dir="auto">' + esc(mcTitle(o)) + '</b><small>' + esc((D ? tUI('Draft') + ' · ' : '') + mcPill(o) + ' · ' + mcFmt(o) + ' · ' + mcWhen(o.t)) + '</small></div></div>' +
+    row('edit', D ? 'Continue editing' : 'Edit card') + row('share', 'Share') + (L && o.deal !== 'sold' && o.deal !== 'rent' ? row('drop', 'Price drop', 'New card, same listing') : '') + (L && o.deal !== 'sold' ? row('sold', 'Mark as sold') : '') + row('copy', 'Copy') + row('del', 'Delete');
   $('#mcact').classList.add('on');
 }
 function mcActClose(){ var a = $('#mcact'); if (a) a.classList.remove('on'); }
@@ -8142,7 +8217,7 @@ openSheet = function(result, file, mode, files){
   var lg = $('#sheet-langs'); if (lg){ lg.classList.toggle('s32-2', fs.length === 2); }
   shSync();
 };
-(function(){ var b = $('#sheet-share'); if (!b) return; b.addEventListener('click', function(e){ if (!$('#sheet').classList.contains('s32')) return; e.stopImmediatePropagation(); var f = shPicked(); if (!f.length) return; var txt = sheetCap || capValue(), data = {files:f}; if (txt){ copyText(txt); if (isAndroid) data.text = txt; } navigator.share(data).then(function(){ toast('Ready to post'); }).catch(function(){}); }, true); })();
+(function(){ var b = $('#sheet-share'); if (!b) return; b.addEventListener('click', function(e){ if (!$('#sheet').classList.contains('s32')) return; e.stopImmediatePropagation(); var f = shPicked(); if (!f.length) return; var txt = sheetCap || capValue(), data = {files:f}; if (txt){ copyText(txt); if (isAndroid) data.text = txt; } navigator.share(data).then(function(){ shareDone(data.files); }).catch(function(){}); }, true); })();
 Object.assign(HE_UI, {"Post + story": "פוסט + סטורי", "Today": "היום", "Yesterday": "אתמול", "This week": "השבוע", "Earlier": "קודם", "All": "הכל", "New": "חדש", "Search street or neighborhood": "חיפוש רחוב או שכונה", "No cards match.": "אין כרטיסים מתאימים.", "Edit card": "עריכת הכרטיס", "Share": "שיתוף", "Price drop": "ירידה במחיר", "New card, same listing": "כרטיס חדש, אותו נכס", "Mark as sold": "סמן כנמכר", "Copy": "העתק", "Delete": "מחיקה", "Delete this card?": "למחוק את הכרטיס?", "Enter the new price": "הזינו את המחיר החדש", "Copy made. Edit it and share.": "נוצר עותק. ערכו ושתפו.", "Pick WhatsApp, Instagram or Facebook, then paste the caption.": "בחרו WhatsApp, Instagram או Facebook, ואז הדביקו את הכיתוב.", "Save images": "שמירת התמונות", "Save image": "שמירת התמונה", "Caption · copied when you share": "כיתוב · מועתק כשמשתפים", "Edit": "עריכה", "New listing": "נכס חדש", "Sold": "נמכר"});
 Object.assign(FR_UI, {"Post + story": "Post + story", "Today": "Aujourd’hui", "Yesterday": "Hier", "This week": "Cette semaine", "Earlier": "Plus tôt", "All": "Toutes", "New": "Nouvelle", "Search street or neighborhood": "Rechercher une rue ou un quartier", "No cards match.": "Aucune carte ne correspond.", "Edit card": "Modifier la carte", "Price drop": "Baisse de prix", "New card, same listing": "Nouvelle carte, même bien", "Mark as sold": "Marquer comme vendu", "Copy": "Copier", "Delete this card?": "Supprimer cette carte ?", "Enter the new price": "Saisissez le nouveau prix", "Copy made. Edit it and share.": "Copie créée. Modifiez-la et partagez.", "Pick WhatsApp, Instagram or Facebook, then paste the caption.": "Choisissez WhatsApp, Instagram ou Facebook, puis collez la légende.", "Save images": "Enregistrer les images", "Save image": "Enregistrer l’image", "Caption · copied when you share": "Légende · copiée au partage", "Edit": "Modifier"});
 
@@ -8271,6 +8346,48 @@ function agEditSync(){ var on = AG_EDIT && edOpen === 'agent'; document.document
   if (k == null && isMob() && !document.documentElement.classList.contains('home') && s.kind === 'listing' && isBlank() && !s.photo && !(s.photos || []).some(Boolean) && !String(s.headline || '').trim() && window.NEW_FRESH){ window.NEW_FRESH = false; setTimeout(function(){ homeShow(true); }, 0); }
   return r; }; })();
 function offSync(){ var f = $('#offf'), o = s.brandBy === 'office'; if (f) f.hidden = !o; var n = $('#bbnote'); if (n) n.textContent = tUI(o ? 'Every card shows the agency logo and office phone.' : 'Every card shows your photo and mobile.'); }
+
+/* v3.4: next-step guidance bar (A2) */
+function nxMissing(){
+  if (s.kind !== 'listing') return [];
+  var m = [];
+  if (!(String(s.price || '').trim() || s.porq)) m.push('price');
+  if (!(String(s.street || '').trim() || String(s.hood || '').trim())) m.push('address');
+  if (!String(s.rooms || '').trim() && ptKind() === 'flat') m.push('rooms');
+  return m;
+}
+function nxStep(){
+  var m = nxMissing(), ph = !!(s.photo || (s.photos || []).some(function(x){ return x; }));
+  if (m.length) return {i:0, miss:m};
+  if (!ph) return {i:1};
+  return {i:2};
+}
+var NX_IC = {tag:'<path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9z"/><circle cx="7.5" cy="7.5" r="1.5"/>', pho:'<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="m21 16-5-5-9 8"/>', chk:'<path d="m5 12 5 5 9-10"/>'};
+function nxSync(){
+  var on = ED && s.kind === 'listing' && isMob() && !document.documentElement.classList.contains('home') && !edOpen;
+  var b = $('#nxbar');
+  if (!b){ var cvh = $('#canvas'); if (!cvh) return; b = document.createElement('button'); b.type = 'button'; b.id = 'nxbar'; b.className = 'nxbar'; cvh.appendChild(b);
+    b.addEventListener('click', function(){ var st = nxStep();
+      if (st.i === 0){ edShow('details'); var f = {price:'#price', address:'#street', rooms:'#rooms'}[st.miss[0]]; setTimeout(function(){ var el = $(f); if (el){ el.scrollIntoView({block:'center'}); try { el.focus({preventScroll:true}); } catch(_){} } }, 350); }
+      else if (st.i === 1) edShow('photos');
+      else { var sh = document.querySelector('.ed-share[data-dl]') || document.querySelector('[data-dl="share"]'); if (sh) sh.click(); } }); }
+  var wasH = b.hidden; b.hidden = !on; document.documentElement.classList.toggle('nx-on', !!on); if (wasH !== b.hidden) setTimeout(layout, 0);
+  var st = nxStep(), ready = st.i === 2;
+  var shb = document.querySelector('.ed-share[data-dl]'); if (shb) shb.classList.toggle('nx-ready', !!(on && ready));
+  if (!on) return;
+  var lab = {price: tUI('the price'), address: tUI('the address'), rooms: tUI('the rooms')};
+  var t1, t2, kind, icn;
+  if (st.i === 0){ kind = 'det'; icn = 'tag'; var ms = st.miss.map(function(k){ return lab[k]; });
+    t1 = ms.length === 1 ? tUI('Add {x}').replace('{x}', ms[0]) : tUI('Add {x} and {y}').replace('{x}', ms.slice(0, -1).join(', ')).replace('{y}', ms[ms.length - 1]);
+    t2 = tUI('Step 1 of 3 · Details'); }
+  else if (st.i === 1){ kind = 'pho'; icn = 'pho'; t1 = tUI('Add photos'); t2 = tUI('Step 2 of 3 · Photos'); }
+  else { kind = 'ok'; icn = 'chk'; t1 = tUI('Your card is ready'); t2 = tUI('Step 3 of 3 · Tap Share, or keep editing'); }
+  var segs = [0, 1, 2].map(function(i){ return '<i class="' + (ready ? 'ok' : i < st.i ? 'done' : i === st.i ? 'now' : '') + '"></i>'; }).join('');
+  b.className = 'nxbar nx-' + kind;
+  var nxh = '<span class="nx-segs">' + segs + '</span><span class="nx-row"><span class="nx-ic"><svg viewBox="0 0 24 24" aria-hidden="true">' + NX_IC[icn] + '</svg></span><span class="nx-tx"><b>' + esc(t1) + '</b><small>' + esc(t2) + '</small></span>' + (ready ? '' : '<svg class="nx-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="' + (document.documentElement.dir === 'rtl' || uiLang() === 'he' ? 'M15 18l-6-6 6-6' : 'M9 18l6-6-6-6') + '"/></svg>') + '</span>';
+  if (b._h !== nxh){ b._h = nxh; b.innerHTML = nxh; }
+}
+document.addEventListener('input', function(e){ if (e.target.closest && e.target.closest('[data-edp="details"]')) setTimeout(function(){ try { edSyncTabs(); } catch(_){} }, 50); });
 function acctBack(){
   var ttl = document.querySelector('.edhead .edttl'); if (!ttl || $('#acctback')) return;
   var b = document.createElement('button'); b.type = 'button'; b.id = 'acctback'; b.className = 'acct-back'; b.setAttribute('aria-label', 'Back');
@@ -8302,10 +8419,126 @@ Object.assign(HE_UI, {"Create a card from an old post": "יצירת כרטיס �
 Object.assign(FR_UI, {"Create a card from an old post": "Créer une carte depuis un ancien post", "Old post": "Ancien post", "Photos from old posts aren’t used. Add the property photos separately.": "Les photos des anciens posts ne sont pas utilisées. Ajoutez les photos du bien séparément.", "Details taken from your post. Add property photos.": "Détails repris de votre post. Ajoutez les photos du bien.", "Add photos": "Ajouter des photos", "Edit profile": "Modifier le profil", "Show on my cards": "Afficher sur mes cartes", "My photo and mobile": "Ma photo et mon mobile", "Agency logo and office phone": "Logo et téléphone de l’agence"});
 Object.assign(HE_UI, {"Details taken from your old post. Add property photos.": "הפרטים נלקחו מהפוסט הישן. הוסיפו תמונות של הנכס.", "Contact on cards": "פרטי קשר בכרטיסים", "Agency": "המשרד", "Every card shows the agency logo and office phone.": "כל כרטיס יציג את לוגו המשרד וטלפון המשרד.", "Every card shows your photo and mobile.": "כל כרטיס יציג את התמונה והנייד שלך."});
 Object.assign(FR_UI, {"Details taken from your old post. Add property photos.": "Détails repris de votre ancien post. Ajoutez les photos du bien.", "Contact on cards": "Contact sur les cartes", "Agency": "Agence", "Every card shows the agency logo and office phone.": "Chaque carte affiche le logo et le téléphone de l’agence.", "Every card shows your photo and mobile.": "Chaque carte affiche votre photo et votre mobile."});
+Object.assign(HE_UI, {"the price": "מחיר", "the address": "כתובת", "the rooms": "מספר חדרים", "Add {x}": "הוספת {x}", "Add {x} and {y}": "הוספת {x} ו{y}", "Step 1 of 3 · Details": "שלב 1 מתוך 3 · פרטים", "Step 2 of 3 · Photos": "שלב 2 מתוך 3 · תמונות", "Your card is ready": "הכרטיס מוכן", "Step 3 of 3 · Tap Share, or keep editing": "שלב 3 מתוך 3 · לחצו על שיתוף, או המשיכו לערוך", "Add photos": "הוספת תמונות"});
+Object.assign(FR_UI, {"the price": "le prix", "the address": "l’adresse", "the rooms": "les pièces", "Add {x}": "Ajoutez {x}", "Add {x} and {y}": "Ajoutez {x} et {y}", "Step 1 of 3 · Details": "Étape 1 sur 3 · Détails", "Step 2 of 3 · Photos": "Étape 2 sur 3 · Photos", "Your card is ready": "Votre carte est prête", "Step 3 of 3 · Tap Share, or keep editing": "Étape 3 sur 3 · Touchez Partager, ou continuez", "Add photos": "Ajouter des photos"});
 Object.assign(HE_UI, {"What are you posting today, {n}?": "מה מפרסמים היום, {n}?", "What are you posting today?": "מה מפרסמים היום?", "Make a card with AI": "יצירת כרטיס עם AI", "Paste a link, type or record your listing": "הדביקו קישור, הקלידו או הקליטו את הנכס", "Screenshot": "צילום מסך", "Make card": "יצירת כרטיס", "Stop": "עצירה", "Listening… just describe the property": "מקשיבים… פשוט תארו את הנכס", "From Yad2, Madlan, your website, WhatsApp or Facebook.": "מיד2, ממדלן, מהאתר שלכם, מוואטסאפ או מפייסבוק.", "or start from scratch": "או התחילו מאפס", "Your cards": "הכרטיסים שלכם", "Sample": "דוגמה", "Cards you make are saved here, so you can edit them or post them again.": "הכרטיסים שתיצרו נשמרים כאן, כדי לערוך אותם או לפרסם שוב.", "From your recording": "מההקלטה שלכם", "Writing down what you said…": "כותבים את מה שאמרתם…", "Reading your listing…": "קוראים את הנכס…", "This takes a few seconds.": "זה לוקח כמה שניות.", "Here’s what we found": "זה מה שמצאנו", "Is this a sale or a rental?": "זה למכירה או להשכרה?", "The listing doesn’t say. Pick one to continue.": "זה לא כתוב בנכס. בחרו כדי להמשיך.", "Price": "מחיר", "rooms": "חדרים", "Floor": "קומה", "Rooms and size": "חדרים וגודל", "Address": "כתובת", "1 photo": "תמונה אחת", "{n} photos": "{n} תמונות", "No photos found": "לא נמצאו תמונות", "Filled from your listing.": "מולא מהמודעה שלכם.", "Filled from your recording.": "מולא מההקלטה שלכם.", "Filled from your screenshot.": "מולא מצילום המסך.", "Filled from your text.": "מולא מהטקסט שלכם.", "Adding photos from your listing…": "מוסיפים תמונות מהמודעה…", "Add photos to finish the card.": "הוסיפו תמונות כדי לסיים את הכרטיס.", "Add the price.": "הוסיפו מחיר.", "Check the details before sharing.": "בדקו את הפרטים לפני השיתוף.", "Add": "הוספה", "Check": "בדיקה", "Couldn’t read that": "לא הצלחנו לקרוא", "That site didn’t let us read the page. Paste the listing text or upload a screenshot instead.": "האתר לא אפשר לקרוא את הדף. הדביקו את טקסט המודעה או העלו צילום מסך.", "AI reading isn’t set up yet.": "קריאה עם AI עוד לא מוגדרת.", "Something went wrong reading the listing. Try again, or paste the text instead.": "משהו השתבש בקריאת הנכס. נסו שוב או הדביקו את הטקסט.", "OK": "אישור", "Recording is not available in this browser. Type or paste the listing instead.": "אי אפשר להקליט בדפדפן הזה. הקלידו או הדביקו את הנכס.", "Allow the microphone to record, or type the listing instead.": "אשרו גישה למיקרופון כדי להקליט, או הקלידו את הנכס.", "The recording could not be read. Try again or type the listing.": "לא הצלחנו לקרוא את ההקלטה. נסו שוב או הקלידו.", "Price on request": "מחיר לפי בקשה", "For sale": "למכירה", "For rent": "להשכרה"});
 Object.assign(FR_UI, {"What are you posting today, {n}?": "Que publiez-vous aujourd’hui, {n} ?", "What are you posting today?": "Que publiez-vous aujourd’hui ?", "Make a card with AI": "Créer une carte avec l’IA", "Paste a link, type or record your listing": "Collez un lien, écrivez ou enregistrez votre annonce", "Screenshot": "Capture", "Make card": "Créer la carte", "Stop": "Arrêter", "Listening… just describe the property": "On écoute… décrivez simplement le bien", "From Yad2, Madlan, your website, WhatsApp or Facebook.": "Depuis Yad2, Madlan, votre site, WhatsApp ou Facebook.", "or start from scratch": "ou partez de zéro", "Your cards": "Vos cartes", "Sample": "Exemple", "Cards you make are saved here, so you can edit them or post them again.": "Vos cartes sont enregistrées ici pour les modifier ou les republier.", "From your recording": "De votre enregistrement", "Reading your listing…": "Lecture de l’annonce…", "This takes a few seconds.": "Cela prend quelques secondes.", "Here’s what we found": "Voici ce que nous avons trouvé", "Is this a sale or a rental?": "Vente ou location ?", "Add photos to finish the card.": "Ajoutez des photos pour terminer la carte.", "Add": "Ajouter", "Check": "Vérifier"});
 Object.assign(HE_UI, {"Beta":"בטא","Create a branded post or story in under a minute.":"צרו פוסט או סטורי ממותג בפחות מדקה.","Recent cards":"כרטיסים אחרונים","See all":"הכל","Your account":"החשבון שלך"});
 Object.assign(FR_UI, {"Create a branded post or story in under a minute.":"Créez une publication ou une story à votre image en moins d’une minute.","Recent cards":"Cartes récentes","See all":"Tout voir","Your account":"Votre compte"});
+
+/* v3.4: Hebrew brand name, home header refresh on language change */
+(function(){ var _al = applyLang; applyLang = function(){ var r = _al.apply(this, arguments);
+  try { var br = document.querySelector('header.app .brand'); if (br){ for (var i = 0; i < br.childNodes.length; i++){ var nd = br.childNodes[i]; if (nd.nodeType === 3 && /Dira Studio|דירה סטודיו|\S/.test(nd.nodeValue) && nd.nodeValue.trim()){ nd.nodeValue = (uiL() === 'he' ? 'דירה סטודיו' : 'Dira Studio') + ' '; break; } } } } catch(_){}
+  try { if ($('#home')) homeHead(); } catch(_){}
+  return r; }; })();
+Object.assign(HE_UI, {"Already posted it on social?": "כבר פרסמתם ברשתות?", "Upload a screenshot": "העלו צילום מסך", "Tip: price, address, rooms and size make a better card.": "טיפ: מחיר, כתובת, חדרים וגודל יוצרים כרטיס טוב יותר.", "Introduce yourself and the areas you cover": "הציגו את עצמכם ואת אזורי הפעילות שלכם"});
+Object.assign(FR_UI, {"Already posted it on social?": "Déjà publié sur les réseaux ?", "Upload a screenshot": "Importer une capture", "Tip: price, address, rooms and size make a better card.": "Astuce : prix, adresse, pièces et surface donnent une meilleure carte.", "Introduce yourself and the areas you cover": "Présentez-vous et vos secteurs"});
+
+/* ---------- v3.4: drafts, sharing moments, profile sheet, first-time tour ---------- */
+function draftToast(id){
+  var t = $('#toast'); if (!t) return;
+  t.innerHTML = '<span>' + esc(tUI('Saved as a draft')) + '</span><button type="button" class="toast-undo">' + esc(tUI('Delete')) + '</button>';
+  t.classList.add('on'); clearTimeout(tt); tt = setTimeout(function(){ t.classList.remove('on'); }, 5000);
+  t.querySelector('.toast-undo').addEventListener('click', function(){ t.classList.remove('on');
+    hDel(id).then(function(){ if (s.histId === id) s.histId = null; histCount(); try { homeRow(); } catch(_){} try { if (typeof MC_ALL !== 'undefined' && MC_ALL){ MC_ALL = MC_ALL.filter(function(x){ return x.id !== id; }); mcRender(); } } catch(_){} setTimeout(function(){ toast('Draft deleted'); }, 250); }); });
+}
+function draftClean(){ var old = Date.now() - 30 * 864e5; hAll().then(function(a){ var gone = a.filter(function(o){ return o.shared === false && o.t < old && o.id !== s.histId; }); if (!gone.length) return; Promise.all(gone.map(function(o){ return hDel(o.id); })).then(function(){ histCount(); try { homeRow(); } catch(_){} }); }); }
+setTimeout(function(){ try { draftClean(); } catch(_){} }, 4000);
+
+var EXP_RESTORE = null;
+(function(){ var _cs = closeSheet; closeSheet = function(){ var r = _cs.apply(this, arguments); if (EXP_RESTORE){ s.exp = EXP_RESTORE.v; EXP_RESTORE = null; save(); } return r; }; })();
+function storyToo(){ var b = document.querySelector('.ed-share[data-dl]') || document.querySelector('[data-dl="share"]'); if (!b) return;
+  EXP_RESTORE = {v: s.exp ? JSON.parse(JSON.stringify(s.exp)) : null}; s.exp = {sq:false, st:true}; save(); setTimeout(function(){ b.click(); }, 50); }
+function shareDone(files){
+  try { closeSheet(); } catch(_){}
+  var hasSt = (files || []).some(function(f){ return /story/i.test(f && f.name || ''); }), canSt = s.kind === 'listing' && !hasSt && !(typeof isCar === 'function' && isCar());
+  var first = false; try { first = !localStorage.getItem(dsKey('ds-shared1')); localStorage.setItem(dsKey('ds-shared1'), '1'); } catch(_){}
+  if (first){ shCelebrate(canSt); return; }
+  var t = $('#toast'); if (!t) return;
+  t.innerHTML = '<span>' + esc(tUI('Shared · Saved to My cards')) + '</span>' + (canSt ? '<button type="button" class="toast-undo">' + esc(tUI('Post the story too')) + '</button>' : '');
+  t.classList.add('on'); clearTimeout(tt); tt = setTimeout(function(){ t.classList.remove('on'); }, canSt ? 6000 : 3000);
+  var u = t.querySelector('.toast-undo'); if (u) u.addEventListener('click', function(){ t.classList.remove('on'); storyToo(); });
+}
+function shCelebrate(canSt){
+  var o = $('#shcel'); if (o) o.remove();
+  o = document.createElement('div'); o.id = 'shcel'; o.className = 'shcel'; o.setAttribute('dir', document.documentElement.dir || 'ltr');
+  var C = ['#2F5BFF','#12B76A','#F79009','#EE46BC','#7A5AF8'], conf = '';
+  for (var i = 0; i < 46; i++) conf += '<i style="left:' + ((i * 37) % 100) + '%;background:' + C[i % 5] + ';width:' + (i % 3 ? 8 : 6) + 'px;height:' + (i % 2 ? 14 : 8) + 'px;animation-delay:' + ((i % 9) * 0.07).toFixed(2) + 's;animation-duration:' + (1.6 + (i % 5) * 0.25).toFixed(2) + 's;--r:' + ((i * 41) % 360) + 'deg"></i>';
+  o.innerHTML = '<div class="shcel-conf" aria-hidden="true">' + conf + '</div><div class="shcel-b" role="dialog" aria-modal="true"><div class="shcel-ok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></div><h3>' + esc(tUI('Your first card is published!')) + '</h3><p>' + esc(tUI('It’s saved in My cards. You can mark it sold there later.')) + '</p>' +
+    (canSt ? '<button type="button" class="aird-ok" data-cst>' + esc(tUI('Post the story too')) + '</button><button type="button" class="shcel-x" data-cx>' + esc(tUI('Done')) + '</button>' : '<button type="button" class="aird-ok" data-cx>' + esc(tUI('Done')) + '</button>') + '</div>';
+  document.body.appendChild(o); requestAnimationFrame(function(){ o.classList.add('on'); });
+  function close(){ o.classList.remove('on'); setTimeout(function(){ o.remove(); }, 250); }
+  o.addEventListener('click', function(e){ if (e.target.closest('[data-cst]')){ close(); storyToo(); return; } if (e.target.closest('[data-cx]') || e.target === o) close(); });
+}
+/* desktop download counts as sharing too */
+(function(){ var d = $('#sheet-dl'); if (d) d.addEventListener('click', function(){ var f = lastFiles || (lastFile ? [lastFile] : []); setTimeout(function(){ shareDone(f); }, 700); }); })();
+
+/* first share without a profile: ask for name and phone */
+var PROF_OK = false;
+function needProfile(){ if (s.kind !== 'listing' && s.kind !== 'intro') return false; return sampleAgent() || !String(agName() || '').trim() || !String(offTel() || '').trim(); }
+window.addEventListener('click', function(e){
+  var b = e.target.closest && e.target.closest('[data-dl]'); if (!b || PROF_OK || b.closest('#sheet')) return;
+  if (!needProfile()) return;
+  e.preventDefault(); e.stopImmediatePropagation(); profSheet(b);
+}, true);
+function profSheet(btn){
+  var smp = sampleAgent(), nm = smp ? '' : String(agName() || '').trim(), ph = smp ? '' : String(s.phone || '').trim();
+  aiSheet('<h3>' + esc(tUI('One last thing before you share')) + '</h3><p>' + esc(tUI('Add your name and phone so they appear on your card.')) + '</p>' +
+    '<label class="pf-f"><span>' + esc(tUI('Your name')) + '</span><input type="text" id="pfname" autocomplete="name" dir="auto"></label>' +
+    '<label class="pf-f"><span>' + esc(tUI('Phone')) + '</span><input type="tel" id="pfphone" autocomplete="tel" inputmode="tel" dir="ltr"></label>' +
+    '<button type="button" class="aird-ok" id="pfgo">' + esc(tUI('Continue to Share')) + '</button><p class="pf-n">' + esc(tUI('Logo, photo and colors can wait. Add them anytime in Your account.')) + '</p>');
+  var n = $('#pfname'), p = $('#pfphone'); n.value = nm; p.value = ph; setTimeout(function(){ try { (nm ? p : n).focus(); } catch(_){} }, 250);
+  $('#pfgo').addEventListener('click', function(){
+    var v = n.value.trim(), t = p.value.trim();
+    n.classList.toggle('bad', !v); p.classList.toggle('bad', !t); if (!v || !t){ (v ? p : n).focus(); return; }
+    if (smp){ s.agency = ''; if (s.tx) Object.keys(s.tx).forEach(function(L){ if (s.tx[L]) delete s.tx[L].agency; }); }
+    if (s.logo === SAMPLE_LOGO) s.logo = null; if (s.headshot === SAMPLE_HEADSHOT) s.headshot = null;
+    s.names = {}; s.names[s.lang] = v; s.name = v; s.phone = t;
+    $$('[data-k]').forEach(function(inp){ var k = inp.dataset.k; if (k === 'name' || k === 'phone' || k === 'agency') inp.value = s[k] || ''; });
+    save(); render(); try { hdSync(); } catch(_){} aiSheetClose();
+    setTimeout(function(){ PROF_OK = true; try { btn.click(); } finally { PROF_OK = false; } }, 300);
+  });
+}
+
+/* first-time tour: 3 stops on Home */
+var TOUR = null;
+function tourSeen(){ try { return !!localStorage.getItem(dsKey('ds-tour')); } catch(_){ return true; } }
+function tourStart(force){
+  if (!isMob() || !homeOn()) return; if (!force && tourSeen()) return;
+  if (document.querySelector('.aird.on, #sheet.open, .shcel, #gate:not([hidden])')) { if (!force) setTimeout(function(){ tourStart(false); }, 1500); return; }
+  try { localStorage.setItem(dsKey('ds-tour'), '1'); } catch(_){}
+  window.scrollTo(0, 0); var hm = $('#home'); if (hm) hm.scrollTop = 0;
+  TOUR = {i:0, steps:[['#aib','Describe a listing, or tap the mic and just say it. AI builds the card for you.'],['#hmlist','Prefer to fill it in yourself? Start from scratch here.'],['#hist-open','All of your cards are saved here. Edit them, share them again, or mark them sold.']]};
+  var o = document.createElement('div'); o.id = 'tour'; o.className = 'tour'; o.innerHTML = '<div class="tour-hole"></div><div class="tour-tip" role="dialog" aria-live="polite"><b class="tour-n"></b><p class="tour-t"></p><div class="tour-r"><button type="button" class="tour-skip">' + esc(tUI('Skip tour')) + '</button><button type="button" class="tour-go"></button></div></div>';
+  document.body.appendChild(o);
+  o.addEventListener('click', function(e){ if (e.target.closest('.tour-skip')){ tourEnd(); return; } if (e.target.closest('.tour-go')){ TOUR.i++; if (TOUR.i >= TOUR.steps.length) tourEnd(); else tourDraw(); } });
+  tourDraw(); window.addEventListener('resize', tourDraw);
+}
+function tourEnd(){ var o = $('#tour'); if (o) o.remove(); TOUR = null; window.removeEventListener('resize', tourDraw); }
+function tourDraw(){
+  if (!TOUR) return; var o = $('#tour'), st = TOUR.steps[TOUR.i], el = $(st[0]); if (!o) return;
+  if (!el || !el.offsetWidth){ TOUR.i++; if (TOUR.i >= TOUR.steps.length) return tourEnd(); return tourDraw(); }
+  el.scrollIntoView({block:'nearest'});
+  var r = el.getBoundingClientRect(), pad = st[0] === '#hist-open' ? 4 : 6, h = o.querySelector('.tour-hole'), tip = o.querySelector('.tour-tip'), N = TOUR.steps.length;
+  h.style.left = (r.left - pad) + 'px'; h.style.top = (r.top - pad) + 'px'; h.style.width = (r.width + pad * 2) + 'px'; h.style.height = (r.height + pad * 2) + 'px'; h.style.borderRadius = (st[0] === '#hist-open' ? 12 : 18) + 'px';
+  o.querySelector('.tour-n').textContent = tUI('{i} of {n}').replace('{i}', TOUR.i + 1).replace('{n}', N);
+  o.querySelector('.tour-t').textContent = tUI(st[1]);
+  o.querySelector('.tour-go').textContent = tUI(TOUR.i === N - 1 ? 'Got it' : 'Next');
+  tip.style.top = ''; tip.style.bottom = '';
+  var below = r.bottom + pad + 14, th = tip.offsetHeight || 150;
+  if (below + th < window.innerHeight - 12) tip.style.top = below + 'px'; else tip.style.top = Math.max(12, r.top - pad - 14 - th) + 'px';
+}
+(function(){ var _hs = homeShow; homeShow = function(on){ var r = _hs.apply(this, arguments); if (on && !tourSeen()) setTimeout(function(){ tourStart(false); }, 900); return r; }; })();
+function tourLink(){
+  var pane = document.querySelector('[data-edp="agent"]'); if (!pane || $('#touragain')) return;
+  var b = document.createElement('button'); b.type = 'button'; b.id = 'touragain'; b.className = 'lnk tour-again'; b.textContent = tUI('Show the tour again'); pane.appendChild(b);
+  b.addEventListener('click', function(){ edShow(null); homeShow(true); setTimeout(function(){ tourStart(true); }, 450); });
+}
+setTimeout(function(){ try { tourLink(); } catch(_){} }, 0);
+(function(){ var _al2 = applyLang; applyLang = function(){ var r = _al2.apply(this, arguments); try { var b = $('#touragain'); if (b) b.textContent = tUI('Show the tour again'); } catch(_){} return r; }; })();
+
+Object.assign(HE_UI, {"Continue editing": "המשך עריכה", "Saved as a draft": "נשמר כטיוטה", "Delete": "מחיקה", "Draft": "טיוטה", "Draft deleted": "הטיוטה נמחקה", "Shared · Saved to My cards": "שותף · נשמר בהכרטיסים שלי", "Post the story too": "לפרסם גם סטורי", "Your first card is published!": "הכרטיס הראשון שלכם פורסם!", "It’s saved in My cards. You can mark it sold there later.": "הוא שמור בהכרטיסים שלי. אפשר לסמן אותו כנמכר משם בהמשך.", "One last thing before you share": "עוד דבר אחד לפני השיתוף", "Add your name and phone so they appear on your card.": "הוסיפו שם וטלפון כדי שיופיעו בכרטיס.", "Your name": "השם שלכם", "Phone": "טלפון", "Continue to Share": "המשך לשיתוף", "Logo, photo and colors can wait. Add them anytime in Your account.": "לוגו, תמונה וצבעים יכולים לחכות. אפשר להוסיף אותם בכל עת בחשבון.", "Skip tour": "דלגו", "Next": "הבא", "Got it": "הבנתי", "{i} of {n}": "{i} מתוך {n}", "Describe a listing, or tap the mic and just say it. AI builds the card for you.": "תארו נכס, או הקישו על המיקרופון ופשוט ספרו. ה-AI בונה את הכרטיס בשבילכם.", "Prefer to fill it in yourself? Start from scratch here.": "מעדיפים למלא בעצמכם? התחילו מאפס כאן.", "All of your cards are saved here. Edit them, share them again, or mark them sold.": "כל הכרטיסים שלכם נשמרים כאן. אפשר לערוך, לשתף שוב או לסמן כנמכר.", "Show the tour again": "הצגת הסיור שוב"});
+Object.assign(FR_UI, {"Continue editing": "Continuer", "Saved as a draft": "Enregistré en brouillon", "Delete": "Supprimer", "Draft": "Brouillon", "Draft deleted": "Brouillon supprimé", "Shared · Saved to My cards": "Partagé · Enregistré dans Mes cartes", "Post the story too": "Publier aussi la story", "Your first card is published!": "Votre première carte est publiée !", "It’s saved in My cards. You can mark it sold there later.": "Elle est dans Mes cartes. Vous pourrez la marquer vendue plus tard.", "One last thing before you share": "Une dernière chose avant de partager", "Add your name and phone so they appear on your card.": "Ajoutez votre nom et votre téléphone pour qu’ils figurent sur la carte.", "Your name": "Votre nom", "Phone": "Téléphone", "Continue to Share": "Continuer vers Partager", "Logo, photo and colors can wait. Add them anytime in Your account.": "Logo, photo et couleurs peuvent attendre. Ajoutez-les quand vous voulez dans Votre compte.", "Skip tour": "Passer", "Next": "Suivant", "Got it": "Compris", "{i} of {n}": "{i} sur {n}", "Describe a listing, or tap the mic and just say it. AI builds the card for you.": "Décrivez un bien, ou touchez le micro et dites-le. L’IA crée la carte pour vous.", "Prefer to fill it in yourself? Start from scratch here.": "Vous préférez remplir vous-même ? Partez de zéro ici.", "All of your cards are saved here. Edit them, share them again, or mark them sold.": "Toutes vos cartes sont enregistrées ici. Modifiez-les, partagez-les à nouveau ou marquez-les vendues.", "Show the tour again": "Revoir la visite"});
 
 /* ---------- boot ---------- */
 window.addEventListener('resize', layout);
