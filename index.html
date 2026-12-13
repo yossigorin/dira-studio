@@ -4073,6 +4073,20 @@ body.dark .aib-ss{background:rgba(255,255,255,.04);border-color:rgba(255,255,255
 @media (min-width:901px){.tour-again{display:none}}
 .toast{width:max-content;max-width:calc(100vw - 32px);box-sizing:border-box}
 @media (max-width:900px){html.nx-on:not(.home) .toast{bottom:calc(196px + env(safe-area-inset-bottom))}}
+html,body{overflow-x:clip}
+.toast{left:16px!important;right:16px!important;margin:0 auto!important;width:fit-content!important;max-width:none!important;transform:translateY(20px)!important}
+.toast.on{transform:translateY(0)!important}
+.pvnav{display:none}
+@media (max-width:900px){
+  html.v2.ed:not(.pv-max) .pvarr{display:none!important}
+  html.v2.ed .pvnav{position:absolute;z-index:8;display:flex;align-items:center;justify-content:space-between;gap:8px;height:40px}
+  html.v2.ed .pvnav[hidden]{display:none!important}
+  .pvn-b{width:40px;height:40px;flex:none;border-radius:8px;border:1px solid #D0D5DD;background:#fff;color:#344054;display:grid;place-items:center;padding:0;cursor:pointer}
+  .pvn-b .i{width:18px;height:18px}
+  .pvn-t{flex:1;min-width:0;text-align:center;font-size:14px;color:#98A2B3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .pvn-t b{color:#344054;font-weight:600}
+  html.v2.ed body #v2max#v2max{display:inline-flex!important;align-items:center;gap:6px;height:40px!important;border:1px solid #D0D5DD!important;border-radius:8px!important;background:#fff!important;padding:0 12px!important;width:auto!important;box-shadow:none!important;color:#344054!important}
+}
 .nx-segs{display:flex;gap:6px}.nx-segs i{flex:1;height:4px;border-radius:2px;background:#EAECF0}
 .nx-segs i.done{background:#2F5BFF}.nx-segs i.now{background:#A9BCFF}.nx-segs i.ok{background:#12B76A}
 .nx-row{display:flex;align-items:center;gap:12px}
@@ -5720,7 +5734,7 @@ function layout(){
   if (ED){ var _cd = document.getElementById('card'); if (_cd && _cd.offsetHeight > 500 && _cd.offsetHeight < 2100) H = _cd.offsetHeight; try { pvArrowsBuild(); pvStyleName(); var _pt = $('.pv-tog'), _rw2 = $('#pvrow'); if (_pt && _rw2 && _pt.parentNode !== _rw2){ _rw2.insertBefore(_pt, _rw2.firstChild); var _sp2 = _rw2.querySelector('.pvsp'); if (_sp2) _sp2.remove(); } } catch(_){} }
   var mobile = window.innerWidth <= 900;
   var availW = wrap.clientWidth || 360;
-  if (ED){ var cv = $('#canvas'); var aw = Math.max(120, cv.clientWidth - (mobile ? 24 : 64)), ah = Math.max(120, cv.clientHeight - (mobile ? 20 : 56) - ($('#edact') ? $('#edact').offsetHeight + 8 : 0) - ($('#nxbar') && !$('#nxbar').hidden ? $('#nxbar').offsetHeight + 10 : 0)); var pmx = mobile && document.documentElement.classList.contains('pv-max'); var _rw = $('#pvrow'); if (_rw && _rw.offsetHeight) ah -= _rw.offsetHeight + 8; if (mobile) aw -= 104; if (pmx){ ah -= 56; } var _fab = 0; ah -= _fab; try { var _cr = cv.getBoundingClientRect(), _vv = window.visualViewport, _vb = _vv ? _vv.offsetTop + _vv.height : window.innerHeight, _eb = $('#edbar'), _bt = (_eb && !pmx) ? _eb.getBoundingClientRect().top : _vb; if (_bt < _cr.top + 60) _bt = _vb; var _lim = Math.min(_vb, _bt) - Math.max(_cr.top, _vv ? _vv.offsetTop : 0) - (mobile ? 20 : 56) - (_rw && _rw.offsetHeight ? _rw.offsetHeight + 8 : 0) - (pmx ? 56 : 0) - _fab; if (_lim > 60) ah = Math.min(ah, _lim); } catch(_){} var k = Math.min(aw / 1080, ah / H); if (pmx){ var _v2 = window.visualViewport, _vh = _v2 ? _v2.height : window.innerHeight; k = Math.min(cv.clientWidth / 1080, Math.min(cv.clientHeight, _vh) / H); } cv.style.paddingBottom = _fab ? _fab + 'px' : ''; scaler.style.transform = 'scale(' + k + ')'; stage.style.width = Math.round(1080 * k) + 'px'; stage.style.height = Math.round(H * k) + 'px'; return; }
+  if (ED){ var cv = $('#canvas'); var aw = Math.max(120, cv.clientWidth - (mobile ? 24 : 64)), ah = Math.max(120, cv.clientHeight - (mobile ? 20 : 56) - ($('#edact') ? $('#edact').offsetHeight + 8 : 0) - ($('#nxbar') && !$('#nxbar').hidden ? $('#nxbar').offsetHeight + 10 : 0)); var pmx = mobile && document.documentElement.classList.contains('pv-max'); var _rw = $('#pvrow'); if (_rw && _rw.offsetHeight) ah -= _rw.offsetHeight + 8; if (mobile && pmx) aw -= 104; if (pmx){ ah -= 56; } var _fab = 0; ah -= _fab; try { var _cr = cv.getBoundingClientRect(), _vv = window.visualViewport, _vb = _vv ? _vv.offsetTop + _vv.height : window.innerHeight, _eb = $('#edbar'), _bt = (_eb && !pmx) ? _eb.getBoundingClientRect().top : _vb; if (_bt < _cr.top + 60) _bt = _vb; var _lim = Math.min(_vb, _bt) - Math.max(_cr.top, _vv ? _vv.offsetTop : 0) - (mobile ? 20 : 56) - (_rw && _rw.offsetHeight ? _rw.offsetHeight + 8 : 0) - (pmx ? 56 : 0) - _fab; if (_lim > 60) ah = Math.min(ah, _lim); } catch(_){} if (mobile && !pmx && !document.documentElement.classList.contains('home')) ah -= 52; var k = Math.min(aw / 1080, ah / H); if (pmx){ var _v2 = window.visualViewport, _vh = _v2 ? _v2.height : window.innerHeight; k = Math.min(cv.clientWidth / 1080, Math.min(cv.clientHeight, _vh) / H); } cv.style.paddingBottom = _fab ? _fab + 'px' : ''; scaler.style.transform = 'scale(' + k + ')'; stage.style.width = Math.round(1080 * k) + 'px'; stage.style.height = Math.round(H * k) + 'px'; return; }
   var mini = mobile && !document.getElementById('preview').classList.contains('open');
   var maxH = mini ? (pip ? miniH() - 12 : Math.max(90, miniH() - (typing ? 36 : 24))) : mobile ? Math.max(220, window.innerHeight - ['.pv-head','.pv-top','.pv-bar','.minirow','.pv-actions'].reduce(function(a, q){ var e = $(q); return a + (e ? e.offsetHeight : 0); }, 0) - 40) : Math.max(260, window.innerHeight - 190 - ['.pv-bar','.pv-top','.pv-actions'].reduce(function(a, q){ var e = $(q); return a + (e ? e.offsetHeight : 0); }, 0));
   var sc = Math.min(availW / 1080, maxH / H);
@@ -6916,7 +6930,7 @@ function v4Tip(){
 $$('.cc,.ac').forEach(function(b){ var n = b.getAttribute('aria-label'); if (n) b.title = n; });
 
 /* ---------- account screen: details, language, appearance, feedback ---------- */
-var APP_VERSION = '3.4', FEEDBACK_WA = '972527458200';
+var APP_VERSION = '3.4.1', FEEDBACK_WA = '972527458200';
 function saveLangs(){ var a = [s.lang]; (s.langsX || []).forEach(function(l){ if (a.indexOf(l) < 0 && /^(en|he|fr)$/.test(l)) a.push(l); }); return a; }
 function syncXL(){ var LS = saveLangs(); $$('[data-lt]').forEach(function(b){ b.setAttribute('aria-pressed', LS.indexOf(b.dataset.lt) > -1); }); if (typeof syncPvTog === 'function') syncPvTog(); setTimeout(function(){ try { placeFab(); } catch(_){} }, 30); $$('.pre > span').forEach(function(sp){ if (/₪|NIS/.test(sp.textContent)) sp.textContent = s.lang === 'he' ? '₪' : 'NIS'; sp.parentNode.classList.toggle('nis', s.lang !== 'he'); }); $$('[data-xl]').forEach(function(b){ var l = b.dataset.xl; b.hidden = l === s.lang; b.setAttribute('aria-pressed', (s.langsX || []).indexOf(l) > -1 && l !== s.lang); }); var n = $('#xl-note'); if (n) n.hidden = saveLangs().length < 2; }
 var LANG_TAG = {en:'EN', he:'עב', fr:'FR'}, sheetLabels = null, sheetCap = null;
@@ -8508,22 +8522,24 @@ function tourStart(force){
   if (document.querySelector('.aird.on, #sheet.open, .shcel, #gate:not([hidden])')) { if (!force) setTimeout(function(){ tourStart(false); }, 1500); return; }
   try { localStorage.setItem(dsKey('ds-tour'), '1'); } catch(_){}
   window.scrollTo(0, 0); var hm = $('#home'); if (hm) hm.scrollTop = 0;
-  TOUR = {i:0, steps:[['#aib','Describe a listing, or tap the mic and just say it. AI builds the card for you.'],['#hmlist','Prefer to fill it in yourself? Start from scratch here.'],['#hist-open','All of your cards are saved here. Edit them, share them again, or mark them sold.']]};
+  TOUR = {i:0, steps:[['#aib','Type or record a description of your listing. AI builds the card for you.'],['#hmlist','Prefer to build the card yourself? Start from scratch here.'],['#hist-open','All your cards are saved here. Edit, share, or mark them ‘sold’.']]};
   var o = document.createElement('div'); o.id = 'tour'; o.className = 'tour'; o.innerHTML = '<div class="tour-hole"></div><div class="tour-tip" role="dialog" aria-live="polite"><b class="tour-n"></b><p class="tour-t"></p><div class="tour-r"><button type="button" class="tour-skip">' + esc(tUI('Skip tour')) + '</button><button type="button" class="tour-go"></button></div></div>';
   document.body.appendChild(o);
   o.addEventListener('click', function(e){ if (e.target.closest('.tour-skip')){ tourEnd(); return; } if (e.target.closest('.tour-go')){ TOUR.i++; if (TOUR.i >= TOUR.steps.length) tourEnd(); else tourDraw(); } });
   tourDraw(); window.addEventListener('resize', tourDraw);
+  (function loop(){ if (!TOUR) return; try { tourDraw(); } catch(_){} requestAnimationFrame(loop); })();
 }
 function tourEnd(){ var o = $('#tour'); if (o) o.remove(); TOUR = null; window.removeEventListener('resize', tourDraw); }
 function tourDraw(){
   if (!TOUR) return; var o = $('#tour'), st = TOUR.steps[TOUR.i], el = $(st[0]); if (!o) return;
   if (!el || !el.offsetWidth){ TOUR.i++; if (TOUR.i >= TOUR.steps.length) return tourEnd(); return tourDraw(); }
-  el.scrollIntoView({block:'nearest'});
   var r = el.getBoundingClientRect(), pad = st[0] === '#hist-open' ? 4 : 6, h = o.querySelector('.tour-hole'), tip = o.querySelector('.tour-tip'), N = TOUR.steps.length;
   h.style.left = (r.left - pad) + 'px'; h.style.top = (r.top - pad) + 'px'; h.style.width = (r.width + pad * 2) + 'px'; h.style.height = (r.height + pad * 2) + 'px'; h.style.borderRadius = (st[0] === '#hist-open' ? 12 : 18) + 'px';
   o.querySelector('.tour-n').textContent = tUI('{i} of {n}').replace('{i}', TOUR.i + 1).replace('{n}', N);
   o.querySelector('.tour-t').textContent = tUI(st[1]);
   o.querySelector('.tour-go').textContent = tUI(TOUR.i === N - 1 ? 'Got it' : 'Next');
+  var aib = $('#aib'), tw = Math.min(window.innerWidth - 32, Math.round((aib && aib.offsetWidth ? aib.offsetWidth : window.innerWidth - 32) * 0.78));
+  tip.style.width = tw + 'px'; tip.style.left = Math.round(Math.max(16, Math.min(window.innerWidth - 16 - tw, r.left + r.width / 2 - tw / 2))) + 'px'; tip.style.right = 'auto';
   tip.style.top = ''; tip.style.bottom = '';
   var below = r.bottom + pad + 14, th = tip.offsetHeight || 150;
   if (below + th < window.innerHeight - 12) tip.style.top = below + 'px'; else tip.style.top = Math.max(12, r.top - pad - 14 - th) + 'px';
@@ -8539,6 +8555,48 @@ setTimeout(function(){ try { tourLink(); } catch(_){} }, 0);
 
 Object.assign(HE_UI, {"Continue editing": "המשך עריכה", "Saved as a draft": "נשמר כטיוטה", "Delete": "מחיקה", "Draft": "טיוטה", "Draft deleted": "הטיוטה נמחקה", "Shared · Saved to My cards": "שותף · נשמר בהכרטיסים שלי", "Post the story too": "לפרסם גם סטורי", "Your first card is published!": "הכרטיס הראשון שלכם פורסם!", "It’s saved in My cards. You can mark it sold there later.": "הוא שמור בהכרטיסים שלי. אפשר לסמן אותו כנמכר משם בהמשך.", "One last thing before you share": "עוד דבר אחד לפני השיתוף", "Add your name and phone so they appear on your card.": "הוסיפו שם וטלפון כדי שיופיעו בכרטיס.", "Your name": "השם שלכם", "Phone": "טלפון", "Continue to Share": "המשך לשיתוף", "Logo, photo and colors can wait. Add them anytime in Your account.": "לוגו, תמונה וצבעים יכולים לחכות. אפשר להוסיף אותם בכל עת בחשבון.", "Skip tour": "דלגו", "Next": "הבא", "Got it": "הבנתי", "{i} of {n}": "{i} מתוך {n}", "Describe a listing, or tap the mic and just say it. AI builds the card for you.": "תארו נכס, או הקישו על המיקרופון ופשוט ספרו. ה-AI בונה את הכרטיס בשבילכם.", "Prefer to fill it in yourself? Start from scratch here.": "מעדיפים למלא בעצמכם? התחילו מאפס כאן.", "All of your cards are saved here. Edit them, share them again, or mark them sold.": "כל הכרטיסים שלכם נשמרים כאן. אפשר לערוך, לשתף שוב או לסמן כנמכר.", "Show the tour again": "הצגת הסיור שוב"});
 Object.assign(FR_UI, {"Continue editing": "Continuer", "Saved as a draft": "Enregistré en brouillon", "Delete": "Supprimer", "Draft": "Brouillon", "Draft deleted": "Brouillon supprimé", "Shared · Saved to My cards": "Partagé · Enregistré dans Mes cartes", "Post the story too": "Publier aussi la story", "Your first card is published!": "Votre première carte est publiée !", "It’s saved in My cards. You can mark it sold there later.": "Elle est dans Mes cartes. Vous pourrez la marquer vendue plus tard.", "One last thing before you share": "Une dernière chose avant de partager", "Add your name and phone so they appear on your card.": "Ajoutez votre nom et votre téléphone pour qu’ils figurent sur la carte.", "Your name": "Votre nom", "Phone": "Téléphone", "Continue to Share": "Continuer vers Partager", "Logo, photo and colors can wait. Add them anytime in Your account.": "Logo, photo et couleurs peuvent attendre. Ajoutez-les quand vous voulez dans Votre compte.", "Skip tour": "Passer", "Next": "Suivant", "Got it": "Compris", "{i} of {n}": "{i} sur {n}", "Describe a listing, or tap the mic and just say it. AI builds the card for you.": "Décrivez un bien, ou touchez le micro et dites-le. L’IA crée la carte pour vous.", "Prefer to fill it in yourself? Start from scratch here.": "Vous préférez remplir vous-même ? Partez de zéro ici.", "All of your cards are saved here. Edit them, share them again, or mark them sold.": "Toutes vos cartes sont enregistrées ici. Modifiez-les, partagez-les à nouveau ou marquez-les vendues.", "Show the tour again": "Revoir la visite"});
+
+/* ---------- v3.4.1: style row under the card, sheet Next/Done rule ---------- */
+function pvNavOn(){ return ED && isMob() && !document.documentElement.classList.contains('pv-max') && !document.documentElement.classList.contains('home'); }
+function pvNavBuild(){
+  var pv = $('#preview'); if (!pv || $('#pvnav')) return;
+  var L = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>', R = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>';
+  var r = document.createElement('div'); r.id = 'pvnav'; r.className = 'pvnav'; r.setAttribute('dir', 'ltr');
+  r.innerHTML = '<button type="button" class="pvn-b" data-d="-1">' + L + '</button><span class="pvn-t" dir="auto"><b id="pvnname"></b> <span id="pvncount" dir="ltr"></span></span><button type="button" class="pvn-b" data-d="1">' + R + '</button>';
+  r.querySelectorAll('.pvn-b').forEach(function(b){ b.setAttribute('aria-label', tUI(b.dataset.d === '1' ? 'Next style' : 'Previous style')); b.addEventListener('click', function(e){ e.stopPropagation(); pvStep(+b.dataset.d); }); });
+  r.addEventListener('click', function(e){ e.stopPropagation(); });
+  pv.appendChild(r);
+}
+var PVNAV_H = 52;
+function pvNavSync(){
+  pvNavBuild(); var r = $('#pvnav'), st = $('#stage'), pv = $('#preview'); if (!r || !st || !pv) return;
+  var on = pvNavOn(); r.hidden = !on; st.style.marginBottom = on ? PVNAV_H + 'px' : '';
+  if (!on) return;
+  var TT = curThemes(), k = curStyleKey(), i = TT.indexOf(k);
+  $('#pvnname').textContent = tUI(THEME_NAMES[k] || ''); $('#pvncount').textContent = (i < 0 ? 1 : i + 1) + '/' + TT.length;
+  var sr = st.getBoundingClientRect(), pr = pv.getBoundingClientRect();
+  r.style.left = Math.round(sr.left - pr.left) + 'px'; r.style.width = Math.round(sr.width) + 'px'; r.style.top = Math.round(sr.bottom - pr.top + 10) + 'px';
+}
+(function(){ var _ly = layout; layout = function(){ var r0 = _ly.apply(this, arguments); try { pvNavSync(); } catch(_){} setTimeout(function(){ try { pvNavSync(); } catch(_){} }, 60); return r0; }; })();
+window.addEventListener('resize', function(){ setTimeout(function(){ try { pvNavSync(); } catch(_){} }, 80); });
+
+/* sheet button: Next goes to the next missing step in any tab, Done when nothing else is missing */
+function nxNextTab(){
+  if (s.kind !== 'listing' || !isMob()) return null;
+  var ph = !!(s.photo || (s.photos || []).some(function(x){ return x; })), m = nxMissing().length > 0;
+  if (m && edOpen !== 'details') return 'details';
+  if (!ph && edOpen !== 'photos') return 'photos';
+  return null;
+}
+(function(){ var _vh = v2Head; v2Head = function(){ var r0 = _vh.apply(this, arguments);
+  try { var go = $('#v2go'); if (go && s.kind === 'listing' && isMob() && (edOpen === 'details' || edOpen === 'photos' || edOpen === 'style') && !v2ret && !wizLive()){ go.textContent = tUI(nxNextTab() ? 'Next' : 'Done'); } } catch(_){}
+  return r0; }; })();
+document.addEventListener('click', function(e){ if (!e.target.closest || !e.target.closest('#v2go')) return;
+  if (s.kind !== 'listing' || !isMob() || v2ret || wizLive() || !(edOpen === 'details' || edOpen === 'photos' || edOpen === 'style')) return;
+  e.stopImmediatePropagation(); v2undo = null; var t = nxNextTab(); if (t){ plusFlow = false; edShow(t); return; } plusFlow = false; v2Close(); }, true);
+(function(){ var _ns = nxSync; nxSync = function(){ var r0 = _ns.apply(this, arguments); try { if (edOpen && s.kind === 'listing') { var go = $('#v2go'); if (go && !v2ret && !wizLive() && (edOpen === 'details' || edOpen === 'photos' || edOpen === 'style')) go.textContent = tUI(nxNextTab() ? 'Next' : 'Done'); } } catch(_){} return r0; }; })();
+Object.assign(HE_UI, {"Type or record a description of your listing. AI builds the card for you.": "הקלידו או הקליטו תיאור של הנכס. ה-AI בונה את הכרטיס בשבילכם.", "Prefer to build the card yourself? Start from scratch here.": "מעדיפים לבנות את הכרטיס בעצמכם? התחילו מאפס כאן.", "All your cards are saved here. Edit, share, or mark them ‘sold’.": "כל הכרטיסים שלכם נשמרים כאן. אפשר לערוך, לשתף או לסמן אותם כנמכרים."});
+Object.assign(FR_UI, {"Type or record a description of your listing. AI builds the card for you.": "Tapez ou enregistrez une description du bien. L’IA crée la carte pour vous.", "Prefer to build the card yourself? Start from scratch here.": "Vous préférez créer la carte vous-même ? Partez de zéro ici.", "All your cards are saved here. Edit, share, or mark them ‘sold’.": "Toutes vos cartes sont ici. Modifiez, partagez ou marquez-les « vendu »."});
 
 /* ---------- boot ---------- */
 window.addEventListener('resize', layout);
