@@ -21,7 +21,7 @@ const W = {
     sent_h: 'Check your email', sent_p: 'We sent a sign-in link to {e}. Open it on this phone to continue.', codePh: '6-digit code', useCode: 'Got a code instead? Enter it here.', verify: 'Sign in', resend: 'Send again', otherEmail: 'Use a different email',
     det_h: 'Your details', det_p: 'These appear on your listings and your Dira Deals page.', prev: 'How buyers see you', prevsub: 'On every listing and on your page.',
     addPhoto: 'Add your photo', changePhoto: 'Change photo', name: 'Full name', phone: 'Phone', phoneHelp: 'Buyers call and WhatsApp this number.', cropH: 'Move and zoom your photo', done: 'Done',
-    office: 'Company', officeHelp: 'Your agency or business name.', needOffice: 'Add your company name.', optional: 'optional', required: 'Required', lic: 'License number', verified: 'Verified', licHelp: 'badge on your listings. We check the number first.',
+    office: 'Company', officeHelp: 'Your agency or business name.', needOffice: 'Add your company name.', optional: 'optional', required: 'Required', lic: 'License number', verified: 'Verified', licHelp: 'badge on your listings. We check the number first.', logo: 'Company logo', logoHelp: 'Shows on your posts next to your name. A PNG with a clear background looks best.', logoAdd: 'Add logo', logoChange: 'Change', remove: 'Remove',
     addr: 'Your Dira Deals username', addrHelp: 'Your full name works best, like yossi-gorin.', yourPage: 'Your page:', available: 'Available', taken: 'Taken. Try another.', badSlug: 'Use 3 to 30 letters, numbers or dashes.', create: 'Continue', save: 'Save',
     needName: 'Add your name.', needPhone: 'Add a phone number buyers can call.',
     tabs: ['Listings', 'Posts', 'Profile'],
@@ -49,7 +49,7 @@ const W = {
     soonSite: 'The Dira Deals website opens soon. Your listing is saved and will appear there.',
     m_edit: 'Edit listing', m_post: 'Create a post', m_postSub: 'For Instagram, Facebook or WhatsApp', m_view: 'View on Dira Deals', m_copy: 'Copy link', m_sold: 'Mark as \'Sold\'', m_rented: 'Mark as \'Rented\'', m_activeSale: 'Mark as \'For Sale\' again', m_activeRent: 'Mark as \'For Rent\' again', m_activeSub: 'Removes the Sold tag', m_activeSubRent: 'Removes the Rented tag', m_del: 'Delete listing', cancel: 'Cancel',
     delQ: 'Delete this listing? It comes off Dira Deals and can\'t be undone.', del: 'Delete', deleted: 'Listing deleted', markedSold: 'Marked as sold', markedRented: 'Marked as rented', markedActive: 'For sale again', markedActiveRent: 'For rent again',
-    p_title: 'Create a post', p_post: 'Post', p_story: 'Story', p_style: 'Style', p_framed: 'Framed', p_full: 'Full photo', p_addPhoto: 'Add photo', p_photosHelp: 'Tap to choose up to 4. The numbers show the order.', p_alsoListing: 'Also add new photos to the listing', p_bg: 'Background', p_tag: 'Tag color', p_font: 'Font', p_fonts: ['Modern', 'Classic', 'Bold', 'Round', 'Elegant'], p_translate: 'Translate the headline', p_caption: 'Caption', p_saveImg: 'Save image', p_working: 'One moment…', p_needPhoto: 'Choose at least one photo.', p_capCopied: 'Caption copied. Paste it in your post.', p_savedCap: 'Image saved. Caption copied.', p_saved: 'Image saved', p_delete: 'Delete post', p_custom: 'Custom color', p_delQ: 'Delete this post? The listing stays.',
+    p_title: 'Create a post', p_post: 'Post', p_story: 'Story', p_style: 'Style', p_framed: 'Framed', p_full: 'Full photo', p_addPhoto: 'Add photo', p_photosHelp: 'Tap to choose up to 4. The numbers show the order.', p_alsoListing: 'Also add new photos to the listing', p_bg: 'Background', p_tag: 'Tag color', p_font: 'Font', p_fonts: ['Modern', 'Round', 'Strong'], p_translate: 'Translate the headline', p_caption: 'Caption', p_saveImg: 'Save image', p_working: 'One moment…', p_needPhoto: 'Choose at least one photo.', p_capCopied: 'Caption copied. Paste it in your post.', p_savedCap: 'Image saved. Caption copied.', p_saved: 'Image saved', p_delete: 'Delete post', p_custom: 'Custom color', p_delQ: 'Delete this post? The listing stays.',
     posts_h: 'My posts', posts_p: 'For Instagram, Facebook and WhatsApp', posts_soon: 'No posts yet. Tap "Create a post" on any listing.', untitled: 'New listing', openMaker: 'Open the card maker',
     prof_h: 'Profile', pageH: 'Your Dira Deals page', pageP: 'Add this link to your Instagram, Facebook and WhatsApp profiles.', username: 'Username', youH: 'You', edit: 'Edit', settingsH: 'Settings', viewPage: 'Open page', share: 'Share', editDetails: 'Edit your details', lang: 'Language', signout: 'Sign out', pageSoon: 'Your page goes live with the Dira Deals website.',
     err: 'Something went wrong. Try again.', offline: 'No connection. Your changes will be saved when you\'re back online.', micNo: 'Microphone not available on this browser.'
@@ -61,7 +61,7 @@ const W = {
     sent_h: 'בדקו את האימייל', sent_p: 'שלחנו קישור כניסה אל {e}. פתחו אותו בטלפון הזה כדי להמשיך.', codePh: 'קוד בן 6 ספרות', useCode: 'קיבלתם קוד? הזינו אותו כאן.', verify: 'כניסה', resend: 'שליחה שוב', otherEmail: 'אימייל אחר',
     det_h: 'הפרטים שלכם', det_p: 'אלה מופיעים בנכסים שלכם ובעמוד שלכם ב-Dira Deals.', prev: 'ככה קונים רואים אתכם', prevsub: 'בכל נכס ובעמוד שלכם.',
     addPhoto: 'הוספת תמונה', changePhoto: 'החלפת תמונה', name: 'שם מלא', phone: 'טלפון', phoneHelp: 'קונים מתקשרים ושולחים וואטסאפ למספר הזה.', cropH: 'הזיזו והגדילו את התמונה', done: 'סיום',
-    office: 'חברה', officeHelp: 'שם המשרד או העסק שלכם.', needOffice: 'הוסיפו את שם החברה.', optional: 'לא חובה', required: 'חובה', lic: 'מספר רישיון', verified: 'מאומת', licHelp: 'בנכסים שלכם. אנחנו בודקים את המספר קודם.',
+    office: 'חברה', officeHelp: 'שם המשרד או העסק שלכם.', needOffice: 'הוסיפו את שם החברה.', optional: 'לא חובה', required: 'חובה', lic: 'מספר רישיון', verified: 'מאומת', licHelp: 'בנכסים שלכם. אנחנו בודקים את המספר קודם.', logo: 'לוגו החברה', logoHelp: 'מופיע בפוסטים ליד השם שלכם. PNG עם רקע שקוף נראה הכי טוב.', logoAdd: 'הוספת לוגו', logoChange: 'החלפה', remove: 'הסרה',
     addr: 'שם המשתמש שלכם ב-Dira Deals', addrHelp: 'השם המלא עובד הכי טוב, כמו yossi-gorin.', yourPage: 'העמוד שלכם:', available: 'פנוי', taken: 'תפוס. נסו אחר.', badSlug: '3 עד 30 אותיות באנגלית, ספרות או מקפים.', create: 'המשך', save: 'שמירה',
     needName: 'הוסיפו את השם שלכם.', needPhone: 'הוסיפו טלפון שקונים יכולים להתקשר אליו.',
     tabs: ['נכסים', 'פוסטים', 'פרופיל'],
@@ -89,7 +89,7 @@ const W = {
     soonSite: 'אתר Dira Deals נפתח בקרוב. הנכס שמור ויופיע שם.',
     m_edit: 'עריכת הנכס', m_post: 'יצירת פוסט', m_postSub: 'לאינסטגרם, לפייסבוק או לוואטסאפ', m_view: 'צפייה ב-Dira Deals', m_copy: 'העתקת קישור', m_sold: 'סימון כ"נמכר"', m_rented: 'סימון כ"הושכר"', m_activeSale: 'סימון כ"למכירה"', m_activeRent: 'סימון כ"להשכרה"', m_activeSub: 'מסיר את תג הנמכר', m_activeSubRent: 'מסיר את תג ההושכר', m_del: 'מחיקת הנכס', cancel: 'ביטול',
     delQ: 'למחוק את הנכס? הוא יורד מ-Dira Deals ואי אפשר לבטל.', del: 'מחיקה', deleted: 'הנכס נמחק', markedSold: 'סומן כנמכר', markedRented: 'סומן כהושכר', markedActive: 'שוב למכירה', markedActiveRent: 'שוב להשכרה',
-    p_title: 'יצירת פוסט', p_post: 'פוסט', p_story: 'סטורי', p_style: 'סגנון', p_framed: 'ממוסגר', p_full: 'תמונה מלאה', p_addPhoto: 'הוספת תמונה', p_photosHelp: 'בחרו עד 4. המספרים מראים את הסדר.', p_alsoListing: 'להוסיף תמונות חדשות גם לנכס', p_bg: 'רקע', p_tag: 'צבע תגית', p_font: 'גופן', p_fonts: ['מודרני', 'קלאסי', 'בולט', 'עגול', 'אלגנטי'], p_translate: 'תרגום הכותרת', p_caption: 'כיתוב', p_saveImg: 'שמירת תמונה', p_working: 'רגע…', p_needPhoto: 'בחרו לפחות תמונה אחת.', p_capCopied: 'הכיתוב הועתק. הדביקו אותו בפוסט.', p_savedCap: 'התמונה נשמרה. הכיתוב הועתק.', p_saved: 'התמונה נשמרה', p_delete: 'מחיקת הפוסט', p_custom: 'צבע אחר', p_delQ: 'למחוק את הפוסט? הנכס נשאר.',
+    p_title: 'יצירת פוסט', p_post: 'פוסט', p_story: 'סטורי', p_style: 'סגנון', p_framed: 'ממוסגר', p_full: 'תמונה מלאה', p_addPhoto: 'הוספת תמונה', p_photosHelp: 'בחרו עד 4. המספרים מראים את הסדר.', p_alsoListing: 'להוסיף תמונות חדשות גם לנכס', p_bg: 'רקע', p_tag: 'צבע תגית', p_font: 'גופן', p_fonts: ['מודרני', 'עגול', 'חזק'], p_translate: 'תרגום הכותרת', p_caption: 'כיתוב', p_saveImg: 'שמירת תמונה', p_working: 'רגע…', p_needPhoto: 'בחרו לפחות תמונה אחת.', p_capCopied: 'הכיתוב הועתק. הדביקו אותו בפוסט.', p_savedCap: 'התמונה נשמרה. הכיתוב הועתק.', p_saved: 'התמונה נשמרה', p_delete: 'מחיקת הפוסט', p_custom: 'צבע אחר', p_delQ: 'למחוק את הפוסט? הנכס נשאר.',
     posts_h: 'הפוסטים שלי', posts_p: 'לאינסטגרם, לפייסבוק ולוואטסאפ', posts_soon: 'עדיין אין פוסטים. לחצו על "יצירת פוסט" בכל נכס.', untitled: 'נכס חדש', openMaker: 'פתיחת עורך הכרטיסים',
     prof_h: 'פרופיל', pageH: 'העמוד שלכם ב-Dira Deals', pageP: 'הוסיפו את הקישור לפרופילים שלכם באינסטגרם, בפייסבוק ובוואטסאפ.', username: 'שם משתמש', youH: 'אתם', edit: 'עריכה', settingsH: 'הגדרות', viewPage: 'פתיחת העמוד', share: 'שיתוף', editDetails: 'עריכת הפרטים', lang: 'שפה', signout: 'יציאה', pageSoon: 'העמוד שלכם עולה יחד עם אתר Dira Deals.',
     err: 'משהו השתבש. נסו שוב.', offline: 'אין חיבור. השינויים יישמרו כשתחזרו לרשת.', micNo: 'המיקרופון לא זמין בדפדפן הזה.'
@@ -137,7 +137,7 @@ const real = {
   async verifyCode(email, token) { const { error } = await sb.auth.verifyOtp({ email, token, type: 'email' }); if (error) throw error; },
   async google() { const { error } = await sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.origin + location.pathname } }); if (error) throw error; },
   async signOut() { await sb.auth.signOut(); },
-  async me(uid) { const { data, error } = await sb.from('agents').select('id,slug,name,phone,whatsapp,office,license_no,headshot_url,plan,plan_until,verified').eq('id', uid).single(); if (error) throw error; return data; },
+  async me(uid) { const { data, error } = await sb.from('agents').select('id,slug,name,phone,whatsapp,office,license_no,headshot_url,logo_url,plan,plan_until,verified').eq('id', uid).single(); if (error) throw error; return data; },
   async updateMe(uid, f) { const { error } = await sb.from('agents').update(f).eq('id', uid); if (error) throw error; },
   async slugAvailable(s) { const { data, error } = await sb.rpc('slug_available', { s }); if (error) throw error; return data; },
   async claimSlug(s) { const { data, error } = await sb.rpc('claim_slug', { s }); if (error) throw error; return data; },
@@ -147,7 +147,7 @@ const real = {
   async insert(row) { const { data, error } = await sb.from('listings').insert(row).select('*').single(); if (error) throw error; return data; },
   async update(id, f) { const { data, error } = await sb.from('listings').update(f).eq('id', id).select('*').single(); if (error) throw error; return data; },
   async remove(id) { const { error } = await sb.from('listings').delete().eq('id', id); if (error) throw error; },
-  async upload(path, blob) { const { error } = await sb.storage.from('photos').upload(path, blob, { contentType: 'image/jpeg', upsert: false }); if (error) throw error; return sb.storage.from('photos').getPublicUrl(path).data.publicUrl; },
+  async upload(path, blob) { const { error } = await sb.storage.from('photos').upload(path, blob, { contentType: blob.type || 'image/jpeg', upsert: false }); if (error) throw error; return sb.storage.from('photos').getPublicUrl(path).data.publicUrl; },
   async unload(paths) { if (paths.length) await sb.storage.from('photos').remove(paths); },
   async token() { const s = await this.session(); return s?.access_token || ''; },
   async posts(uid) { const { data, error } = await sb.from('posts').select('*').eq('agent_id', uid).order('updated_at', { ascending: false }); if (error) throw error; return data; },
@@ -214,6 +214,19 @@ async function copy(txt) { try { await navigator.clipboard.writeText(txt); } cat
 const isDone = me => !!(me && me.name && me.phone && me.office);
 function go(h) { if (location.hash === h) render(); else location.hash = h; }
 
+async function resizePng(file, max = 600) {
+  const url = URL.createObjectURL(file);
+  try {
+    const img = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = url; });
+    const k = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight)), c = document.createElement('canvas');
+    c.width = Math.round(img.naturalWidth * k); c.height = Math.round(img.naturalHeight * k);
+    c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+    return await new Promise(r => c.toBlob(r, 'image/png'));
+  } finally { URL.revokeObjectURL(url); }
+}
+async function uploadLogo(file) {
+  try { const b = await resizePng(file, 600); const url = await db.upload(`${S.me.id}/profile/logo-${rid()}.png`, b); await db.updateMe(S.me.id, { logo_url: url }); S.me.logo_url = url; render(); } catch (e) { console.error(e); toast(t().err); }
+}
 async function resize(file, max = 1600) {
   const url = URL.createObjectURL(file);
   try {
@@ -287,6 +300,7 @@ function vDetails(edit) {
   <label class="fld"><span class="lbl">${esc(w.name)}${req}</span><input class="inp" name="name" value="${esc(v('name'))}" autocomplete="name" required></label>
   <label class="fld"><span class="lbl">${esc(w.phone)}${req}</span><input class="inp" name="phone" value="${esc(v('phone'))}" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" placeholder="052-123-4567" required><span class="help">${esc(w.phoneHelp)}</span></label>
   <label class="fld"><span class="lbl">${esc(w.office)}${req}</span><input class="inp" name="office" value="${esc(v('office'))}" autocomplete="organization" required><span class="help">${esc(w.officeHelp)}</span></label>
+  <div class="fld"><span class="lbl">${esc(w.logo)} <span class="opt">(${esc(w.optional)})</span></span><div style="display:flex;align-items:center;gap:12px">${m.logo_url ? `<span class="logobox"><img src="${esc(m.logo_url)}" alt=""></span>` : ''}<label class="btn soft" style="min-height:44px">${esc(m.logo_url ? w.logoChange : w.logoAdd)}<input type="file" accept="image/*" data-a="logo" hidden></label>${m.logo_url ? `<button class="linkbtn" data-a="logo-del">${esc(w.remove)}</button>` : ''}</div><span class="help">${esc(w.logoHelp)}</span></div>
   <label class="fld"><span class="lbl">${esc(w.lic)} <span class="opt">(${esc(w.optional)})</span></span><input class="inp" name="license_no" value="${esc(v('license_no'))}" inputmode="numeric" dir="ltr"><span class="help"><span class="vbadge">${IC.check}${esc(w.verified)}</span>${esc(w.licHelp)}</span></label>
   <div class="fld"><label class="lbl" for="slug">${esc(w.addr)}${req}</label><div class="inp slug"><input id="slug" name="slug" value="${esc(slug)}" autocapitalize="off" autocomplete="off" spellcheck="false" dir="ltr"><span data-slug-state></span></div><span class="help" dir="auto">${esc(w.yourPage)} <b dir="ltr" data-slug-url style="color:var(--ink);font-weight:600">diradeals.com/${esc(slug)}</b></span><span class="help">${esc(w.addrHelp)}</span></div>
   <p class="err" data-err hidden></p>
@@ -426,16 +440,14 @@ const POST_BG = ['#FFFFFF', '#EFE8DC', '#D9C7A7', '#C9A24B', '#57534E', '#1C1917
 const POST_TAG = ['#0A6CD6', '#F5C518', '#C9A24B', '#EA580C', '#B91C1C', '#DB2777', '#6D28D9', '#0F766E', '#16A34A', '#1C1917', '#FFFFFF'];
 const POST_FONTS = [
   { en: "'Figtree', sans-serif", he: "'Heebo', sans-serif" },
-  { en: "'Playfair Display', serif", he: "'Frank Ruhl Libre', serif" },
-  { en: "'Oswald', sans-serif", he: "'Secular One', sans-serif" },
   { en: "'Varela Round', sans-serif", he: "'Varela Round', sans-serif" },
-  { en: "'Cormorant Garamond', serif", he: "'David Libre', serif" }
+  { en: "'Rubik', sans-serif", he: "'Rubik', sans-serif" }
 ];
 let postFontsLoaded = false;
 function loadPostFonts() {
   if (postFontsLoaded) return; postFontsLoaded = true;
   const l = document.createElement('link'); l.rel = 'stylesheet'; l.crossOrigin = 'anonymous';
-  l.href = 'https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;800&family=Oswald:wght@500;700&family=Varela+Round&family=Cormorant+Garamond:wght@600;700&family=Frank+Ruhl+Libre:wght@500;800&family=Secular+One&family=David+Libre:wght@500;700&family=Figtree:wght@400;600;800&family=Heebo:wght@400;600;800&display=swap';
+  l.href = 'https://fonts.googleapis.com/css2?family=Varela+Round&family=Rubik:wght@500;700;800&family=Figtree:wght@400;600;800&family=Heebo:wght@400;600;800&display=swap';
   document.head.appendChild(l);
 }
 const lum = hex => { const n = parseInt(hex.slice(1), 16), c = [n >> 16 & 255, n >> 8 & 255, n & 255].map(v => { v /= 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }); return .2126 * c[0] + .7152 * c[1] + .0722 * c[2]; };
@@ -477,28 +489,35 @@ function postGrid(urls, gap, bg, rad) {
 }
 // The card is laid out at 360 px wide; it is saved at 3x (1080 x 1350 post, 1080 x 1920 story).
 function postCard(x, P) {
-  const story = P.kind === 'story', CW = 360, H = story ? 640 : 450, lang = P.lang, dir = lang === 'he' ? 'rtl' : 'ltr';
-  const bg = P.bg, light = isLight(bg), fg = light ? '#1C1917' : '#FFFFFF', sub = light ? '#57534E' : 'rgba(255,255,255,.8)', line = light ? '#E7E5E4' : 'rgba(255,255,255,.2)';
-  const chipbg = light ? '#F1F0EE' : 'rgba(255,255,255,.14)', tagfg = isLight(P.tag) ? '#1C1917' : '#FFFFFF';
-  const ff = POST_FONTS[P.font || 0][lang], m = S.me || {}, head = inLang(P.headline ?? postHeadline(x, P), lang);
-  const feats = [...(x.exclusive ? ['exclusive'] : []), ...(x.ready_now ? ['ready_now'] : []), ...(x.features || [])].slice(0, story ? 4 : 3);
-  const FW = W[lang].feats;
-  const chips = feats.map(k => `<span style="font-size:10.5px;font-weight:600;padding:3px 8px;border-radius:999px;background:${chipbg};color:${fg};white-space:nowrap">${esc(FW[k] || k)}</span>`).join('');
-  const tagEl = `<span style="position:absolute;top:12px;${lang === 'he' ? 'right' : 'left'}:12px;background:${P.tag};color:${tagfg};font-size:11px;font-weight:700;letter-spacing:.06em;border-radius:5px;padding:4px 8px;font-family:${ff}">${esc(postTagText(x, lang))}</span>`;
+  const story = P.kind === 'story', CW = 360, H = story ? 640 : 450, lang = P.lang, dir = lang === 'he' ? 'rtl' : 'ltr', full = P.style === 'full';
+  const bg = P.bg, light = isLight(bg), fg = light ? '#1C1917' : '#FFFFFF', sub = light ? '#57534E' : 'rgba(255,255,255,.85)', line = light ? 'rgba(28,25,23,.14)' : 'rgba(255,255,255,.22)';
+  const chipbg = light ? 'rgba(28,25,23,.07)' : 'rgba(255,255,255,.16)', tagfg = isLight(P.tag) ? '#1C1917' : '#FFFFFF';
+  const ff = POST_FONTS[Math.min(P.font || 0, POST_FONTS.length - 1)][lang], m = S.me || {}, head = inLang(P.headline ?? postHeadline(x, P), lang);
+  const feats = [...(x.exclusive ? ['exclusive'] : []), ...(x.ready_now ? ['ready_now'] : []), ...(x.features || [])].slice(0, story ? 4 : 0);
+  const FW = W[lang].feats, start = lang === 'he' ? 'right' : 'left';
+  const chips = feats.map(k => `<span style="font-size:12.5px;font-weight:600;padding:4px 10px;border-radius:999px;background:${chipbg};color:${fg};white-space:nowrap">${esc(FW[k] || k)}</span>`).join('');
+  const tagEl = `<span style="position:absolute;top:12px;${start}:12px;background:${P.tag};color:${tagfg};font-size:13px;font-weight:700;letter-spacing:.06em;border-radius:6px;padding:5px 10px;font-family:${ff};box-shadow:0 2px 6px rgba(0,0,0,.18)">${esc(postTagText(x, lang))}</span>`;
   const desc = story ? inLang((lang === 'he' ? x.description_he : x.description_en) || (x.lang === lang ? x.description : '') || '', lang) : '';
   const street = story && x.street ? inLang([x.street, x.house_no].filter(Boolean).join(' '), lang) : '';
-  const info = `<div style="flex:none;display:flex;flex-direction:column;gap:${story ? 7 : 5}px;color:${fg}">
-    ${head ? `<span style="font-size:${story ? 15 : 13}px;font-weight:600;line-height:1.3">${esc(head)}</span>` : ''}
-    <b dir="ltr" style="font-size:${story ? 32 : 26}px;font-weight:800;line-height:1.05;text-align:${lang === 'he' ? 'right' : 'left'}">${esc(postPrice(x, lang))}</b>
-    <span style="font-size:${story ? 13 : 12}px;color:${sub}">${esc(postFacts(x, lang, story))}</span>
-    ${chips ? `<span style="display:flex;flex-wrap:wrap;gap:4px">${chips}</span>` : ''}
-    ${desc ? `<span style="font-size:12px;line-height:1.45;color:${sub};display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden">${esc(desc)}</span>` : ''}
-    ${street ? `<span style="font-size:12px;color:${sub}">${esc(street)}</span>` : ''}
-    <span style="display:flex;align-items:center;gap:8px;margin-top:4px;padding-top:8px;border-top:1px solid ${line}">${m.headshot_url ? `<img src="${esc(m.headshot_url)}" crossorigin="anonymous" alt="" style="width:${story ? 36 : 30}px;height:${story ? 36 : 30}px;border-radius:50%;object-fit:cover;flex:none">` : ''}<span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:1px"><span style="font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(m.name || '')}</span><span style="font-size:10.5px;color:${sub};white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(m.office || '')}</span></span><span style="display:flex;flex-direction:column;align-items:${lang === 'he' ? 'flex-start' : 'flex-end'};gap:1px"><span dir="ltr" style="font-size:12px;font-weight:600">${esc(m.phone || '')}</span>${story && m.slug ? `<span dir="ltr" style="font-size:10.5px;color:${sub}">diradeals.com/${esc(m.slug)}</span>` : ''}</span></span></div>`;
-  const border = light && bg.toUpperCase() === '#FFFFFF' ? 'box-shadow:inset 0 0 0 1px #E7E5E4;' : '';
-  if (P.style === 'full') return `<div class="pcard" dir="${dir}" style="width:${CW}px;height:${H}px;background:${bg};${border}display:flex;flex-direction:column;font-family:${ff};overflow:hidden"><div style="position:relative;flex:1;min-height:0">${postGrid(P.photos, 3, bg, 0)}${tagEl}</div><div style="padding:12px 14px 14px">${info}</div></div>`;
+  const brand = m.logo_url ? `<span style="flex:none;display:flex;align-items:center;justify-content:center;${light ? '' : 'background:#fff;border-radius:8px;padding:5px 8px;'}"><img src="${esc(m.logo_url)}" crossorigin="anonymous" alt="" style="max-height:${story ? 36 : 30}px;max-width:104px;object-fit:contain;display:block"></span>` : (m.office ? `<span style="font-size:13px;font-weight:600;color:${sub};max-width:130px;text-align:end;line-height:1.25">${esc(m.office)}</span>` : '');
+  const agent = `<span style="display:flex;align-items:center;gap:10px;margin-top:${story ? 6 : 2}px;padding-top:${story ? 10 : 8}px;border-top:1px solid ${line}">${m.headshot_url ? `<img src="${esc(m.headshot_url)}" crossorigin="anonymous" alt="" style="width:${story ? 44 : 36}px;height:${story ? 44 : 36}px;border-radius:50%;object-fit:cover;flex:none">` : ''}<span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:1px"><span style="font-size:${story ? 15 : 14}px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(m.name || '')}</span><span dir="ltr" style="font-size:${story ? 15 : 14}px;font-weight:600;text-align:${start}">${esc(m.phone || '')}</span>${story && m.slug ? `<span dir="ltr" style="font-size:12px;color:${sub};text-align:${start}">diradeals.com/${esc(m.slug)}</span>` : ''}</span>${brand}</span>`;
+  const info = `<div style="flex:none;display:flex;flex-direction:column;gap:${story ? 8 : 6}px;color:${fg}">
+    ${head ? `<span style="font-size:${story ? 18 : 15}px;font-weight:700;line-height:1.25">${esc(head)}</span>` : ''}
+    <b dir="ltr" style="font-size:${story ? 40 : 32}px;font-weight:800;line-height:1;text-align:${start};letter-spacing:-.01em">${esc(postPrice(x, lang))}</b>
+    <span style="font-size:${story ? 16 : 15}px;color:${sub};font-weight:500">${esc(postFacts(x, lang, story))}</span>
+    ${chips ? `<span style="display:flex;flex-wrap:wrap;gap:5px">${chips}</span>` : ''}
+    ${desc ? `<span style="font-size:14px;line-height:1.45;color:${sub};display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden">${esc(desc)}</span>` : ''}
+    ${street ? `<span style="font-size:14px;color:${sub}">${esc(street)}</span>` : ''}
+    ${agent}</div>`;
+  const border = bg.toUpperCase() === '#FFFFFF' ? 'box-shadow:inset 0 0 0 1px #E7E5E4;' : '';
+  if (full) {
+    // Full photo: the photo fills the whole card and the text sits on a fade into the chosen color.
+    const fade = `linear-gradient(to bottom, ${bg}00 0%, ${bg}B3 ${story ? 42 : 30}%, ${bg}F2 ${story ? 62 : 52}%, ${bg} 100%)`;
+    return `<div class="pcard" dir="${dir}" style="position:relative;width:${CW}px;height:${H}px;background:${bg};font-family:${ff};overflow:hidden">${postGrid(P.photos, 3, bg, 0)}<div style="position:absolute;left:0;right:0;bottom:0;padding:${story ? '150px 18px 22px' : '90px 16px 16px'};background:${fade}">${info}</div>${tagEl}</div>`;
+  }
   return `<div class="pcard" dir="${dir}" style="width:${CW}px;height:${H}px;background:${bg};${border}display:flex;flex-direction:column;padding:14px;box-sizing:border-box;gap:12px;font-family:${ff};overflow:hidden"><div style="position:relative;flex:1;min-height:0">${postGrid(P.photos, 4, bg, 8)}${tagEl}</div>${info}</div>`;
 }
+
 function newPost(x) {
   const last = S.posts?.[0]?.settings || {};
   const lang = x.lang === 'he' || (!x.title_en && x.title_he) ? 'he' : (x.lang || S.lang);
@@ -519,7 +538,7 @@ function vPost(listingId, postId) {
   const tile = (k, name, svg) => `<button class="stile" aria-pressed="${P.style === k}" data-a="p-style" data-v="${k}">${svg}<span>${esc(name)}</span></button>`;
   const fr = '<svg width="34" height="40" viewBox="0 0 28 34" aria-hidden="true"><rect x=".75" y=".75" width="26.5" height="32.5" rx="3" fill="#fff" stroke="#A8A29E" stroke-width="1.5"/><rect x="4.5" y="4.5" width="19" height="15" rx="1.5" fill="#78716C"/><rect x="4.5" y="23" width="12" height="2.5" rx="1" fill="#A8A29E"/><rect x="4.5" y="27.5" width="8" height="2.5" rx="1" fill="#D6D3D1"/></svg>';
   const fp = '<svg width="34" height="40" viewBox="0 0 28 34" aria-hidden="true"><rect x=".75" y=".75" width="26.5" height="32.5" rx="3" fill="#fff" stroke="#A8A29E" stroke-width="1.5"/><path d="M3.75 .75h20.5a3 3 0 0 1 3 3V20H.75V3.75a3 3 0 0 1 3-3z" fill="#78716C"/><rect x="4.5" y="23" width="12" height="2.5" rx="1" fill="#A8A29E"/><rect x="4.5" y="27.5" width="8" height="2.5" rx="1" fill="#D6D3D1"/></svg>';
-  const fonts = POST_FONTS.map((f, i) => `<button class="ftile" aria-pressed="${(P.font || 0) === i}" data-a="p-font" data-v="${i}"><span style="font-family:${f[P.lang]};font-size:26px;font-weight:600">${P.lang === 'he' ? 'אב' : 'Aa'}</span><span class="fn">${esc(w.p_fonts[i])}</span></button>`).join('');
+  const fonts = POST_FONTS.map((f, i) => `<button class="ftile" aria-pressed="${Math.min(P.font || 0, POST_FONTS.length - 1) === i}" data-a="p-font" data-v="${i}"><span style="font-family:${f[P.lang]};font-size:26px;font-weight:600">${P.lang === 'he' ? 'אב' : 'Aa'}</span><span class="fn">${esc(w.p_fonts[i])}</span></button>`).join('');
   const strip = all.map(u => { const i = P.photos.indexOf(u); return `<button class="ptile${i >= 0 ? ' on' : ''}" data-a="p-photo" data-v="${esc(u)}" aria-pressed="${i >= 0}"><img src="${esc(u)}" alt="">${i >= 0 ? `<span class="num">${i + 1}</span>` : '<span class="num off"></span>'}</button>`; }).join('');
   const sec = (title, inner, extra = '') => `<section class="psec"><div class="psec-h"><h2>${esc(title)}</h2>${extra}</div>${inner}</section>`;
   return backHeader(w.p_title, postId ? '#/posts' : '#/listings').replace('</h1>', `</h1>${postId ? `<button class="iconbtn" data-a="p-del" aria-label="${esc(w.p_delete)}" style="margin-inline-start:auto">${IC.trash}</button>` : ''}`) + `<main style="gap:14px;padding-bottom:120px">
@@ -899,6 +918,7 @@ document.addEventListener('click', async e => {
     'ph-del': () => { const [u] = F.photos.splice(+el.dataset.i, 1); render(); F.is_draft ? scheduleSave() : (F.dirty = true); if (F.is_draft && pathOf(u)) db.unload([pathOf(u)]).catch(() => {}); },
     'ph-main': () => { const [u] = F.photos.splice(+el.dataset.i, 1); F.photos.unshift(u); render(); F.is_draft ? scheduleSave() : (F.dirty = true); },
     fill: () => fillAI(), rec: () => startRec(), 'rec-stop': () => stopRec(), 'dup-ok': () => { F.dupOk = true; render(); }, publish: () => publish(),
+    'logo-del': async () => { try { await db.updateMe(S.me.id, { logo_url: null }); S.me.logo_url = null; render(); } catch { toast(t().err); } },
     'crop-done': async () => { const b = await S.crop(); uploadHeadshot(b); },
     'save-details': () => saveDetails(), 'edit-details': () => { S.detEdit = true; go('#/details'); }, 'view-page': () => toast(t().pageSoon, 3200),
     'copy-page': () => copy(pageUrl()),
@@ -944,6 +964,7 @@ document.addEventListener('change', async e => {
   if (a === 'f-area') { S.filter.area = el.value; return render(); }
   if (a === 'f-sort') { S.filter.sort = el.value; return render(); }
   if (a === 'headshot' && el.files[0]) { const f = el.files[0]; el.value = ''; return cropSheet(f); }
+  if (a === 'logo' && el.files[0]) { const f = el.files[0]; el.value = ''; return uploadLogo(f); }
   if (a === 'photos') return addPhotos(el.files);
   if (a === 'shot') { const imgs = []; for (const f of [...el.files].slice(0, 5)) imgs.push(await toDataUrl(await resize(f, 1400))); return fillAI({ images: imgs }); }
   if (a === 'price-hide' && F) { F.price_hidden = el.checked; render(); return F.is_draft ? scheduleSave() : (F.dirty = true); }
