@@ -49,6 +49,7 @@ const W = {
     soonSite: 'The Dira Deals website opens soon. Your listing is saved and will appear there.',
     m_edit: 'Edit listing', m_post: 'Create a post', m_postSub: 'For Instagram, Facebook or WhatsApp', m_view: 'View on Dira Deals', m_copy: 'Copy link', m_sold: 'Mark as \'Sold\'', m_rented: 'Mark as \'Rented\'', m_activeSale: 'Mark as \'For Sale\' again', m_activeRent: 'Mark as \'For Rent\' again', m_activeSub: 'Removes the Sold tag', m_activeSubRent: 'Removes the Rented tag', m_del: 'Delete listing', cancel: 'Cancel',
     delQ: 'Delete this listing? It comes off Dira Deals and can\'t be undone.', del: 'Delete', deleted: 'Listing deleted', markedSold: 'Marked as sold', markedRented: 'Marked as rented', markedActive: 'For sale again', markedActiveRent: 'For rent again',
+    p_title: 'Create a post', p_post: 'Post', p_story: 'Story', p_style: 'Style', p_framed: 'Framed', p_full: 'Full photo', p_addPhoto: 'Add photo', p_photosHelp: 'Tap to choose up to 4. The numbers show the order.', p_alsoListing: 'Also add new photos to the listing', p_bg: 'Background', p_tag: 'Tag color', p_font: 'Font', p_fonts: ['Modern', 'Classic', 'Bold', 'Round', 'Elegant'], p_translate: 'Translate the headline', p_caption: 'Caption', p_saveImg: 'Save image', p_working: 'One moment…', p_needPhoto: 'Choose at least one photo.', p_capCopied: 'Caption copied. Paste it in your post.', p_savedCap: 'Image saved. Caption copied.', p_saved: 'Image saved', p_delete: 'Delete post', p_custom: 'Custom color', p_delQ: 'Delete this post? The listing stays.',
     posts_h: 'My posts', posts_p: 'For Instagram, Facebook and WhatsApp', posts_soon: 'No posts yet. Tap "Create a post" on any listing.', untitled: 'New listing', openMaker: 'Open the card maker',
     prof_h: 'Profile', pageH: 'Your Dira Deals page', pageP: 'Add this link to your Instagram, Facebook and WhatsApp profiles.', username: 'Username', youH: 'You', edit: 'Edit', settingsH: 'Settings', viewPage: 'Open page', share: 'Share', editDetails: 'Edit your details', lang: 'Language', signout: 'Sign out', pageSoon: 'Your page goes live with the Dira Deals website.',
     err: 'Something went wrong. Try again.', offline: 'No connection. Your changes will be saved when you\'re back online.', micNo: 'Microphone not available on this browser.'
@@ -88,6 +89,7 @@ const W = {
     soonSite: 'אתר Dira Deals נפתח בקרוב. הנכס שמור ויופיע שם.',
     m_edit: 'עריכת הנכס', m_post: 'יצירת פוסט', m_postSub: 'לאינסטגרם, לפייסבוק או לוואטסאפ', m_view: 'צפייה ב-Dira Deals', m_copy: 'העתקת קישור', m_sold: 'סימון כ"נמכר"', m_rented: 'סימון כ"הושכר"', m_activeSale: 'סימון כ"למכירה"', m_activeRent: 'סימון כ"להשכרה"', m_activeSub: 'מסיר את תג הנמכר', m_activeSubRent: 'מסיר את תג ההושכר', m_del: 'מחיקת הנכס', cancel: 'ביטול',
     delQ: 'למחוק את הנכס? הוא יורד מ-Dira Deals ואי אפשר לבטל.', del: 'מחיקה', deleted: 'הנכס נמחק', markedSold: 'סומן כנמכר', markedRented: 'סומן כהושכר', markedActive: 'שוב למכירה', markedActiveRent: 'שוב להשכרה',
+    p_title: 'יצירת פוסט', p_post: 'פוסט', p_story: 'סטורי', p_style: 'סגנון', p_framed: 'ממוסגר', p_full: 'תמונה מלאה', p_addPhoto: 'הוספת תמונה', p_photosHelp: 'בחרו עד 4. המספרים מראים את הסדר.', p_alsoListing: 'להוסיף תמונות חדשות גם לנכס', p_bg: 'רקע', p_tag: 'צבע תגית', p_font: 'גופן', p_fonts: ['מודרני', 'קלאסי', 'בולט', 'עגול', 'אלגנטי'], p_translate: 'תרגום הכותרת', p_caption: 'כיתוב', p_saveImg: 'שמירת תמונה', p_working: 'רגע…', p_needPhoto: 'בחרו לפחות תמונה אחת.', p_capCopied: 'הכיתוב הועתק. הדביקו אותו בפוסט.', p_savedCap: 'התמונה נשמרה. הכיתוב הועתק.', p_saved: 'התמונה נשמרה', p_delete: 'מחיקת הפוסט', p_custom: 'צבע אחר', p_delQ: 'למחוק את הפוסט? הנכס נשאר.',
     posts_h: 'הפוסטים שלי', posts_p: 'לאינסטגרם, לפייסבוק ולוואטסאפ', posts_soon: 'עדיין אין פוסטים. לחצו על "יצירת פוסט" בכל נכס.', untitled: 'נכס חדש', openMaker: 'פתיחת עורך הכרטיסים',
     prof_h: 'פרופיל', pageH: 'העמוד שלכם ב-Dira Deals', pageP: 'הוסיפו את הקישור לפרופילים שלכם באינסטגרם, בפייסבוק ובוואטסאפ.', username: 'שם משתמש', youH: 'אתם', edit: 'עריכה', settingsH: 'הגדרות', viewPage: 'פתיחת העמוד', share: 'שיתוף', editDetails: 'עריכת הפרטים', lang: 'שפה', signout: 'יציאה', pageSoon: 'העמוד שלכם עולה יחד עם אתר Dira Deals.',
     err: 'משהו השתבש. נסו שוב.', offline: 'אין חיבור. השינויים יישמרו כשתחזרו לרשת.', micNo: 'המיקרופון לא זמין בדפדפן הזה.'
@@ -103,7 +105,7 @@ const PTYPE_KEYS = ['flat', 'garden', 'penthouse', 'duplex', 'cottage', 'semi', 
 /* ---------- state ---------- */
 const S = {
   lang: (() => { try { const v = localStorage.getItem('ds-lang'); if (v === 'en' || v === 'he') return v; } catch {} return (navigator.language || '').toLowerCase().startsWith('he') ? 'he' : 'en'; })(),
-  session: null, me: null, cities: [], hoods: [], listings: [], events: [], loaded: false,
+  session: null, me: null, cities: [], hoods: [], listings: [], events: [], posts: [], post: null, loaded: false,
   filter: { deal: 'all', area: 'all', sort: 'new' }, form: null, sent: null
 };
 const t = () => W[S.lang];
@@ -147,7 +149,11 @@ const real = {
   async remove(id) { const { error } = await sb.from('listings').delete().eq('id', id); if (error) throw error; },
   async upload(path, blob) { const { error } = await sb.storage.from('photos').upload(path, blob, { contentType: 'image/jpeg', upsert: false }); if (error) throw error; return sb.storage.from('photos').getPublicUrl(path).data.publicUrl; },
   async unload(paths) { if (paths.length) await sb.storage.from('photos').remove(paths); },
-  async token() { const s = await this.session(); return s?.access_token || ''; }
+  async token() { const s = await this.session(); return s?.access_token || ''; },
+  async posts(uid) { const { data, error } = await sb.from('posts').select('*').eq('agent_id', uid).order('updated_at', { ascending: false }); if (error) throw error; return data; },
+  async insertPost(row) { const { data, error } = await sb.from('posts').insert(row).select('*').single(); if (error) throw error; return data; },
+  async updatePost(id, f) { const { data, error } = await sb.from('posts').update(f).eq('id', id).select('*').single(); if (error) throw error; return data; },
+  async removePost(id) { const { error } = await sb.from('posts').delete().eq('id', id); if (error) throw error; }
 };
 
 // In-memory stand-in for tests and demos (?fake). Same shape as the real layer.
@@ -171,7 +177,11 @@ const fake = (() => {
     async update(id, f) { const x = D.listings.find(l => l.id === id); if (x.is_draft && f.is_draft === false) x.published_at = new Date().toISOString(); Object.assign(x, f, { updated_at: new Date().toISOString() }); persist(); return { ...x }; },
     async remove(id) { D.listings = D.listings.filter(l => l.id !== id); persist(); },
     async upload(_p, blob) { return await new Promise(r => { const fr = new FileReader(); fr.onload = () => r(fr.result); fr.readAsDataURL(blob); }); }, async unload() {},
-    async token() { return 'fake'; }
+    async token() { return 'fake'; },
+    async posts() { return (D.posts || []).map(p => ({ ...p })); },
+    async insertPost(row) { const now = new Date().toISOString(); const p = { id: 'p-' + uid(), created_at: now, updated_at: now, ...row }; (D.posts ||= []).unshift(p); persist(); return { ...p }; },
+    async updatePost(id, f) { const p = D.posts.find(q => q.id === id); Object.assign(p, f, { updated_at: new Date().toISOString() }); persist(); return { ...p }; },
+    async removePost(id) { D.posts = D.posts.filter(p => p.id !== id); persist(); }
   };
 })();
 const db = FAKE ? fake : real;
@@ -322,7 +332,7 @@ function rowCard(x, p) {
   <div class="bd"><div style="display:flex;align-items:flex-start;gap:4px"><b class="price" style="flex:1;padding-top:2px">${esc(fmtPrice(x))}</b><button class="iconbtn" style="width:36px;height:36px;margin:-4px -2px -8px" aria-label="${esc(w.more)}" data-a="menu" data-id="${x.id}">${IC.dots}</button></div>
   <span class="addr">${esc(addrLine(x))}</span><span class="meta">${esc(metaLine(x))}</span>
   <span class="meta" style="color:var(--t4);margin-top:2px">${esc([w.vc(p?.v || 0, p?.c || 0), sold ? (x.sold_at ? ago(x.sold_at) : '') : w.listed(ago(x.published_at || x.created_at))].filter(Boolean).join(' · '))}</span>
-  <a class="btn ghost sm" style="align-self:flex-start;margin-top:4px" href="${CFG.maker}" data-a="post" data-id="${x.id}">${IC.post}${esc(sold ? w.makeSold : w.makePost)}</a></div></article>`;
+  <a class="btn ghost sm" style="align-self:flex-start;margin-top:4px" href="#/post/${x.id}">${IC.post}${esc(sold ? w.makeSold : w.makePost)}</a></div></article>`;
 }
 function vDrafts() {
   const w = t(), D = S.listings.filter(x => x.is_draft);
@@ -390,11 +400,12 @@ function vLive(id, mode) {
   const where = [streetLine(x), hoodName(x), cityName(x)].filter(Boolean).join(', ');
   return header() + `<main style="padding:38px 20px 110px;gap:14px"><div style="display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center"><span class="celeb" data-celeb><span style="width:60px;height:60px;border-radius:50%;background:#DCFCE7;display:flex;align-items:center;justify-content:center;color:var(--green)">${IC.big}</span></span><h1 style="font-size:28px;font-weight:700;color:var(--ink)">${esc(upd ? w.updated_h : w.live_h)}</h1><p style="font-size:15px;color:var(--t3)">${esc(upd ? w.updated_p : w.live_p)}</p></div>
   <div class="card lcard">${x.photos?.[0] ? `<img src="${esc(x.photos[0])}" alt="">` : ''}<div class="bd"><span class="lab ${x.deal === 'rent' ? 'rent' : ''}">${esc(x.deal === 'rent' ? w.forRent : w.forSale)}<span> · ${esc(w.listed(ago(x.published_at)))}</span></span><b class="price" style="font-size:28px">${esc(fmtPrice(x))}</b>${x.headline ? `<span class="hl">${esc(x.headline)}</span>` : ''}<span style="font-size:17px;color:var(--t2)">${facts}</span><span style="font-size:17px;color:var(--t3)">${esc(where)}</span></div></div>
-  <a class="btn pri big" href="${CFG.maker}" data-a="post" data-id="${x.id}">${IC.post}${esc(w.makePost)}</a>
+  <a class="btn pri big" href="#/post/${x.id}">${IC.post}${esc(w.makePost)}</a>
   <div class="grid2" style="gap:10px"><button class="btn ghost" data-a="view" data-id="${x.id}">${IC.eye}${esc(w.view)}</button><button class="btn ghost" data-a="copy" data-id="${x.id}">${IC.link}${esc(w.copy)}</button></div>
   <a href="#/add" style="text-align:center;font-size:15px;font-weight:600;color:var(--blue);padding:12px;min-height:44px;display:flex;align-items:center;justify-content:center">${esc(w.another)}</a></main>` + nav(0);
 }
-function vPosts() { const w = t(); return header() + `<main>${topSwitch(1)}<div class="ptitle"><h1>${esc(w.posts_h)}</h1><p>${esc(w.posts_p)}</p></div><div class="card" style="padding:18px;display:flex;flex-direction:column;gap:14px;margin-top:8px"><p style="font-size:15px;line-height:1.5;color:var(--t2)">${esc(w.posts_soon)}</p><a class="btn soft" href="${CFG.maker}">${IC.post}${esc(w.openMaker)}</a></div></main>` + nav(1); }
+function vPosts() { const w = t(); return header() + `<main>${topSwitch(1)}<div class="ptitle"><h1>${esc(w.posts_h)}</h1><p>${esc(w.posts_p)}</p></div>${S.posts.length ? vPostsGrid() : `<div class="card" style="padding:18px;display:flex;flex-direction:column;gap:14px;margin-top:8px"><p style="font-size:15px;line-height:1.5;color:var(--t2)">${esc(w.posts_soon)}</p>${S.listings.some(l => !l.is_draft) ? `<a class="btn ghost" href="#/listings">${IC.home}${esc(w.tabs[0])}</a>` : ''}</div>`}</main>` + nav(1); }
+
 function vProfile() {
   const w = t(), m = S.me || {};
   return header() + `<main><div class="ptitle"><h1>${esc(w.prof_h)}</h1></div>
@@ -408,6 +419,187 @@ function vProfile() {
   <section style="display:flex;flex-direction:column;gap:8px"><span class="sec-h">${esc(w.settingsH)}</span><div class="card" style="overflow:hidden">
   <div class="mi" style="padding:14px;cursor:default"><span style="width:40px;height:40px;border-radius:10px;background:#F5F5F4;display:flex;align-items:center;justify-content:center;flex:none">${I('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>')}</span><span style="flex:1;font-size:15px;font-weight:600">${esc(w.lang)}</span><div class="seg" style="grid-template-columns:1fr 1fr;width:150px"><button aria-pressed="${S.lang === 'en'}" data-a="lang" data-v="en">English</button><button aria-pressed="${S.lang === 'he'}" data-a="lang" data-v="he">עברית</button></div></div>
   <button class="mi" data-a="signout" style="padding:14px"><span style="width:40px;height:40px;border-radius:10px;background:#F5F5F4;display:flex;align-items:center;justify-content:center;color:var(--t2);flex:none">${I('<path d="M15 4h4v16h-4M10 17l-5-5 5-5M5 12h11"/>')}</span><span style="flex:1;font-size:15px;font-weight:600">${esc(w.signout)}</span></button></div></section></main>` + nav(-1);
+}
+
+/* ---------- posts: make a post or story from a listing ---------- */
+const POST_BG = ['#FFFFFF', '#EFE8DC', '#D9C7A7', '#C9A24B', '#57534E', '#1C1917', '#0A6CD6', '#1D3FAE', '#0F2A44', '#1F4E46', '#6B1E2E'];
+const POST_TAG = ['#0A6CD6', '#F5C518', '#C9A24B', '#EA580C', '#B91C1C', '#DB2777', '#6D28D9', '#0F766E', '#16A34A', '#1C1917', '#FFFFFF'];
+const POST_FONTS = [
+  { en: "'Figtree', sans-serif", he: "'Heebo', sans-serif" },
+  { en: "'Playfair Display', serif", he: "'Frank Ruhl Libre', serif" },
+  { en: "'Oswald', sans-serif", he: "'Secular One', sans-serif" },
+  { en: "'Varela Round', sans-serif", he: "'Varela Round', sans-serif" },
+  { en: "'Cormorant Garamond', serif", he: "'David Libre', serif" }
+];
+let postFontsLoaded = false;
+function loadPostFonts() {
+  if (postFontsLoaded) return; postFontsLoaded = true;
+  const l = document.createElement('link'); l.rel = 'stylesheet'; l.crossOrigin = 'anonymous';
+  l.href = 'https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;800&family=Oswald:wght@500;700&family=Varela+Round&family=Cormorant+Garamond:wght@600;700&family=Frank+Ruhl+Libre:wght@500;800&family=Secular+One&family=David+Libre:wght@500;700&family=Figtree:wght@400;600;800&family=Heebo:wght@400;600;800&display=swap';
+  document.head.appendChild(l);
+}
+const lum = hex => { const n = parseInt(hex.slice(1), 16), c = [n >> 16 & 255, n >> 8 & 255, n & 255].map(v => { v /= 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }); return .2126 * c[0] + .7152 * c[1] + .0722 * c[2]; };
+const isLight = hex => lum(hex) > .45;
+const PW = { en: { forSale: 'FOR SALE', forRent: 'FOR RENT', sold: 'SOLD', rented: 'RENTED', rooms: 'rooms', sqm: 'm²', floor: 'Floor', ground: 'Entrance level', month: '/ month', onRequest: 'Price on request', call: 'Call or WhatsApp' },
+  he: { forSale: 'למכירה', forRent: 'להשכרה', sold: 'נמכר', rented: 'הושכר', rooms: 'חדרים', sqm: 'מ״ר', floor: 'קומה', ground: 'קומת כניסה', month: 'לחודש', onRequest: 'מחיר לפי בקשה', call: 'התקשרו או שלחו וואטסאפ' } };
+const pnL = (p, lang) => p ? (lang === 'he' ? p.name_he : p.name_en) || p.name_en || '' : '';
+function postFacts(x, lang, story) {
+  const p = PW[lang], hood = S.hoods.find(h => h.id == x.neighborhood_id), city = S.cities.find(c => c.id == x.city_id);
+  const f = [];
+  if (x.rooms != null) f.push(`${x.rooms} ${p.rooms}`);
+  if (x.size_sqm) f.push(`${x.size_sqm} ${p.sqm}`);
+  if (story && x.floor != null && !NO_FLOOR.includes(x.property_type)) f.push(+x.floor === 0 ? p.ground : `${p.floor} ${x.floor}`);
+  const where = pnL(hood, lang) || pnL(city, lang);
+  if (where) f.push(where);
+  return f.join(' · ');
+}
+function postPrice(x, lang) { const p = PW[lang]; if (x.price_hidden || x.price == null) return p.onRequest; const n = '₪' + Number(x.price).toLocaleString('en-US'); return x.deal === 'rent' ? n + ' ' + p.month : n; }
+function postTagText(x, lang) { const p = PW[lang]; return x.status === 'sold' ? p.sold : x.status === 'rented' ? p.rented : x.deal === 'rent' ? p.forRent : p.forSale; }
+function postHeadline(x, P) { return (P.lang === 'he' ? x.title_he : x.title_en) || (x.lang === P.lang ? x.headline : '') || ''; }
+function postCaption(x, lang) {
+  const p = PW[lang], m = S.me || {}, first = (m.name || '').split(' ')[0];
+  const hood = S.hoods.find(h => h.id == x.neighborhood_id), city = S.cities.find(c => c.id == x.city_id);
+  const head = (lang === 'he' ? x.title_he : x.title_en) || (x.lang === lang ? x.headline : '');
+  const facts = [x.rooms != null ? `${x.rooms} ${p.rooms}` : '', x.size_sqm ? `${x.size_sqm} ${p.sqm}` : '', x.floor != null && !NO_FLOOR.includes(x.property_type) ? (+x.floor === 0 ? p.ground : `${p.floor} ${x.floor}`) : ''].filter(Boolean).join(', ');
+  const where = [pnL(hood, lang), pnL(city, lang)].filter(Boolean).join(', ');
+  const sold = x.status !== 'active';
+  const parts = [head ? head + (head.match(/[.!?]$/) ? '' : '.') : '', facts ? facts + '.' : '', where ? where + '.' : '', sold ? '' : postPrice(x, lang) + '.',
+    lang === 'he' ? `${p.call} ל${first || m.name || ''}, ${m.phone || ''}.` : `${p.call} ${first || m.name || ''}, ${m.phone || ''}.`, m.slug ? `diradeals.com/${m.slug}` : ''];
+  return parts.filter(Boolean).join(' ');
+}
+function postGrid(urls, gap, bg, rad) {
+  const n = Math.max(1, Math.min(4, urls.length));
+  const tpl = { 1: ['1fr', '1fr'], 2: ['1fr 1fr', '1fr'], 3: ['2fr 1fr', '1fr 1fr'], 4: ['1fr 1fr', '1fr 1fr'] }[n];
+  const cells = (urls.length ? urls : [null]).slice(0, 4).map((u, i) => `<div style="position:relative;overflow:hidden;${n === 3 && i === 0 ? 'grid-row:1 / 3;' : ''}background:#D6D3D1">${u ? `<img src="${esc(u)}" crossorigin="anonymous" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">` : ''}</div>`).join('');
+  return `<div style="position:absolute;inset:0;display:grid;grid-template-columns:${tpl[0]};grid-template-rows:${tpl[1]};gap:${gap}px;background:${bg};border-radius:${rad}px;overflow:hidden">${cells}</div>`;
+}
+// The card is laid out at 360 px wide; it is saved at 3x (1080 x 1350 post, 1080 x 1920 story).
+function postCard(x, P) {
+  const story = P.kind === 'story', CW = 360, H = story ? 640 : 450, lang = P.lang, dir = lang === 'he' ? 'rtl' : 'ltr';
+  const bg = P.bg, light = isLight(bg), fg = light ? '#1C1917' : '#FFFFFF', sub = light ? '#57534E' : 'rgba(255,255,255,.8)', line = light ? '#E7E5E4' : 'rgba(255,255,255,.2)';
+  const chipbg = light ? '#F1F0EE' : 'rgba(255,255,255,.14)', tagfg = isLight(P.tag) ? '#1C1917' : '#FFFFFF';
+  const ff = POST_FONTS[P.font || 0][lang], m = S.me || {}, head = P.headline ?? postHeadline(x, P);
+  const feats = [...(x.exclusive ? ['exclusive'] : []), ...(x.ready_now ? ['ready_now'] : []), ...(x.features || [])].slice(0, story ? 4 : 3);
+  const FW = W[lang].feats;
+  const chips = feats.map(k => `<span style="font-size:10.5px;font-weight:600;padding:3px 8px;border-radius:999px;background:${chipbg};color:${fg};white-space:nowrap">${esc(FW[k] || k)}</span>`).join('');
+  const tagEl = `<span style="position:absolute;top:12px;${lang === 'he' ? 'right' : 'left'}:12px;background:${P.tag};color:${tagfg};font-size:11px;font-weight:700;letter-spacing:.06em;border-radius:5px;padding:4px 8px;font-family:${ff}">${esc(postTagText(x, lang))}</span>`;
+  const desc = story ? ((lang === 'he' ? x.description_he : x.description_en) || (x.lang === lang ? x.description : '') || '') : '';
+  const street = story && x.street ? [x.street, x.house_no].filter(Boolean).join(' ') : '';
+  const info = `<div style="flex:none;display:flex;flex-direction:column;gap:${story ? 7 : 5}px;color:${fg}">
+    ${head ? `<span style="font-size:${story ? 15 : 13}px;font-weight:600;line-height:1.3">${esc(head)}</span>` : ''}
+    <b dir="ltr" style="font-size:${story ? 32 : 26}px;font-weight:800;line-height:1.05;text-align:${lang === 'he' ? 'right' : 'left'}">${esc(postPrice(x, lang))}</b>
+    <span style="font-size:${story ? 13 : 12}px;color:${sub}">${esc(postFacts(x, lang, story))}</span>
+    ${chips ? `<span style="display:flex;flex-wrap:wrap;gap:4px">${chips}</span>` : ''}
+    ${desc ? `<span style="font-size:12px;line-height:1.45;color:${sub};display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden">${esc(desc)}</span>` : ''}
+    ${street ? `<span style="font-size:12px;color:${sub}">${esc(street)}</span>` : ''}
+    <span style="display:flex;align-items:center;gap:8px;margin-top:4px;padding-top:8px;border-top:1px solid ${line}">${m.headshot_url ? `<img src="${esc(m.headshot_url)}" crossorigin="anonymous" alt="" style="width:${story ? 36 : 30}px;height:${story ? 36 : 30}px;border-radius:50%;object-fit:cover;flex:none">` : ''}<span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:1px"><span style="font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(m.name || '')}</span><span style="font-size:10.5px;color:${sub};white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(m.office || '')}</span></span><span style="display:flex;flex-direction:column;align-items:${lang === 'he' ? 'flex-start' : 'flex-end'};gap:1px"><span dir="ltr" style="font-size:12px;font-weight:600">${esc(m.phone || '')}</span>${story && m.slug ? `<span dir="ltr" style="font-size:10.5px;color:${sub}">diradeals.com/${esc(m.slug)}</span>` : ''}</span></span></div>`;
+  const border = light && bg.toUpperCase() === '#FFFFFF' ? 'box-shadow:inset 0 0 0 1px #E7E5E4;' : '';
+  if (P.style === 'full') return `<div class="pcard" dir="${dir}" style="width:${CW}px;height:${H}px;background:${bg};${border}display:flex;flex-direction:column;font-family:${ff};overflow:hidden"><div style="position:relative;flex:1;min-height:0">${postGrid(P.photos, 3, bg, 0)}${tagEl}</div><div style="padding:12px 14px 14px">${info}</div></div>`;
+  return `<div class="pcard" dir="${dir}" style="width:${CW}px;height:${H}px;background:${bg};${border}display:flex;flex-direction:column;padding:14px;box-sizing:border-box;gap:12px;font-family:${ff};overflow:hidden"><div style="position:relative;flex:1;min-height:0">${postGrid(P.photos, 4, bg, 8)}${tagEl}</div>${info}</div>`;
+}
+function newPost(x) {
+  const last = S.posts?.[0]?.settings || {};
+  const lang = x.lang === 'he' || (!x.title_en && x.title_he) ? 'he' : (x.lang || S.lang);
+  const P = { kind: 'post', style: last.style || 'framed', photos: (x.photos || []).slice(0, 2), bg: last.bg || '#FFFFFF', tag: last.tag || '#0A6CD6', font: last.font || 0, lang, caption: null, addToListing: true };
+  P.caption = postCaption(x, P.lang); return P;
+}
+function vPost(listingId, postId) {
+  const w = t(), x = S.listings.find(l => l.id === listingId); if (!x) { setTimeout(() => go('#/listings')); return ''; }
+  loadPostFonts();
+  if (!S.post || S.post.listingId !== listingId || S.post.postId !== (postId || null)) {
+    const saved = postId && S.posts.find(p => p.id === postId);
+    S.post = { listingId, postId: postId || null, P: saved ? { ...newPost(x), ...saved.settings, kind: saved.kind } : newPost(x), capEdit: false, busy: '' };
+  }
+  const { P } = S.post, story = P.kind === 'story';
+  const room = Math.min(358, (document.documentElement.clientWidth || 390) - 32), pw = story ? Math.min(250, room) : room, sc = pw / 360, ph = (story ? 640 : 450) * sc;
+  const all = [...new Set([...(x.photos || []), ...P.photos])];
+  const sw = (list, cur, a) => `<div class="swatches">${list.map(c => `<button class="sw" style="background:${c}" aria-label="${c}" aria-pressed="${cur.toUpperCase() === c.toUpperCase()}" data-a="${a}" data-v="${c}"></button>`).join('')}<label class="sw custom" aria-label="${esc(w.p_custom)}" ${list.some(c => c.toUpperCase() === cur.toUpperCase()) ? '' : `aria-pressed="true" style="background:${cur}"`}>${list.some(c => c.toUpperCase() === cur.toUpperCase()) ? '+' : ''}<input type="color" value="${cur}" data-a="${a}-custom"></label></div>`;
+  const tile = (k, name, svg) => `<button class="stile" aria-pressed="${P.style === k}" data-a="p-style" data-v="${k}">${svg}<span>${esc(name)}</span></button>`;
+  const fr = '<svg width="34" height="40" viewBox="0 0 28 34" aria-hidden="true"><rect x=".75" y=".75" width="26.5" height="32.5" rx="3" fill="#fff" stroke="#A8A29E" stroke-width="1.5"/><rect x="4.5" y="4.5" width="19" height="15" rx="1.5" fill="#78716C"/><rect x="4.5" y="23" width="12" height="2.5" rx="1" fill="#A8A29E"/><rect x="4.5" y="27.5" width="8" height="2.5" rx="1" fill="#D6D3D1"/></svg>';
+  const fp = '<svg width="34" height="40" viewBox="0 0 28 34" aria-hidden="true"><rect x=".75" y=".75" width="26.5" height="32.5" rx="3" fill="#fff" stroke="#A8A29E" stroke-width="1.5"/><path d="M3.75 .75h20.5a3 3 0 0 1 3 3V20H.75V3.75a3 3 0 0 1 3-3z" fill="#78716C"/><rect x="4.5" y="23" width="12" height="2.5" rx="1" fill="#A8A29E"/><rect x="4.5" y="27.5" width="8" height="2.5" rx="1" fill="#D6D3D1"/></svg>';
+  const fonts = POST_FONTS.map((f, i) => `<button class="ftile" aria-pressed="${(P.font || 0) === i}" data-a="p-font" data-v="${i}"><span style="font-family:${f[P.lang]};font-size:26px;font-weight:600">${P.lang === 'he' ? 'אב' : 'Aa'}</span><span class="fn">${esc(w.p_fonts[i])}</span></button>`).join('');
+  const strip = all.map(u => { const i = P.photos.indexOf(u); return `<button class="ptile${i >= 0 ? ' on' : ''}" data-a="p-photo" data-v="${esc(u)}" aria-pressed="${i >= 0}"><img src="${esc(u)}" alt="">${i >= 0 ? `<span class="num">${i + 1}</span>` : '<span class="num off"></span>'}</button>`; }).join('');
+  const sec = (title, inner, extra = '') => `<section class="psec"><div class="psec-h"><h2>${esc(title)}</h2>${extra}</div>${inner}</section>`;
+  return backHeader(w.p_title, postId ? '#/posts' : '#/listings').replace('</h1>', `</h1>${postId ? `<button class="iconbtn" data-a="p-del" aria-label="${esc(w.p_delete)}" style="margin-inline-start:auto">${IC.trash}</button>` : ''}`) + `<main style="gap:14px;padding-bottom:120px">
+  <div class="seg" style="grid-template-columns:1fr 1fr"><button aria-pressed="${!story}" data-a="p-kind" data-v="post">${esc(w.p_post)}</button><button aria-pressed="${story}" data-a="p-kind" data-v="story">${esc(w.p_story)}</button></div>
+  <div class="pprev" style="width:${pw}px;height:${ph}px;direction:ltr"><div style="transform:scale(${sc});transform-origin:top left;width:360px">${postCard(x, P)}</div></div>
+  <div class="card ppanel">
+  ${sec(w.p_style, `<div class="grid2" style="gap:10px">${tile('framed', w.p_framed, fr)}${tile('full', w.p_full, fp)}</div>`)}
+  ${sec(w.photos, `<div class="pstrip-w"><div class="pstrip">${strip}<label class="ptile add">${I('<path d="M12 5v14M5 12h14"/>', 22)}<span>${esc(w.p_addPhoto)}</span><input type="file" accept="image/*" multiple data-a="p-upload" hidden></label></div></div><p class="help">${esc(w.p_photosHelp)}</p><label class="switch"><input type="checkbox" data-a="p-addlisting" ${P.addToListing ? 'checked' : ''}><span>${esc(w.p_alsoListing)}</span></label>`)}
+  ${sec(w.p_bg, sw(POST_BG, P.bg, 'p-bg'))}
+  ${sec(w.p_tag, sw(POST_TAG, P.tag, 'p-tag'))}
+  ${sec(w.p_font, `<div class="fgrid">${fonts}</div>`)}
+  ${sec(w.lang, `<div class="seg" style="grid-template-columns:1fr 1fr"><button aria-pressed="${P.lang === 'en'}" data-a="p-lang" data-v="en">English</button><button aria-pressed="${P.lang === 'he'}" data-a="p-lang" data-v="he">עברית</button></div>${!postHeadline(x, P) && (x.title_en || x.title_he || x.headline) ? `<button class="btn soft sm" data-a="p-translate" ${S.post.busy === 'tr' ? 'disabled' : ''}>${IC.spark}${esc(S.post.busy === 'tr' ? w.reading : w.p_translate)}</button>` : ''}`)}
+  ${sec(w.p_caption, S.post.capEdit ? `<textarea class="inp" rows="6" data-a="p-cap" dir="auto">${esc(P.caption)}</textarea>` : `<p class="pcap" dir="auto">${esc(P.caption)}</p>`, `<button class="linkbtn" data-a="p-capedit">${esc(S.post.capEdit ? w.done : w.edit)}</button>`)}
+  </div></main>
+  <div class="bottombar"><div class="in" style="display:grid;grid-template-columns:1fr 2fr;gap:10px"><button class="btn ghost" data-a="p-save" ${S.post.busy ? 'disabled' : ''}>${esc(S.post.busy === 'save' ? w.p_working : w.p_saveImg)}</button><button class="btn pri" data-a="p-share" ${S.post.busy ? 'disabled' : ''}>${IC.share}${esc(S.post.busy === 'share' ? w.p_working : w.share)}</button></div></div>`;
+}
+async function postImage(x, P) {
+  const { domToBlob } = await import('./vendor/screenshot.min.js');
+  const box = document.createElement('div'); box.style.cssText = 'position:fixed;left:-10000px;top:0;pointer-events:none';
+  box.innerHTML = postCard(x, P); document.body.appendChild(box);
+  try {
+    await document.fonts?.ready;
+    await Promise.all([...box.querySelectorAll('img')].map(im => im.complete ? 0 : new Promise(r => { im.onload = im.onerror = r; })));
+    return await domToBlob(box.firstElementChild, { scale: 3, type: 'image/jpeg', quality: 0.92, backgroundColor: P.bg });
+  } finally { box.remove(); }
+}
+async function savePost(x, P, blob) {
+  const thumb = await resize(blob, 540);
+  const row = { listing_id: x.id, kind: P.kind, settings: { ...P, headline: undefined } };
+  let rec = S.post.postId ? S.posts.find(p => p.id === S.post.postId) : null;
+  try {
+    const url = await db.upload(`${S.me.id}/posts/${rid()}.jpg`, thumb);
+    rec = rec ? await db.updatePost(rec.id, { ...row, thumb_url: url }) : await db.insertPost({ ...row, thumb_url: url });
+    S.posts = [rec, ...S.posts.filter(p => p.id !== rec.id)]; S.post.postId = rec.id;
+    history.replaceState(null, '', '#/post/' + x.id + '/' + rec.id); S.lastH = location.hash;
+  } catch (e) { console.error(e); }
+}
+async function postAction(kind) {
+  const w = t(), x = S.listings.find(l => l.id === S.post.listingId), P = S.post.P;
+  if (!P.photos.length) return toast(w.p_needPhoto);
+  S.post.busy = kind; render();
+  try {
+    const blob = await postImage(x, P);
+    const name = `dira-${(x.street || 'listing').replace(/[^\w֐-׿]+/g, '-').toLowerCase()}-${P.kind}.jpg`;
+    const file = new File([blob], name, { type: 'image/jpeg' });
+    if (kind === 'share' && navigator.canShare?.({ files: [file] })) {
+      try { await navigator.clipboard?.writeText(P.caption); toast(w.p_capCopied, 3500); } catch {}
+      try { await navigator.share({ files: [file], text: P.caption }); } catch (e) { if (e.name !== 'AbortError') throw e; }
+    } else {
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 4000);
+      if (kind === 'share') { try { await navigator.clipboard?.writeText(P.caption); } catch {} toast(w.p_savedCap, 3500); } else toast(w.p_saved);
+    }
+    await savePost(x, P, blob);
+  } catch (e) { console.error(e); toast(w.err); }
+  S.post.busy = ''; render();
+}
+async function postUpload(files) {
+  const w = t(), x = S.listings.find(l => l.id === S.post.listingId), P = S.post.P;
+  for (const f of files) {
+    try {
+      const b = await resize(f, 1600), url = await db.upload(`${S.me.id}/${x.id}/${rid()}.jpg`, b);
+      if (P.addToListing) { replaceListing(await db.update(x.id, { photos: [...(x.photos || []), url], main_photo_url: x.main_photo_url || url })); }
+      if (P.photos.length < 4) P.photos.push(url); else P.extra = [...(P.extra || []), url];
+    } catch (e) { console.error(e); toast(w.err); }
+  }
+  render();
+}
+async function postTranslate() {
+  const x = S.listings.find(l => l.id === S.post.listingId), P = S.post.P, from = x.title_en || x.title_he || x.headline;
+  S.post.busy = 'tr'; render();
+  try {
+    const desc = x.description_en || x.description_he || x.description || '';
+    const r = await ai({ mode: 'translate', fields: { headline: from, ...(desc ? { description: desc } : {}) }, to: P.lang });
+    const f = r.fields || {};
+    if (f.headline) { const up = { ['title_' + P.lang]: f.headline.slice(0, 60) }; if (f.description) up['description_' + P.lang] = f.description; replaceListing(await db.update(x.id, up)); P.caption = postCaption(S.listings.find(l => l.id === x.id), P.lang); }
+  } catch (e) { toast(t().aiFail); }
+  S.post.busy = ''; render();
+}
+function vPostsGrid() {
+  const w = t();
+  if (!S.posts.length) return '';
+  return `<div class="pgrid">${S.posts.map(p => { const x = S.listings.find(l => l.id === p.listing_id); return `<a class="pthumb" href="#/post/${p.listing_id}/${p.id}"><span class="im ${p.kind}">${p.thumb_url ? `<img src="${esc(p.thumb_url)}" alt="" loading="lazy">` : ''}${p.kind === 'story' ? `<span class="kind">${esc(w.p_story)}</span>` : ''}</span><span class="cap">${esc(x ? addrLine(x) : '')}</span><span class="small">${esc(ago(p.updated_at || p.created_at))}</span></a>`; }).join('')}</div>`;
 }
 
 /* ---------- sheets ---------- */
@@ -424,7 +616,7 @@ function menu(id) {
   const sold = x.status !== 'active';
   sheet(`<div style="display:flex;align-items:center;gap:14px;padding:6px 6px 14px;border-bottom:1px solid #F0EEEA">${x.photos?.[0] ? `<img src="${esc(x.photos[0])}" alt="" style="width:96px;height:72px;border-radius:10px;object-fit:cover;flex:none">` : ''}<div style="display:flex;flex-direction:column;gap:3px;min-width:0"><b class="price" style="font-size:20px">${esc(fmtPrice(x))}</b><span class="addr">${esc(addrLine(x))}</span><span class="meta">${esc(metaLine(x))}</span></div></div>
   <button class="mi" data-a="m-edit" data-id="${id}">${IC.edit}${esc(w.m_edit)}</button>
-  <a class="mi" href="${CFG.maker}" data-a="post" data-id="${id}">${IC.post}<span>${esc(w.m_post)}<small>${esc(w.m_postSub)}</small></span></a>
+  <a class="mi" href="#/post/${id}" data-a="close-sheet-go">${IC.post}<span>${esc(w.m_post)}<small>${esc(w.m_postSub)}</small></span></a>
   <button class="mi" data-a="view" data-id="${id}">${IC.eye}${esc(w.m_view)}</button>
   <button class="mi" data-a="copy" data-id="${id}">${IC.link}${esc(w.m_copy)}</button>
   ${sold ? `<button class="mi" data-a="m-status" data-id="${id}">${IC.undo}<span>${esc(x.deal === 'rent' ? w.m_activeRent : w.m_activeSale)}<small>${esc(x.deal === 'rent' ? w.m_activeSubRent : w.m_activeSub)}</small></span></button>` : `<button class="mi" data-a="m-status" data-id="${id}">${IC.check}${esc(x.deal === 'rent' ? w.m_rented : w.m_sold)}</button>`}
@@ -445,6 +637,7 @@ async function render() {
   let html;
   switch (r) {
     case 'details': html = vDetails(!!S.detEdit && isDone(S.me)); break;
+    case 'post': html = vPost(id, extra); break;
     case 'add': if (!S.form || !S.form.isNew) S.form = { ...emptyForm(), isNew: true }; html = vForm(); break;
     case 'edit': { const x = S.listings.find(l => l.id === id); if (!x) { go('#/listings'); return; } if (!S.form || S.form.id !== id) S.form = formFrom(x); html = vForm(); break; }
     case 'live': html = vLive(id, extra); break;
@@ -467,6 +660,7 @@ function celebrate(first) {
 }
 window.addEventListener('hashchange', () => {
   if (!location.hash.startsWith('#/details')) S.detEdit = false;
+  if (!location.hash.startsWith('#/post/')) S.post = null;
   const r = (location.hash.split('/')[1] || ''), F = S.form;
   if (r !== 'add' && r !== 'edit') { if (F && F.is_draft && (F.id || meaningful(F)) && r !== 'live') { clearTimeout(saveTimer); saveDraft(F).then(() => toast(t().savedDraft)); } if (rec) stopRec(true); S.form = null; }
   render();
@@ -481,6 +675,7 @@ async function loadAll() {
   const uid = S.session.user.id;
   const [me, pl, ls] = await Promise.all([db.me(uid), S.cities.length ? null : db.places(), db.listings(uid)]);
   S.me = me; if (pl) { S.cities = pl.cities; S.hoods = pl.hoods; } S.listings = ls;
+  try { S.posts = await db.posts(uid); } catch (e) { console.error(e); S.posts = []; }
   const gm = S.session.user.user_metadata || {};
   if (!S.me.name && (gm.full_name || gm.name)) S.me.name = gm.full_name || gm.name; // prefill from Google; saved with Your details
   const pic = gm.avatar_url || gm.picture;
@@ -680,7 +875,16 @@ document.addEventListener('click', async e => {
   const el = e.target.closest('[data-a]'); if (!el) return;
   const a = el.dataset.a, id = el.dataset.id, F = S.form;
   const handled = {
-    'close-sheet': () => closeSheet(), menu: () => menu(id), 'm-edit': () => { closeSheet(); go('#/edit/' + id); }, 'm-status': () => setStatus(id), 'm-del': () => confirmDel(id), 'm-del-yes': () => delListing(id),
+    'close-sheet': () => closeSheet(), 'close-sheet-go': () => closeSheet(),
+    'p-kind': () => { S.post.P.kind = el.dataset.v; render(); }, 'p-style': () => { S.post.P.style = el.dataset.v; render(); },
+    'p-photo': () => { const P = S.post.P, u = el.dataset.v, i = P.photos.indexOf(u); if (i >= 0) { if (P.photos.length > 1) P.photos.splice(i, 1); } else if (P.photos.length < 4) P.photos.push(u); else return toast(t().p_photosHelp); render(); },
+    'p-bg': () => { S.post.P.bg = el.dataset.v; render(); }, 'p-tag': () => { S.post.P.tag = el.dataset.v; render(); },
+    'p-font': () => { S.post.P.font = +el.dataset.v; render(); },
+    'p-lang': () => { const P = S.post.P, x = S.listings.find(l => l.id === S.post.listingId); if (P.lang === el.dataset.v) return; P.lang = el.dataset.v; P.caption = postCaption(x, P.lang); render(); },
+    'p-translate': () => postTranslate(), 'p-capedit': () => { S.post.capEdit = !S.post.capEdit; render(); },
+    'p-save': () => postAction('save'), 'p-share': () => postAction('share'),
+    'p-del': () => sheet(`<p style="font-size:17px;line-height:1.5;color:var(--ink);padding:8px 4px 12px">${esc(t().p_delQ)}</p><button class="btn full" style="min-height:50px;background:var(--red);color:#fff" data-a="p-del-yes">${esc(t().p_delete)}</button><button class="btn soft full" style="min-height:48px" data-a="close-sheet">${esc(t().cancel)}</button>`),
+    'p-del-yes': async () => { try { await db.removePost(S.post.postId); S.posts = S.posts.filter(p => p.id !== S.post.postId); S.post = null; closeSheet(); go('#/posts'); } catch (e) { toast(t().err); } }, menu: () => menu(id), 'm-edit': () => { closeSheet(); go('#/edit/' + id); }, 'm-status': () => setStatus(id), 'm-del': () => confirmDel(id), 'm-del-yes': () => delListing(id),
     view: () => openSite(S.listings.find(l => l.id === id)), copy: () => copy(listingUrl(S.listings.find(l => l.id === id))),
     drafts: () => go('#/drafts'),
     'f-deal': () => { S.filter.deal = el.dataset.v; render(); },
@@ -716,6 +920,7 @@ document.addEventListener('submit', async e => {
   } catch (err) { console.error(err); const m = String(err?.message || '') + (err?.status || ''); toast(/429|rate limit|security purposes/i.test(m) ? t().tooMany : k === 'code' ? t().badCode : t().err, 4000); btn && (btn.disabled = false); }
 });
 document.addEventListener('input', e => {
+  if (e.target.dataset?.a === 'p-cap' && S.post) { S.post.P.caption = e.target.value; return; }
   const el = e.target;
   if (el.id === 'slug') { (S.det ||= {}).slug = el.value; return checkSlug(); }
   if (el.closest('[data-form="details"]')) { (S.det ||= {})[el.name] = el.value; const p = $(`[data-p="${el.name}"]`); if (p) p.textContent = el.value || (el.name === 'name' ? t().name : ''); if (el.name === 'name' && (!S.me.slug || /^[0-9a-f]{8}$/.test(S.me.slug))) { const s = $('#slug'); if (s && S.det.slug == null) { s.value = suggestSlug({ name: el.value }); checkSlug(); } } return; }
@@ -728,6 +933,11 @@ document.addEventListener('input', e => {
   F.is_draft ? scheduleSave() : (F.dirty = true);
 });
 document.addEventListener('change', async e => {
+  { const el = e.target, a = el.dataset?.a;
+    if (a === 'p-bg-custom') { S.post.P.bg = el.value; return render(); }
+    if (a === 'p-tag-custom') { S.post.P.tag = el.value; return render(); }
+    if (a === 'p-addlisting') { S.post.P.addToListing = el.checked; return; }
+    if (a === 'p-upload' && el.files.length) { const f = [...el.files]; el.value = ''; return postUpload(f); } }
   const el = e.target, a = el.dataset.a, F = S.form;
   if (a === 'f-area') { S.filter.area = el.value; return render(); }
   if (a === 'f-sort') { S.filter.sort = el.value; return render(); }
