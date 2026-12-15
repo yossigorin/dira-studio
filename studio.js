@@ -5,7 +5,8 @@ const CFG = {
   url: 'https://onvjkrdalprfjamoezsd.supabase.co',
   key: 'sb_publishable__wihyTVOKR6ceg9bxLrj_w_88I8kUB0', // publishable key: safe in the browser, the database rules protect the data
   site: 'https://diradeals.com',
-  google: false, // turn on once Google sign-in is set up in Supabase
+  google: true,
+  email: /[?&]email\b/.test(location.search), // email sign-in hidden (Supabase's built-in sender is limited); add ?email to the address to use it
   ai: '/.netlify/functions/read-listing',
   maker: 'maker.html'
 };
@@ -16,7 +17,7 @@ const W = {
   en: {
     by: 'by DIRA DEALS', signup_h: 'Put your listings where local buyers look.', signup_p: 'Free for agents. Buyers contact you directly, and every listing becomes a post in your brand.',
     founding: 'Founding agents get Pro free', google: 'Continue with Google', email: 'Continue with email', emailPh: 'Your email', sendLink: 'Send sign-in link',
-    nopw: 'No password needed. We send you a sign-in link.', terms: 'By continuing you agree to the Terms and Privacy policy.',
+    nopw: 'No password needed. We send you a sign-in link.', gnote: 'No password needed. Use the Google account on your phone.', tooMany: 'Too many tries. Wait a few minutes, then try again.', badCode: 'That code didn\'t work. Check it or send a new one.', terms: 'By continuing you agree to the Terms and Privacy policy.',
     sent_h: 'Check your email', sent_p: 'We sent a sign-in link to {e}. Open it on this phone to continue.', codePh: '6-digit code', useCode: 'Got a code instead? Enter it here.', verify: 'Sign in', resend: 'Send again', otherEmail: 'Use a different email',
     step: 'Step 2 of 2', det_h: 'Your details', det_p: 'These appear on your listings and your page.', prev: 'How buyers see you', prevsub: 'On every listing and on your page.',
     addPhoto: 'Add your photo', changePhoto: 'Change photo', name: 'Full name', phone: 'Direct phone', phoneHelp: 'Buyers call this number. It shows on every listing.',
@@ -55,7 +56,7 @@ const W = {
   he: {
     by: 'by DIRA DEALS', signup_h: 'הנכסים שלכם, איפה שקונים מקומיים מחפשים.', signup_p: 'בחינם לסוכנים. קונים פונים אליכם ישירות, וכל נכס הופך לפוסט במיתוג שלכם.',
     founding: 'סוכנים מייסדים מקבלים Pro בחינם', google: 'המשך עם Google', email: 'המשך עם אימייל', emailPh: 'האימייל שלכם', sendLink: 'שליחת קישור כניסה',
-    nopw: 'אין צורך בסיסמה. נשלח לכם קישור כניסה.', terms: 'בהמשך אתם מסכימים לתנאי השימוש ולמדיניות הפרטיות.',
+    nopw: 'אין צורך בסיסמה. נשלח לכם קישור כניסה.', gnote: 'אין צורך בסיסמה. היכנסו עם חשבון Google שבטלפון.', tooMany: 'יותר מדי ניסיונות. חכו כמה דקות ונסו שוב.', badCode: 'הקוד לא עבד. בדקו אותו או שלחו קוד חדש.', terms: 'בהמשך אתם מסכימים לתנאי השימוש ולמדיניות הפרטיות.',
     sent_h: 'בדקו את האימייל', sent_p: 'שלחנו קישור כניסה אל {e}. פתחו אותו בטלפון הזה כדי להמשיך.', codePh: 'קוד בן 6 ספרות', useCode: 'קיבלתם קוד? הזינו אותו כאן.', verify: 'כניסה', resend: 'שליחה שוב', otherEmail: 'אימייל אחר',
     step: 'שלב 2 מתוך 2', det_h: 'הפרטים שלכם', det_p: 'הפרטים מופיעים בנכסים שלכם ובעמוד שלכם.', prev: 'ככה קונים רואים אתכם', prevsub: 'בכל נכס ובעמוד שלכם.',
     addPhoto: 'הוספת תמונה', changePhoto: 'החלפת תמונה', name: 'שם מלא', phone: 'טלפון ישיר', phoneHelp: 'קונים מתקשרים למספר הזה. הוא מופיע בכל נכס.',
@@ -229,10 +230,10 @@ function vSignup() {
   <div class="empty-ill" aria-hidden="true" style="margin-top:36px;height:210px"><div class="ghostcard" style="top:24px;left:calc(50% - 155px);transform:rotate(-8deg);opacity:.7"><div class="p"></div><div class="l" style="width:40%"></div><div class="l" style="width:70%"></div></div><div class="ghostcard" style="top:24px;left:calc(50% + 5px);transform:rotate(8deg);opacity:.7"><div class="p"></div><div class="l" style="width:40%"></div><div class="l" style="width:70%"></div></div><div class="ghostcard" style="top:0;left:calc(50% - 75px);z-index:2"><div class="p" style="background:#DCE9F9"></div><div class="l" style="width:45%;background:#0A6CD6;opacity:.5"></div><div class="l" style="width:75%"></div><div class="l" style="width:55%"></div></div></div>
   <div class="ptitle center" style="margin-top:24px;gap:10px"><h1>${esc(w.signup_h)}</h1><p style="font-size:16px">${esc(w.signup_p)}</p><span style="align-self:center;display:inline-flex;align-items:center;gap:6px;margin-top:4px;font-size:13px;font-weight:600;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:6px 12px">${esc(w.founding)}<span style="font-size:11px;font-weight:600;color:#fff;background:var(--blue);border-radius:999px;padding:2px 8px;letter-spacing:.04em">PRO</span></span></div>
   <form data-form="email" style="display:flex;flex-direction:column;gap:12px;margin-top:auto;padding-top:28px">
-  ${CFG.google ? `<button type="button" class="btn ghost big" data-a="google">${GOOGLE_G}${esc(w.google)}</button>` : ''}
-  <input class="inp" type="email" name="email" autocomplete="email" required placeholder="${esc(w.emailPh)}" dir="ltr" aria-label="${esc(w.emailPh)}">
-  <button class="btn ${CFG.google ? 'soft' : 'pri'} big" type="submit">${IC.mail}${esc(w.sendLink)}</button>
-  <p class="help center">${esc(w.nopw)}</p><p class="small center" style="line-height:1.45">${esc(w.terms)}</p></form></main>`;
+  ${CFG.google ? `<button type="button" class="btn ghost big" data-a="google" style="border-color:#D6D2CC">${GOOGLE_G}${esc(w.google)}</button>` : ''}
+  ${CFG.email || !CFG.google ? `<input class="inp" type="email" name="email" autocomplete="email" required placeholder="${esc(w.emailPh)}" dir="ltr" aria-label="${esc(w.emailPh)}">
+  <button class="btn ${CFG.google ? 'soft' : 'pri'} big" type="submit">${IC.mail}${esc(w.sendLink)}</button>` : ''}
+  <p class="help center">${esc(CFG.email || !CFG.google ? w.nopw : w.gnote)}</p><p class="small center" style="line-height:1.45">${esc(w.terms)}</p></form></main>`;
 }
 
 function vDetails(edit) {
@@ -587,7 +588,7 @@ document.addEventListener('submit', async e => {
   try {
     if (k === 'email') { const em = f.elements.email.value.trim(); if (!/^\S+@\S+\.\S+$/.test(em)) { btn.disabled = false; return; } await db.sendLink(em); S.sent = em; render(); }
     if (k === 'code') { await db.verifyCode(S.sent, f.elements.code.value.trim()); }
-  } catch (err) { console.error(err); toast(t().err); btn && (btn.disabled = false); }
+  } catch (err) { console.error(err); const m = String(err?.message || '') + (err?.status || ''); toast(/429|rate limit|security purposes/i.test(m) ? t().tooMany : k === 'code' ? t().badCode : t().err, 4000); btn && (btn.disabled = false); }
 });
 document.addEventListener('input', e => {
   const el = e.target;
