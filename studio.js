@@ -47,7 +47,7 @@ const W = {
     live_h: 'Your listing is live', live_p: 'Buyers can see your listing on Dira Deals and contact you directly.', updated_h: 'Changes saved', updated_p: 'Your listing on Dira Deals is up to date.',
     view: 'View on Dira Deals', copy: 'Copy link', copied: 'Link copied', postQ: 'Want a post for Instagram, Facebook or WhatsApp?', another: 'Add another listing', back: 'Back to my listings',
     soonSite: 'The Dira Deals website opens soon. Your listing is saved and will appear there.',
-    m_edit: 'Edit listing', m_post: 'Turn into a post', m_postSub: 'For Instagram, Facebook or WhatsApp', m_view: 'View on Dira Deals', m_copy: 'Copy link', m_sold: 'Mark as sold', m_rented: 'Mark as rented', m_activeSale: 'Mark as for sale again', m_activeRent: 'Mark as for rent again', m_activeSub: 'Removes the Sold tag', m_activeSubRent: 'Removes the Rented tag', m_del: 'Delete listing', cancel: 'Cancel',
+    m_edit: 'Edit listing', m_post: 'Turn into a post', m_postSub: 'For Instagram, Facebook or WhatsApp', m_view: 'View on Dira Deals', m_copy: 'Copy link', m_sold: 'Mark as \'Sold\'', m_rented: 'Mark as \'Rented\'', m_activeSale: 'Mark as \'For Sale\' again', m_activeRent: 'Mark as \'For Rent\' again', m_activeSub: 'Removes the Sold tag', m_activeSubRent: 'Removes the Rented tag', m_del: 'Delete listing', cancel: 'Cancel',
     delQ: 'Delete this listing? It comes off Dira Deals and can\'t be undone.', del: 'Delete', deleted: 'Listing deleted', markedSold: 'Marked as sold', markedRented: 'Marked as rented', markedActive: 'For sale again', markedActiveRent: 'For rent again',
     posts_h: 'My posts', posts_p: 'Your social media posts made from your listings appear here.', posts_soon: 'Posts made from your listings will show here after the next update. For now, make posts in the card maker.', openMaker: 'Open the card maker',
     prof_h: 'Profile', pageH: 'Your Dira Deals page', pageP: 'Add this link to your Instagram, Facebook and WhatsApp profiles.', username: 'Username', youH: 'You', edit: 'Edit', settingsH: 'Settings', viewPage: 'Open page', share: 'Share', editDetails: 'Edit your details', lang: 'Language', signout: 'Sign out', pageSoon: 'Your page goes live with the Dira Deals website.',
@@ -86,7 +86,7 @@ const W = {
     live_h: 'הנכס שלכם באוויר', live_p: 'קונים יכולים לראות את הנכס ב-Dira Deals ולפנות אליכם ישירות.', updated_h: 'השינויים נשמרו', updated_p: 'הנכס שלכם ב-Dira Deals מעודכן.',
     view: 'צפייה ב-Dira Deals', copy: 'העתקת קישור', copied: 'הקישור הועתק', postQ: 'רוצים פוסט לאינסטגרם, לפייסבוק או לוואטסאפ?', another: 'הוספת נכס נוסף', back: 'חזרה לנכסים שלי',
     soonSite: 'אתר Dira Deals נפתח בקרוב. הנכס שמור ויופיע שם.',
-    m_edit: 'עריכת הנכס', m_post: 'יצירת פוסט', m_postSub: 'לאינסטגרם, לפייסבוק או לוואטסאפ', m_view: 'צפייה ב-Dira Deals', m_copy: 'העתקת קישור', m_sold: 'סימון כנמכר', m_rented: 'סימון כהושכר', m_activeSale: 'החזרה למכירה', m_activeRent: 'החזרה להשכרה', m_activeSub: 'מסיר את תג הנמכר', m_activeSubRent: 'מסיר את תג ההושכר', m_del: 'מחיקת הנכס', cancel: 'ביטול',
+    m_edit: 'עריכת הנכס', m_post: 'יצירת פוסט', m_postSub: 'לאינסטגרם, לפייסבוק או לוואטסאפ', m_view: 'צפייה ב-Dira Deals', m_copy: 'העתקת קישור', m_sold: 'סימון כ"נמכר"', m_rented: 'סימון כ"הושכר"', m_activeSale: 'סימון כ"למכירה"', m_activeRent: 'סימון כ"להשכרה"', m_activeSub: 'מסיר את תג הנמכר', m_activeSubRent: 'מסיר את תג ההושכר', m_del: 'מחיקת הנכס', cancel: 'ביטול',
     delQ: 'למחוק את הנכס? הוא יורד מ-Dira Deals ואי אפשר לבטל.', del: 'מחיקה', deleted: 'הנכס נמחק', markedSold: 'סומן כנמכר', markedRented: 'סומן כהושכר', markedActive: 'שוב למכירה', markedActiveRent: 'שוב להשכרה',
     posts_h: 'הפוסטים שלי', posts_p: 'הפוסטים לרשתות החברתיות שיצרתם מהנכסים שלכם מופיעים כאן.', posts_soon: 'פוסטים מהנכסים שלכם יופיעו כאן אחרי העדכון הבא. בינתיים, יוצרים פוסטים בעורך הכרטיסים.', openMaker: 'פתיחת עורך הכרטיסים',
     prof_h: 'פרופיל', pageH: 'העמוד שלכם ב-Dira Deals', pageP: 'הוסיפו את הקישור לפרופילים שלכם באינסטגרם, בפייסבוק ובוואטסאפ.', username: 'שם משתמש', youH: 'אתם', edit: 'עריכה', settingsH: 'הגדרות', viewPage: 'פתיחת העמוד', share: 'שיתוף', editDetails: 'עריכת הפרטים', lang: 'שפה', signout: 'יציאה', pageSoon: 'העמוד שלכם עולה יחד עם אתר Dira Deals.',
@@ -322,8 +322,8 @@ function rowCard(x, p) {
   return `<article class="card lrow" data-a="menu" data-id="${x.id}">${x.main_photo_url || x.photos?.[0] ? `<img class="ph" src="${esc(x.main_photo_url || x.photos[0])}" alt="" loading="lazy">` : `<span class="ph" style="display:flex;align-items:center;justify-content:center;color:#A8A29E">${IC.img}</span>`}
   <div class="bd"><div style="display:flex;align-items:flex-start;gap:4px"><b class="price" style="flex:1;padding-top:2px">${esc(fmtPrice(x))}</b><button class="iconbtn" style="width:36px;height:36px;margin:-4px -2px -8px" aria-label="${esc(w.more)}" data-a="menu" data-id="${x.id}">${IC.dots}</button></div>
   <span class="addr">${esc(addrLine(x))}</span><span class="meta">${esc(metaLine(x))}</span>
-  <span style="display:flex;align-items:center;gap:8px;margin-top:4px">${sold ? tag('sold', x.status === 'rented' ? w.rented : w.sold) : tag('live', w.published)}<span class="small">${esc(sold ? ago(x.sold_at) : w.listed(ago(x.published_at || x.created_at)))}</span></span>
-  <span class="meta" style="color:var(--t4);margin-top:2px">${esc(w.vc(p?.v || 0, p?.c || 0))}</span>
+  <span style="display:flex;margin-top:4px">${sold ? tag('sold', x.status === 'rented' ? w.rented : w.sold) : tag('live', w.published)}</span>
+  <span class="meta" style="color:var(--t4);margin-top:2px">${esc(w.vc(p?.v || 0, p?.c || 0) + ' · ' + (sold ? ago(x.sold_at) : w.listed(ago(x.published_at || x.created_at))))}</span>
   <a class="btn ghost sm" style="align-self:flex-start;margin-top:4px" href="${CFG.maker}" data-a="post" data-id="${x.id}">${IC.post}${esc(sold ? w.makeSold : w.makePost)}</a></div></article>`;
 }
 function vDrafts() {
@@ -415,6 +415,12 @@ function vProfile() {
 /* ---------- sheets ---------- */
 function sheet(html) { closeSheet(); const bg = document.createElement('div'); bg.className = 'sheet-bg'; bg.dataset.a = 'close-sheet'; const sh = document.createElement('div'); sh.className = 'sheet'; sh.setAttribute('role', 'dialog'); sh.setAttribute('aria-modal', 'true'); sh.innerHTML = '<span class="grab"></span>' + html; document.body.append(bg, sh); sh.querySelector('button')?.focus(); }
 function closeSheet() { document.querySelectorAll('.sheet,.sheet-bg').forEach(e => e.remove()); }
+// swipe a sheet down to close it
+let shDrag = null, noClickUntil = 0;
+document.addEventListener('pointerdown', e => { const sh = e.target.closest('.sheet'); if (!sh || e.target.closest('input,[data-crop]') || sh.scrollTop > 0) return; shDrag = { sh, y: e.clientY, dy: 0, id: e.pointerId }; });
+document.addEventListener('pointermove', e => { const d = shDrag; if (!d || e.pointerId !== d.id) return; d.dy = Math.max(0, e.clientY - d.y); if (d.dy > 6) { d.moved = true; d.sh.style.transition = 'none'; d.sh.style.transform = `translateY(${d.dy}px)`; } });
+const shEnd = () => { const d = shDrag; shDrag = null; if (!d || !d.moved) return; if (d.dy > 90) { d.sh.style.transition = 'transform .18s'; d.sh.style.transform = 'translateY(110%)'; setTimeout(closeSheet, 170); } else { d.sh.style.transition = 'transform .18s'; d.sh.style.transform = ''; } noClickUntil = Date.now() + 350; };
+document.addEventListener('pointerup', shEnd); document.addEventListener('pointercancel', shEnd);
 function menu(id) {
   const w = t(), x = S.listings.find(l => l.id === id); if (!x) return;
   const sold = x.status !== 'active';
@@ -425,7 +431,7 @@ function menu(id) {
   <button class="mi" data-a="copy" data-id="${id}">${IC.link}${esc(w.m_copy)}</button>
   ${sold ? `<button class="mi" data-a="m-status" data-id="${id}">${IC.undo}<span>${esc(x.deal === 'rent' ? w.m_activeRent : w.m_activeSale)}<small>${esc(x.deal === 'rent' ? w.m_activeSubRent : w.m_activeSub)}</small></span></button>` : `<button class="mi" data-a="m-status" data-id="${id}">${IC.check}${esc(x.deal === 'rent' ? w.m_rented : w.m_sold)}</button>`}
   <button class="mi danger" data-a="m-del" data-id="${id}">${IC.trash}${esc(w.m_del)}</button>
-  <button class="btn soft" style="min-height:50px;margin-top:8px" data-a="close-sheet">${esc(w.cancel)}</button>`);
+`);
 }
 function confirmDel(id) { const w = t(); sheet(`<p style="font-size:16px;line-height:1.5;color:var(--ink);padding:8px 4px 12px">${esc(w.delQ)}</p><button class="btn full" style="min-height:50px;background:var(--red);color:#fff" data-a="m-del-yes" data-id="${id}">${esc(w.del)}</button><button class="btn soft full" style="min-height:50px" data-a="close-sheet">${esc(w.cancel)}</button>`); }
 
@@ -671,6 +677,7 @@ function openSite(x) { toast(t().soonSite, 3600); } // the website isn't live ye
 
 /* ---------- events ---------- */
 document.addEventListener('click', async e => {
+  if (Date.now() < noClickUntil) { e.preventDefault(); return; }
   const el = e.target.closest('[data-a]'); if (!el) return;
   const a = el.dataset.a, id = el.dataset.id, F = S.form;
   const handled = {
