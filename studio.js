@@ -47,8 +47,8 @@ const W = {
     live_h: 'Your listing is live', live_p: 'Buyers can find it on Dira Deals and contact you directly.', updated_h: 'Changes saved', updated_p: 'Your listing on Dira Deals is up to date.',
     view: 'View on Dira Deals', copy: 'Copy link', copied: 'Link copied', postQ: 'Want a post for Instagram, Facebook or WhatsApp?', another: 'Add another listing', back: 'Back to my listings',
     soonSite: 'The Dira Deals website opens soon. Your listing is saved and will appear there.',
-    m_edit: 'Edit listing', m_post: 'Make a post', m_postSub: 'For Instagram, Facebook or WhatsApp', m_view: 'View on Dira Deals', m_copy: 'Copy link', m_sold: 'Mark as sold', m_rented: 'Mark as rented', m_active: 'Mark as available again', m_activeSub: 'Removes the Sold tag', m_del: 'Delete listing', cancel: 'Cancel',
-    delQ: 'Delete this listing? It comes off Dira Deals and can\'t be undone.', del: 'Delete', deleted: 'Listing deleted', markedSold: 'Marked as sold', markedRented: 'Marked as rented', markedActive: 'Available again',
+    m_edit: 'Edit listing', m_post: 'Make a post', m_postSub: 'For Instagram, Facebook or WhatsApp', m_view: 'View on Dira Deals', m_copy: 'Copy link', m_sold: 'Mark as sold', m_rented: 'Mark as rented', m_activeSale: 'Mark as for sale again', m_activeRent: 'Mark as for rent again', m_activeSub: 'Removes the Sold tag', m_activeSubRent: 'Removes the Rented tag', m_del: 'Delete listing', cancel: 'Cancel',
+    delQ: 'Delete this listing? It comes off Dira Deals and can\'t be undone.', del: 'Delete', deleted: 'Listing deleted', markedSold: 'Marked as sold', markedRented: 'Marked as rented', markedActive: 'For sale again', markedActiveRent: 'For rent again',
     posts_h: 'My posts', posts_p: 'Your social media posts made from your listings appear here.', posts_soon: 'Posts made from your listings will show here after the next update. For now, make posts in the card maker.', openMaker: 'Open the card maker',
     prof_h: 'Profile', pageH: 'Your Dira Deals page', pageP: 'Add this link to your Instagram, Facebook and WhatsApp profiles.', viewPage: 'Open page', share: 'Share', editDetails: 'Edit your details', lang: 'Language', signout: 'Sign out', pageSoon: 'Your page goes live with the Dira Deals website.',
     err: 'Something went wrong. Try again.', offline: 'No connection. Your changes will be saved when you\'re back online.', micNo: 'Microphone not available on this browser.'
@@ -86,8 +86,8 @@ const W = {
     live_h: 'הנכס שלכם באוויר', live_p: 'קונים יכולים למצוא אותו ב-Dira Deals ולפנות אליכם ישירות.', updated_h: 'השינויים נשמרו', updated_p: 'הנכס שלכם ב-Dira Deals מעודכן.',
     view: 'צפייה ב-Dira Deals', copy: 'העתקת קישור', copied: 'הקישור הועתק', postQ: 'רוצים פוסט לאינסטגרם, לפייסבוק או לוואטסאפ?', another: 'הוספת נכס נוסף', back: 'חזרה לנכסים שלי',
     soonSite: 'אתר Dira Deals נפתח בקרוב. הנכס שמור ויופיע שם.',
-    m_edit: 'עריכת הנכס', m_post: 'יצירת פוסט', m_postSub: 'לאינסטגרם, לפייסבוק או לוואטסאפ', m_view: 'צפייה ב-Dira Deals', m_copy: 'העתקת קישור', m_sold: 'סימון כנמכר', m_rented: 'סימון כהושכר', m_active: 'החזרה לזמין', m_activeSub: 'מסיר את תג הנמכר', m_del: 'מחיקת הנכס', cancel: 'ביטול',
-    delQ: 'למחוק את הנכס? הוא יורד מ-Dira Deals ואי אפשר לבטל.', del: 'מחיקה', deleted: 'הנכס נמחק', markedSold: 'סומן כנמכר', markedRented: 'סומן כהושכר', markedActive: 'זמין שוב',
+    m_edit: 'עריכת הנכס', m_post: 'יצירת פוסט', m_postSub: 'לאינסטגרם, לפייסבוק או לוואטסאפ', m_view: 'צפייה ב-Dira Deals', m_copy: 'העתקת קישור', m_sold: 'סימון כנמכר', m_rented: 'סימון כהושכר', m_activeSale: 'החזרה למכירה', m_activeRent: 'החזרה להשכרה', m_activeSub: 'מסיר את תג הנמכר', m_activeSubRent: 'מסיר את תג ההושכר', m_del: 'מחיקת הנכס', cancel: 'ביטול',
+    delQ: 'למחוק את הנכס? הוא יורד מ-Dira Deals ואי אפשר לבטל.', del: 'מחיקה', deleted: 'הנכס נמחק', markedSold: 'סומן כנמכר', markedRented: 'סומן כהושכר', markedActive: 'שוב למכירה', markedActiveRent: 'שוב להשכרה',
     posts_h: 'הפוסטים שלי', posts_p: 'הפוסטים לרשתות החברתיות שיצרתם מהנכסים שלכם מופיעים כאן.', posts_soon: 'פוסטים מהנכסים שלכם יופיעו כאן אחרי העדכון הבא. בינתיים, יוצרים פוסטים בעורך הכרטיסים.', openMaker: 'פתיחת עורך הכרטיסים',
     prof_h: 'פרופיל', pageH: 'העמוד שלכם ב-Dira Deals', pageP: 'הוסיפו את הקישור לפרופילים שלכם באינסטגרם, בפייסבוק ובוואטסאפ.', viewPage: 'פתיחת העמוד', share: 'שיתוף', editDetails: 'עריכת הפרטים', lang: 'שפה', signout: 'יציאה', pageSoon: 'העמוד שלכם עולה יחד עם אתר Dira Deals.',
     err: 'משהו השתבש. נסו שוב.', offline: 'אין חיבור. השינויים יישמרו כשתחזרו לרשת.', micNo: 'המיקרופון לא זמין בדפדפן הזה.'
@@ -401,7 +401,7 @@ function menu(id) {
   <a class="mi" href="${CFG.maker}" data-a="post" data-id="${id}">${IC.post}<span>${esc(w.m_post)}<small>${esc(w.m_postSub)}</small></span></a>
   <button class="mi" data-a="view" data-id="${id}">${IC.eye}${esc(w.m_view)}</button>
   <button class="mi" data-a="copy" data-id="${id}">${IC.link}${esc(w.m_copy)}</button>
-  ${sold ? `<button class="mi" data-a="m-status" data-id="${id}">${IC.undo}<span>${esc(w.m_active)}<small>${esc(w.m_activeSub)}</small></span></button>` : `<button class="mi" data-a="m-status" data-id="${id}">${IC.check}${esc(x.deal === 'rent' ? w.m_rented : w.m_sold)}</button>`}
+  ${sold ? `<button class="mi" data-a="m-status" data-id="${id}">${IC.undo}<span>${esc(x.deal === 'rent' ? w.m_activeRent : w.m_activeSale)}<small>${esc(x.deal === 'rent' ? w.m_activeSubRent : w.m_activeSub)}</small></span></button>` : `<button class="mi" data-a="m-status" data-id="${id}">${IC.check}${esc(x.deal === 'rent' ? w.m_rented : w.m_sold)}</button>`}
   <button class="mi danger" data-a="m-del" data-id="${id}">${IC.trash}${esc(w.m_del)}</button>
   <button class="btn soft" style="min-height:50px;margin-top:8px" data-a="close-sheet">${esc(w.cancel)}</button>`);
 }
@@ -638,7 +638,7 @@ async function publish() {
 }
 async function setStatus(id) {
   const x = S.listings.find(l => l.id === id), active = x.status === 'active';
-  try { replaceListing(await db.update(id, { status: active ? (x.deal === 'rent' ? 'rented' : 'sold') : 'active' })); closeSheet(); render(); toast(active ? (x.deal === 'rent' ? t().markedRented : t().markedSold) : t().markedActive, 2600, active ? { label: t().undo, fn: () => setStatus(id) } : null); } catch (e) { console.error(e); toast(t().err); }
+  try { replaceListing(await db.update(id, { status: active ? (x.deal === 'rent' ? 'rented' : 'sold') : 'active' })); closeSheet(); render(); toast(active ? (x.deal === 'rent' ? t().markedRented : t().markedSold) : (x.deal === 'rent' ? t().markedActiveRent : t().markedActive), 2600, active ? { label: t().undo, fn: () => setStatus(id) } : null); } catch (e) { console.error(e); toast(t().err); }
 }
 async function delListing(id) {
   const x = S.listings.find(l => l.id === id);
