@@ -25,7 +25,7 @@ const W = {
     addr: 'Your Dira Deals username', addrHelp: 'Your full name works best, like yossi-gorin.', yourPage: 'Your page:', available: 'Available', taken: 'Taken. Try another.', badSlug: 'Use 3 to 30 letters, numbers or dashes.', create: 'Continue', save: 'Save',
     needName: 'Add your name.', needPhone: 'Add a phone number buyers can call.',
     tabs: ['Listings', 'Posts', 'Profile'],
-    my_h: 'My listings', my_p: 'Homes on Dira Deals', add: 'Add a listing', week: 'Your stats · last 7 days', views: 'Views', calls: 'Calls', wa: 'WhatsApp',
+    my_h: 'My listings', my_p: 'Homes on Dira Deals', addShort: 'Add', last7: 'Last 7 days', add: 'Add a listing', week: 'Your stats · last 7 days', views: 'Views', calls: 'Calls', wa: 'WhatsApp',
     nListings: n => n === 1 ? '1 listing' : n + ' listings', allAreas: 'All areas', newest: 'Newest first', oldest: 'Oldest first', priceHi: 'Highest price', priceLo: 'Lowest price',
     all: 'All', forSale: 'For sale', forRent: 'For rent', sold: 'Sold', rented: 'Rented', published: 'Published', draft: 'Draft',
     makePost: 'Create a post', makeSold: 'Create a Sold post', more: 'More options', vc: (v, c) => (v === 1 ? '1 view' : v + ' views') + ' · ' + (c === 1 ? '1 call' : c + ' calls'),
@@ -39,7 +39,7 @@ const W = {
     filled: 'Done. Check the details below.', aiFail: 'Couldn\'t read it. Try again.', aiNoneImg: 'Couldn\'t find listing details in this image. Try a screenshot of the listing itself.', aiNoneTxt: 'Couldn\'t find listing details in that text. Try pasting the full listing.', aiBlocked: 'That site blocks reading links. Paste the text or add a screenshot.',
     dup: (a, r, p, d) => 'Is this the same home as ' + a + ', ' + r + ', ' + p + ', added ' + d + '?', openThat: 'Open that one', different: 'No, it\'s different',
     photos: 'Photos', photosHelp: 'Hold and drag to reorder.', main: 'Main', shotHelp: 'Screenshots are only read by the AI. Photos go on the listing.', uploading: 'Uploading…', addPhotos: 'Add photos',
-    type: 'Type', price: 'Price', roomsL: 'Rooms', size: 'Size (m²)', floorL: 'Floor', area: 'Neighborhood', city: 'City', street: 'Street', houseNo: 'Number', houseNoHelp: 'Leave the number empty to hide it.', sHome: 'The home', sLoc: 'Location', headline: 'Headline', headlineHelp: 'One short line buyers see first. Up to 60 characters.', headlinePh: 'Nachal Dolev garden apartment with parking', descHelp: 'More about the home. Shows on the listing page and in your post caption.', priceHide: 'Hide price', priceHideHelp: 'Buyers see "Price on request".', parkingL: 'Parking', none: 'None',
+    type: 'Type', price: 'Price', roomsL: 'Rooms', size: 'Size (m²)', floorL: 'Floor', area: 'Neighborhood', city: 'City', street: 'Street', houseNo: 'Number', houseNoHelp: 'Leave the number empty to hide it.', sHome: 'The home', sLoc: 'Location', headline: 'Headline', moreH: 'More details', moreP: 'Features like a safe room or storage, and a description. Optional.', headlineHelp: 'One short line buyers see first. Up to 60 characters.', headlinePh: 'Nachal Dolev garden apartment with parking', descHelp: 'More about the home. Shows on the listing page and in your post caption.', priceHide: 'Hide price', priceHideHelp: 'Buyers see "Price on request".', parkingL: 'Parking', none: 'None',
     features: 'Features', desc: 'Description', publish: 'Publish to Dira Deals', saveChanges: 'Save changes', publishHelp: 'You can edit it later and turn it into a post.',
     savedDraft: 'Saved as a draft', saving: 'Saving…', saved: 'Saved', need: 'Fill in the fields marked in red.', e_price: 'Add the price', e_rooms: 'Add the rooms', e_size: 'Add the size', e_floor: 'Add the floor', e_city: 'Choose the city', e_hood: 'Choose the neighborhood', e_street: 'Add the street', e_photos: 'Add at least one photo',
     choose: 'Choose', ptypes: { flat: 'Apartment', garden: 'Garden apartment', penthouse: 'Penthouse', duplex: 'Duplex', cottage: 'Cottage', semi: 'Semi-detached', house: 'House' },
@@ -64,7 +64,7 @@ const W = {
     addr: 'שם המשתמש שלכם ב-Dira Deals', addrHelp: 'השם המלא עובד הכי טוב, כמו yossi-gorin.', yourPage: 'העמוד שלכם:', available: 'פנוי', taken: 'תפוס. נסו אחר.', badSlug: '3 עד 30 אותיות באנגלית, ספרות או מקפים.', create: 'המשך', save: 'שמירה',
     needName: 'הוסיפו את השם שלכם.', needPhone: 'הוסיפו טלפון שקונים יכולים להתקשר אליו.',
     tabs: ['נכסים', 'פוסטים', 'פרופיל'],
-    my_h: 'הנכסים שלי', my_p: 'דירות ב-Dira Deals', add: 'הוספת נכס', week: 'הנתונים שלכם · 7 הימים האחרונים', views: 'צפיות', calls: 'שיחות', wa: 'וואטסאפ',
+    my_h: 'הנכסים שלי', my_p: 'דירות ב-Dira Deals', addShort: 'הוספה', last7: '7 ימים אחרונים', add: 'הוספת נכס', week: 'הנתונים שלכם · 7 הימים האחרונים', views: 'צפיות', calls: 'שיחות', wa: 'וואטסאפ',
     nListings: n => n === 1 ? 'נכס אחד' : n + ' נכסים', allAreas: 'כל האזורים', newest: 'החדשים קודם', oldest: 'הישנים קודם', priceHi: 'המחיר הגבוה', priceLo: 'המחיר הנמוך',
     all: 'הכל', forSale: 'למכירה', forRent: 'להשכרה', sold: 'נמכר', rented: 'הושכר', published: 'פורסם', draft: 'טיוטה',
     makePost: 'יצירת פוסט', makeSold: 'יצירת פוסט "נמכר"', more: 'אפשרויות נוספות', vc: (v, c) => (v === 1 ? 'צפייה אחת' : v + ' צפיות') + ' · ' + (c === 1 ? 'שיחה אחת' : c + ' שיחות'),
@@ -78,7 +78,7 @@ const W = {
     filled: 'מוכן. בדקו את הפרטים למטה.', aiFail: 'לא הצלחנו לקרוא. נסו שוב.', aiNoneImg: 'לא מצאנו פרטי נכס בתמונה הזו. נסו צילום מסך של המודעה עצמה.', aiNoneTxt: 'לא מצאנו פרטי נכס בטקסט. נסו להדביק את כל המודעה.', aiBlocked: 'האתר הזה חוסם קריאת קישורים. הדביקו את הטקסט או הוסיפו צילום מסך.',
     dup: (a, r, p, d) => 'האם זה אותו נכס כמו ' + a + ', ' + r + ', ' + p + ', שנוסף ' + d + '?', openThat: 'לפתיחת הנכס', different: 'לא, זה נכס אחר',
     photos: 'תמונות', photosHelp: 'לחצו ארוכה וגררו כדי לשנות סדר.', main: 'ראשית', shotHelp: 'צילומי מסך נקראים רק על ידי ה-AI. התמונות עולות לנכס.', uploading: 'מעלים…', addPhotos: 'הוספת תמונות',
-    type: 'סוג', price: 'מחיר', roomsL: 'חדרים', size: 'שטח (מ״ר)', floorL: 'קומה', area: 'שכונה', city: 'עיר', street: 'רחוב', houseNo: 'מספר', houseNoHelp: 'השאירו ריק כדי להסתיר את המספר.', sHome: 'הנכס', sLoc: 'מיקום', headline: 'כותרת', headlineHelp: 'שורה קצרה שקונים רואים קודם. עד 60 תווים.', headlinePh: 'דירת גן בנחל דולב עם חניה', descHelp: 'עוד על הנכס. מופיע בעמוד הנכס ובטקסט של הפוסט.', priceHide: 'הסתרת המחיר', priceHideHelp: 'קונים רואים "מחיר לפי בקשה".', parkingL: 'חניה', none: 'אין',
+    type: 'סוג', price: 'מחיר', roomsL: 'חדרים', size: 'שטח (מ״ר)', floorL: 'קומה', area: 'שכונה', city: 'עיר', street: 'רחוב', houseNo: 'מספר', houseNoHelp: 'השאירו ריק כדי להסתיר את המספר.', sHome: 'הנכס', sLoc: 'מיקום', headline: 'כותרת', moreH: 'פרטים נוספים', moreP: 'מאפיינים כמו ממ״ד או מחסן, ותיאור. לא חובה.', headlineHelp: 'שורה קצרה שקונים רואים קודם. עד 60 תווים.', headlinePh: 'דירת גן בנחל דולב עם חניה', descHelp: 'עוד על הנכס. מופיע בעמוד הנכס ובטקסט של הפוסט.', priceHide: 'הסתרת המחיר', priceHideHelp: 'קונים רואים "מחיר לפי בקשה".', parkingL: 'חניה', none: 'אין',
     features: 'מאפיינים', desc: 'תיאור', publish: 'פרסום ב-Dira Deals', saveChanges: 'שמירת השינויים', publishHelp: 'אפשר לערוך אחר כך ולהפוך לפוסט.',
     savedDraft: 'נשמר כטיוטה', saving: 'שומרים…', saved: 'נשמר', need: 'מלאו את השדות שמסומנים באדום.', e_price: 'הוסיפו מחיר', e_rooms: 'הוסיפו מספר חדרים', e_size: 'הוסיפו שטח', e_floor: 'הוסיפו קומה', e_city: 'בחרו עיר', e_hood: 'בחרו שכונה', e_street: 'הוסיפו רחוב', e_photos: 'הוסיפו לפחות תמונה אחת',
     choose: 'בחירה', ptypes: { flat: 'דירה', garden: 'דירת גן', penthouse: 'פנטהאוז', duplex: 'דופלקס', cottage: 'קוטג׳', semi: 'דו־משפחתי', house: 'בית' },
@@ -255,9 +255,9 @@ function vSignup() {
   <form data-form="code" class="fld" style="margin-top:12px"><label class="help" for="code">${esc(w.useCode)}</label><input class="inp" id="code" name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="${esc(w.codePh)}" dir="ltr"><button class="btn pri big full" type="submit">${esc(w.verify)}</button></form>
   <div class="center" style="display:flex;justify-content:center;gap:12px"><button class="link" data-a="resend">${esc(w.resend)}</button><button class="link" data-a="other-email">${esc(w.otherEmail)}</button></div></main>`;
   return `<main style="padding:28px 24px 28px;gap:0">
-  <div style="display:flex;justify-content:center"><span class="wm" style="flex:none;font-size:19px">${LOGO}<span class="st">Dira Studio<span class="by">${w.by}</span></span></span></div>
+  <div style="display:flex;justify-content:center"><span class="wm" style="flex:none;font-size:20px">${LOGO}<span class="st">Dira Studio<span class="by">${w.by}</span></span></span></div>
   <div class="empty-ill" aria-hidden="true" style="margin-top:36px;height:210px"><div class="ghostcard" style="top:24px;left:calc(50% - 155px);transform:rotate(-8deg);opacity:.7"><div class="p"></div><div class="l" style="width:40%"></div><div class="l" style="width:70%"></div></div><div class="ghostcard" style="top:24px;left:calc(50% + 5px);transform:rotate(8deg);opacity:.7"><div class="p"></div><div class="l" style="width:40%"></div><div class="l" style="width:70%"></div></div><div class="ghostcard" style="top:0;left:calc(50% - 75px);z-index:2"><div class="p" style="background:#DCE9F9"></div><div class="l" style="width:45%;background:#0A6CD6;opacity:.5"></div><div class="l" style="width:75%"></div><div class="l" style="width:55%"></div></div></div>
-  <div class="ptitle center" style="margin-top:24px;gap:10px"><h1>${esc(w.signup_h)}</h1><p style="font-size:16px">${esc(w.signup_p)}</p><span style="align-self:center;display:inline-flex;align-items:center;gap:6px;margin-top:4px;font-size:13px;font-weight:600;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:6px 12px">${esc(w.founding)}<span style="font-size:11px;font-weight:600;color:#fff;background:var(--blue);border-radius:999px;padding:2px 8px;letter-spacing:.04em">PRO</span></span></div>
+  <div class="ptitle center" style="margin-top:24px;gap:10px"><h1>${esc(w.signup_h)}</h1><p style="font-size:17px">${esc(w.signup_p)}</p><span style="align-self:center;display:inline-flex;align-items:center;gap:6px;margin-top:4px;font-size:15px;font-weight:600;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:6px 12px">${esc(w.founding)}<span style="font-size:12px;font-weight:600;color:#fff;background:var(--blue);border-radius:999px;padding:2px 8px;letter-spacing:.04em">PRO</span></span></div>
   <form data-form="email" style="display:flex;flex-direction:column;gap:12px;margin-top:auto;padding-top:28px">
   ${CFG.google ? `<button type="button" class="btn ghost big" data-a="google" style="border-color:#D6D2CC">${GOOGLE_G}${esc(w.google)}</button>` : ''}
   ${CFG.email || !CFG.google ? `<input class="inp" type="email" name="email" autocomplete="email" required placeholder="${esc(w.emailPh)}" dir="ltr" aria-label="${esc(w.emailPh)}">
@@ -268,7 +268,7 @@ function vSignup() {
 function vDetails(edit) {
   const w = t(), m = S.me || {}, D = S.det ||= {};
   const v = k => D[k] ?? m[k] ?? '';
-  const slug = D.slug ?? suggestSlug(m);
+  const slug = D.slug ?? suggestSlug({ ...m, name: v('name') });
   const req = `<span class="req">${esc(w.required)}</span>`;
   return `${edit ? backHeader(w.editDetails, '#/profile') : `<header class="top"><div class="row"><span class="wm" style="flex:1">${LOGO}<span class="st">Dira Studio<span class="by">${w.by}</span></span></span></div></header>`}
   <main style="gap:14px">${edit ? '' : `<div class="ptitle"><h1>${esc(w.det_h)}</h1><p>${esc(w.det_p)}</p></div>`}
@@ -297,7 +297,7 @@ function counts() {
 function vListings() {
   const w = t(), live = S.listings.filter(x => !x.is_draft), drafts = S.listings.filter(x => x.is_draft), f = S.filter, st = counts();
   if (!S.listings.length) return header() + `<main>${topSwitch(0)}<div class="ptitle"><h1>${esc(w.my_h)}</h1><p>${esc(w.my_p)}</p></div>
-  <section style="margin-top:28px;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center"><div class="empty-ill" aria-hidden="true"><div class="ghostcard" style="top:22px;left:calc(50% - 150px);transform:rotate(-7deg);opacity:.6"><div class="p"></div><div class="l" style="width:40%"></div><div class="l" style="width:70%"></div></div><div class="ghostcard" style="top:22px;left:50%;transform:rotate(7deg);opacity:.6"><div class="p"></div><div class="l" style="width:40%"></div><div class="l" style="width:70%"></div></div><div class="ghostcard" style="top:0;left:calc(50% - 75px);z-index:2"><div class="p"></div><div class="l" style="width:40%"></div><div class="l" style="width:70%"></div><div class="l" style="width:55%"></div></div></div>
+  <section style="margin-top:28px;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center"><div class="empty-ill" aria-hidden="true"><div class="ghostcard" style="top:22px;left:calc(50% - 150px);transform:rotate(-7deg);opacity:.6"><div class="p"></div><div class="l" style="width:40%"></div><div class="l" style="width:70%"></div></div><div class="ghostcard" style="top:22px;left:50%;transform:rotate(7deg);opacity:.6"><div class="p"></div><div class="l" style="width:40%"></div><div class="l" style="width:70%"></div></div><div class="ghostcard" style="top:0;left:calc(50% - 75px);z-index:2"><div class="p" style="position:relative"><span class="phtag">${tag('live', t().forSale)}</span></div><div class="l" style="width:40%"></div><div class="l" style="width:70%"></div><div class="l" style="width:55%"></div></div></div>
   <h2 style="font-size:20px;font-weight:600;color:var(--ink);margin-top:8px">${esc(w.none_h)}</h2><p style="font-size:15px;line-height:1.5;color:var(--t3);max-width:290px">${esc(w.none_p)}</p><a class="btn pri big full" href="#/add" style="margin-top:6px">${IC.plus}${esc(w.add)}</a></section></main>` + nav(0);
   const areas = [...new Set(live.map(x => x.neighborhood_id ? 'h' + x.neighborhood_id : x.city_id ? 'c' + x.city_id : null).filter(Boolean))];
   let L = live.filter(x => f.deal === 'all' ? true : f.deal === 'sold' ? x.status !== 'active' : x.status === 'active' && x.deal === f.deal);
@@ -307,10 +307,9 @@ function vListings() {
   const n = k => live.filter(x => k === 'sold' ? x.status !== 'active' : x.status === 'active' && x.deal === k).length;
   const chip = (k, label) => `<button class="chip" aria-pressed="${f.deal === k}" data-a="f-deal" data-v="${k}">${esc(label)}</button>`;
   const areaName = k => k[0] === 'h' ? pn(S.hoods.find(h => 'h' + h.id === k)) : pn(S.cities.find(c => 'c' + c.id === k));
-  return header() + `<main>${topSwitch(0)}<div class="ptitle"><h1>${esc(w.my_h)}</h1><p>${esc(w.my_p)}</p></div>
-  ${drafts.length ? `<button class="banner" data-a="drafts">${tag('draft', w.draft)}<span style="flex:1;font-size:15px;font-weight:600;color:var(--ink)">${esc(w.drafts(drafts.length))}</span><span style="color:var(--blue);font-weight:600;font-size:14px">${esc(w.cont)}</span></button>` : ''}
-  <a class="btn pri big" href="#/add">${IC.plus}${esc(w.add)}</a>
-  <section style="display:flex;flex-direction:column;gap:8px"><h2 class="sec-h">${esc(w.week)}</h2><div class="card stats"><div><b>${st.v}</b><span>${esc(w.views)}</span></div><div><b>${st.c}</b><span>${esc(w.calls)}</span></div><div><b>${st.w}</b><span>${esc(w.wa)}</span></div></div></section>
+  return header() + `<main>${topSwitch(0)}<div class="ptitle row"><div><h1>${esc(w.my_h)}</h1><p>${esc(w.my_p)}</p></div><a class="btn pri sm addbtn" href="#/add">${IC.plus}${esc(w.addShort)}</a></div>
+  ${drafts.length ? `<button class="banner" data-a="drafts">${tag('draft', w.draft)}<span style="flex:1;font-size:15px;font-weight:600;color:var(--ink)">${esc(w.drafts(drafts.length))}</span><span style="color:var(--blue);font-weight:600;font-size:15px">${esc(w.cont)}</span></button>` : ''}
+  <div class="statline"><span class="lb">${esc(w.last7)}</span><span><b>${st.v}</b> ${esc(w.views.toLowerCase())}</span><span><b>${st.c}</b> ${esc(w.calls.toLowerCase())}</span><span><b>${st.w}</b> ${esc(w.wa)}</span></div>
   ${live.length ? `<div style="display:flex;flex-direction:column;gap:10px;margin-top:6px"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><h2 style="font-size:15px;font-weight:600;color:var(--ink)">${esc(w.nListings(L.length))}</h2><span style="display:flex;gap:4px">
   ${areas.length > 1 ? `<label class="btn sm" style="position:relative;padding:0 6px;border:0">${esc(f.area === 'all' ? w.allAreas : areaName(f.area))}${IC.chev}<select data-a="f-area" aria-label="${esc(w.allAreas)}" style="position:absolute;inset:0;opacity:0"><option value="all">${esc(w.allAreas)}</option>${areas.map(k => `<option value="${k}" ${f.area === k ? 'selected' : ''}>${esc(areaName(k))}</option>`).join('')}</select></label>` : ''}
   <label class="btn sm" style="position:relative;padding:0 6px;border:0">${esc({ new: w.newest, old: w.oldest, hi: w.priceHi, lo: w.priceLo }[f.sort])}${IC.chev}<select data-a="f-sort" aria-label="${esc(w.newest)}" style="position:absolute;inset:0;opacity:0">${[['new', w.newest], ['old', w.oldest], ['hi', w.priceHi], ['lo', w.priceLo]].map(([k, v]) => `<option value="${k}" ${f.sort === k ? 'selected' : ''}>${esc(v)}</option>`).join('')}</select></label></span></div>
@@ -319,17 +318,16 @@ function vListings() {
 }
 function rowCard(x, p) {
   const w = t(), sold = x.status !== 'active';
-  return `<article class="card lrow" data-a="menu" data-id="${x.id}">${x.main_photo_url || x.photos?.[0] ? `<img class="ph" src="${esc(x.main_photo_url || x.photos[0])}" alt="" loading="lazy">` : `<span class="ph" style="display:flex;align-items:center;justify-content:center;color:#A8A29E">${IC.img}</span>`}
+  return `<article class="card lrow" data-a="menu" data-id="${x.id}"><span class="phw">${x.main_photo_url || x.photos?.[0] ? `<img class="ph" src="${esc(x.main_photo_url || x.photos[0])}" alt="" loading="lazy">` : `<span class="ph" style="display:flex;align-items:center;justify-content:center;color:#A8A29E">${IC.img}</span>`}<span class="phtag">${sold ? tag('sold', x.status === 'rented' ? w.rented : w.sold) : tag('live', x.deal === 'rent' ? w.forRent : w.forSale)}</span></span>
   <div class="bd"><div style="display:flex;align-items:flex-start;gap:4px"><b class="price" style="flex:1;padding-top:2px">${esc(fmtPrice(x))}</b><button class="iconbtn" style="width:36px;height:36px;margin:-4px -2px -8px" aria-label="${esc(w.more)}" data-a="menu" data-id="${x.id}">${IC.dots}</button></div>
   <span class="addr">${esc(addrLine(x))}</span><span class="meta">${esc(metaLine(x))}</span>
-  <span style="display:flex;margin-top:4px">${sold ? tag('sold', x.status === 'rented' ? w.rented : w.sold) : tag('live', w.published)}</span>
-  <span class="meta" style="color:var(--t4);margin-top:2px">${esc(w.vc(p?.v || 0, p?.c || 0) + ' · ' + (sold ? ago(x.sold_at) : w.listed(ago(x.published_at || x.created_at))))}</span>
+  <span class="meta" style="color:var(--t4);margin-top:2px">${esc([w.vc(p?.v || 0, p?.c || 0), sold ? (x.sold_at ? ago(x.sold_at) : '') : w.listed(ago(x.published_at || x.created_at))].filter(Boolean).join(' · '))}</span>
   <a class="btn ghost sm" style="align-self:flex-start;margin-top:4px" href="${CFG.maker}" data-a="post" data-id="${x.id}">${IC.post}${esc(sold ? w.makeSold : w.makePost)}</a></div></article>`;
 }
 function vDrafts() {
   const w = t(), D = S.listings.filter(x => x.is_draft);
   if (!D.length) { setTimeout(() => go('#/listings')); return ''; }
-  return backHeader(w.draftsH) + `<main><div style="display:flex;flex-direction:column;gap:10px">${D.map(x => `<a class="card lrow" href="#/edit/${x.id}" style="color:inherit">${x.photos?.[0] ? `<img class="ph" src="${esc(x.photos[0])}" alt="">` : `<span class="ph" style="display:flex;align-items:center;justify-content:center;color:#A8A29E">${IC.img}</span>`}<div class="bd">${fmtPrice(x) ? `<b class="price">${esc(fmtPrice(x))}</b>` : ''}<span class="addr">${esc(x.headline || (addrLine(x) !== '—' ? addrLine(x) : w.untitled))}</span><span class="meta">${esc(metaLine(x))}</span><span style="display:flex;align-items:center;gap:8px;margin-top:4px">${tag('draft', w.draft)}<span class="small">${esc(ago(x.updated_at))}</span></span><span class="btn soft sm" style="align-self:flex-start;margin-top:4px">${esc(w.cont)}</span></div></a>`).join('')}</div></main>`;
+  return backHeader(w.draftsH) + `<main><div style="display:flex;flex-direction:column;gap:10px">${D.map(x => `<a class="card lrow" href="#/edit/${x.id}" style="color:inherit"><span class="phw">${x.photos?.[0] ? `<img class="ph" src="${esc(x.photos[0])}" alt="">` : `<span class="ph" style="display:flex;align-items:center;justify-content:center;color:#A8A29E">${IC.img}</span>`}</span><div class="bd">${fmtPrice(x) ? `<b class="price">${esc(fmtPrice(x))}</b>` : ''}<span class="addr">${esc(x.headline || (addrLine(x) !== '—' ? addrLine(x) : w.untitled))}</span><span class="meta">${esc(metaLine(x))}</span><span style="display:flex;align-items:center;gap:8px;margin-top:4px">${tag('draft', w.draft)}<span class="small">${esc(ago(x.updated_at))}</span></span><span class="btn soft sm" style="align-self:flex-start;margin-top:4px">${esc(w.cont)}</span></div></a>`).join('')}</div></main>`;
 }
 
 /* form */
@@ -380,18 +378,18 @@ function vForm() {
   <label class="fld"><span class="lbl">${esc(w.street)}${req}</span><input class="inp${bad('street')}" data-f="street" value="${esc(F.street)}" autocomplete="off" dir="auto">${ferr('street')}</label>
   <label class="fld"><span class="lbl">${esc(w.houseNo)}</span><input class="inp" data-f="house_no" value="${esc(F.house_no)}" inputmode="text" maxlength="12" dir="ltr" autocomplete="off"></label></div>
   <span class="help">${esc(w.houseNoHelp)}</span></section>
-  <section class="fcard"><h2>${esc(w.features)}</h2><div class="feat">${feats.map(k => `<button class="chip" aria-pressed="${isOn(k)}" data-a="feat" data-v="${k}">${esc(w.feats[k])}</button>`).join('')}</div></section>
-  <section class="fcard"><label class="fld"><span class="lbl">${esc(w.desc)} <span class="opt">(${esc(w.optional)})</span></span><textarea class="inp" data-f="description" rows="4" dir="auto">${esc(F.description)}</textarea><span class="help">${esc(w.descHelp)}</span></label></section>
+  ${F.more || F.features.length || F.exclusive || F.ready_now || F.description ? `<section class="fcard"><h2>${esc(w.features)}</h2><div class="feat">${feats.map(k => `<button class="chip" aria-pressed="${isOn(k)}" data-a="feat" data-v="${k}">${esc(w.feats[k])}</button>`).join('')}</div></section>
+  <section class="fcard"><label class="fld"><span class="lbl">${esc(w.desc)} <span class="opt">(${esc(w.optional)})</span></span><textarea class="inp" data-f="description" rows="4" dir="auto">${esc(F.description)}</textarea><span class="help">${esc(w.descHelp)}</span></label></section>` : `<button class="fcard morebtn" data-a="more"><span style="flex:1;display:flex;flex-direction:column;gap:2px;text-align:start"><b style="font-size:17px;font-weight:600;color:var(--ink)">${esc(w.moreH)}</b><span class="help">${esc(w.moreP)}</span></span>${IC.plus}</button>`}
   ${F.missing ? `<p class="err" data-sum style="display:flex;align-items:center;gap:8px">${IC.warn}${esc(w.need)}</p>` : ''}
-  </main><div class="bottombar"><div class="in"><p class="help center" style="font-size:14px">${esc(w.publishHelp)}</p><button class="btn pri big full" data-a="publish" ${F.busy === 'pub' ? 'disabled' : ''}>${esc(editing ? w.saveChanges : w.publish)}</button><p class="center" data-savestate aria-live="polite" style="font-size:14px;font-weight:500;color:var(--t3);min-height:18px"></p></div></div>`;
+  </main><div class="bottombar"><div class="in"><p class="help center" style="font-size:15px">${esc(w.publishHelp)}</p><button class="btn pri big full" data-a="publish" ${F.busy === 'pub' ? 'disabled' : ''}>${esc(editing ? w.saveChanges : w.publish)}</button><p class="center" data-savestate aria-live="polite" style="font-size:15px;font-weight:500;color:var(--t3);min-height:18px"></p></div></div>`;
 }
 function vLive(id, mode) {
   const w = t(), x = S.listings.find(l => l.id === id); if (!x) { setTimeout(() => go('#/listings')); return ''; }
   const facts = [x.rooms != null ? `<b style="font-weight:600;color:var(--ink)">${x.rooms}</b> ${esc(w.rooms)}` : '', x.size_sqm ? `<b style="font-weight:600;color:var(--ink)">${x.size_sqm}</b> ${esc(w.sqm)}` : '', x.floor != null && x.floor !== '' && !NO_FLOOR.includes(x.property_type) ? esc(+x.floor === 0 ? w.ground : w.floor + ' ' + x.floor) : ''].filter(Boolean).join(' · ');
   const upd = mode === 'updated';
   const where = [streetLine(x), hoodName(x), cityName(x)].filter(Boolean).join(', ');
-  return header() + `<main style="padding:38px 20px 110px;gap:14px"><div style="display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center"><span class="celeb" data-celeb><span style="width:60px;height:60px;border-radius:50%;background:#DCFCE7;display:flex;align-items:center;justify-content:center;color:var(--green)">${IC.big}</span></span><h1 style="font-size:26px;font-weight:700;color:var(--ink)">${esc(upd ? w.updated_h : w.live_h)}</h1><p style="font-size:15px;color:var(--t3)">${esc(upd ? w.updated_p : w.live_p)}</p></div>
-  <div class="card lcard">${x.photos?.[0] ? `<img src="${esc(x.photos[0])}" alt="">` : ''}<div class="bd"><span class="lab ${x.deal === 'rent' ? 'rent' : ''}">${esc(x.deal === 'rent' ? w.forRent : w.forSale)}<span> · ${esc(w.listed(ago(x.published_at)))}</span></span><b class="price" style="font-size:25px">${esc(fmtPrice(x))}</b>${x.headline ? `<span class="hl">${esc(x.headline)}</span>` : ''}<span style="font-size:16px;color:var(--t2)">${facts}</span><span style="font-size:16px;color:var(--t3)">${esc(where)}</span></div></div>
+  return header() + `<main style="padding:38px 20px 110px;gap:14px"><div style="display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center"><span class="celeb" data-celeb><span style="width:60px;height:60px;border-radius:50%;background:#DCFCE7;display:flex;align-items:center;justify-content:center;color:var(--green)">${IC.big}</span></span><h1 style="font-size:28px;font-weight:700;color:var(--ink)">${esc(upd ? w.updated_h : w.live_h)}</h1><p style="font-size:15px;color:var(--t3)">${esc(upd ? w.updated_p : w.live_p)}</p></div>
+  <div class="card lcard">${x.photos?.[0] ? `<img src="${esc(x.photos[0])}" alt="">` : ''}<div class="bd"><span class="lab ${x.deal === 'rent' ? 'rent' : ''}">${esc(x.deal === 'rent' ? w.forRent : w.forSale)}<span> · ${esc(w.listed(ago(x.published_at)))}</span></span><b class="price" style="font-size:28px">${esc(fmtPrice(x))}</b>${x.headline ? `<span class="hl">${esc(x.headline)}</span>` : ''}<span style="font-size:17px;color:var(--t2)">${facts}</span><span style="font-size:17px;color:var(--t3)">${esc(where)}</span></div></div>
   <a class="btn pri big" href="${CFG.maker}" data-a="post" data-id="${x.id}">${IC.post}${esc(w.makePost)}</a>
   <div class="grid2" style="gap:10px"><button class="btn ghost" data-a="view" data-id="${x.id}">${IC.eye}${esc(w.view)}</button><button class="btn ghost" data-a="copy" data-id="${x.id}">${IC.link}${esc(w.copy)}</button></div>
   <a href="#/add" style="text-align:center;font-size:15px;font-weight:600;color:var(--blue);padding:12px;min-height:44px;display:flex;align-items:center;justify-content:center">${esc(w.another)}</a></main>` + nav(0);
@@ -401,10 +399,10 @@ function vProfile() {
   const w = t(), m = S.me || {};
   return header() + `<main><div class="ptitle"><h1>${esc(w.prof_h)}</h1></div>
   <section class="card" style="padding:16px;display:flex;flex-direction:column;gap:14px">
-  <div style="display:flex;align-items:center;gap:12px"><span class="ava" style="width:56px;height:56px">${m.headshot_url ? `<img src="${esc(m.headshot_url)}" alt="">` : IC.user}</span><div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px"><b style="font-size:17px;font-weight:600;color:var(--ink)">${esc(m.name || '')}</b><span style="font-size:14px;color:var(--t3)">${esc(m.office || '')}</span><span dir="ltr" style="font-size:14px;color:var(--t3);text-align:start">${esc(m.phone || '')}</span></div><button class="btn ghost sm" data-a="edit-details">${IC.edit}${esc(w.edit)}</button></div>
+  <div style="display:flex;align-items:center;gap:12px"><span class="ava" style="width:56px;height:56px">${m.headshot_url ? `<img src="${esc(m.headshot_url)}" alt="">` : IC.user}</span><div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px"><b style="font-size:17px;font-weight:600;color:var(--ink)">${esc(m.name || '')}</b><span style="font-size:15px;color:var(--t3)">${esc(m.office || '')}</span><span dir="ltr" style="font-size:15px;color:var(--t3);text-align:start">${esc(m.phone || '')}</span></div><button class="btn ghost sm" data-a="edit-details">${IC.edit}${esc(w.edit)}</button></div>
   <div class="divider" style="margin:0 -16px"></div>
   <div style="display:flex;flex-direction:column;gap:8px"><span class="lbl">${esc(w.pageH)}</span>
-  <button data-a="copy-page" style="display:flex;align-items:center;gap:8px;background:#F7F5F2;border:1px solid #E7E3DD;border-radius:10px;padding:12px;cursor:pointer;text-align:start"><span style="color:var(--blue);display:flex">${IC.link}</span><b dir="ltr" style="flex:1;font-size:16px;font-weight:600;color:var(--ink);text-align:start">diradeals.com/${esc(m.slug || '')}</b><span style="color:var(--t3);display:flex">${IC.copy}</span></button>
+  <button data-a="copy-page" style="display:flex;align-items:center;gap:8px;background:#F7F5F2;border:1px solid #E7E3DD;border-radius:10px;padding:12px;cursor:pointer;text-align:start"><span style="color:var(--blue);display:flex">${IC.link}</span><b dir="ltr" style="flex:1;font-size:17px;font-weight:600;color:var(--ink);text-align:start">diradeals.com/${esc(m.slug || '')}</b><span style="color:var(--t3);display:flex">${IC.copy}</span></button>
   <span class="help">${esc(w.username)}: <b dir="ltr" style="font-weight:600;color:var(--t2)">${esc(m.slug || '')}</b>. ${esc(w.pageP)}</span>
   <div class="grid2" style="gap:10px;margin-top:4px"><button class="btn ghost" data-a="view-page">${IC.eye}${esc(w.viewPage)}</button><button class="btn pri" data-a="share-page">${IC.share}${esc(w.share)}</button></div></div></section>
   <section style="display:flex;flex-direction:column;gap:8px"><span class="sec-h">${esc(w.settingsH)}</span><div class="card" style="overflow:hidden">
@@ -424,7 +422,7 @@ document.addEventListener('pointerup', shEnd); document.addEventListener('pointe
 function menu(id) {
   const w = t(), x = S.listings.find(l => l.id === id); if (!x) return;
   const sold = x.status !== 'active';
-  sheet(`<div style="display:flex;align-items:center;gap:14px;padding:6px 6px 14px;border-bottom:1px solid #F0EEEA">${x.photos?.[0] ? `<img src="${esc(x.photos[0])}" alt="" style="width:96px;height:72px;border-radius:10px;object-fit:cover;flex:none">` : ''}<div style="display:flex;flex-direction:column;gap:3px;min-width:0"><b class="price" style="font-size:21px">${esc(fmtPrice(x))}</b><span class="addr">${esc(addrLine(x))}</span><span class="meta">${esc(metaLine(x))}</span></div></div>
+  sheet(`<div style="display:flex;align-items:center;gap:14px;padding:6px 6px 14px;border-bottom:1px solid #F0EEEA">${x.photos?.[0] ? `<img src="${esc(x.photos[0])}" alt="" style="width:96px;height:72px;border-radius:10px;object-fit:cover;flex:none">` : ''}<div style="display:flex;flex-direction:column;gap:3px;min-width:0"><b class="price" style="font-size:20px">${esc(fmtPrice(x))}</b><span class="addr">${esc(addrLine(x))}</span><span class="meta">${esc(metaLine(x))}</span></div></div>
   <button class="mi" data-a="m-edit" data-id="${id}">${IC.edit}${esc(w.m_edit)}</button>
   <a class="mi" href="${CFG.maker}" data-a="post" data-id="${id}">${IC.post}<span>${esc(w.m_post)}<small>${esc(w.m_postSub)}</small></span></a>
   <button class="mi" data-a="view" data-id="${id}">${IC.eye}${esc(w.m_view)}</button>
@@ -433,7 +431,7 @@ function menu(id) {
   <button class="mi danger" data-a="m-del" data-id="${id}">${IC.trash}${esc(w.m_del)}</button>
 `);
 }
-function confirmDel(id) { const w = t(); sheet(`<p style="font-size:16px;line-height:1.5;color:var(--ink);padding:8px 4px 12px">${esc(w.delQ)}</p><button class="btn full" style="min-height:50px;background:var(--red);color:#fff" data-a="m-del-yes" data-id="${id}">${esc(w.del)}</button><button class="btn soft full" style="min-height:50px" data-a="close-sheet">${esc(w.cancel)}</button>`); }
+function confirmDel(id) { const w = t(); sheet(`<p style="font-size:17px;line-height:1.5;color:var(--ink);padding:8px 4px 12px">${esc(w.delQ)}</p><button class="btn full" style="min-height:50px;background:var(--red);color:#fff" data-a="m-del-yes" data-id="${id}">${esc(w.del)}</button><button class="btn soft full" style="min-height:50px" data-a="close-sheet">${esc(w.cancel)}</button>`); }
 
 /* ---------- render + routing ---------- */
 const app = () => $('#app');
@@ -455,7 +453,8 @@ async function render() {
     case 'profile': html = vProfile(); break;
     default: html = vListings();
   }
-  app().innerHTML = html; window.scrollTo(0, 0);
+  const moved = S.lastH !== h; S.lastH = h; const y = window.scrollY;
+  app().innerHTML = html; if (moved) { window.scrollTo(0, 0); const m = app().querySelector('main'); if (m) { m.classList.add('enter'); } } else window.scrollTo(0, y);
   if (r === 'details') checkSlug();
   if (r === 'live') celebrate(extra !== 'updated' && S.listings.filter(l => !l.is_draft).length === 1);
 }
@@ -528,7 +527,7 @@ async function saveDetails() {
 }
 function cropSheet(file) {
   const w = t(), url = URL.createObjectURL(file), C = { x: 0, y: 0, z: 1, base: 1, img: null };
-  sheet(`<h2 style="font-size:18px;font-weight:700;color:var(--ink);text-align:center;padding:4px 0 10px">${esc(w.cropH)}</h2><div class="crop" data-crop><img alt="" src="${url}"></div><input type="range" min="1" max="3" step="0.01" value="1" data-cropz style="width:100%;margin:16px 0 6px;accent-color:var(--blue)"><button class="btn pri big full" data-a="crop-done">${esc(w.done)}</button><button class="btn soft full" style="min-height:48px" data-a="close-sheet">${esc(w.cancel)}</button>`);
+  sheet(`<h2 style="font-size:20px;font-weight:700;color:var(--ink);text-align:center;padding:4px 0 10px">${esc(w.cropH)}</h2><div class="crop" data-crop><img alt="" src="${url}"></div><input type="range" min="1" max="3" step="0.01" value="1" data-cropz style="width:100%;margin:16px 0 6px;accent-color:var(--blue)"><button class="btn pri big full" data-a="crop-done">${esc(w.done)}</button><button class="btn soft full" style="min-height:48px" data-a="close-sheet">${esc(w.cancel)}</button>`);
   const box = $('[data-crop]'), img = box.querySelector('img'), R0 = 260;
   const draw = () => { const s = C.base * C.z, iw = img.naturalWidth * s, ih = img.naturalHeight * s; C.x = Math.max(Math.min(C.x, (iw - R0) / 2), -(iw - R0) / 2); C.y = Math.max(Math.min(C.y, (ih - R0) / 2), -(ih - R0) / 2); img.style.width = iw + 'px'; img.style.height = ih + 'px'; img.style.transform = `translate(calc(-50% + ${C.x}px), calc(-50% + ${C.y}px))`; };
   img.onload = () => { C.base = R0 / Math.min(img.naturalWidth, img.naturalHeight); draw(); };
@@ -687,6 +686,7 @@ document.addEventListener('click', async e => {
     'f-deal': () => { S.filter.deal = el.dataset.v; render(); },
     deal: () => { F.deal = el.dataset.v; render(); F.is_draft ? scheduleSave() : (F.dirty = true); },
     feat: () => { const k = el.dataset.v; if (COL_FEATS.includes(k)) F[k] = !F[k]; else F.features = F.features.includes(k) ? F.features.filter(x => x !== k) : [...F.features, k]; el.setAttribute('aria-pressed', String(COL_FEATS.includes(k) ? F[k] : F.features.includes(k))); F.is_draft ? scheduleSave() : (F.dirty = true); },
+    more: () => { F.more = true; render(); },
     parking: () => { F.parking = +el.dataset.v; render(); F.is_draft ? scheduleSave() : (F.dirty = true); },
     'price-hide': () => {},
     'rec-cancel': () => stopRec(true),
