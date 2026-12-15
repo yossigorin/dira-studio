@@ -50,7 +50,7 @@ const W = {
     m_edit: 'Edit listing', m_post: 'Make a post', m_postSub: 'For Instagram, Facebook or WhatsApp', m_view: 'View on Dira Deals', m_copy: 'Copy link', m_sold: 'Mark as sold', m_rented: 'Mark as rented', m_activeSale: 'Mark as for sale again', m_activeRent: 'Mark as for rent again', m_activeSub: 'Removes the Sold tag', m_activeSubRent: 'Removes the Rented tag', m_del: 'Delete listing', cancel: 'Cancel',
     delQ: 'Delete this listing? It comes off Dira Deals and can\'t be undone.', del: 'Delete', deleted: 'Listing deleted', markedSold: 'Marked as sold', markedRented: 'Marked as rented', markedActive: 'For sale again', markedActiveRent: 'For rent again',
     posts_h: 'My posts', posts_p: 'Your social media posts made from your listings appear here.', posts_soon: 'Posts made from your listings will show here after the next update. For now, make posts in the card maker.', openMaker: 'Open the card maker',
-    prof_h: 'Profile', pageH: 'Your Dira Deals page', pageP: 'Add this link to your Instagram, Facebook and WhatsApp profiles.', viewPage: 'Open page', share: 'Share', editDetails: 'Edit your details', lang: 'Language', signout: 'Sign out', pageSoon: 'Your page goes live with the Dira Deals website.',
+    prof_h: 'Profile', pageH: 'Your Dira Deals page', pageP: 'Add this link to your Instagram, Facebook and WhatsApp profiles.', username: 'Username', youH: 'You', edit: 'Edit', settingsH: 'Settings', viewPage: 'Open page', share: 'Share', editDetails: 'Edit your details', lang: 'Language', signout: 'Sign out', pageSoon: 'Your page goes live with the Dira Deals website.',
     err: 'Something went wrong. Try again.', offline: 'No connection. Your changes will be saved when you\'re back online.', micNo: 'Microphone not available on this browser.'
   },
   he: {
@@ -89,7 +89,7 @@ const W = {
     m_edit: 'עריכת הנכס', m_post: 'יצירת פוסט', m_postSub: 'לאינסטגרם, לפייסבוק או לוואטסאפ', m_view: 'צפייה ב-Dira Deals', m_copy: 'העתקת קישור', m_sold: 'סימון כנמכר', m_rented: 'סימון כהושכר', m_activeSale: 'החזרה למכירה', m_activeRent: 'החזרה להשכרה', m_activeSub: 'מסיר את תג הנמכר', m_activeSubRent: 'מסיר את תג ההושכר', m_del: 'מחיקת הנכס', cancel: 'ביטול',
     delQ: 'למחוק את הנכס? הוא יורד מ-Dira Deals ואי אפשר לבטל.', del: 'מחיקה', deleted: 'הנכס נמחק', markedSold: 'סומן כנמכר', markedRented: 'סומן כהושכר', markedActive: 'שוב למכירה', markedActiveRent: 'שוב להשכרה',
     posts_h: 'הפוסטים שלי', posts_p: 'הפוסטים לרשתות החברתיות שיצרתם מהנכסים שלכם מופיעים כאן.', posts_soon: 'פוסטים מהנכסים שלכם יופיעו כאן אחרי העדכון הבא. בינתיים, יוצרים פוסטים בעורך הכרטיסים.', openMaker: 'פתיחת עורך הכרטיסים',
-    prof_h: 'פרופיל', pageH: 'העמוד שלכם ב-Dira Deals', pageP: 'הוסיפו את הקישור לפרופילים שלכם באינסטגרם, בפייסבוק ובוואטסאפ.', viewPage: 'פתיחת העמוד', share: 'שיתוף', editDetails: 'עריכת הפרטים', lang: 'שפה', signout: 'יציאה', pageSoon: 'העמוד שלכם עולה יחד עם אתר Dira Deals.',
+    prof_h: 'פרופיל', pageH: 'העמוד שלכם ב-Dira Deals', pageP: 'הוסיפו את הקישור לפרופילים שלכם באינסטגרם, בפייסבוק ובוואטסאפ.', username: 'שם משתמש', youH: 'אתם', edit: 'עריכה', settingsH: 'הגדרות', viewPage: 'פתיחת העמוד', share: 'שיתוף', editDetails: 'עריכת הפרטים', lang: 'שפה', signout: 'יציאה', pageSoon: 'העמוד שלכם עולה יחד עם אתר Dira Deals.',
     err: 'משהו השתבש. נסו שוב.', offline: 'אין חיבור. השינויים יישמרו כשתחזרו לרשת.', micNo: 'המיקרופון לא זמין בדפדפן הזה.'
   }
 };
@@ -399,15 +399,17 @@ function vLive(id, mode) {
 function vPosts() { const w = t(); return header() + `<main>${topSwitch(1)}<div class="ptitle"><h1>${esc(w.posts_h)}</h1><p>${esc(w.posts_p)}</p></div><div class="card" style="padding:18px;display:flex;flex-direction:column;gap:14px;margin-top:8px"><p style="font-size:15px;line-height:1.5;color:var(--t2)">${esc(w.posts_soon)}</p><a class="btn soft" href="${CFG.maker}">${IC.post}${esc(w.openMaker)}</a></div></main>` + nav(1); }
 function vProfile() {
   const w = t(), m = S.me || {};
-  const row = (ic, title, sub, attrs) => `<button class="mi" ${attrs} style="padding:14px"><span style="width:40px;height:40px;border-radius:10px;background:#F5F5F4;display:flex;align-items:center;justify-content:center;color:var(--t2);flex:none">${ic}</span><span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px"><span style="font-size:15px;font-weight:600">${esc(title)}</span><span class="meta">${esc(sub)}</span></span></button>`;
-  return (NAVB ? header() : backHeader(w.prof_h)) + `<main>${NAVB ? `<div class="ptitle"><h1>${esc(w.prof_h)}</h1></div>` : ''}
-  <section class="card" style="padding:16px;display:flex;flex-direction:column;gap:12px"><h2 style="font-size:17px;font-weight:700;color:var(--ink)">${esc(w.pageH)}</h2>
+  return header() + `<main><div class="ptitle"><h1>${esc(w.prof_h)}</h1></div>
+  <section class="card" style="padding:16px;display:flex;flex-direction:column;gap:14px">
+  <div style="display:flex;align-items:center;gap:12px"><span class="ava" style="width:56px;height:56px">${m.headshot_url ? `<img src="${esc(m.headshot_url)}" alt="">` : IC.user}</span><div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px"><b style="font-size:17px;font-weight:600;color:var(--ink)">${esc(m.name || '')}</b><span style="font-size:14px;color:var(--t3)">${esc(m.office || '')}</span><span dir="ltr" style="font-size:14px;color:var(--t3);text-align:start">${esc(m.phone || '')}</span></div><button class="btn ghost sm" data-a="edit-details">${IC.edit}${esc(w.edit)}</button></div>
+  <div class="divider" style="margin:0 -16px"></div>
+  <div style="display:flex;flex-direction:column;gap:8px"><span class="lbl">${esc(w.pageH)}</span>
   <button data-a="copy-page" style="display:flex;align-items:center;gap:8px;background:#F7F5F2;border:1px solid #E7E3DD;border-radius:10px;padding:12px;cursor:pointer;text-align:start"><span style="color:var(--blue);display:flex">${IC.link}</span><b dir="ltr" style="flex:1;font-size:16px;font-weight:600;color:var(--ink);text-align:start">diradeals.com/${esc(m.slug || '')}</b><span style="color:var(--t3);display:flex">${IC.copy}</span></button>
-  <p style="font-size:15px;line-height:1.45;color:var(--t3)">${esc(w.pageP)}</p>
-  <div class="grid2" style="gap:10px"><button class="btn ghost" data-a="view-page">${IC.eye}${esc(w.viewPage)}</button><button class="btn pri" data-a="share-page">${IC.share}${esc(w.share)}</button></div></section>
-  <section class="card" style="overflow:hidden">${row(m.headshot_url ? `<img src="${esc(m.headshot_url)}" alt="" style="width:40px;height:40px;border-radius:50%;object-fit:cover">` : IC.edit, w.editDetails, [m.name, m.office, m.phone].filter(Boolean).join(' · '), 'data-a="edit-details"')}
+  <span class="help">${esc(w.username)}: <b dir="ltr" style="font-weight:600;color:var(--t2)">${esc(m.slug || '')}</b>. ${esc(w.pageP)}</span>
+  <div class="grid2" style="gap:10px;margin-top:4px"><button class="btn ghost" data-a="view-page">${IC.eye}${esc(w.viewPage)}</button><button class="btn pri" data-a="share-page">${IC.share}${esc(w.share)}</button></div></div></section>
+  <section style="display:flex;flex-direction:column;gap:8px"><span class="sec-h">${esc(w.settingsH)}</span><div class="card" style="overflow:hidden">
   <div class="mi" style="padding:14px;cursor:default"><span style="width:40px;height:40px;border-radius:10px;background:#F5F5F4;display:flex;align-items:center;justify-content:center;flex:none">${I('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>')}</span><span style="flex:1;font-size:15px;font-weight:600">${esc(w.lang)}</span><div class="seg" style="grid-template-columns:1fr 1fr;width:150px"><button aria-pressed="${S.lang === 'en'}" data-a="lang" data-v="en">English</button><button aria-pressed="${S.lang === 'he'}" data-a="lang" data-v="he">עברית</button></div></div>
-  ${row(I('<path d="M15 4h4v16h-4M10 17l-5-5 5-5M5 12h11"/>'), w.signout, '', 'data-a="signout"')}</section></main>` + (NAVB ? '' : '');
+  <button class="mi" data-a="signout" style="padding:14px"><span style="width:40px;height:40px;border-radius:10px;background:#F5F5F4;display:flex;align-items:center;justify-content:center;color:var(--t2);flex:none">${I('<path d="M15 4h4v16h-4M10 17l-5-5 5-5M5 12h11"/>')}</span><span style="flex:1;font-size:15px;font-weight:600">${esc(w.signout)}</span></button></div></section></main>` + nav(-1);
 }
 
 /* ---------- sheets ---------- */
@@ -438,7 +440,7 @@ async function render() {
   if (!isDone(S.me) && r !== 'details') { location.replace('#/details'); return; }
   let html;
   switch (r) {
-    case 'details': html = vDetails(isDone(S.me)); break;
+    case 'details': html = vDetails(!!S.detEdit && isDone(S.me)); break;
     case 'add': if (!S.form || !S.form.isNew) S.form = { ...emptyForm(), isNew: true }; html = vForm(); break;
     case 'edit': { const x = S.listings.find(l => l.id === id); if (!x) { go('#/listings'); return; } if (!S.form || S.form.id !== id) S.form = formFrom(x); html = vForm(); break; }
     case 'live': html = vLive(id, extra); break;
@@ -459,6 +461,7 @@ function celebrate(first) {
   document.body.appendChild(box); setTimeout(() => box.remove(), 4000);
 }
 window.addEventListener('hashchange', () => {
+  if (!location.hash.startsWith('#/details')) S.detEdit = false;
   const r = (location.hash.split('/')[1] || ''), F = S.form;
   if (r !== 'add' && r !== 'edit') { if (F && F.is_draft && (F.id || meaningful(F)) && r !== 'live') { clearTimeout(saveTimer); saveDraft(F).then(() => toast(t().savedDraft)); } if (rec) stopRec(true); S.form = null; }
   render();
@@ -513,7 +516,7 @@ async function saveDetails() {
     await db.updateMe(S.me.id, { name, phone, office, license_no: v('license_no') || null });
     if (slug && slug !== S.me.slug) { try { S.me.slug = await db.claimSlug(slug); } catch (e) { btn.disabled = false; return fail(/taken/.test(e.message) ? w.taken : w.badSlug); } }
     Object.assign(S.me, { name, phone, office, license_no: v('license_no') || null }); S.det = null;
-    const wasNew = location.hash === '#/details' && !S.listings.length;
+    const wasNew = !S.detEdit; S.detEdit = false;
     S.form = null; go(wasNew ? '#/listings' : '#/profile'); if (!wasNew) toast(w.saved);
   } catch (e) { console.error(e); btn.disabled = false; fail(w.err); }
 }
@@ -684,7 +687,7 @@ document.addEventListener('click', async e => {
     'ph-main': () => { const [u] = F.photos.splice(+el.dataset.i, 1); F.photos.unshift(u); render(); F.is_draft ? scheduleSave() : (F.dirty = true); },
     fill: () => fillAI(), rec: () => startRec(), 'rec-stop': () => stopRec(), 'dup-ok': () => { F.dupOk = true; render(); }, publish: () => publish(),
     'crop-done': async () => { const b = await S.crop(); uploadHeadshot(b); },
-    'save-details': () => saveDetails(), 'edit-details': () => go('#/details'), 'view-page': () => toast(t().pageSoon, 3200),
+    'save-details': () => saveDetails(), 'edit-details': () => { S.detEdit = true; go('#/details'); }, 'view-page': () => toast(t().pageSoon, 3200),
     'copy-page': () => copy(pageUrl()),
     'share-page': async () => { const u = pageUrl(); if (navigator.share) { try { await navigator.share({ url: u }); } catch {} } else copy(u); },
     lang: () => { setLang(el.dataset.v); render(); }, signout: async () => { await db.signOut(); location.hash = ''; },
