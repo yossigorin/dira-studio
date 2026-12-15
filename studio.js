@@ -500,7 +500,7 @@ function postCard(x, P) {
 function newPost(x) {
   const last = S.posts?.[0]?.settings || {};
   const lang = x.lang === 'he' || (!x.title_en && x.title_he) ? 'he' : (x.lang || S.lang);
-  const P = { kind: 'post', style: last.style || 'framed', photos: (x.photos || []).slice(0, 2), bg: last.bg || '#FFFFFF', tag: last.tag || '#0A6CD6', font: last.font || 0, lang, caption: null, addToListing: true };
+  const P = { kind: 'post', style: last.style || 'framed', photos: (x.photos || []).slice(0, 4), bg: last.bg || '#FFFFFF', tag: last.tag || '#0A6CD6', font: last.font || 0, lang, caption: null, addToListing: true };
   P.caption = postCaption(x, P.lang); return P;
 }
 function vPost(listingId, postId) {
