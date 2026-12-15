@@ -49,7 +49,7 @@ const W = {
     soonSite: 'The Dira Deals website opens soon. Your listing is saved and will appear there.',
     m_edit: 'Edit listing', m_post: 'Create a post', m_postSub: 'For Instagram, Facebook or WhatsApp', m_view: 'View on Dira Deals', m_copy: 'Copy link', m_sold: 'Mark as \'Sold\'', m_rented: 'Mark as \'Rented\'', m_activeSale: 'Mark as \'For Sale\' again', m_activeRent: 'Mark as \'For Rent\' again', m_activeSub: 'Removes the Sold tag', m_activeSubRent: 'Removes the Rented tag', m_del: 'Delete listing', cancel: 'Cancel',
     delQ: 'Delete this listing? It comes off Dira Deals and can\'t be undone.', del: 'Delete', deleted: 'Listing deleted', markedSold: 'Marked as sold', markedRented: 'Marked as rented', markedActive: 'For sale again', markedActiveRent: 'For rent again',
-    posts_h: 'My posts', posts_p: 'For Instagram, Facebook and WhatsApp', posts_soon: 'Every post you create from a listing will be saved here. That comes in the next update. For now, create posts in the card maker.', openMaker: 'Open the card maker',
+    posts_h: 'My posts', posts_p: 'For Instagram, Facebook and WhatsApp', posts_soon: 'No posts yet. Tap "Create a post" on any listing.', untitled: 'New listing', openMaker: 'Open the card maker',
     prof_h: 'Profile', pageH: 'Your Dira Deals page', pageP: 'Add this link to your Instagram, Facebook and WhatsApp profiles.', username: 'Username', youH: 'You', edit: 'Edit', settingsH: 'Settings', viewPage: 'Open page', share: 'Share', editDetails: 'Edit your details', lang: 'Language', signout: 'Sign out', pageSoon: 'Your page goes live with the Dira Deals website.',
     err: 'Something went wrong. Try again.', offline: 'No connection. Your changes will be saved when you\'re back online.', micNo: 'Microphone not available on this browser.'
   },
@@ -88,7 +88,7 @@ const W = {
     soonSite: 'אתר Dira Deals נפתח בקרוב. הנכס שמור ויופיע שם.',
     m_edit: 'עריכת הנכס', m_post: 'יצירת פוסט', m_postSub: 'לאינסטגרם, לפייסבוק או לוואטסאפ', m_view: 'צפייה ב-Dira Deals', m_copy: 'העתקת קישור', m_sold: 'סימון כ"נמכר"', m_rented: 'סימון כ"הושכר"', m_activeSale: 'סימון כ"למכירה"', m_activeRent: 'סימון כ"להשכרה"', m_activeSub: 'מסיר את תג הנמכר', m_activeSubRent: 'מסיר את תג ההושכר', m_del: 'מחיקת הנכס', cancel: 'ביטול',
     delQ: 'למחוק את הנכס? הוא יורד מ-Dira Deals ואי אפשר לבטל.', del: 'מחיקה', deleted: 'הנכס נמחק', markedSold: 'סומן כנמכר', markedRented: 'סומן כהושכר', markedActive: 'שוב למכירה', markedActiveRent: 'שוב להשכרה',
-    posts_h: 'הפוסטים שלי', posts_p: 'לאינסטגרם, לפייסבוק ולוואטסאפ', posts_soon: 'כל פוסט שתיצרו מנכס יישמר כאן. זה מגיע בעדכון הבא. בינתיים, יוצרים פוסטים בעורך הכרטיסים.', openMaker: 'פתיחת עורך הכרטיסים',
+    posts_h: 'הפוסטים שלי', posts_p: 'לאינסטגרם, לפייסבוק ולוואטסאפ', posts_soon: 'עדיין אין פוסטים. לחצו על "יצירת פוסט" בכל נכס.', untitled: 'נכס חדש', openMaker: 'פתיחת עורך הכרטיסים',
     prof_h: 'פרופיל', pageH: 'העמוד שלכם ב-Dira Deals', pageP: 'הוסיפו את הקישור לפרופילים שלכם באינסטגרם, בפייסבוק ובוואטסאפ.', username: 'שם משתמש', youH: 'אתם', edit: 'עריכה', settingsH: 'הגדרות', viewPage: 'פתיחת העמוד', share: 'שיתוף', editDetails: 'עריכת הפרטים', lang: 'שפה', signout: 'יציאה', pageSoon: 'העמוד שלכם עולה יחד עם אתר Dira Deals.',
     err: 'משהו השתבש. נסו שוב.', offline: 'אין חיבור. השינויים יישמרו כשתחזרו לרשת.', micNo: 'המיקרופון לא זמין בדפדפן הזה.'
   }
@@ -329,7 +329,7 @@ function rowCard(x, p) {
 function vDrafts() {
   const w = t(), D = S.listings.filter(x => x.is_draft);
   if (!D.length) { setTimeout(() => go('#/listings')); return ''; }
-  return backHeader(w.draftsH) + `<main><div style="display:flex;flex-direction:column;gap:10px">${D.map(x => `<a class="card lrow" href="#/edit/${x.id}" style="color:inherit">${x.photos?.[0] ? `<img class="ph" src="${esc(x.photos[0])}" alt="">` : `<span class="ph" style="display:flex;align-items:center;justify-content:center;color:#A8A29E">${IC.img}</span>`}<div class="bd"><b class="price">${esc(fmtPrice(x) || '—')}</b><span class="addr">${esc(addrLine(x))}</span><span class="meta">${esc(metaLine(x))}</span><span style="display:flex;align-items:center;gap:8px;margin-top:4px">${tag('draft', w.draft)}<span class="small">${esc(ago(x.updated_at))}</span></span><span class="btn soft sm" style="align-self:flex-start;margin-top:4px">${esc(w.cont)}</span></div></a>`).join('')}</div></main>`;
+  return backHeader(w.draftsH) + `<main><div style="display:flex;flex-direction:column;gap:10px">${D.map(x => `<a class="card lrow" href="#/edit/${x.id}" style="color:inherit">${x.photos?.[0] ? `<img class="ph" src="${esc(x.photos[0])}" alt="">` : `<span class="ph" style="display:flex;align-items:center;justify-content:center;color:#A8A29E">${IC.img}</span>`}<div class="bd">${fmtPrice(x) ? `<b class="price">${esc(fmtPrice(x))}</b>` : ''}<span class="addr">${esc(x.headline || (addrLine(x) !== '—' ? addrLine(x) : w.untitled))}</span><span class="meta">${esc(metaLine(x))}</span><span style="display:flex;align-items:center;gap:8px;margin-top:4px">${tag('draft', w.draft)}<span class="small">${esc(ago(x.updated_at))}</span></span><span class="btn soft sm" style="align-self:flex-start;margin-top:4px">${esc(w.cont)}</span></div></a>`).join('')}</div></main>`;
 }
 
 /* form */
@@ -394,7 +394,7 @@ function vLive(id, mode) {
   <div class="card lcard">${x.photos?.[0] ? `<img src="${esc(x.photos[0])}" alt="">` : ''}<div class="bd"><span class="lab ${x.deal === 'rent' ? 'rent' : ''}">${esc(x.deal === 'rent' ? w.forRent : w.forSale)}<span> · ${esc(w.listed(ago(x.published_at)))}</span></span><b class="price" style="font-size:25px">${esc(fmtPrice(x))}</b>${x.headline ? `<span class="hl">${esc(x.headline)}</span>` : ''}<span style="font-size:16px;color:var(--t2)">${facts}</span><span style="font-size:16px;color:var(--t3)">${esc(where)}</span></div></div>
   <a class="btn pri big" href="${CFG.maker}" data-a="post" data-id="${x.id}">${IC.post}${esc(w.makePost)}</a>
   <div class="grid2" style="gap:10px"><button class="btn ghost" data-a="view" data-id="${x.id}">${IC.eye}${esc(w.view)}</button><button class="btn ghost" data-a="copy" data-id="${x.id}">${IC.link}${esc(w.copy)}</button></div>
-  <a href="#/add" style="text-align:center;font-size:15px;font-weight:600;color:var(--blue);padding:8px">${esc(w.another)}</a></main>` + nav(0);
+  <a href="#/add" style="text-align:center;font-size:15px;font-weight:600;color:var(--blue);padding:12px;min-height:44px;display:flex;align-items:center;justify-content:center">${esc(w.another)}</a></main>` + nav(0);
 }
 function vPosts() { const w = t(); return header() + `<main>${topSwitch(1)}<div class="ptitle"><h1>${esc(w.posts_h)}</h1><p>${esc(w.posts_p)}</p></div><div class="card" style="padding:18px;display:flex;flex-direction:column;gap:14px;margin-top:8px"><p style="font-size:15px;line-height:1.5;color:var(--t2)">${esc(w.posts_soon)}</p><a class="btn soft" href="${CFG.maker}">${IC.post}${esc(w.openMaker)}</a></div></main>` + nav(1); }
 function vProfile() {
@@ -413,7 +413,7 @@ function vProfile() {
 }
 
 /* ---------- sheets ---------- */
-function sheet(html) { closeSheet(); const bg = document.createElement('div'); bg.className = 'sheet-bg'; bg.dataset.a = 'close-sheet'; const sh = document.createElement('div'); sh.className = 'sheet'; sh.setAttribute('role', 'dialog'); sh.setAttribute('aria-modal', 'true'); sh.innerHTML = '<span class="grab"></span>' + html; document.body.append(bg, sh); sh.querySelector('button')?.focus(); }
+function sheet(html) { closeSheet(); document.querySelectorAll('.toast').forEach(x => x.remove()); const bg = document.createElement('div'); bg.className = 'sheet-bg'; bg.dataset.a = 'close-sheet'; const sh = document.createElement('div'); sh.className = 'sheet'; sh.setAttribute('role', 'dialog'); sh.setAttribute('aria-modal', 'true'); sh.innerHTML = '<span class="grab"></span>' + html; document.body.append(bg, sh); sh.querySelector('button')?.focus(); }
 function closeSheet() { document.querySelectorAll('.sheet,.sheet-bg').forEach(e => e.remove()); }
 // swipe a sheet down to close it
 let shDrag = null, noClickUntil = 0;
