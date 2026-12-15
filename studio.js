@@ -455,11 +455,13 @@ function postFacts(x, lang, story) {
 }
 function postPrice(x, lang) { const p = PW[lang]; if (x.price_hidden || x.price == null) return p.onRequest; const n = '₪' + Number(x.price).toLocaleString('en-US'); return x.deal === 'rent' ? n + ' ' + p.month : n; }
 function postTagText(x, lang) { const p = PW[lang]; return x.status === 'sold' ? p.sold : x.status === 'rented' ? p.rented : x.deal === 'rent' ? p.forRent : p.forSale; }
-function postHeadline(x, P) { return (P.lang === 'he' ? x.title_he : x.title_en) || (x.lang === P.lang ? x.headline : '') || ''; }
+const HEB = /[\u0590-\u05FF]/;
+const inLang = (txt, lang) => !txt ? '' : (lang === 'he' ? HEB.test(txt) : !HEB.test(txt)) ? txt : '';
+function postHeadline(x, P) { return inLang((P.lang === 'he' ? x.title_he : x.title_en) || (x.lang === P.lang ? x.headline : '') || '', P.lang); }
 function postCaption(x, lang) {
   const p = PW[lang], m = S.me || {}, first = (m.name || '').split(' ')[0];
   const hood = S.hoods.find(h => h.id == x.neighborhood_id), city = S.cities.find(c => c.id == x.city_id);
-  const head = (lang === 'he' ? x.title_he : x.title_en) || (x.lang === lang ? x.headline : '');
+  const head = inLang((lang === 'he' ? x.title_he : x.title_en) || (x.lang === lang ? x.headline : ''), lang);
   const facts = [x.rooms != null ? `${x.rooms} ${p.rooms}` : '', x.size_sqm ? `${x.size_sqm} ${p.sqm}` : '', x.floor != null && !NO_FLOOR.includes(x.property_type) ? (+x.floor === 0 ? p.ground : `${p.floor} ${x.floor}`) : ''].filter(Boolean).join(', ');
   const where = [pnL(hood, lang), pnL(city, lang)].filter(Boolean).join(', ');
   const sold = x.status !== 'active';
@@ -478,13 +480,13 @@ function postCard(x, P) {
   const story = P.kind === 'story', CW = 360, H = story ? 640 : 450, lang = P.lang, dir = lang === 'he' ? 'rtl' : 'ltr';
   const bg = P.bg, light = isLight(bg), fg = light ? '#1C1917' : '#FFFFFF', sub = light ? '#57534E' : 'rgba(255,255,255,.8)', line = light ? '#E7E5E4' : 'rgba(255,255,255,.2)';
   const chipbg = light ? '#F1F0EE' : 'rgba(255,255,255,.14)', tagfg = isLight(P.tag) ? '#1C1917' : '#FFFFFF';
-  const ff = POST_FONTS[P.font || 0][lang], m = S.me || {}, head = P.headline ?? postHeadline(x, P);
+  const ff = POST_FONTS[P.font || 0][lang], m = S.me || {}, head = inLang(P.headline ?? postHeadline(x, P), lang);
   const feats = [...(x.exclusive ? ['exclusive'] : []), ...(x.ready_now ? ['ready_now'] : []), ...(x.features || [])].slice(0, story ? 4 : 3);
   const FW = W[lang].feats;
   const chips = feats.map(k => `<span style="font-size:10.5px;font-weight:600;padding:3px 8px;border-radius:999px;background:${chipbg};color:${fg};white-space:nowrap">${esc(FW[k] || k)}</span>`).join('');
   const tagEl = `<span style="position:absolute;top:12px;${lang === 'he' ? 'right' : 'left'}:12px;background:${P.tag};color:${tagfg};font-size:11px;font-weight:700;letter-spacing:.06em;border-radius:5px;padding:4px 8px;font-family:${ff}">${esc(postTagText(x, lang))}</span>`;
-  const desc = story ? ((lang === 'he' ? x.description_he : x.description_en) || (x.lang === lang ? x.description : '') || '') : '';
-  const street = story && x.street ? [x.street, x.house_no].filter(Boolean).join(' ') : '';
+  const desc = story ? inLang((lang === 'he' ? x.description_he : x.description_en) || (x.lang === lang ? x.description : '') || '', lang) : '';
+  const street = story && x.street ? inLang([x.street, x.house_no].filter(Boolean).join(' '), lang) : '';
   const info = `<div style="flex:none;display:flex;flex-direction:column;gap:${story ? 7 : 5}px;color:${fg}">
     ${head ? `<span style="font-size:${story ? 15 : 13}px;font-weight:600;line-height:1.3">${esc(head)}</span>` : ''}
     <b dir="ltr" style="font-size:${story ? 32 : 26}px;font-weight:800;line-height:1.05;text-align:${lang === 'he' ? 'right' : 'left'}">${esc(postPrice(x, lang))}</b>
@@ -592,7 +594,7 @@ async function postTranslate() {
     const desc = x.description_en || x.description_he || x.description || '';
     const r = await ai({ mode: 'translate', fields: { headline: from, ...(desc ? { description: desc } : {}) }, to: P.lang });
     const f = r.fields || {};
-    if (f.headline) { const up = { ['title_' + P.lang]: f.headline.slice(0, 60) }; if (f.description) up['description_' + P.lang] = f.description; replaceListing(await db.update(x.id, up)); P.caption = postCaption(S.listings.find(l => l.id === x.id), P.lang); }
+    if (inLang(f.headline, P.lang)) { const up = { ['title_' + P.lang]: f.headline.slice(0, 60) }; if (inLang(f.description, P.lang)) up['description_' + P.lang] = f.description; replaceListing(await db.update(x.id, up)); P.caption = postCaption(S.listings.find(l => l.id === x.id), P.lang); }
   } catch (e) { toast(t().aiFail); }
   S.post.busy = ''; render();
 }
