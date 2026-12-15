@@ -20,9 +20,9 @@ const W = {
     nopw: 'No password needed. We send you a sign-in link.', gnote: 'No password needed. Use the Google account on your phone.', tooMany: 'Too many tries. Wait a few minutes, then try again.', badCode: 'That code didn\'t work. Check it or send a new one.', terms: 'By continuing you agree to the Terms and Privacy policy.',
     sent_h: 'Check your email', sent_p: 'We sent a sign-in link to {e}. Open it on this phone to continue.', codePh: '6-digit code', useCode: 'Got a code instead? Enter it here.', verify: 'Sign in', resend: 'Send again', otherEmail: 'Use a different email',
     det_h: 'Your details', det_p: 'These appear on your listings and your page.', prev: 'How buyers see you', prevsub: 'On every listing and on your page.',
-    addPhoto: 'Add your photo', changePhoto: 'Change photo', name: 'Full name', phone: 'Mobile', phoneHelp: 'Buyers call and WhatsApp this number. It shows on every listing.', cropH: 'Move and zoom your photo', done: 'Done',
-    office: 'Agency', officeHelp: 'The agency you work with, or your own business name. Shows on your listings.', needOffice: 'Add your agency or business name.', optional: 'optional', required: 'Required', lic: 'License number', verified: 'Verified', licHelp: 'badge on your listings when you add it. We check it before adding the badge.',
-    addr: 'Your Dira Deals username', addrHelp: 'Buyers see this in your link. Your full name works best, like yossi-gorin.', yourPage: 'Your page:', available: 'Available', taken: 'Taken. Try another.', badSlug: 'Use 3 to 30 letters, numbers or dashes.', create: 'Continue', save: 'Save',
+    addPhoto: 'Add your photo', changePhoto: 'Change photo', name: 'Full name', phone: 'Phone', phoneHelp: 'Buyers call and WhatsApp this number.', cropH: 'Move and zoom your photo', done: 'Done',
+    office: 'Company', officeHelp: 'Your agency or business name.', needOffice: 'Add your company name.', optional: 'optional', required: 'Required', lic: 'License number', verified: 'Verified', licHelp: 'badge on your listings. We check the number first.',
+    addr: 'Your Dira Deals username', addrHelp: 'Your full name works best, like yossi-gorin.', yourPage: 'Your page:', available: 'Available', taken: 'Taken. Try another.', badSlug: 'Use 3 to 30 letters, numbers or dashes.', create: 'Continue', save: 'Save',
     needName: 'Add your name.', needPhone: 'Add a phone number buyers can call.',
     tabs: ['Listings', 'Posts', 'Profile'],
     my_h: 'My listings', my_p: 'Your Dira Deals listings appear here.', add: 'Add a listing', week: 'Your stats · last 7 days', views: 'Views', calls: 'Calls', wa: 'WhatsApp',
@@ -33,15 +33,15 @@ const W = {
     pasteMany: 'Paste several listings at once', pasteManyP: 'Coming in the next update.',
     added: d => 'Added ' + d, listed: d => 'Listed ' + d, onRequest: 'Price on request', undo: 'Undo', today: 'today', yesterday: 'yesterday', daysAgo: n => n + ' days ago', weeksAgo: n => n === 1 ? '1 week ago' : n + ' weeks ago', monthsAgo: n => n === 1 ? '1 month ago' : n + ' months ago',
     rooms: 'rooms', room1: 'room', sqm: 'm²', floor: 'Floor', ground: 'Ground floor', month: '/ month',
-    add_h: 'Add a listing', edit_h: 'Edit listing', ai_h: 'Add it with AI', aiPh: 'Beautiful 4-room garden apartment in RBS A, Nachal Dolev 21…',
-    aiHelp: 'Paste a link or your listing text. Or record it, or add a screenshot of the listing.',
+    add_h: 'Add a listing', edit_h: 'Edit listing', ai_h: 'Fill it in with AI', aiPh: 'Beautiful 4-room garden apartment in RBS A, Nachal Dolev 21…',
+    aiHelp: 'Paste the listing text or a link, or use the mic or a screenshot.',
     record: 'Record', stop: 'Done', listening: 'Listening… describe the home', cancelRec: 'Cancel', shot: 'Screenshot', fill: 'Fill in the details', reading: 'Reading your listing…', orForm: 'Or fill in the form yourself below.',
     filled: 'Done. Check the details below.', aiFail: 'Couldn\'t read it. Try again.', aiNoneImg: 'Couldn\'t find listing details in this image. Try a screenshot of the listing itself.', aiNoneTxt: 'Couldn\'t find listing details in that text. Try pasting the full listing.', aiBlocked: 'That site blocks reading links. Paste the text or add a screenshot.',
     dup: (a, r, p, d) => 'Is this the same home as ' + a + ', ' + r + ', ' + p + ', added ' + d + '?', openThat: 'Open that one', different: 'No, it\'s different',
-    photos: 'Photos', photosHelp: 'The first photo is the main one on Dira Deals.', makeMain: 'Make main', shotHelp: 'Screenshots are only read by the AI. Photos go on the listing.', uploading: 'Uploading…', addPhotos: 'Add photos',
-    type: 'Type', price: 'Price', roomsL: 'Rooms', size: 'Size (m²)', floorL: 'Floor', area: 'Neighborhood', city: 'City', street: 'Street', houseNo: 'Number', houseNoHelp: 'Leave the number empty to hide it.', sHome: 'The home', sLoc: 'Location', headline: 'Headline', headlineHelp: 'One short line buyers see first. Up to 60 characters.', headlinePh: 'Nachal Dolev garden apartment with parking', descHelp: 'More about the home. Shows on the listing page and in your post caption.', priceHide: 'Don\'t show the price', priceHideHelp: 'Buyers see "Price on request".', parkingL: 'Parking', none: 'None',
-    features: 'Features', desc: 'Description', publish: 'Publish to Dira Deals', saveChanges: 'Save changes', publishHelp: 'You can edit it anytime. After publishing, you can also turn it into a post for Instagram, Facebook and WhatsApp.',
-    savedDraft: 'Saved as a draft', saving: 'Saving…', saved: 'Saved', need: 'A few things are missing. They\'re marked in red above.', e_price: 'Add the price', e_rooms: 'Add the rooms', e_size: 'Add the size', e_floor: 'Add the floor', e_city: 'Choose the city', e_hood: 'Choose the neighborhood', e_street: 'Add the street', e_photos: 'Add at least one photo',
+    photos: 'Photos', photosHelp: 'The first photo is the main one. Hold and drag to reorder.', main: 'Main', shotHelp: 'Screenshots are only read by the AI. Photos go on the listing.', uploading: 'Uploading…', addPhotos: 'Add photos',
+    type: 'Type', price: 'Price', roomsL: 'Rooms', size: 'Size (m²)', floorL: 'Floor', area: 'Neighborhood', city: 'City', street: 'Street', houseNo: 'Number', houseNoHelp: 'Leave the number empty to hide it.', sHome: 'The home', sLoc: 'Location', headline: 'Headline', headlineHelp: 'One short line buyers see first. Up to 60 characters.', headlinePh: 'Nachal Dolev garden apartment with parking', descHelp: 'More about the home. Shows on the listing page and in your post caption.', priceHide: 'Hide price', priceHideHelp: 'Buyers see "Price on request".', parkingL: 'Parking', none: 'None',
+    features: 'Features', desc: 'Description', publish: 'Publish to Dira Deals', saveChanges: 'Save changes', publishHelp: 'You can edit it later and turn it into a post.',
+    savedDraft: 'Saved as a draft', saving: 'Saving…', saved: 'Saved', need: 'Fill in the fields marked in red.', e_price: 'Add the price', e_rooms: 'Add the rooms', e_size: 'Add the size', e_floor: 'Add the floor', e_city: 'Choose the city', e_hood: 'Choose the neighborhood', e_street: 'Add the street', e_photos: 'Add at least one photo',
     choose: 'Choose', ptypes: { flat: 'Apartment', garden: 'Garden apartment', penthouse: 'Penthouse', duplex: 'Duplex', cottage: 'Cottage', semi: 'Semi-detached', house: 'House' },
     feats: { exclusive: 'Exclusive', ready_now: 'Immediate entry', renovated: 'Renovated', sukkah_balcony: 'Sukkah balcony', safe_room: 'Safe room', storage: 'Storage room', shabbat_elevator: 'Shabbat elevator', elevator: 'Elevator', garden: 'Garden', balcony: 'Balcony', view: 'View', ac: 'Air conditioning', accessible: 'Accessible', furnished: 'Furnished' },
     live_h: 'Your listing is live', live_p: 'Buyers can find it on Dira Deals and contact you directly.', updated_h: 'Changes saved', updated_p: 'Your listing on Dira Deals is up to date.',
@@ -59,9 +59,9 @@ const W = {
     nopw: 'אין צורך בסיסמה. נשלח לכם קישור כניסה.', gnote: 'אין צורך בסיסמה. היכנסו עם חשבון Google שבטלפון.', tooMany: 'יותר מדי ניסיונות. חכו כמה דקות ונסו שוב.', badCode: 'הקוד לא עבד. בדקו אותו או שלחו קוד חדש.', terms: 'בהמשך אתם מסכימים לתנאי השימוש ולמדיניות הפרטיות.',
     sent_h: 'בדקו את האימייל', sent_p: 'שלחנו קישור כניסה אל {e}. פתחו אותו בטלפון הזה כדי להמשיך.', codePh: 'קוד בן 6 ספרות', useCode: 'קיבלתם קוד? הזינו אותו כאן.', verify: 'כניסה', resend: 'שליחה שוב', otherEmail: 'אימייל אחר',
     det_h: 'הפרטים שלכם', det_p: 'הפרטים מופיעים בנכסים שלכם ובעמוד שלכם.', prev: 'ככה קונים רואים אתכם', prevsub: 'בכל נכס ובעמוד שלכם.',
-    addPhoto: 'הוספת תמונה', changePhoto: 'החלפת תמונה', name: 'שם מלא', phone: 'נייד', phoneHelp: 'קונים מתקשרים ושולחים וואטסאפ למספר הזה. הוא מופיע בכל נכס.', cropH: 'הזיזו והגדילו את התמונה', done: 'סיום',
-    office: 'משרד תיווך', officeHelp: 'המשרד שאתם עובדים איתו, או שם העסק שלכם. מופיע בנכסים שלכם.', needOffice: 'הוסיפו את שם המשרד או העסק.', optional: 'לא חובה', required: 'חובה', lic: 'מספר רישיון', verified: 'מאומת', licHelp: 'תג בנכסים שלכם כשתוסיפו אותו. אנחנו בודקים לפני הוספת התג.',
-    addr: 'שם המשתמש שלכם ב-Dira Deals', addrHelp: 'קונים רואים את זה בקישור שלכם. השם המלא עובד הכי טוב, כמו yossi-gorin.', yourPage: 'העמוד שלכם:', available: 'פנוי', taken: 'תפוס. נסו אחר.', badSlug: '3 עד 30 אותיות באנגלית, ספרות או מקפים.', create: 'המשך', save: 'שמירה',
+    addPhoto: 'הוספת תמונה', changePhoto: 'החלפת תמונה', name: 'שם מלא', phone: 'טלפון', phoneHelp: 'קונים מתקשרים ושולחים וואטסאפ למספר הזה.', cropH: 'הזיזו והגדילו את התמונה', done: 'סיום',
+    office: 'חברה', officeHelp: 'שם המשרד או העסק שלכם.', needOffice: 'הוסיפו את שם החברה.', optional: 'לא חובה', required: 'חובה', lic: 'מספר רישיון', verified: 'מאומת', licHelp: 'בנכסים שלכם. אנחנו בודקים את המספר קודם.',
+    addr: 'שם המשתמש שלכם ב-Dira Deals', addrHelp: 'השם המלא עובד הכי טוב, כמו yossi-gorin.', yourPage: 'העמוד שלכם:', available: 'פנוי', taken: 'תפוס. נסו אחר.', badSlug: '3 עד 30 אותיות באנגלית, ספרות או מקפים.', create: 'המשך', save: 'שמירה',
     needName: 'הוסיפו את השם שלכם.', needPhone: 'הוסיפו טלפון שקונים יכולים להתקשר אליו.',
     tabs: ['נכסים', 'פוסטים', 'פרופיל'],
     my_h: 'הנכסים שלי', my_p: 'הנכסים שלכם ב-Dira Deals מופיעים כאן.', add: 'הוספת נכס', week: 'הנתונים שלכם · 7 הימים האחרונים', views: 'צפיות', calls: 'שיחות', wa: 'וואטסאפ',
@@ -72,15 +72,15 @@ const W = {
     pasteMany: 'הדבקת כמה נכסים בבת אחת', pasteManyP: 'מגיע בעדכון הבא.',
     added: d => 'נוסף ' + d, listed: d => 'פורסם ' + d, onRequest: 'מחיר לפי בקשה', undo: 'ביטול', today: 'היום', yesterday: 'אתמול', daysAgo: n => 'לפני ' + n + ' ימים', weeksAgo: n => n === 1 ? 'לפני שבוע' : n === 2 ? 'לפני שבועיים' : 'לפני ' + n + ' שבועות', monthsAgo: n => n === 1 ? 'לפני חודש' : 'לפני ' + n + ' חודשים',
     rooms: 'חדרים', room1: 'חדר', sqm: 'מ״ר', floor: 'קומה', ground: 'קומת קרקע', month: 'לחודש',
-    add_h: 'הוספת נכס', edit_h: 'עריכת הנכס', ai_h: 'הוספה עם AI', aiPh: 'דירת גן מהממת 4 חדרים ברמב״ש א׳, נחל דולב 21…',
-    aiHelp: 'הדביקו קישור או את טקסט המודעה. או הקליטו, או הוסיפו צילום מסך של המודעה.',
+    add_h: 'הוספת נכס', edit_h: 'עריכת הנכס', ai_h: 'מילוי עם AI', aiPh: 'דירת גן מהממת 4 חדרים ברמב״ש א׳, נחל דולב 21…',
+    aiHelp: 'הדביקו את טקסט המודעה או קישור, או השתמשו במיקרופון או בצילום מסך.',
     record: 'הקלטה', stop: 'סיום', listening: 'מקשיבים… תארו את הנכס', cancelRec: 'ביטול', shot: 'צילום מסך', fill: 'מילוי הפרטים', reading: 'קוראים את המודעה…', orForm: 'או מלאו את הטופס בעצמכם למטה.',
     filled: 'מוכן. בדקו את הפרטים למטה.', aiFail: 'לא הצלחנו לקרוא. נסו שוב.', aiNoneImg: 'לא מצאנו פרטי נכס בתמונה הזו. נסו צילום מסך של המודעה עצמה.', aiNoneTxt: 'לא מצאנו פרטי נכס בטקסט. נסו להדביק את כל המודעה.', aiBlocked: 'האתר הזה חוסם קריאת קישורים. הדביקו את הטקסט או הוסיפו צילום מסך.',
     dup: (a, r, p, d) => 'האם זה אותו נכס כמו ' + a + ', ' + r + ', ' + p + ', שנוסף ' + d + '?', openThat: 'לפתיחת הנכס', different: 'לא, זה נכס אחר',
-    photos: 'תמונות', photosHelp: 'התמונה הראשונה היא התמונה הראשית ב-Dira Deals.', makeMain: 'לראשית', shotHelp: 'צילומי מסך נקראים רק על ידי ה-AI. התמונות עולות לנכס.', uploading: 'מעלים…', addPhotos: 'הוספת תמונות',
-    type: 'סוג', price: 'מחיר', roomsL: 'חדרים', size: 'שטח (מ״ר)', floorL: 'קומה', area: 'שכונה', city: 'עיר', street: 'רחוב', houseNo: 'מספר', houseNoHelp: 'השאירו ריק כדי להסתיר את המספר.', sHome: 'הנכס', sLoc: 'מיקום', headline: 'כותרת', headlineHelp: 'שורה קצרה שקונים רואים קודם. עד 60 תווים.', headlinePh: 'דירת גן בנחל דולב עם חניה', descHelp: 'עוד על הנכס. מופיע בעמוד הנכס ובטקסט של הפוסט.', priceHide: 'לא להציג את המחיר', priceHideHelp: 'קונים רואים "מחיר לפי בקשה".', parkingL: 'חניה', none: 'אין',
-    features: 'מאפיינים', desc: 'תיאור', publish: 'פרסום ב-Dira Deals', saveChanges: 'שמירת השינויים', publishHelp: 'אפשר לערוך בכל זמן. אחרי הפרסום אפשר גם להפוך אותו לפוסט לאינסטגרם, לפייסבוק ולוואטסאפ.',
-    savedDraft: 'נשמר כטיוטה', saving: 'שומרים…', saved: 'נשמר', need: 'חסרים כמה פרטים. הם מסומנים באדום למעלה.', e_price: 'הוסיפו מחיר', e_rooms: 'הוסיפו מספר חדרים', e_size: 'הוסיפו שטח', e_floor: 'הוסיפו קומה', e_city: 'בחרו עיר', e_hood: 'בחרו שכונה', e_street: 'הוסיפו רחוב', e_photos: 'הוסיפו לפחות תמונה אחת',
+    photos: 'תמונות', photosHelp: 'התמונה הראשונה היא הראשית. לחצו לחיצה ארוכה וגררו כדי לשנות סדר.', main: 'ראשית', shotHelp: 'צילומי מסך נקראים רק על ידי ה-AI. התמונות עולות לנכס.', uploading: 'מעלים…', addPhotos: 'הוספת תמונות',
+    type: 'סוג', price: 'מחיר', roomsL: 'חדרים', size: 'שטח (מ״ר)', floorL: 'קומה', area: 'שכונה', city: 'עיר', street: 'רחוב', houseNo: 'מספר', houseNoHelp: 'השאירו ריק כדי להסתיר את המספר.', sHome: 'הנכס', sLoc: 'מיקום', headline: 'כותרת', headlineHelp: 'שורה קצרה שקונים רואים קודם. עד 60 תווים.', headlinePh: 'דירת גן בנחל דולב עם חניה', descHelp: 'עוד על הנכס. מופיע בעמוד הנכס ובטקסט של הפוסט.', priceHide: 'הסתרת המחיר', priceHideHelp: 'קונים רואים "מחיר לפי בקשה".', parkingL: 'חניה', none: 'אין',
+    features: 'מאפיינים', desc: 'תיאור', publish: 'פרסום ב-Dira Deals', saveChanges: 'שמירת השינויים', publishHelp: 'אפשר לערוך אחר כך ולהפוך לפוסט.',
+    savedDraft: 'נשמר כטיוטה', saving: 'שומרים…', saved: 'נשמר', need: 'מלאו את השדות שמסומנים באדום.', e_price: 'הוסיפו מחיר', e_rooms: 'הוסיפו מספר חדרים', e_size: 'הוסיפו שטח', e_floor: 'הוסיפו קומה', e_city: 'בחרו עיר', e_hood: 'בחרו שכונה', e_street: 'הוסיפו רחוב', e_photos: 'הוסיפו לפחות תמונה אחת',
     choose: 'בחירה', ptypes: { flat: 'דירה', garden: 'דירת גן', penthouse: 'פנטהאוז', duplex: 'דופלקס', cottage: 'קוטג׳', semi: 'דו־משפחתי', house: 'בית' },
     feats: { exclusive: 'בלעדיות', ready_now: 'כניסה מיידית', renovated: 'משופצת', sukkah_balcony: 'מרפסת סוכה', safe_room: 'ממ״ד', storage: 'מחסן', shabbat_elevator: 'מעלית שבת', elevator: 'מעלית', garden: 'גינה', balcony: 'מרפסת', view: 'נוף', ac: 'מיזוג', accessible: 'נגישה', furnished: 'מרוהטת' },
     live_h: 'הנכס שלכם באוויר', live_p: 'קונים יכולים למצוא אותו ב-Dira Deals ולפנות אליכם ישירות.', updated_h: 'השינויים נשמרו', updated_p: 'הנכס שלכם ב-Dira Deals מעודכן.',
@@ -120,7 +120,7 @@ const IC = {
   check: I('<path d="m5 12 5 5 9-10"/>', 16), edit: I('<path d="M4 20h4L19 9l-4-4L4 16z"/>'), eye: I('<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>', 18),
   link: I('<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>', 18), trash: I('<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>'),
   x: I('<path d="M6 6l12 12M18 6 6 18"/>', 14, 'stroke-width="2.6"'), mail: I('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>'), cam: I('<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>', 24),
-  share: I('<path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M16 6l-4-4-4 4M12 2v13"/>', 18), copy: I('<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a1 1 0 0 1 1-1h10"/>', 18), undo: I('<path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/>', 20), chev: I('<path d="m6 9 6 6 6-6"/>', 14, 'stroke-width="2.4"'), big: I('<path d="m5 12 5 5 9-10"/>', 30, 'stroke-width="2.6"')
+  share: I('<path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M16 6l-4-4-4 4M12 2v13"/>', 18), copy: I('<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a1 1 0 0 1 1-1h10"/>', 18), undo: I('<path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/>', 20), chev: I('<path d="m6 9 6 6 6-6"/>', 14, 'stroke-width="2.4"'), big: I('<path d="m5 12 5 5 9-10"/>', 30, 'stroke-width="2.6"'), warn: I('<path d="M12 3.5 2.5 20h19z"/><path d="M12 10v4.5M12 17.5v.01"/>', 18)
 };
 const LOGO = `<svg width="22" height="27" viewBox="18 10 90 110" aria-hidden="true" style="display:block;flex:none"><path fill-rule="evenodd" fill="#0A6CD6" d="M20 12H60A46 46 0 0 1 60 104H38L20 118ZM40 34H58A24 24 0 0 1 58 82H40Z"/></svg>`;
 const GOOGLE_G = `<svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.611 20.083H42V20H24v8h11.303c-1.649 4.657-6.08 8-11.303 8-6.627 0-12-5.373-12-12s5.373-12 12-12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4 12.955 4 4 12.955 4 24s8.955 20 20 20 20-8.955 20-20c0-1.341-.138-2.65-.389-3.917z"/><path fill="#FF3D00" d="m6.306 14.691 6.571 4.819C14.655 15.108 18.961 12 24 12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4 16.318 4 9.656 8.337 6.306 14.691z"/><path fill="#4CAF50" d="M24 44c5.166 0 9.86-1.977 13.409-5.192l-6.19-5.238A11.91 11.91 0 0 1 24 36c-5.202 0-9.619-3.317-11.283-7.946l-6.522 5.025C9.505 39.556 16.227 44 24 44z"/><path fill="#1976D2" d="M43.611 20.083H42V20H24v8h11.303a12.04 12.04 0 0 1-4.087 5.571l.003-.002 6.19 5.238C36.971 39.205 44 34 44 24c0-1.341-.138-2.65-.389-3.917z"/></svg>`;
@@ -214,6 +214,27 @@ async function resize(file, max = 1600) {
     return await new Promise(r => c.toBlob(r, 'image/jpeg', 0.85));
   } finally { URL.revokeObjectURL(url); }
 }
+// hold and drag a photo to reorder (pointer events; works with touch and mouse)
+let phDrag = null;
+document.addEventListener('pointerdown', e => {
+  const tile = e.target.closest('[data-ph]'); if (!tile || e.target.closest('button') || !S.form) return;
+  const d = phDrag = { tile, from: +tile.dataset.ph, x: e.clientX, y: e.clientY, on: false, id: e.pointerId };
+  d.t = setTimeout(() => { if (phDrag !== d) return; d.on = true; tile.classList.add('dragging'); try { tile.setPointerCapture(d.id); } catch {} try { navigator.vibrate?.(12); } catch {} }, e.pointerType === 'mouse' ? 120 : 300);
+});
+document.addEventListener('pointermove', e => {
+  const d = phDrag; if (!d || e.pointerId !== d.id) return;
+  if (!d.on) { if (Math.hypot(e.clientX - d.x, e.clientY - d.y) > 8) { clearTimeout(d.t); phDrag = null; } return; }
+  e.preventDefault(); d.tile.style.transform = `translate(${e.clientX - d.x}px, ${e.clientY - d.y}px) scale(1.05)`;
+  const over = document.elementsFromPoint(e.clientX, e.clientY).find(el => el.matches?.('[data-ph]') && el !== d.tile);
+  document.querySelectorAll('[data-ph].over').forEach(el => el.classList.remove('over')); if (over) over.classList.add('over'); d.to = over ? +over.dataset.ph : null;
+}, { passive: false });
+const phEnd = e => {
+  const d = phDrag; if (!d) return; clearTimeout(d.t); phDrag = null; if (!d.on) return;
+  const F = S.form; if (F && d.to != null && d.to !== d.from) { const [u] = F.photos.splice(d.from, 1); F.photos.splice(d.to, 0, u); F.is_draft ? scheduleSave() : (F.dirty = true); }
+  render();
+};
+document.addEventListener('pointerup', phEnd); document.addEventListener('pointercancel', phEnd);
+document.addEventListener('touchmove', e => { if (phDrag?.on) e.preventDefault(); }, { passive: false });
 const toDataUrl = blob => new Promise(r => { const fr = new FileReader(); fr.onload = () => r(fr.result); fr.readAsDataURL(blob); });
 const pathOf = url => { const m = /\/object\/public\/photos\/(.+)$/.exec(url || ''); return m ? decodeURIComponent(m[1]) : null; };
 const rid = () => Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
@@ -225,7 +246,7 @@ const backHeader = (title, to = '#/listings') => `<header class="top"><div class
 function nav(i) { const w = t(), it = [['#/listings', IC.home], ['#/posts', IC.posts]]; if (NAVB) return ''; return `<nav class="nav"><div class="in">${it.map(([h, ic], k) => `<a href="${h}" ${k === i ? 'aria-current="page"' : ''}>${ic}${esc(w.tabs[k])}</a>`).join('')}</div></nav>`; }
 function topSwitch(i) { if (!NAVB || i < 0) return ''; const w = t(); return `<div class="seg topsw" style="grid-template-columns:1fr 1fr">${[['#/listings', w.tabs[0]], ['#/posts', w.tabs[1]]].map(([h, l], k) => `<a href="${h}" aria-pressed="${k === i}">${esc(l)}</a>`).join('')}</div>`; }
 const TAGP = '<svg class="tp" viewBox="0 0 12 22" aria-hidden="true"><path d="M12.5 0H10a3 3 0 0 0-2.2 1L1 9.6a2.2 2.2 0 0 0 0 2.8L7.8 21a3 3 0 0 0 2.2 1h2.5z" fill="var(--tb)"/></svg>';
-const tag = (cls, txt) => `<span class="tag ${cls}">${TAGP}<span class="tb"><i></i>${esc(txt)}</span></span>`;
+const tag = (cls, txt) => `<span class="tag ${cls}">${TAGP}<span class="tb">${esc(txt)}</span></span>`;
 
 /* ---------- screens ---------- */
 function vSignup() {
@@ -250,9 +271,9 @@ function vDetails(edit) {
   const slug = D.slug ?? suggestSlug(m);
   const req = `<span class="req">${esc(w.required)}</span>`;
   return `${edit ? backHeader(w.editDetails, '#/profile') : `<header class="top"><div class="row"><span class="wm" style="flex:1">${LOGO}<span class="st">Dira Studio<span class="by">${w.by}</span></span></span></div></header>`}
-  <main style="gap:18px">${edit ? '' : `<div class="ptitle"><h1>${esc(w.det_h)}</h1><p>${esc(w.det_p)}</p></div>`}
+  <main style="gap:14px">${edit ? '' : `<div class="ptitle"><h1>${esc(w.det_h)}</h1><p>${esc(w.det_p)}</p></div>`}
   <section style="display:flex;flex-direction:column;gap:8px"><span class="sec-h">${esc(w.prev)}</span><div class="card" style="display:flex;align-items:center;gap:12px;padding:14px"><span class="ava" style="width:52px;height:52px">${m.headshot_url ? `<img src="${esc(m.headshot_url)}" alt="">` : IC.user}</span><div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px"><span data-p="name" style="font-size:16px;font-weight:600;color:var(--ink)">${esc(v('name') || w.name)}</span><span data-p="office" style="font-size:14px;color:var(--t3)">${esc(v('office'))}</span><span data-p="phone" dir="ltr" style="font-size:14px;color:var(--ink);text-align:start">${esc(v('phone'))}</span></div></div></section>
-  <form data-form="details" style="display:flex;flex-direction:column;gap:18px" novalidate>
+  <form data-form="details" style="display:flex;flex-direction:column;gap:14px" novalidate>
   <div style="display:flex;align-items:center;gap:14px"><span class="ava" style="width:72px;height:72px;border:1.5px dashed #A8A29E;background:#fff">${m.headshot_url ? `<img src="${esc(m.headshot_url)}" alt="">` : IC.cam}</span><label class="btn soft" style="min-height:44px">${esc(m.headshot_url ? w.changePhoto : w.addPhoto)}<input type="file" accept="image/*" data-a="headshot" hidden></label></div>
   <label class="fld"><span class="lbl">${esc(w.name)}${req}</span><input class="inp" name="name" value="${esc(v('name'))}" autocomplete="name" required></label>
   <label class="fld"><span class="lbl">${esc(w.phone)}${req}</span><input class="inp" name="phone" value="${esc(v('phone'))}" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" placeholder="052-123-4567" required><span class="help">${esc(w.phoneHelp)}</span></label>
@@ -332,18 +353,18 @@ function vForm() {
     <h2 style="display:flex;align-items:center;gap:8px"><span style="color:var(--blue);display:flex">${IC.spark}</span>${esc(w.ai_h)}</h2>
     ${recording ? `<div class="recbar"><span class="dot"></span><span style="flex:none;display:flex;flex-direction:column;gap:2px"><span class="recl">${esc(w.listening)}</span><span class="tm" data-rectime>0:00</span></span><canvas data-wave width="300" height="68"></canvas></div>
     <div class="grid2" style="gap:8px"><button class="btn soft" data-a="rec-cancel">${esc(w.cancelRec)}</button><button class="btn rec" data-a="rec-stop">${IC.check}${esc(w.stop)}</button></div>` : `
+    <p class="help" style="margin-top:-6px">${esc(w.aiHelp)}</p>
     <div class="aibox"><textarea data-f="aiText" rows="4" placeholder="${esc(w.aiPh)}" aria-label="${esc(w.ai_h)}">${esc(F.aiText)}</textarea>
-    <div class="aitools"><button class="aitool" data-a="rec">${IC.mic}${esc(w.record)}</button><label class="aitool">${IC.img}${esc(w.shot)}<input type="file" accept="image/*" multiple data-a="shot" hidden></label></div></div>
-    <span class="help">${esc(w.aiHelp)}</span>
+    <div class="aitools"><button class="aitool" data-a="rec" aria-label="${esc(w.record)}" title="${esc(w.record)}">${IC.mic}</button><label class="aitool" aria-label="${esc(w.shot)}" title="${esc(w.shot)}">${IC.img}<input type="file" accept="image/*" multiple data-a="shot" hidden></label></div></div>
     <button class="btn pri full" style="min-height:48px" data-a="fill" ${F.busy ? 'disabled' : ''}>${reading ? `<span class="spin" style="width:18px;height:18px;border-color:rgba(255,255,255,.4);border-top-color:#fff"></span>${esc(w.reading)}` : IC.spark + esc(w.fill)}</button>
     ${F.filled ? `<p class="okline">${IC.check}${esc(w.filled)}</p>` : ''}${F.aiMsg ? `<p class="err" role="alert">${esc(F.aiMsg)}</p>` : ''}`}
     ${editing ? '' : '<div class="divider"></div>'}`;
-  const photos = `<span class="lbl">${esc(w.photos)}${req}</span><div class="photos">${F.photos.map((u, i) => `<div class="pt ${i === 0 ? 'main' : ''}"><img src="${esc(u)}" alt=""><button class="x" aria-label="Remove" data-a="ph-del" data-i="${i}">${IC.x}</button>${i ? `<button class="mk" data-a="ph-main" data-i="${i}">${esc(w.makeMain)}</button>` : ''}</div>`).join('')}${Array.from({ length: F.uploading }, () => `<div class="pt"><span class="up">${esc(w.uploading)}</span></div>`).join('')}<label class="pt add" ${M.photos ? 'style="border-color:var(--red)"' : ''}>${I('<rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="m21 16-5-5-9 9"/>', 24)}<span>${esc(w.addPhotos)}</span><input type="file" accept="image/*" multiple data-a="photos" hidden></label></div>${ferr('photos')}<p class="help">${esc(w.photosHelp)}</p>`;
+  const photos = `<span class="lbl">${esc(w.photos)}${req}</span><div class="photos">${F.photos.map((u, i) => `<div class="pt ${i === 0 ? 'main' : ''}" data-ph="${i}"><img src="${esc(u)}" alt="" draggable="false"><button class="x" aria-label="Remove" data-a="ph-del" data-i="${i}">${IC.x}</button>${i === 0 ? `<span class="mk">${esc(w.main)}</span>` : ''}</div>`).join('')}${Array.from({ length: F.uploading }, () => `<div class="pt"><span class="up">${esc(w.uploading)}</span></div>`).join('')}<label class="pt add" ${M.photos ? 'style="border-color:var(--red)"' : ''}>${I('<rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="m21 16-5-5-9 9"/>', 24)}<span>${esc(w.addPhotos)}</span><input type="file" accept="image/*" multiple data-a="photos" hidden></label></div>${ferr('photos')}<p class="help">${esc(w.photosHelp)}</p>`;
   return backHeader(editing ? w.edit_h : w.add_h) + `<main style="gap:16px;padding-bottom:170px">
   <section class="fcard">${ai}${photos}</section>
   ${F.dup && !F.dupOk ? `<section class="warn"><p>${esc(w.dup(addrLine(F.dup), roomsTxt(F.dup.rooms), fmtPrice(F.dup), ago(F.dup.created_at)))}</p><div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn ghost sm" href="#/edit/${F.dup.id}">${esc(w.openThat)}</a><button class="btn ghost sm" data-a="dup-ok">${esc(w.different)}</button></div></section>` : ''}
   <section class="fcard"><label class="fld"><span class="lbl" style="display:flex;align-items:baseline"><span style="flex:1">${esc(w.headline)}</span><span class="cnt" data-hlcount>${F.headline.length}/60</span></span><input class="inp" data-f="headline" maxlength="60" value="${esc(F.headline)}" placeholder="${esc(w.headlinePh)}" dir="auto"><span class="help">${esc(w.headlineHelp)}</span></label></section>
-  <section class="fcard"><h2>${esc(w.sHome)}</h2>
+  <section class="fcard">
   <div class="seg" style="grid-template-columns:1fr 1fr"><button aria-pressed="${F.deal === 'sale'}" data-a="deal" data-v="sale">${esc(w.forSale)}</button><button aria-pressed="${F.deal === 'rent'}" data-a="deal" data-v="rent">${esc(w.forRent)}</button></div>
   <label class="fld"><span class="lbl">${esc(w.type)}${req}</span>${fsel('property_type', PTYPE_KEYS.map(k => [k, w.ptypes[k]]), F.property_type, 'type')}</label>
   <div class="fld"><label class="lbl" for="f-price">${esc(w.price)}${req}</label><div class="inp pfx${bad('price')}"><span>₪</span><input id="f-price" data-f="price" inputmode="numeric" dir="ltr" value="${esc(fmtNum(F.price))}"></div>${ferr('price')}
@@ -362,15 +383,15 @@ function vForm() {
   <span class="help">${esc(w.houseNoHelp)}</span></section>
   <section class="fcard"><h2>${esc(w.features)}</h2><div class="feat">${feats.map(k => `<button class="chip" aria-pressed="${isOn(k)}" data-a="feat" data-v="${k}">${esc(w.feats[k])}</button>`).join('')}</div></section>
   <section class="fcard"><label class="fld"><span class="lbl">${esc(w.desc)} <span class="opt">(${esc(w.optional)})</span></span><textarea class="inp" data-f="description" rows="4" dir="auto">${esc(F.description)}</textarea><span class="help">${esc(w.descHelp)}</span></label></section>
-  ${F.missing ? `<p class="err" data-sum>${esc(w.need)}</p>` : ''}
-  </main><div class="bottombar"><div class="in"><p class="help center" style="font-size:13.5px;line-height:1.4">${esc(w.publishHelp)}</p><button class="btn pri big full" data-a="publish" ${F.busy === 'pub' ? 'disabled' : ''}>${esc(editing ? w.saveChanges : w.publish)}</button><p class="small center" data-savestate aria-live="polite"></p></div></div>`;
+  ${F.missing ? `<p class="err" data-sum style="display:flex;align-items:center;gap:8px">${IC.warn}${esc(w.need)}</p>` : ''}
+  </main><div class="bottombar"><div class="in"><p class="help center" style="font-size:14px">${esc(w.publishHelp)}</p><button class="btn pri big full" data-a="publish" ${F.busy === 'pub' ? 'disabled' : ''}>${esc(editing ? w.saveChanges : w.publish)}</button><p class="center" data-savestate aria-live="polite" style="font-size:14px;font-weight:500;color:var(--t3);min-height:18px"></p></div></div>`;
 }
 function vLive(id, mode) {
   const w = t(), x = S.listings.find(l => l.id === id); if (!x) { setTimeout(() => go('#/listings')); return ''; }
   const facts = [x.rooms != null ? `<b style="font-weight:600;color:var(--ink)">${x.rooms}</b> ${esc(w.rooms)}` : '', x.size_sqm ? `<b style="font-weight:600;color:var(--ink)">${x.size_sqm}</b> ${esc(w.sqm)}` : '', x.floor != null && x.floor !== '' && !NO_FLOOR.includes(x.property_type) ? esc(+x.floor === 0 ? w.ground : w.floor + ' ' + x.floor) : ''].filter(Boolean).join(' · ');
   const upd = mode === 'updated';
   const where = [streetLine(x), hoodName(x), cityName(x)].filter(Boolean).join(', ');
-  return header() + `<main style="padding:22px 20px 110px;gap:14px"><div style="display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center"><span class="celeb" data-celeb><span style="width:60px;height:60px;border-radius:50%;background:#DCFCE7;display:flex;align-items:center;justify-content:center;color:var(--green)">${IC.big}</span></span><h1 style="font-size:26px;font-weight:700;color:var(--ink)">${esc(upd ? w.updated_h : w.live_h)}</h1><p style="font-size:15px;color:var(--t3)">${esc(upd ? w.updated_p : w.live_p)}</p></div>
+  return header() + `<main style="padding:38px 20px 110px;gap:14px"><div style="display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center"><span class="celeb" data-celeb><span style="width:60px;height:60px;border-radius:50%;background:#DCFCE7;display:flex;align-items:center;justify-content:center;color:var(--green)">${IC.big}</span></span><h1 style="font-size:26px;font-weight:700;color:var(--ink)">${esc(upd ? w.updated_h : w.live_h)}</h1><p style="font-size:15px;color:var(--t3)">${esc(upd ? w.updated_p : w.live_p)}</p></div>
   <div class="card lcard">${x.photos?.[0] ? `<img src="${esc(x.photos[0])}" alt="">` : ''}<div class="bd"><span class="lab ${x.deal === 'rent' ? 'rent' : ''}">${esc(x.deal === 'rent' ? w.forRent : w.forSale)}<span> · ${esc(w.listed(ago(x.published_at)))}</span></span><b class="price" style="font-size:25px">${esc(fmtPrice(x))}</b>${x.headline ? `<span class="hl">${esc(x.headline)}</span>` : ''}<span style="font-size:16px;color:var(--t2)">${facts}</span><span style="font-size:16px;color:var(--t3)">${esc(where)}</span></div></div>
   <a class="btn pri big" href="${CFG.maker}" data-a="post" data-id="${x.id}">${IC.post}${esc(w.makePost)}</a>
   <div class="grid2" style="gap:10px"><button class="btn ghost" data-a="view" data-id="${x.id}">${IC.eye}${esc(w.view)}</button><button class="btn ghost" data-a="copy" data-id="${x.id}">${IC.link}${esc(w.copy)}</button></div>
