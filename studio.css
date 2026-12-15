@@ -24,7 +24,7 @@ html[dir=rtl] .flip{transform:scaleX(-1)}
 main{flex:1;padding:22px 16px 110px;display:flex;flex-direction:column;gap:14px}
 .ptitle{display:flex;flex-direction:column;gap:6px}
 .ptitle.row{flex-direction:row;align-items:flex-start;gap:12px}.ptitle.row>div{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
-.addbtn{min-height:42px;padding:0 14px;flex:none;margin-top:2px}
+.btn.addbtn{min-height:48px;padding:0 18px;font-size:17px;flex:none;margin-top:0;border-radius:12px}
 .statline{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;font-size:15px;color:var(--t3);padding:10px 12px;border:1px solid var(--line2);border-radius:12px;background:#FAFAF9}
 .statline b{font-weight:700;color:var(--ink);font-size:17px}
 .statline .lb{font-weight:600;color:var(--t2);margin-inline-end:auto}
@@ -189,3 +189,9 @@ main.enter{animation:enter .22s ease-out}
 @media (prefers-reduced-motion:reduce){main.enter,.sheet,.sheet-bg,.toast{animation:none}}
 
 .lrow .meta,.lrow .addr{white-space:normal;overflow:visible;text-overflow:clip}
+
+.plusbox{width:40px;height:40px;border-radius:10px;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;flex:none;color:var(--blue);background:#fff}
+.savest{margin-inline-start:auto;font-size:15px;color:var(--t3);font-weight:500}
+.top .ava.on{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--blue)}
+.empty-ill .phtag .tag{transform:scale(.82);transform-origin:top left}
+html[dir=rtl] .empty-ill .phtag .tag{transform-origin:top right}
