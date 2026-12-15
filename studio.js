@@ -403,10 +403,19 @@ window.addEventListener('hashchange', () => {
   render();
 });
 
+async function copyGooglePhoto(url) {
+  try { const r = await fetch(url); if (!r.ok) throw 0; const b = await resize(await r.blob(), 600); const u = await db.upload(`${S.me.id}/profile/${rid()}.jpg`, b); await db.updateMe(S.me.id, { headshot_url: u }); S.me.headshot_url = u; }
+  catch { try { await db.updateMe(S.me.id, { headshot_url: url }); S.me.headshot_url = url; } catch {} }
+  render();
+}
 async function loadAll() {
   const uid = S.session.user.id;
   const [me, pl, ls] = await Promise.all([db.me(uid), S.cities.length ? null : db.places(), db.listings(uid)]);
   S.me = me; if (pl) { S.cities = pl.cities; S.hoods = pl.hoods; } S.listings = ls;
+  const gm = S.session.user.user_metadata || {};
+  if (!S.me.name && (gm.full_name || gm.name)) S.me.name = gm.full_name || gm.name; // prefill from Google; saved with Your details
+  const pic = gm.avatar_url || gm.picture;
+  if (!S.me.headshot_url && pic && !FAKE) copyGooglePhoto(pic.replace(/=s\d+-c$/, '=s600-c'));
   S.events = await db.events(ls.filter(x => !x.is_draft).map(x => x.id));
   S.loaded = true;
 }
