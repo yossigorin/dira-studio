@@ -4675,6 +4675,8 @@ var SAMPLE = {ptype:'apt', feats:['balcony','safe','parking'],
 };
 
 var ACCESS = {"deb1c811": "yossi", "885654be": "yossi"};
+/* ---------- v4: agents signed in to the new Dira Studio get in without an invite code ---------- */
+function sbToken(){ try { var o = JSON.parse(localStorage.getItem('sb-onvjkrdalprfjamoezsd-auth-token') || 'null'); if (o && o.access_token && (!o.expires_at || o.expires_at * 1000 > Date.now() - 86400000)) return o.access_token; } catch(_){} return ''; }
 /* ---------- each invite code keeps its own data on this device ---------- */
 var DS_ID = null, DS_LEG = '';
 (function(){
@@ -7324,7 +7326,7 @@ var AGENT_ID = null;
   try { stored = localStorage.getItem('ds-access') || ''; } catch(_){}
   if (code && ACCESS[fnv1a(code)]){ stored = code; try { localStorage.setItem('ds-access', code); } catch(_){} }
   if (code){ q.delete('a'); var rest = q.toString(); try { history.replaceState(null, '', location.pathname + (rest ? '?' + rest : '') + location.hash); } catch(_){} }
-  AGENT_ID = stored && ACCESS[fnv1a(stored)] || null;
+  AGENT_ID = stored && ACCESS[fnv1a(stored)] || (sbToken() ? 'studio' : null);
   if (!AGENT_ID){ var g = document.getElementById('gate'); g.hidden = false; document.documentElement.classList.add('gated'); }
 })();
 function track(path, title, ev){
@@ -8071,7 +8073,8 @@ function aiRecDone(){
 }
 function aiCall(body){
   body.code = 'yossi' || '';
-  return fetch(AI_FN, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(body)}).then(function(r){ return r.json().catch(function(){ return {}; }).then(function(j){ if (!r.ok) { var e = new Error(j.error || ('HTTP ' + r.status)); e.code = j.error || r.status; throw e; } return j; }); });
+  var hd = {'Content-Type':'application/json'}, tk = sbToken(); if (tk) hd.Authorization = 'Bearer ' + tk;
+  return fetch(AI_FN, {method:'POST', headers:hd, body: JSON.stringify(body)}).then(function(r){ return r.json().catch(function(){ return {}; }).then(function(j){ if (!r.ok) { var e = new Error(j.error || ('HTTP ' + r.status)); e.code = j.error || r.status; throw e; } return j; }); });
 }
 function aiSheet(html){
   var o = $('#aird'); if (!o){ o = document.createElement('div'); o.id = 'aird'; o.className = 'aird'; o.innerHTML = '<div class="aird-b" dir="auto"></div>'; document.body.appendChild(o);
