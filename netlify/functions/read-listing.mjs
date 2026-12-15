@@ -4,6 +4,19 @@ const OAI = 'https://api.openai.com/v1';
 const CHAT = [process.env.AI_MODEL, 'gpt-4.1-mini', 'gpt-4o-mini'].filter(Boolean);
 const STT = [process.env.AI_STT_MODEL, 'gpt-4o-mini-transcribe', 'whisper-1'].filter(Boolean);
 const CODES = (process.env.ACCESS_IDS || 'yossi').split(',').map(s => s.trim()).filter(Boolean);
+// Signed-in Dira Studio agents: the request carries their Supabase sign-in token. We check it with Supabase.
+const SB_URL = process.env.SUPABASE_URL || 'https://onvjkrdalprfjamoezsd.supabase.co';
+const SB_KEY = process.env.SUPABASE_PUBLISHABLE_KEY || 'sb_publishable__wihyTVOKR6ceg9bxLrj_w_88I8kUB0';
+const okTokens = new Map();
+async function signedIn(req) {
+  const m = /^Bearer\s+(.+)$/i.exec(req.headers.get('authorization') || ''); if (!m || m[1].length < 20) return false;
+  const tok = m[1], hit = okTokens.get(tok); if (hit && hit > Date.now()) return true;
+  try {
+    const r = await fetch(SB_URL + '/auth/v1/user', { headers: { apikey: SB_KEY, authorization: 'Bearer ' + tok }, signal: AbortSignal.timeout(6000) });
+    if (!r.ok) return false; const u = await r.json(); if (!u || !u.id) return false;
+    okTokens.set(tok, Date.now() + 5 * 60e3); if (okTokens.size > 500) okTokens.delete(okTokens.keys().next().value); return true;
+  } catch { return false; }
+}
 const UA = 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Mobile/15E148 Safari/604.1';
 const FEATS = ['balcony','parking','elevator','safe','storage','ac','garden','pool','basement','guest'];
 const PTYPES = ['apt','garden','penthouse','duplex','house','cottage','semi','studio','unit','land','office','shop','other'];
@@ -18,7 +31,7 @@ function keyInfo(){
   const raw = String(process.env.OPENAI_API_KEY || ''), k = cleanKey();
   return { present: !!raw, rawLength: raw.length, cleanLength: k.length, startsWith: k.slice(0, 8), looksRight: /^sk-[A-Za-z0-9_\-]{40,}$/.test(k), hadExtra: raw !== k, spacesInside: /\s/.test(raw.trim()) };
 }
-const H = { 'content-type': 'application/json', 'access-control-allow-origin': '*', 'access-control-allow-headers': 'content-type' };
+const H = { 'content-type': 'application/json', 'access-control-allow-origin': '*', 'access-control-allow-headers': 'content-type, authorization' };
 const out = (o, status = 200) => new Response(JSON.stringify(o), { status, headers: H });
 const err = (code, status = 400) => out({ error: code }, status);
 
@@ -221,7 +234,7 @@ export default async (req) => {
   if (req.method !== 'POST') return err('method', 405);
   if (!process.env.OPENAI_API_KEY) return err('nokey', 503);
   let b; try { b = await req.json(); } catch { return err('badjson'); }
-  if (!CODES.includes(b.code || '')) return err('code', 403);
+  if (!CODES.includes(b.code || '') && !(await signedIn(req))) return err('code', 403);
   try {
     if (b.mode === 'audio') return out({ text: await transcribe(b.audio, b.lang) });
     const L = b.listing && typeof b.listing === 'object' ? b.listing : null;
