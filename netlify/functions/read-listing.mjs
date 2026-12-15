@@ -19,6 +19,7 @@ async function signedIn(req) {
 }
 const UA = 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Mobile/15E148 Safari/604.1';
 const FEATS = ['balcony','parking','elevator','safe','storage','ac','garden','pool','basement','guest'];
+const FEATS4 = [...FEATS, 'shabbat', 'sukkah', 'renovated', 'view', 'accessible', 'furnished', 'exclusive', 'immediate'];
 const PTYPES = ['apt','garden','penthouse','duplex','house','cottage','semi','studio','unit','land','office','shop','other'];
 
 // The key as pasted in Netlify, cleaned of quotes, spaces, "Bearer " or "OPENAI_API_KEY=" by mistake.
@@ -59,6 +60,7 @@ async function transcribe(dataUrl, lang) {
       f.append('file', new Blob([buf], { type: m[1].split(';')[0] }), 'rec.' + ext);
       f.append('model', model);
       f.append('response_format', 'text');
+      f.append('prompt', lang === 'he' ? 'מודעת נדל"ן. כתבו מספרים בספרות: דירת 4 חדרים, 95 מ"ר, קומה 2, 2,500,000 ש"ח.' : 'Real estate listing. Write numbers as digits: 4-room apartment, 95 sqm, floor 2, 2,500,000 shekels.');
       if (lang === 'he' || lang === 'en' || lang === 'fr') f.append('language', lang);
       return (await oai('/audio/transcriptions', f, true)).trim();
     } catch (e) { last = e; if (e.status === 401 || e.code === 'quota') break; }
@@ -112,6 +114,19 @@ const SCHEMA = {
   }
 };
 
+// Dira Studio v4 (listing-first): adds a description, parking count and more features; the headline leads with the place.
+const SCHEMA4 = JSON.parse(JSON.stringify(SCHEMA));
+SCHEMA4.required.push('desc', 'parkings');
+SCHEMA4.properties.desc = { type: ['string','null'] };
+SCHEMA4.properties.parkings = { type: ['number','null'] };
+SCHEMA4.properties.feats = { type: 'array', items: { type: 'string', enum: FEATS4 } };
+function prompt4(lang, imgs) {
+  const L = { he: 'Hebrew', fr: 'French' }[lang] || 'English';
+  return prompt(lang, imgs)
+    .replace(/- headline:[^\n]*\n/, `- headline: one short line in ${L}, max 60 characters, that buyers see first. Lead with the place (street or neighborhood) and the home type, then the best real selling point, e.g. "Nachal Dolev garden apartment with parking" or "Penthouse with Old City views in Arnona". No price, no phone, no exclamation marks, nothing invented.\n- desc: a short description in ${L}, 2-4 plain sentences, using only facts from the input (layout, condition, features, location, entry date). No price, phone numbers, agent names or links. null if the input has nothing beyond the basic fields.\n- parkings: the number of parking spots if stated (\"2 חניות\" = 2), else null.\n`)
+    .replace(/- feats: only features clearly mentioned\./, '- feats: only features clearly mentioned. "מעלית שבת" = shabbat, "מרפסת סוכה" = sukkah, "משופצת"/renovated = renovated, "נוף" = view, "נגישה"/accessible = accessible, "מרוהטת"/furnished = furnished, "בלעדיות"/exclusive = exclusive, "כניסה מיידית"/immediate entry = immediate.');
+}
+
 function prompt(lang, imgs) {
   const L = { he: 'Hebrew', fr: 'French' }[lang] || 'English';
   return `You read Israeli real estate listings and return structured fields for a listing card.
@@ -138,7 +153,7 @@ Rules:
 - photos: ${imgs && imgs.length ? 'pick up to 4 URLs from the candidate list that look like photos of this property (largest, not logos, not other listings). Best photo first.' : 'return an empty array.'}`;
 }
 
-async function extract({ text, image, images, lang, imgs }) {
+async function extract({ text, image, images, lang, imgs, v4 }) {
   const content = [];
   let t = text ? 'Listing:\n' + text : 'Read the listing from the attached images.';
   if (imgs && imgs.length) t += '\n\nPhoto candidates:\n' + imgs.join('\n');
@@ -150,8 +165,8 @@ async function extract({ text, image, images, lang, imgs }) {
     try {
       const r = await oai('/chat/completions', {
         model, temperature: 0,
-        messages: [{ role: 'system', content: prompt(lang, imgs) }, { role: 'user', content }],
-        response_format: { type: 'json_schema', json_schema: { name: 'listing', strict: true, schema: SCHEMA } }
+        messages: [{ role: 'system', content: v4 ? prompt4(lang, imgs) : prompt(lang, imgs) }, { role: 'user', content }],
+        response_format: { type: 'json_schema', json_schema: { name: 'listing', strict: true, schema: v4 ? SCHEMA4 : SCHEMA } }
       });
       const o = JSON.parse(r.choices[0].message.content);
       o.photos = (o.photos || []).filter(p => imgs && imgs.includes(p)).slice(0, 4);
@@ -245,7 +260,7 @@ export default async (req) => {
     let text = (b.text || '').slice(0, 14000), imgs = null, source = (b.image || images.length) ? 'shot' : 'text';
     if (b.url) { const p = await readPage(b.url); text = p.text; imgs = p.imgs; source = 'link'; }
     if (!text && !b.image && !images.length) return err('empty');
-    const o = await extract({ text, image: b.image, images, lang: b.lang, imgs });
+    const o = await extract({ text, image: b.image, images, lang: b.lang, imgs, v4: b.v === 4 });
     o.source = source;
     return out(o);
   } catch (e) {

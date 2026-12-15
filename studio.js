@@ -19,38 +19,38 @@ const W = {
     founding: 'Founding agents get Pro free', google: 'Continue with Google', email: 'Continue with email', emailPh: 'Your email', sendLink: 'Send sign-in link',
     nopw: 'No password needed. We send you a sign-in link.', gnote: 'No password needed. Use the Google account on your phone.', tooMany: 'Too many tries. Wait a few minutes, then try again.', badCode: 'That code didn\'t work. Check it or send a new one.', terms: 'By continuing you agree to the Terms and Privacy policy.',
     sent_h: 'Check your email', sent_p: 'We sent a sign-in link to {e}. Open it on this phone to continue.', codePh: '6-digit code', useCode: 'Got a code instead? Enter it here.', verify: 'Sign in', resend: 'Send again', otherEmail: 'Use a different email',
-    step: 'Step 2 of 2', det_h: 'Your details', det_p: 'These appear on your listings and your page.', prev: 'How buyers see you', prevsub: 'On every listing and on your page.',
-    addPhoto: 'Add your photo', changePhoto: 'Change photo', name: 'Full name', phone: 'Direct phone', phoneHelp: 'Buyers call this number. It shows on every listing.',
-    office: 'Office', optional: 'optional', lic: 'License number', licHelp: 'Add it to get the Verified badge. We check it with the Ministry of Justice broker registry.',
-    addr: 'Your page address', available: 'Available', taken: 'Taken. Try another.', badSlug: 'Use 3 to 30 letters, numbers or dashes.', create: 'Create my page', save: 'Save',
+    det_h: 'Your details', det_p: 'These appear on your listings and your page.', prev: 'How buyers see you', prevsub: 'On every listing and on your page.',
+    addPhoto: 'Add your photo', changePhoto: 'Change photo', name: 'Full name', phone: 'Mobile', phoneHelp: 'Buyers call and WhatsApp this number. It shows on every listing.', cropH: 'Move and zoom your photo', done: 'Done',
+    office: 'Agency', officeHelp: 'The agency you work with, or your own business name. Shows on your listings.', needOffice: 'Add your agency or business name.', optional: 'optional', required: 'Required', lic: 'License number', verified: 'Verified', licHelp: 'badge on your listings when you add it. We check it before adding the badge.',
+    addr: 'Your Dira Deals username', addrHelp: 'Buyers see this in your link. Your full name works best, like yossi-gorin.', yourPage: 'Your page:', available: 'Available', taken: 'Taken. Try another.', badSlug: 'Use 3 to 30 letters, numbers or dashes.', create: 'Continue', save: 'Save',
     needName: 'Add your name.', needPhone: 'Add a phone number buyers can call.',
     tabs: ['Listings', 'Posts', 'Profile'],
-    my_h: 'My listings', my_p: 'Your listings on Dira Deals appear here.', add: 'Add a listing', week: 'This week on Dira Deals', views: 'Views', calls: 'Calls', wa: 'WhatsApp',
+    my_h: 'My listings', my_p: 'Your Dira Deals listings appear here.', add: 'Add a listing', week: 'Your stats · last 7 days', views: 'Views', calls: 'Calls', wa: 'WhatsApp',
     nListings: n => n === 1 ? '1 listing' : n + ' listings', allAreas: 'All areas', newest: 'Newest first', oldest: 'Oldest first', priceHi: 'Highest price', priceLo: 'Lowest price',
     all: 'All', forSale: 'For sale', forRent: 'For rent', sold: 'Sold', rented: 'Rented', published: 'Published', draft: 'Draft',
-    makePost: 'Make a post', makeSold: 'Make a Sold post', more: 'More options', vc: (v, c) => (v === 1 ? '1 view' : v + ' views') + ' · ' + (c === 1 ? '1 call' : c + ' calls'),
-    drafts: n => n === 1 ? '1 draft waiting' : n + ' drafts waiting', cont: 'Continue', draftsH: 'Drafts', none_h: 'No listings yet', none_p: 'Add your first listing and it goes live on Dira Deals right away.',
+    makePost: 'Make a post', makeSold: 'Share that it sold', more: 'More options', vc: (v, c) => (v === 1 ? '1 view' : v + ' views') + ' · ' + (c === 1 ? '1 call' : c + ' calls'),
+    drafts: n => n === 1 ? '1 draft waiting' : n + ' drafts waiting', cont: 'Continue', draftsH: 'Drafts', none_h: 'No listings yet', none_p: 'Add your first listing to Dira Deals.',
     pasteMany: 'Paste several listings at once', pasteManyP: 'Coming in the next update.',
-    added: d => 'Added ' + d, today: 'today', yesterday: 'yesterday', daysAgo: n => n + ' days ago', weeksAgo: n => n === 1 ? '1 week ago' : n + ' weeks ago', monthsAgo: n => n === 1 ? '1 month ago' : n + ' months ago',
+    added: d => 'Added ' + d, listed: d => 'Listed ' + d, onRequest: 'Price on request', undo: 'Undo', today: 'today', yesterday: 'yesterday', daysAgo: n => n + ' days ago', weeksAgo: n => n === 1 ? '1 week ago' : n + ' weeks ago', monthsAgo: n => n === 1 ? '1 month ago' : n + ' months ago',
     rooms: 'rooms', room1: 'room', sqm: 'm²', floor: 'Floor', ground: 'Ground floor', month: '/ month',
     add_h: 'Add a listing', edit_h: 'Edit listing', ai_h: 'Add it with AI', aiPh: 'Beautiful 4-room garden apartment in RBS A, Nachal Dolev 21…',
-    aiHelp: 'Paste a link or your listing text from Yad2, a WhatsApp group or Facebook. You can also record it or add a screenshot.',
-    record: 'Record', stop: 'Stop', listening: 'Listening… just describe the property', shot: 'Screenshot', fill: 'Fill in the details', reading: 'Reading your listing…', orForm: 'Or fill in the form yourself below.',
-    filled: 'Filled in from your text. Check the details before you publish.', aiFail: 'We couldn\'t read that. Try pasting the text, or fill in the form.', aiBlocked: 'That site blocks reading links. Paste the text or add a screenshot.',
+    aiHelp: 'Paste a link or your listing text. Or record it, or add a screenshot of the listing.',
+    record: 'Record', stop: 'Done', listening: 'Listening… describe the home', cancelRec: 'Cancel', shot: 'Screenshot', fill: 'Fill in the details', reading: 'Reading your listing…', orForm: 'Or fill in the form yourself below.',
+    filled: 'Done. Check the details below.', aiFail: 'Couldn\'t read it. Try again.', aiNoneImg: 'Couldn\'t find listing details in this image. Try a screenshot of the listing itself.', aiNoneTxt: 'Couldn\'t find listing details in that text. Try pasting the full listing.', aiBlocked: 'That site blocks reading links. Paste the text or add a screenshot.',
     dup: (a, r, p, d) => 'Is this the same home as ' + a + ', ' + r + ', ' + p + ', added ' + d + '?', openThat: 'Open that one', different: 'No, it\'s different',
-    photos: 'Photos', photosHelp: 'The first photo is the main one on Dira Deals.', makeMain: 'Make main', uploading: 'Uploading…', addPhotos: 'Add photos',
-    type: 'Type', price: 'Price', roomsL: 'Rooms', size: 'Size (m²)', floorL: 'Floor', area: 'Neighborhood', city: 'City', street: 'Street and number', streetHelp: 'Optional. Without it, buyers see the neighborhood and city.',
-    features: 'Features', desc: 'Description', publish: 'Publish to Dira Deals', saveChanges: 'Save changes', publishHelp: 'Free. Your name and phone appear on the listing.',
-    savedDraft: 'Saved as a draft', saving: 'Saving…', saved: 'Saved', need: 'Add these before publishing:', needPrice: 'price', needRooms: 'rooms', needArea: 'neighborhood or city', needPhotos: 'a photo',
+    photos: 'Photos', photosHelp: 'The first photo is the main one on Dira Deals.', makeMain: 'Make main', shotHelp: 'Screenshots are only read by the AI. Photos go on the listing.', uploading: 'Uploading…', addPhotos: 'Add photos',
+    type: 'Type', price: 'Price', roomsL: 'Rooms', size: 'Size (m²)', floorL: 'Floor', area: 'Neighborhood', city: 'City', street: 'Street', houseNo: 'Number', houseNoHelp: 'Leave the number empty to hide it.', sHome: 'The home', sLoc: 'Location', headline: 'Headline', headlineHelp: 'One short line buyers see first. Up to 60 characters.', headlinePh: 'Nachal Dolev garden apartment with parking', descHelp: 'More about the home. Shows on the listing page and in your post caption.', priceHide: 'Don\'t show the price', priceHideHelp: 'Buyers see "Price on request".', parkingL: 'Parking', none: 'None',
+    features: 'Features', desc: 'Description', publish: 'Publish to Dira Deals', saveChanges: 'Save changes', publishHelp: 'You can edit it anytime. After publishing, you can also turn it into a post for Instagram, Facebook and WhatsApp.',
+    savedDraft: 'Saved as a draft', saving: 'Saving…', saved: 'Saved', need: 'A few things are missing. They\'re marked in red above.', e_price: 'Add the price', e_rooms: 'Add the rooms', e_size: 'Add the size', e_floor: 'Add the floor', e_city: 'Choose the city', e_hood: 'Choose the neighborhood', e_street: 'Add the street', e_photos: 'Add at least one photo',
     choose: 'Choose', ptypes: { flat: 'Apartment', garden: 'Garden apartment', penthouse: 'Penthouse', duplex: 'Duplex', cottage: 'Cottage', semi: 'Semi-detached', house: 'House' },
-    feats: { sukkah_balcony: 'Sukkah balcony', safe_room: 'Safe room', storage: 'Storage room', parking: 'Parking', shabbat_elevator: 'Shabbat elevator', elevator: 'Elevator', garden: 'Garden', balcony: 'Balcony', ac: 'Air conditioning' },
-    live_h: 'It\'s live on Dira Deals', live_p: 'Buyers can find it now and contact you directly.', updated_h: 'Changes saved', updated_p: 'Your listing on Dira Deals is up to date.',
+    feats: { exclusive: 'Exclusive', ready_now: 'Immediate entry', renovated: 'Renovated', sukkah_balcony: 'Sukkah balcony', safe_room: 'Safe room', storage: 'Storage room', shabbat_elevator: 'Shabbat elevator', elevator: 'Elevator', garden: 'Garden', balcony: 'Balcony', view: 'View', ac: 'Air conditioning', accessible: 'Accessible', furnished: 'Furnished' },
+    live_h: 'Your listing is live', live_p: 'Buyers can find it on Dira Deals and contact you directly.', updated_h: 'Changes saved', updated_p: 'Your listing on Dira Deals is up to date.',
     view: 'View on Dira Deals', copy: 'Copy link', copied: 'Link copied', postQ: 'Want a post for Instagram, Facebook or WhatsApp?', another: 'Add another listing', back: 'Back to my listings',
     soonSite: 'The Dira Deals website opens soon. Your listing is saved and will appear there.',
-    m_edit: 'Edit listing', m_post: 'Make a post', m_postSub: 'For Instagram, Facebook or WhatsApp', m_view: 'View on Dira Deals', m_copy: 'Copy link', m_sold: 'Mark as sold', m_rented: 'Mark as rented', m_active: 'Mark as available again', m_del: 'Delete listing', cancel: 'Cancel',
-    delQ: 'Delete this listing? It comes off Dira Deals and can\'t be undone.', del: 'Delete', deleted: 'Listing deleted', markedSold: 'Marked as sold', markedActive: 'Available again',
+    m_edit: 'Edit listing', m_post: 'Make a post', m_postSub: 'For Instagram, Facebook or WhatsApp', m_view: 'View on Dira Deals', m_copy: 'Copy link', m_sold: 'Mark as sold', m_rented: 'Mark as rented', m_active: 'Mark as available again', m_activeSub: 'Removes the Sold tag', m_del: 'Delete listing', cancel: 'Cancel',
+    delQ: 'Delete this listing? It comes off Dira Deals and can\'t be undone.', del: 'Delete', deleted: 'Listing deleted', markedSold: 'Marked as sold', markedRented: 'Marked as rented', markedActive: 'Available again',
     posts_h: 'My posts', posts_p: 'Your social media posts made from your listings appear here.', posts_soon: 'Posts made from your listings will show here after the next update. For now, make posts in the card maker.', openMaker: 'Open the card maker',
-    prof_h: 'Profile', prof_p: 'Your own page with all your listings. Share it in your Instagram bio and WhatsApp.', viewPage: 'View my page', share: 'Share', editDetails: 'Edit your details', lang: 'Language', signout: 'Sign out', pageSoon: 'Your page goes live with the Dira Deals website.',
+    prof_h: 'Profile', pageH: 'Your Dira Deals page', pageP: 'Add this link to your Instagram, Facebook and WhatsApp profiles.', viewPage: 'Open page', share: 'Share', editDetails: 'Edit your details', lang: 'Language', signout: 'Sign out', pageSoon: 'Your page goes live with the Dira Deals website.',
     err: 'Something went wrong. Try again.', offline: 'No connection. Your changes will be saved when you\'re back online.', micNo: 'Microphone not available on this browser.'
   },
   he: {
@@ -58,42 +58,46 @@ const W = {
     founding: 'סוכנים מייסדים מקבלים Pro בחינם', google: 'המשך עם Google', email: 'המשך עם אימייל', emailPh: 'האימייל שלכם', sendLink: 'שליחת קישור כניסה',
     nopw: 'אין צורך בסיסמה. נשלח לכם קישור כניסה.', gnote: 'אין צורך בסיסמה. היכנסו עם חשבון Google שבטלפון.', tooMany: 'יותר מדי ניסיונות. חכו כמה דקות ונסו שוב.', badCode: 'הקוד לא עבד. בדקו אותו או שלחו קוד חדש.', terms: 'בהמשך אתם מסכימים לתנאי השימוש ולמדיניות הפרטיות.',
     sent_h: 'בדקו את האימייל', sent_p: 'שלחנו קישור כניסה אל {e}. פתחו אותו בטלפון הזה כדי להמשיך.', codePh: 'קוד בן 6 ספרות', useCode: 'קיבלתם קוד? הזינו אותו כאן.', verify: 'כניסה', resend: 'שליחה שוב', otherEmail: 'אימייל אחר',
-    step: 'שלב 2 מתוך 2', det_h: 'הפרטים שלכם', det_p: 'הפרטים מופיעים בנכסים שלכם ובעמוד שלכם.', prev: 'ככה קונים רואים אתכם', prevsub: 'בכל נכס ובעמוד שלכם.',
-    addPhoto: 'הוספת תמונה', changePhoto: 'החלפת תמונה', name: 'שם מלא', phone: 'טלפון ישיר', phoneHelp: 'קונים מתקשרים למספר הזה. הוא מופיע בכל נכס.',
-    office: 'משרד', optional: 'לא חובה', lic: 'מספר רישיון', licHelp: 'הוסיפו אותו כדי לקבל את תג המאומת. אנחנו בודקים מול פנקס המתווכים של משרד המשפטים.',
-    addr: 'כתובת העמוד שלכם', available: 'פנוי', taken: 'תפוס. נסו אחר.', badSlug: '3 עד 30 אותיות באנגלית, ספרות או מקפים.', create: 'יצירת העמוד שלי', save: 'שמירה',
+    det_h: 'הפרטים שלכם', det_p: 'הפרטים מופיעים בנכסים שלכם ובעמוד שלכם.', prev: 'ככה קונים רואים אתכם', prevsub: 'בכל נכס ובעמוד שלכם.',
+    addPhoto: 'הוספת תמונה', changePhoto: 'החלפת תמונה', name: 'שם מלא', phone: 'נייד', phoneHelp: 'קונים מתקשרים ושולחים וואטסאפ למספר הזה. הוא מופיע בכל נכס.', cropH: 'הזיזו והגדילו את התמונה', done: 'סיום',
+    office: 'משרד תיווך', officeHelp: 'המשרד שאתם עובדים איתו, או שם העסק שלכם. מופיע בנכסים שלכם.', needOffice: 'הוסיפו את שם המשרד או העסק.', optional: 'לא חובה', required: 'חובה', lic: 'מספר רישיון', verified: 'מאומת', licHelp: 'תג בנכסים שלכם כשתוסיפו אותו. אנחנו בודקים לפני הוספת התג.',
+    addr: 'שם המשתמש שלכם ב-Dira Deals', addrHelp: 'קונים רואים את זה בקישור שלכם. השם המלא עובד הכי טוב, כמו yossi-gorin.', yourPage: 'העמוד שלכם:', available: 'פנוי', taken: 'תפוס. נסו אחר.', badSlug: '3 עד 30 אותיות באנגלית, ספרות או מקפים.', create: 'המשך', save: 'שמירה',
     needName: 'הוסיפו את השם שלכם.', needPhone: 'הוסיפו טלפון שקונים יכולים להתקשר אליו.',
     tabs: ['נכסים', 'פוסטים', 'פרופיל'],
-    my_h: 'הנכסים שלי', my_p: 'הנכסים שלכם ב-Dira Deals מופיעים כאן.', add: 'הוספת נכס', week: 'השבוע ב-Dira Deals', views: 'צפיות', calls: 'שיחות', wa: 'וואטסאפ',
+    my_h: 'הנכסים שלי', my_p: 'הנכסים שלכם ב-Dira Deals מופיעים כאן.', add: 'הוספת נכס', week: 'הנתונים שלכם · 7 הימים האחרונים', views: 'צפיות', calls: 'שיחות', wa: 'וואטסאפ',
     nListings: n => n === 1 ? 'נכס אחד' : n + ' נכסים', allAreas: 'כל האזורים', newest: 'החדשים קודם', oldest: 'הישנים קודם', priceHi: 'המחיר הגבוה', priceLo: 'המחיר הנמוך',
     all: 'הכל', forSale: 'למכירה', forRent: 'להשכרה', sold: 'נמכר', rented: 'הושכר', published: 'פורסם', draft: 'טיוטה',
-    makePost: 'יצירת פוסט', makeSold: 'יצירת פוסט נמכר', more: 'אפשרויות נוספות', vc: (v, c) => v + ' צפיות · ' + c + ' שיחות',
-    drafts: n => n === 1 ? 'טיוטה אחת מחכה' : n + ' טיוטות מחכות', cont: 'המשך', draftsH: 'טיוטות', none_h: 'עדיין אין נכסים', none_p: 'הוסיפו את הנכס הראשון והוא עולה ל-Dira Deals מיד.',
+    makePost: 'יצירת פוסט', makeSold: 'פוסט נמכר', more: 'אפשרויות נוספות', vc: (v, c) => (v === 1 ? 'צפייה אחת' : v + ' צפיות') + ' · ' + (c === 1 ? 'שיחה אחת' : c + ' שיחות'),
+    drafts: n => n === 1 ? 'טיוטה אחת מחכה' : n + ' טיוטות מחכות', cont: 'המשך', draftsH: 'טיוטות', none_h: 'עדיין אין נכסים', none_p: 'הוסיפו את הנכס הראשון שלכם ל-Dira Deals.',
     pasteMany: 'הדבקת כמה נכסים בבת אחת', pasteManyP: 'מגיע בעדכון הבא.',
-    added: d => 'נוסף ' + d, today: 'היום', yesterday: 'אתמול', daysAgo: n => 'לפני ' + n + ' ימים', weeksAgo: n => n === 1 ? 'לפני שבוע' : n === 2 ? 'לפני שבועיים' : 'לפני ' + n + ' שבועות', monthsAgo: n => n === 1 ? 'לפני חודש' : 'לפני ' + n + ' חודשים',
+    added: d => 'נוסף ' + d, listed: d => 'פורסם ' + d, onRequest: 'מחיר לפי בקשה', undo: 'ביטול', today: 'היום', yesterday: 'אתמול', daysAgo: n => 'לפני ' + n + ' ימים', weeksAgo: n => n === 1 ? 'לפני שבוע' : n === 2 ? 'לפני שבועיים' : 'לפני ' + n + ' שבועות', monthsAgo: n => n === 1 ? 'לפני חודש' : 'לפני ' + n + ' חודשים',
     rooms: 'חדרים', room1: 'חדר', sqm: 'מ״ר', floor: 'קומה', ground: 'קומת קרקע', month: 'לחודש',
     add_h: 'הוספת נכס', edit_h: 'עריכת הנכס', ai_h: 'הוספה עם AI', aiPh: 'דירת גן מהממת 4 חדרים ברמב״ש א׳, נחל דולב 21…',
-    aiHelp: 'הדביקו קישור או את טקסט המודעה מיד2, מקבוצת וואטסאפ או מפייסבוק. אפשר גם להקליט או להוסיף צילום מסך.',
-    record: 'הקלטה', stop: 'עצירה', listening: 'מקשיבים… פשוט תארו את הנכס', shot: 'צילום מסך', fill: 'מילוי הפרטים', reading: 'קוראים את המודעה…', orForm: 'או מלאו את הטופס בעצמכם למטה.',
-    filled: 'הפרטים מולאו מהטקסט שלכם. בדקו אותם לפני הפרסום.', aiFail: 'לא הצלחנו לקרוא. נסו להדביק את הטקסט, או מלאו את הטופס.', aiBlocked: 'האתר הזה חוסם קריאת קישורים. הדביקו את הטקסט או הוסיפו צילום מסך.',
+    aiHelp: 'הדביקו קישור או את טקסט המודעה. או הקליטו, או הוסיפו צילום מסך של המודעה.',
+    record: 'הקלטה', stop: 'סיום', listening: 'מקשיבים… תארו את הנכס', cancelRec: 'ביטול', shot: 'צילום מסך', fill: 'מילוי הפרטים', reading: 'קוראים את המודעה…', orForm: 'או מלאו את הטופס בעצמכם למטה.',
+    filled: 'מוכן. בדקו את הפרטים למטה.', aiFail: 'לא הצלחנו לקרוא. נסו שוב.', aiNoneImg: 'לא מצאנו פרטי נכס בתמונה הזו. נסו צילום מסך של המודעה עצמה.', aiNoneTxt: 'לא מצאנו פרטי נכס בטקסט. נסו להדביק את כל המודעה.', aiBlocked: 'האתר הזה חוסם קריאת קישורים. הדביקו את הטקסט או הוסיפו צילום מסך.',
     dup: (a, r, p, d) => 'האם זה אותו נכס כמו ' + a + ', ' + r + ', ' + p + ', שנוסף ' + d + '?', openThat: 'לפתיחת הנכס', different: 'לא, זה נכס אחר',
-    photos: 'תמונות', photosHelp: 'התמונה הראשונה היא התמונה הראשית ב-Dira Deals.', makeMain: 'לראשית', uploading: 'מעלים…', addPhotos: 'הוספת תמונות',
-    type: 'סוג', price: 'מחיר', roomsL: 'חדרים', size: 'שטח (מ״ר)', floorL: 'קומה', area: 'שכונה', city: 'עיר', street: 'רחוב ומספר', streetHelp: 'לא חובה. בלי רחוב, קונים רואים שכונה ועיר.',
-    features: 'מאפיינים', desc: 'תיאור', publish: 'פרסום ב-Dira Deals', saveChanges: 'שמירת השינויים', publishHelp: 'בחינם. השם והטלפון שלכם מופיעים בנכס.',
-    savedDraft: 'נשמר כטיוטה', saving: 'שומרים…', saved: 'נשמר', need: 'הוסיפו לפני הפרסום:', needPrice: 'מחיר', needRooms: 'חדרים', needArea: 'שכונה או עיר', needPhotos: 'תמונה',
+    photos: 'תמונות', photosHelp: 'התמונה הראשונה היא התמונה הראשית ב-Dira Deals.', makeMain: 'לראשית', shotHelp: 'צילומי מסך נקראים רק על ידי ה-AI. התמונות עולות לנכס.', uploading: 'מעלים…', addPhotos: 'הוספת תמונות',
+    type: 'סוג', price: 'מחיר', roomsL: 'חדרים', size: 'שטח (מ״ר)', floorL: 'קומה', area: 'שכונה', city: 'עיר', street: 'רחוב', houseNo: 'מספר', houseNoHelp: 'השאירו ריק כדי להסתיר את המספר.', sHome: 'הנכס', sLoc: 'מיקום', headline: 'כותרת', headlineHelp: 'שורה קצרה שקונים רואים קודם. עד 60 תווים.', headlinePh: 'דירת גן בנחל דולב עם חניה', descHelp: 'עוד על הנכס. מופיע בעמוד הנכס ובטקסט של הפוסט.', priceHide: 'לא להציג את המחיר', priceHideHelp: 'קונים רואים "מחיר לפי בקשה".', parkingL: 'חניה', none: 'אין',
+    features: 'מאפיינים', desc: 'תיאור', publish: 'פרסום ב-Dira Deals', saveChanges: 'שמירת השינויים', publishHelp: 'אפשר לערוך בכל זמן. אחרי הפרסום אפשר גם להפוך אותו לפוסט לאינסטגרם, לפייסבוק ולוואטסאפ.',
+    savedDraft: 'נשמר כטיוטה', saving: 'שומרים…', saved: 'נשמר', need: 'חסרים כמה פרטים. הם מסומנים באדום למעלה.', e_price: 'הוסיפו מחיר', e_rooms: 'הוסיפו מספר חדרים', e_size: 'הוסיפו שטח', e_floor: 'הוסיפו קומה', e_city: 'בחרו עיר', e_hood: 'בחרו שכונה', e_street: 'הוסיפו רחוב', e_photos: 'הוסיפו לפחות תמונה אחת',
     choose: 'בחירה', ptypes: { flat: 'דירה', garden: 'דירת גן', penthouse: 'פנטהאוז', duplex: 'דופלקס', cottage: 'קוטג׳', semi: 'דו־משפחתי', house: 'בית' },
-    feats: { sukkah_balcony: 'מרפסת סוכה', safe_room: 'ממ״ד', storage: 'מחסן', parking: 'חניה', shabbat_elevator: 'מעלית שבת', elevator: 'מעלית', garden: 'גינה', balcony: 'מרפסת', ac: 'מיזוג' },
-    live_h: 'הנכס פורסם ב-Dira Deals', live_p: 'קונים יכולים למצוא אותו עכשיו ולפנות אליכם ישירות.', updated_h: 'השינויים נשמרו', updated_p: 'הנכס שלכם ב-Dira Deals מעודכן.',
+    feats: { exclusive: 'בלעדיות', ready_now: 'כניסה מיידית', renovated: 'משופצת', sukkah_balcony: 'מרפסת סוכה', safe_room: 'ממ״ד', storage: 'מחסן', shabbat_elevator: 'מעלית שבת', elevator: 'מעלית', garden: 'גינה', balcony: 'מרפסת', view: 'נוף', ac: 'מיזוג', accessible: 'נגישה', furnished: 'מרוהטת' },
+    live_h: 'הנכס שלכם באוויר', live_p: 'קונים יכולים למצוא אותו ב-Dira Deals ולפנות אליכם ישירות.', updated_h: 'השינויים נשמרו', updated_p: 'הנכס שלכם ב-Dira Deals מעודכן.',
     view: 'צפייה ב-Dira Deals', copy: 'העתקת קישור', copied: 'הקישור הועתק', postQ: 'רוצים פוסט לאינסטגרם, לפייסבוק או לוואטסאפ?', another: 'הוספת נכס נוסף', back: 'חזרה לנכסים שלי',
     soonSite: 'אתר Dira Deals נפתח בקרוב. הנכס שמור ויופיע שם.',
-    m_edit: 'עריכת הנכס', m_post: 'יצירת פוסט', m_postSub: 'לאינסטגרם, לפייסבוק או לוואטסאפ', m_view: 'צפייה ב-Dira Deals', m_copy: 'העתקת קישור', m_sold: 'סימון כנמכר', m_rented: 'סימון כהושכר', m_active: 'החזרה לזמין', m_del: 'מחיקת הנכס', cancel: 'ביטול',
-    delQ: 'למחוק את הנכס? הוא יורד מ-Dira Deals ואי אפשר לבטל.', del: 'מחיקה', deleted: 'הנכס נמחק', markedSold: 'סומן כנמכר', markedActive: 'זמין שוב',
+    m_edit: 'עריכת הנכס', m_post: 'יצירת פוסט', m_postSub: 'לאינסטגרם, לפייסבוק או לוואטסאפ', m_view: 'צפייה ב-Dira Deals', m_copy: 'העתקת קישור', m_sold: 'סימון כנמכר', m_rented: 'סימון כהושכר', m_active: 'החזרה לזמין', m_activeSub: 'מסיר את תג הנמכר', m_del: 'מחיקת הנכס', cancel: 'ביטול',
+    delQ: 'למחוק את הנכס? הוא יורד מ-Dira Deals ואי אפשר לבטל.', del: 'מחיקה', deleted: 'הנכס נמחק', markedSold: 'סומן כנמכר', markedRented: 'סומן כהושכר', markedActive: 'זמין שוב',
     posts_h: 'הפוסטים שלי', posts_p: 'הפוסטים לרשתות החברתיות שיצרתם מהנכסים שלכם מופיעים כאן.', posts_soon: 'פוסטים מהנכסים שלכם יופיעו כאן אחרי העדכון הבא. בינתיים, יוצרים פוסטים בעורך הכרטיסים.', openMaker: 'פתיחת עורך הכרטיסים',
-    prof_h: 'פרופיל', prof_p: 'עמוד משלכם עם כל הנכסים. שתפו אותו בביו באינסטגרם ובוואטסאפ.', viewPage: 'צפייה בעמוד שלי', share: 'שיתוף', editDetails: 'עריכת הפרטים', lang: 'שפה', signout: 'יציאה', pageSoon: 'העמוד שלכם עולה יחד עם אתר Dira Deals.',
+    prof_h: 'פרופיל', pageH: 'העמוד שלכם ב-Dira Deals', pageP: 'הוסיפו את הקישור לפרופילים שלכם באינסטגרם, בפייסבוק ובוואטסאפ.', viewPage: 'פתיחת העמוד', share: 'שיתוף', editDetails: 'עריכת הפרטים', lang: 'שפה', signout: 'יציאה', pageSoon: 'העמוד שלכם עולה יחד עם אתר Dira Deals.',
     err: 'משהו השתבש. נסו שוב.', offline: 'אין חיבור. השינויים יישמרו כשתחזרו לרשת.', micNo: 'המיקרופון לא זמין בדפדפן הזה.'
   }
 };
-const FEAT_KEYS = ['sukkah_balcony', 'safe_room', 'storage', 'parking', 'shabbat_elevator', 'elevator', 'garden', 'balcony', 'ac'];
+const FEAT_KEYS = ['exclusive', 'ready_now', 'renovated', 'sukkah_balcony', 'safe_room', 'storage', 'shabbat_elevator', 'elevator', 'garden', 'balcony', 'view', 'ac', 'accessible', 'furnished'];
+const COL_FEATS = ['exclusive', 'ready_now']; // own columns, not in features
+const RENT_ONLY = ['furnished'];
+const NO_FLOOR = ['cottage', 'semi', 'house'];
+const FLOOR_REQ = ['flat', 'penthouse', 'duplex'];
 const PTYPE_KEYS = ['flat', 'garden', 'penthouse', 'duplex', 'cottage', 'semi', 'house'];
 
 /* ---------- state ---------- */
@@ -116,7 +120,7 @@ const IC = {
   check: I('<path d="m5 12 5 5 9-10"/>', 16), edit: I('<path d="M4 20h4L19 9l-4-4L4 16z"/>'), eye: I('<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>', 18),
   link: I('<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>', 18), trash: I('<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>'),
   x: I('<path d="M6 6l12 12M18 6 6 18"/>', 14, 'stroke-width="2.6"'), mail: I('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>'), cam: I('<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>', 24),
-  share: I('<path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M16 6l-4-4-4 4M12 2v13"/>', 18), chev: I('<path d="m6 9 6 6 6-6"/>', 14, 'stroke-width="2.4"'), big: I('<path d="m5 12 5 5 9-10"/>', 30, 'stroke-width="2.6"')
+  share: I('<path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M16 6l-4-4-4 4M12 2v13"/>', 18), copy: I('<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a1 1 0 0 1 1-1h10"/>', 18), undo: I('<path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/>', 20), chev: I('<path d="m6 9 6 6 6-6"/>', 14, 'stroke-width="2.4"'), big: I('<path d="m5 12 5 5 9-10"/>', 30, 'stroke-width="2.6"')
 };
 const LOGO = `<svg width="22" height="27" viewBox="18 10 90 110" aria-hidden="true" style="display:block;flex:none"><path fill-rule="evenodd" fill="#0A6CD6" d="M20 12H60A46 46 0 0 1 60 104H38L20 118ZM40 34H58A24 24 0 0 1 58 82H40Z"/></svg>`;
 const GOOGLE_G = `<svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.611 20.083H42V20H24v8h11.303c-1.649 4.657-6.08 8-11.303 8-6.627 0-12-5.373-12-12s5.373-12 12-12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4 12.955 4 4 12.955 4 24s8.955 20 20 20 20-8.955 20-20c0-1.341-.138-2.65-.389-3.917z"/><path fill="#FF3D00" d="m6.306 14.691 6.571 4.819C14.655 15.108 18.961 12 24 12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4 16.318 4 9.656 8.337 6.306 14.691z"/><path fill="#4CAF50" d="M24 44c5.166 0 9.86-1.977 13.409-5.192l-6.19-5.238A11.91 11.91 0 0 1 24 36c-5.202 0-9.619-3.317-11.283-7.946l-6.522 5.025C9.505 39.556 16.227 44 24 44z"/><path fill="#1976D2" d="M43.611 20.083H42V20H24v8h11.303a12.04 12.04 0 0 1-4.087 5.571l.003-.002 6.19 5.238C36.971 39.205 44 34 44 24c0-1.341-.138-2.65-.389-3.917z"/></svg>`;
@@ -181,11 +185,12 @@ async function ai(body) {
 }
 
 /* ---------- helpers ---------- */
-const fmtPrice = (x) => { if (x.price == null) return ''; const n = '₪' + Number(x.price).toLocaleString('en-US'); return x.deal === 'rent' ? n + ' ' + t().month : n; };
+const fmtPrice = (x) => { if (x.price_hidden) return t().onRequest; if (x.price == null) return ''; const n = '₪' + Number(x.price).toLocaleString('en-US'); return x.deal === 'rent' ? n + ' ' + t().month : n; };
 const hoodOf = x => S.hoods.find(h => h.id === x.neighborhood_id); const cityOf = x => S.cities.find(c => c.id === x.city_id) || S.cities.find(c => c.id === hoodOf(x)?.city_id);
 const pn = p => p ? (S.lang === 'he' && p.name_he) || p.name_en : '';
 const hoodName = x => pn(hoodOf(x)) || x.neighborhood_text || ''; const cityName = x => pn(cityOf(x)) || x.city_text || '';
-const addrLine = x => x.street || [hoodName(x), cityName(x)].filter(Boolean).join(', ') || '—';
+const streetLine = x => [x.street, x.house_no].filter(Boolean).join(' ');
+const addrLine = x => streetLine(x) || [hoodName(x), cityName(x)].filter(Boolean).join(', ') || '—';
 const roomsTxt = r => r == null ? '' : (r === 1 ? '1 ' + t().room1 : r + ' ' + t().rooms);
 const metaLine = x => [roomsTxt(x.rooms), x.size_sqm ? x.size_sqm + ' ' + t().sqm : '', x.street ? hoodName(x) : ''].filter(Boolean).join(' · ');
 function ago(iso) {
@@ -194,9 +199,9 @@ function ago(iso) {
 }
 const listingUrl = x => `${CFG.site}/${S.lang}/listing/${x.slug}`;
 const pageUrl = () => `${CFG.site}/${S.me?.slug || ''}`;
-function toast(msg, ms = 2600) { const el = document.createElement('div'); el.className = 'toast'; el.setAttribute('role', 'status'); el.textContent = msg; document.body.appendChild(el); setTimeout(() => el.remove(), ms); }
+function toast(msg, ms = 2600, act) { document.querySelectorAll('.toast').forEach(x => x.remove()); const el = document.createElement('div'); el.className = 'toast'; el.setAttribute('role', 'status'); el.textContent = msg; if (act) { const b = document.createElement('button'); b.textContent = act.label; b.onclick = () => { el.remove(); act.fn(); }; el.appendChild(b); ms = Math.max(ms, 5000); } document.body.appendChild(el); setTimeout(() => el.remove(), ms); }
 async function copy(txt) { try { await navigator.clipboard.writeText(txt); } catch { const a = document.createElement('textarea'); a.value = txt; document.body.appendChild(a); a.select(); document.execCommand('copy'); a.remove(); } toast(t().copied); }
-const isDone = me => !!(me && me.name && me.phone);
+const isDone = me => !!(me && me.name && me.phone && me.office);
 function go(h) { if (location.hash === h) render(); else location.hash = h; }
 
 async function resize(file, max = 1600) {
@@ -215,9 +220,12 @@ const rid = () => Math.random().toString(36).slice(2, 10) + Date.now().toString(
 
 /* ---------- shell ---------- */
 const header = () => `<header class="top"><div class="row"><a class="wm" href="#/listings" aria-label="Dira Studio">${LOGO}<span class="st">Dira Studio<span class="by">${t().by}</span></span></a><a class="ava" href="#/profile" aria-label="${esc(t().tabs[2])}">${S.me?.headshot_url ? `<img src="${esc(S.me.headshot_url)}" alt="">` : IC.user}</a></div></header>`;
+const NAVB = /[?&]navb\b/.test(location.search);
 const backHeader = (title, to = '#/listings') => `<header class="top"><div class="row back"><a class="iconbtn" href="${to}" aria-label="Back">${IC.back}</a><h1>${esc(title)}</h1></div></header>`;
-function nav(i) { const w = t(), it = [['#/listings', IC.home], ['#/posts', IC.posts], ['#/profile', IC.user]]; return `<nav class="nav"><div class="in">${it.map(([h, ic], k) => `<a href="${h}" ${k === i ? 'aria-current="page"' : ''}>${ic}${esc(w.tabs[k])}</a>`).join('')}</div></nav>`; }
-const tag = (cls, txt) => `<span class="tag ${cls}"><span><i></i>${esc(txt)}</span></span>`;
+function nav(i) { const w = t(), it = [['#/listings', IC.home], ['#/posts', IC.posts]]; if (NAVB) return ''; return `<nav class="nav"><div class="in">${it.map(([h, ic], k) => `<a href="${h}" ${k === i ? 'aria-current="page"' : ''}>${ic}${esc(w.tabs[k])}</a>`).join('')}</div></nav>`; }
+function topSwitch(i) { if (!NAVB || i < 0) return ''; const w = t(); return `<div class="seg topsw" style="grid-template-columns:1fr 1fr">${[['#/listings', w.tabs[0]], ['#/posts', w.tabs[1]]].map(([h, l], k) => `<a href="${h}" aria-pressed="${k === i}">${esc(l)}</a>`).join('')}</div>`; }
+const TAGP = '<svg class="tp" viewBox="0 0 12 22" aria-hidden="true"><path d="M12.5 0H10a3 3 0 0 0-2.2 1L1 9.6a2.2 2.2 0 0 0 0 2.8L7.8 21a3 3 0 0 0 2.2 1h2.5z" fill="var(--tb)"/></svg>';
+const tag = (cls, txt) => `<span class="tag ${cls}">${TAGP}<span class="tb"><i></i>${esc(txt)}</span></span>`;
 
 /* ---------- screens ---------- */
 function vSignup() {
@@ -237,17 +245,20 @@ function vSignup() {
 }
 
 function vDetails(edit) {
-  const w = t(), m = S.me || {};
-  return `${edit ? backHeader(w.editDetails, '#/profile') : `<header class="top"><div class="row"><span style="font-size:14px;font-weight:600;color:var(--t3);flex:1">${esc(w.step)}</span><span style="display:flex;gap:6px;width:120px"><span style="flex:1;height:4px;border-radius:2px;background:var(--blue)"></span><span style="flex:1;height:4px;border-radius:2px;background:var(--blue)"></span></span></div></header>`}
+  const w = t(), m = S.me || {}, D = S.det ||= {};
+  const v = k => D[k] ?? m[k] ?? '';
+  const slug = D.slug ?? suggestSlug(m);
+  const req = `<span class="req">${esc(w.required)}</span>`;
+  return `${edit ? backHeader(w.editDetails, '#/profile') : `<header class="top"><div class="row"><span class="wm" style="flex:1">${LOGO}<span class="st">Dira Studio<span class="by">${w.by}</span></span></span></div></header>`}
   <main style="gap:18px">${edit ? '' : `<div class="ptitle"><h1>${esc(w.det_h)}</h1><p>${esc(w.det_p)}</p></div>`}
-  <section style="display:flex;flex-direction:column;gap:8px"><span class="sec-h">${esc(w.prev)}</span><div class="card" style="display:flex;align-items:center;gap:12px;padding:14px"><span class="ava" style="width:52px;height:52px">${m.headshot_url ? `<img src="${esc(m.headshot_url)}" alt="">` : IC.user}</span><div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px"><span data-p="name" style="font-size:16px;font-weight:600;color:var(--ink)">${esc(m.name || w.name)}</span><span data-p="office" style="font-size:14px;color:var(--t3)">${esc(m.office || '')}</span><span data-p="phone" dir="ltr" style="font-size:14px;color:var(--ink);text-align:start">${esc(m.phone || '')}</span></div></div><span class="small">${esc(w.prevsub)}</span></section>
+  <section style="display:flex;flex-direction:column;gap:8px"><span class="sec-h">${esc(w.prev)}</span><div class="card" style="display:flex;align-items:center;gap:12px;padding:14px"><span class="ava" style="width:52px;height:52px">${m.headshot_url ? `<img src="${esc(m.headshot_url)}" alt="">` : IC.user}</span><div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px"><span data-p="name" style="font-size:16px;font-weight:600;color:var(--ink)">${esc(v('name') || w.name)}</span><span data-p="office" style="font-size:14px;color:var(--t3)">${esc(v('office'))}</span><span data-p="phone" dir="ltr" style="font-size:14px;color:var(--ink);text-align:start">${esc(v('phone'))}</span></div></div></section>
   <form data-form="details" style="display:flex;flex-direction:column;gap:18px" novalidate>
   <div style="display:flex;align-items:center;gap:14px"><span class="ava" style="width:72px;height:72px;border:1.5px dashed #A8A29E;background:#fff">${m.headshot_url ? `<img src="${esc(m.headshot_url)}" alt="">` : IC.cam}</span><label class="btn soft" style="min-height:44px">${esc(m.headshot_url ? w.changePhoto : w.addPhoto)}<input type="file" accept="image/*" data-a="headshot" hidden></label></div>
-  <label class="fld"><span class="lbl">${esc(w.name)}</span><input class="inp" name="name" value="${esc(m.name || '')}" autocomplete="name" required></label>
-  <label class="fld"><span class="lbl">${esc(w.phone)}</span><input class="inp" name="phone" value="${esc(m.phone || '')}" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" required><span class="help">${esc(w.phoneHelp)}</span></label>
-  <label class="fld"><span class="lbl">${esc(w.office)} <span class="opt">(${esc(w.optional)})</span></span><input class="inp" name="office" value="${esc(m.office || '')}" autocomplete="organization"></label>
-  <label class="fld"><span class="lbl">${esc(w.lic)} <span class="opt">(${esc(w.optional)})</span></span><input class="inp" name="license_no" value="${esc(m.license_no || '')}" inputmode="numeric" dir="ltr"><span class="help">${esc(w.licHelp)}</span></label>
-  <div class="fld"><label class="lbl" for="slug">${esc(w.addr)}</label><div class="inp slug"><span style="color:var(--t4)">diradeals.com/</span><input id="slug" name="slug" value="${esc(S.form?.slug ?? suggestSlug(m))}" autocapitalize="off" autocomplete="off" spellcheck="false"><span data-slug-state></span></div></div>
+  <label class="fld"><span class="lbl">${esc(w.name)}${req}</span><input class="inp" name="name" value="${esc(v('name'))}" autocomplete="name" required></label>
+  <label class="fld"><span class="lbl">${esc(w.phone)}${req}</span><input class="inp" name="phone" value="${esc(v('phone'))}" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" placeholder="052-123-4567" required><span class="help">${esc(w.phoneHelp)}</span></label>
+  <label class="fld"><span class="lbl">${esc(w.office)}${req}</span><input class="inp" name="office" value="${esc(v('office'))}" autocomplete="organization" required><span class="help">${esc(w.officeHelp)}</span></label>
+  <label class="fld"><span class="lbl">${esc(w.lic)} <span class="opt">(${esc(w.optional)})</span></span><input class="inp" name="license_no" value="${esc(v('license_no'))}" inputmode="numeric" dir="ltr"><span class="help"><span class="vbadge">${IC.check}${esc(w.verified)}</span>${esc(w.licHelp)}</span></label>
+  <div class="fld"><label class="lbl" for="slug">${esc(w.addr)}${req}</label><div class="inp slug"><input id="slug" name="slug" value="${esc(slug)}" autocapitalize="off" autocomplete="off" spellcheck="false" dir="ltr"><span data-slug-state></span></div><span class="help" dir="auto">${esc(w.yourPage)} <b dir="ltr" data-slug-url style="color:var(--ink);font-weight:600">diradeals.com/${esc(slug)}</b></span><span class="help">${esc(w.addrHelp)}</span></div>
   <p class="err" data-err hidden></p>
   </form></main>
   <div class="bottombar"><div class="in"><button class="btn pri big full" data-a="save-details">${esc(edit ? w.save : w.create)}</button></div></div>`;
@@ -265,9 +276,9 @@ function counts() {
 }
 function vListings() {
   const w = t(), live = S.listings.filter(x => !x.is_draft), drafts = S.listings.filter(x => x.is_draft), f = S.filter, st = counts();
-  if (!S.listings.length) return header() + `<main><div class="ptitle"><h1>${esc(w.my_h)}</h1><p>${esc(w.my_p)}</p></div>
+  if (!S.listings.length) return header() + `<main>${topSwitch(0)}<div class="ptitle"><h1>${esc(w.my_h)}</h1><p>${esc(w.my_p)}</p></div>
   <section style="margin-top:28px;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center"><div class="empty-ill" aria-hidden="true"><div class="ghostcard" style="top:22px;left:calc(50% - 150px);transform:rotate(-7deg);opacity:.6"><div class="p"></div><div class="l" style="width:40%"></div><div class="l" style="width:70%"></div></div><div class="ghostcard" style="top:22px;left:50%;transform:rotate(7deg);opacity:.6"><div class="p"></div><div class="l" style="width:40%"></div><div class="l" style="width:70%"></div></div><div class="ghostcard" style="top:0;left:calc(50% - 75px);z-index:2"><div class="p"></div><div class="l" style="width:40%"></div><div class="l" style="width:70%"></div><div class="l" style="width:55%"></div></div></div>
-  <h2 style="font-size:20px;font-weight:600;color:var(--ink);margin-top:8px">${esc(w.none_h)}</h2><p style="font-size:15px;line-height:1.5;color:var(--t3);max-width:290px">${esc(w.none_p)}</p><a class="btn pri big full" href="#/add" style="margin-top:6px">${IC.plus}${esc(w.add)}</a><button class="btn soft full" style="min-height:50px" data-a="soon-batch">${esc(w.pasteMany)}</button></section></main>` + nav(0);
+  <h2 style="font-size:20px;font-weight:600;color:var(--ink);margin-top:8px">${esc(w.none_h)}</h2><p style="font-size:15px;line-height:1.5;color:var(--t3);max-width:290px">${esc(w.none_p)}</p><a class="btn pri big full" href="#/add" style="margin-top:6px">${IC.plus}${esc(w.add)}</a></section></main>` + nav(0);
   const areas = [...new Set(live.map(x => x.neighborhood_id ? 'h' + x.neighborhood_id : x.city_id ? 'c' + x.city_id : null).filter(Boolean))];
   let L = live.filter(x => f.deal === 'all' ? true : f.deal === 'sold' ? x.status !== 'active' : x.status === 'active' && x.deal === f.deal);
   if (f.area !== 'all') L = L.filter(x => (x.neighborhood_id ? 'h' + x.neighborhood_id : 'c' + x.city_id) === f.area);
@@ -276,7 +287,7 @@ function vListings() {
   const n = k => live.filter(x => k === 'sold' ? x.status !== 'active' : x.status === 'active' && x.deal === k).length;
   const chip = (k, label) => `<button class="chip" aria-pressed="${f.deal === k}" data-a="f-deal" data-v="${k}">${esc(label)}</button>`;
   const areaName = k => k[0] === 'h' ? pn(S.hoods.find(h => 'h' + h.id === k)) : pn(S.cities.find(c => 'c' + c.id === k));
-  return header() + `<main><div class="ptitle"><h1>${esc(w.my_h)}</h1><p>${esc(w.my_p)}</p></div>
+  return header() + `<main>${topSwitch(0)}<div class="ptitle"><h1>${esc(w.my_h)}</h1><p>${esc(w.my_p)}</p></div>
   ${drafts.length ? `<button class="banner" data-a="drafts">${tag('draft', w.draft)}<span style="flex:1;font-size:15px;font-weight:600;color:var(--ink)">${esc(w.drafts(drafts.length))}</span><span style="color:var(--blue);font-weight:600;font-size:14px">${esc(w.cont)}</span></button>` : ''}
   <a class="btn pri big" href="#/add">${IC.plus}${esc(w.add)}</a>
   <section style="display:flex;flex-direction:column;gap:8px"><h2 class="sec-h">${esc(w.week)}</h2><div class="card stats"><div><b>${st.v}</b><span>${esc(w.views)}</span></div><div><b>${st.c}</b><span>${esc(w.calls)}</span></div><div><b>${st.w}</b><span>${esc(w.wa)}</span></div></div></section>
@@ -288,10 +299,10 @@ function vListings() {
 }
 function rowCard(x, p) {
   const w = t(), sold = x.status !== 'active';
-  return `<article class="card lrow">${x.main_photo_url || x.photos?.[0] ? `<img class="ph" src="${esc(x.main_photo_url || x.photos[0])}" alt="" loading="lazy">` : `<span class="ph" style="display:flex;align-items:center;justify-content:center;color:#A8A29E">${IC.img}</span>`}
+  return `<article class="card lrow" data-a="menu" data-id="${x.id}">${x.main_photo_url || x.photos?.[0] ? `<img class="ph" src="${esc(x.main_photo_url || x.photos[0])}" alt="" loading="lazy">` : `<span class="ph" style="display:flex;align-items:center;justify-content:center;color:#A8A29E">${IC.img}</span>`}
   <div class="bd"><div style="display:flex;align-items:flex-start;gap:4px"><b class="price" style="flex:1;padding-top:2px">${esc(fmtPrice(x))}</b><button class="iconbtn" style="width:36px;height:36px;margin:-4px -2px -8px" aria-label="${esc(w.more)}" data-a="menu" data-id="${x.id}">${IC.dots}</button></div>
   <span class="addr">${esc(addrLine(x))}</span><span class="meta">${esc(metaLine(x))}</span>
-  <span style="display:flex;align-items:center;gap:8px;margin-top:4px">${sold ? tag('sold', x.status === 'rented' ? w.rented : w.sold) : tag('live', w.published)}<span class="small">${esc(sold ? ago(x.sold_at) : w.added(ago(x.published_at || x.created_at)))}</span></span>
+  <span style="display:flex;align-items:center;gap:8px;margin-top:4px">${sold ? tag('sold', x.status === 'rented' ? w.rented : w.sold) : tag('live', w.published)}<span class="small">${esc(sold ? ago(x.sold_at) : w.listed(ago(x.published_at || x.created_at)))}</span></span>
   <span class="meta" style="color:var(--t4);margin-top:2px">${esc(w.vc(p?.v || 0, p?.c || 0))}</span>
   <a class="btn ghost sm" style="align-self:flex-start;margin-top:4px" href="${CFG.maker}" data-a="post" data-id="${x.id}">${IC.post}${esc(sold ? w.makeSold : w.makePost)}</a></div></article>`;
 }
@@ -302,59 +313,81 @@ function vDrafts() {
 }
 
 /* form */
-const emptyForm = () => ({ id: null, deal: 'sale', property_type: 'flat', price: '', rooms: '', size_sqm: '', floor: '', city_id: '', neighborhood_id: '', street: '', features: [], parking: 0, description: '', photos: [], is_draft: true, status: 'active', aiText: '', filled: false, dup: null, dupOk: false, missing: null, busy: '', uploading: 0 });
-function formFrom(x) { return { ...emptyForm(), id: x.id, deal: x.deal, property_type: x.property_type || 'flat', price: x.price ?? '', rooms: x.rooms ?? '', size_sqm: x.size_sqm ?? '', floor: x.floor ?? '', city_id: x.city_id ?? '', neighborhood_id: x.neighborhood_id ?? '', street: x.street || '', features: (x.features || []).slice(), parking: x.parking || 0, description: (S.lang === 'he' ? x.description_he : x.description_en) || x.description || '', photos: (x.photos || []).slice(), is_draft: x.is_draft, status: x.status, dupOk: true, slug: x.slug }; }
+const emptyForm = () => ({ id: null, deal: 'sale', property_type: 'flat', price: '', price_hidden: false, rooms: '', size_sqm: '', floor: '', city_id: '', neighborhood_id: '', street: '', house_no: '', features: [], exclusive: false, ready_now: false, parking: 0, headline: '', description: '', photos: [], is_draft: true, status: 'active', aiText: '', filled: false, aiMsg: '', dup: null, dupOk: false, missing: null, busy: '', uploading: 0 });
+function formFrom(x) { return { ...emptyForm(), id: x.id, deal: x.deal, property_type: x.property_type || 'flat', price: x.price ?? '', price_hidden: !!x.price_hidden, rooms: x.rooms ?? '', size_sqm: x.size_sqm ?? '', floor: x.floor ?? '', city_id: x.city_id ?? '', neighborhood_id: x.neighborhood_id ?? '', street: x.street || '', house_no: x.house_no || '', features: (x.features || []).slice(), exclusive: !!x.exclusive, ready_now: !!x.ready_now, parking: x.parking || 0, headline: (S.lang === 'he' ? x.title_he : x.title_en) || x.headline || '', description: (S.lang === 'he' ? x.description_he : x.description_en) || x.description || '', photos: (x.photos || []).slice(), is_draft: x.is_draft, status: x.status, dupOk: true, slug: x.slug }; }
+const fmtNum = v => v === '' || v == null ? '' : Number(String(v).replace(/[^\d]/g, '') || 0).toLocaleString('en-US');
 function vForm() {
   const w = t(), F = S.form, editing = F.id && !F.is_draft;
+  if (F.missing) { const now = missingOf(F); for (const k in F.missing) if (!now[k]) delete F.missing[k]; if (!Object.keys(F.missing).length) F.missing = null; }
+  const M = F.missing || {};
   const hoods = S.hoods.filter(h => !F.city_id || h.city_id == F.city_id);
-  const fsel = (name, opts, val) => `<select class="inp" name="${name}" data-f="${name}"><option value="">${esc(w.choose)}</option>${opts.map(([v, l]) => `<option value="${v}" ${String(val) === String(v) ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select>`;
-  const recording = F.busy === 'rec';
-  return backHeader(editing ? w.edit_h : w.add_h) + `<main style="gap:18px;padding-bottom:140px">
-  ${editing ? '' : `<section class="card" style="padding:16px 14px;display:flex;flex-direction:column;gap:12px"><span style="display:flex;align-items:center;gap:8px;font-size:16px;font-weight:600;color:var(--ink)"><span style="color:var(--blue);display:flex">${IC.spark}</span>${esc(w.ai_h)}</span>
-  <label class="fld"><span hidden>${esc(w.ai_h)}</span><textarea class="inp" data-f="aiText" rows="4" placeholder="${esc(w.aiPh)}" style="min-height:96px">${esc(F.aiText)}</textarea><span class="help">${esc(recording ? '' : w.aiHelp)}</span></label>
-  ${recording ? `<div class="rec"><i></i>${esc(w.listening)}</div>` : ''}
-  <div class="grid2" style="gap:8px"><button class="btn ghost" style="min-height:44px;font-size:15px" data-a="${recording ? 'rec-stop' : 'rec'}">${IC.mic}${esc(recording ? w.stop : w.record)}</button><label class="btn ghost" style="min-height:44px;font-size:15px">${IC.img}${esc(w.shot)}<input type="file" accept="image/*" multiple data-a="shot" hidden></label></div>
-  <button class="btn pri" style="min-height:44px" data-a="fill" ${F.busy ? 'disabled' : ''}>${F.busy === 'ai' ? `<span class="spin" style="width:18px;height:18px;border-color:rgba(255,255,255,.4);border-top-color:#fff"></span>${esc(w.reading)}` : IC.spark + esc(w.fill)}</button></section>
-  <p class="help center" style="margin-top:-6px">${esc(F.filled ? '' : w.orForm)}</p>`}
-  ${F.filled ? `<p style="display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--green)">${IC.check}${esc(w.filled)}</p>` : ''}
+  const req = `<span class="req">${esc(w.required)}</span>`;
+  const bad = k => M[k] ? ' bad' : '', ferr = k => M[k] ? `<span class="ferr">${esc(w['e_' + k])}</span>` : '';
+  const fsel = (name, opts, val, k) => `<select class="inp${bad(k)}" name="${name}" data-f="${name}"><option value="">${esc(w.choose)}</option>${opts.map(([v, l]) => `<option value="${v}" ${String(val) === String(v) ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select>`;
+  const recording = F.busy === 'rec', reading = F.busy === 'ai';
+  const showFloor = !NO_FLOOR.includes(F.property_type) && F.property_type !== 'garden';
+  const feats = FEAT_KEYS.filter(k => !RENT_ONLY.includes(k) || F.deal === 'rent');
+  const isOn = k => COL_FEATS.includes(k) ? !!F[k] : F.features.includes(k);
+  const ai = editing ? '' : `
+    <h2 style="display:flex;align-items:center;gap:8px"><span style="color:var(--blue);display:flex">${IC.spark}</span>${esc(w.ai_h)}</h2>
+    ${recording ? `<div class="recbar"><span class="dot"></span><span style="flex:none;display:flex;flex-direction:column;gap:2px"><span class="recl">${esc(w.listening)}</span><span class="tm" data-rectime>0:00</span></span><canvas data-wave width="300" height="68"></canvas></div>
+    <div class="grid2" style="gap:8px"><button class="btn soft" data-a="rec-cancel">${esc(w.cancelRec)}</button><button class="btn rec" data-a="rec-stop">${IC.check}${esc(w.stop)}</button></div>` : `
+    <div class="aibox"><textarea data-f="aiText" rows="4" placeholder="${esc(w.aiPh)}" aria-label="${esc(w.ai_h)}">${esc(F.aiText)}</textarea>
+    <div class="aitools"><button class="aitool" data-a="rec">${IC.mic}${esc(w.record)}</button><label class="aitool">${IC.img}${esc(w.shot)}<input type="file" accept="image/*" multiple data-a="shot" hidden></label></div></div>
+    <span class="help">${esc(w.aiHelp)}</span>
+    <button class="btn pri full" style="min-height:48px" data-a="fill" ${F.busy ? 'disabled' : ''}>${reading ? `<span class="spin" style="width:18px;height:18px;border-color:rgba(255,255,255,.4);border-top-color:#fff"></span>${esc(w.reading)}` : IC.spark + esc(w.fill)}</button>
+    ${F.filled ? `<p class="okline">${IC.check}${esc(w.filled)}</p>` : ''}${F.aiMsg ? `<p class="err" role="alert">${esc(F.aiMsg)}</p>` : ''}`}
+    ${editing ? '' : '<div class="divider"></div>'}`;
+  const photos = `<span class="lbl">${esc(w.photos)}${req}</span><div class="photos">${F.photos.map((u, i) => `<div class="pt ${i === 0 ? 'main' : ''}"><img src="${esc(u)}" alt=""><button class="x" aria-label="Remove" data-a="ph-del" data-i="${i}">${IC.x}</button>${i ? `<button class="mk" data-a="ph-main" data-i="${i}">${esc(w.makeMain)}</button>` : ''}</div>`).join('')}${Array.from({ length: F.uploading }, () => `<div class="pt"><span class="up">${esc(w.uploading)}</span></div>`).join('')}<label class="pt add" ${M.photos ? 'style="border-color:var(--red)"' : ''}>${I('<rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="m21 16-5-5-9 9"/>', 24)}<span>${esc(w.addPhotos)}</span><input type="file" accept="image/*" multiple data-a="photos" hidden></label></div>${ferr('photos')}<p class="help">${esc(w.photosHelp)}</p>`;
+  return backHeader(editing ? w.edit_h : w.add_h) + `<main style="gap:16px;padding-bottom:170px">
+  <section class="fcard">${ai}${photos}</section>
   ${F.dup && !F.dupOk ? `<section class="warn"><p>${esc(w.dup(addrLine(F.dup), roomsTxt(F.dup.rooms), fmtPrice(F.dup), ago(F.dup.created_at)))}</p><div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn ghost sm" href="#/edit/${F.dup.id}">${esc(w.openThat)}</a><button class="btn ghost sm" data-a="dup-ok">${esc(w.different)}</button></div></section>` : ''}
-  <section style="display:flex;flex-direction:column;gap:8px"><span class="lbl">${esc(w.photos)}</span><div class="photos">${F.photos.map((u, i) => `<div class="pt ${i === 0 ? 'main' : ''}"><img src="${esc(u)}" alt=""><button class="x" aria-label="Remove" data-a="ph-del" data-i="${i}">${IC.x}</button>${i ? `<button class="mk" data-a="ph-main" data-i="${i}">${esc(w.makeMain)}</button>` : ''}</div>`).join('')}${Array.from({ length: F.uploading }, () => `<div class="pt"><span class="up">${esc(w.uploading)}</span></div>`).join('')}<label class="pt add">${I('<path d="M12 5v14M5 12h14"/>', 22)}<span>${esc(w.addPhotos)}</span><input type="file" accept="image/*" multiple data-a="photos" hidden></label></div><p class="help">${esc(w.photosHelp)}</p></section>
+  <section class="fcard"><label class="fld"><span class="lbl" style="display:flex;align-items:baseline"><span style="flex:1">${esc(w.headline)}</span><span class="cnt" data-hlcount>${F.headline.length}/60</span></span><input class="inp" data-f="headline" maxlength="60" value="${esc(F.headline)}" placeholder="${esc(w.headlinePh)}" dir="auto"><span class="help">${esc(w.headlineHelp)}</span></label></section>
+  <section class="fcard"><h2>${esc(w.sHome)}</h2>
   <div class="seg" style="grid-template-columns:1fr 1fr"><button aria-pressed="${F.deal === 'sale'}" data-a="deal" data-v="sale">${esc(w.forSale)}</button><button aria-pressed="${F.deal === 'rent'}" data-a="deal" data-v="rent">${esc(w.forRent)}</button></div>
+  <label class="fld"><span class="lbl">${esc(w.type)}${req}</span>${fsel('property_type', PTYPE_KEYS.map(k => [k, w.ptypes[k]]), F.property_type, 'type')}</label>
+  <div class="fld"><label class="lbl" for="f-price">${esc(w.price)}${req}</label><div class="inp pfx${bad('price')}"><span>₪</span><input id="f-price" data-f="price" inputmode="numeric" dir="ltr" value="${esc(fmtNum(F.price))}"></div>${ferr('price')}
+  <label class="switch"><input type="checkbox" data-a="price-hide" ${F.price_hidden ? 'checked' : ''}><span>${esc(w.priceHide)}</span></label>${F.price_hidden ? `<span class="help">${esc(w.priceHideHelp)}</span>` : ''}</div>
   <div class="grid2">
-  <label class="fld"><span class="lbl">${esc(w.type)}</span>${fsel('property_type', PTYPE_KEYS.map(k => [k, w.ptypes[k]]), F.property_type)}</label>
-  <label class="fld"><span class="lbl">${esc(w.price)}</span><input class="inp" data-f="price" inputmode="numeric" dir="ltr" value="${esc(F.price === '' ? '' : Number(F.price).toLocaleString('en-US'))}" placeholder="₪"></label>
-  <label class="fld"><span class="lbl">${esc(w.roomsL)}</span><input class="inp" data-f="rooms" inputmode="decimal" dir="ltr" value="${esc(F.rooms)}"></label>
-  <label class="fld"><span class="lbl">${esc(w.size)}</span><input class="inp" data-f="size_sqm" inputmode="numeric" dir="ltr" value="${esc(F.size_sqm)}"></label>
-  <label class="fld"><span class="lbl">${esc(w.floorL)}</span><input class="inp" data-f="floor" inputmode="numeric" dir="ltr" value="${esc(F.floor)}" placeholder="0 = ${esc(w.ground)}"></label>
-  <label class="fld"><span class="lbl">${esc(w.city)}</span>${fsel('city_id', S.cities.map(c => [c.id, pn(c)]), F.city_id)}</label></div>
-  <label class="fld"><span class="lbl">${esc(w.area)}</span>${fsel('neighborhood_id', hoods.map(h => [h.id, pn(h)]), F.neighborhood_id)}</label>
-  <label class="fld"><span class="lbl">${esc(w.street)} <span class="opt">(${esc(w.optional)})</span></span><input class="inp" data-f="street" value="${esc(F.street)}" autocomplete="off"><span class="help">${esc(w.streetHelp)}</span></label>
-  <section style="display:flex;flex-direction:column;gap:8px"><span class="lbl">${esc(w.features)}</span><div class="feat">${FEAT_KEYS.map(k => { const on = k === 'parking' ? F.parking > 0 : F.features.includes(k); return `<button class="chip" aria-pressed="${on}" data-a="feat" data-v="${k}">${esc(w.feats[k])}</button>`; }).join('')}</div></section>
-  <label class="fld"><span class="lbl">${esc(w.desc)}</span><textarea class="inp" data-f="description" rows="4">${esc(F.description)}</textarea></label>
-  ${F.missing ? `<p class="err">${esc(w.need)} ${esc(F.missing.join(', '))}</p>` : ''}
-  </main><div class="bottombar"><div class="in"><button class="btn pri big full" data-a="publish" ${F.busy === 'pub' ? 'disabled' : ''}>${esc(editing ? w.saveChanges : w.publish)}</button>${editing ? '' : `<p class="small center">${esc(w.publishHelp)}</p>`}<p class="small center" data-savestate aria-live="polite"></p></div></div>`;
+  <label class="fld"><span class="lbl">${esc(w.roomsL)}${req}</span><input class="inp${bad('rooms')}" data-f="rooms" inputmode="decimal" dir="ltr" value="${esc(F.rooms)}">${ferr('rooms')}</label>
+  <label class="fld"><span class="lbl">${esc(w.size)}${req}</span><input class="inp${bad('size')}" data-f="size_sqm" inputmode="numeric" dir="ltr" value="${esc(F.size_sqm)}">${ferr('size')}</label></div>
+  ${showFloor ? `<label class="fld"><span class="lbl">${esc(w.floorL)}${FLOOR_REQ.includes(F.property_type) ? req : ''}</span><input class="inp${bad('floor')}" data-f="floor" inputmode="numeric" dir="ltr" value="${esc(F.floor)}" placeholder="0 = ${esc(w.ground)}">${ferr('floor')}</label>` : ''}
+  <div class="fld"><span class="lbl">${esc(w.parkingL)}</span><div class="seg" style="grid-template-columns:repeat(4,1fr)">${[[0, w.none], [1, '1'], [2, '2'], [3, '3+']].map(([v, l]) => `<button aria-pressed="${(F.parking || 0) === v || (v === 3 && F.parking > 3)}" data-a="parking" data-v="${v}">${esc(l)}</button>`).join('')}</div></div></section>
+  <section class="fcard"><h2>${esc(w.sLoc)}</h2>
+  <label class="fld"><span class="lbl">${esc(w.city)}${req}</span>${fsel('city_id', S.cities.map(c => [c.id, pn(c)]), F.city_id, 'city')}${ferr('city')}</label>
+  ${hoods.length && F.city_id ? `<label class="fld"><span class="lbl">${esc(w.area)}${req}</span>${fsel('neighborhood_id', hoods.map(h => [h.id, pn(h)]), F.neighborhood_id, 'hood')}${ferr('hood')}</label>` : ''}
+  <div style="display:grid;grid-template-columns:minmax(0,1fr) 92px;gap:12px">
+  <label class="fld"><span class="lbl">${esc(w.street)}${req}</span><input class="inp${bad('street')}" data-f="street" value="${esc(F.street)}" autocomplete="off" dir="auto">${ferr('street')}</label>
+  <label class="fld"><span class="lbl">${esc(w.houseNo)}</span><input class="inp" data-f="house_no" value="${esc(F.house_no)}" inputmode="text" maxlength="12" dir="ltr" autocomplete="off"></label></div>
+  <span class="help">${esc(w.houseNoHelp)}</span></section>
+  <section class="fcard"><h2>${esc(w.features)}</h2><div class="feat">${feats.map(k => `<button class="chip" aria-pressed="${isOn(k)}" data-a="feat" data-v="${k}">${esc(w.feats[k])}</button>`).join('')}</div></section>
+  <section class="fcard"><label class="fld"><span class="lbl">${esc(w.desc)} <span class="opt">(${esc(w.optional)})</span></span><textarea class="inp" data-f="description" rows="4" dir="auto">${esc(F.description)}</textarea><span class="help">${esc(w.descHelp)}</span></label></section>
+  ${F.missing ? `<p class="err" data-sum>${esc(w.need)}</p>` : ''}
+  </main><div class="bottombar"><div class="in"><p class="help center" style="font-size:13.5px;line-height:1.4">${esc(w.publishHelp)}</p><button class="btn pri big full" data-a="publish" ${F.busy === 'pub' ? 'disabled' : ''}>${esc(editing ? w.saveChanges : w.publish)}</button><p class="small center" data-savestate aria-live="polite"></p></div></div>`;
 }
 function vLive(id, mode) {
   const w = t(), x = S.listings.find(l => l.id === id); if (!x) { setTimeout(() => go('#/listings')); return ''; }
-  const facts = [x.rooms != null ? `<b style="font-weight:600;color:var(--ink)">${x.rooms}</b> ${esc(w.rooms)}` : '', x.size_sqm ? `<b style="font-weight:600;color:var(--ink)">${x.size_sqm}</b> ${esc(w.sqm)}` : '', x.floor != null && x.floor !== '' ? esc(+x.floor === 0 ? w.ground : w.floor + ' ' + x.floor) : ''].filter(Boolean).join(' · ');
+  const facts = [x.rooms != null ? `<b style="font-weight:600;color:var(--ink)">${x.rooms}</b> ${esc(w.rooms)}` : '', x.size_sqm ? `<b style="font-weight:600;color:var(--ink)">${x.size_sqm}</b> ${esc(w.sqm)}` : '', x.floor != null && x.floor !== '' && !NO_FLOOR.includes(x.property_type) ? esc(+x.floor === 0 ? w.ground : w.floor + ' ' + x.floor) : ''].filter(Boolean).join(' · ');
   const upd = mode === 'updated';
-  return header() + `<main style="padding:28px 20px 40px;gap:14px"><div style="display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center"><span style="width:60px;height:60px;border-radius:50%;background:#DCFCE7;display:flex;align-items:center;justify-content:center;color:var(--green)">${IC.big}</span><h1 style="font-size:26px;font-weight:700;color:var(--ink)">${esc(upd ? w.updated_h : w.live_h)}</h1><p style="font-size:15px;color:var(--t3)">${esc(upd ? w.updated_p : w.live_p)}</p></div>
-  <div class="card lcard">${x.photos?.[0] ? `<img src="${esc(x.photos[0])}" alt="">` : ''}<div class="bd"><span class="lab ${x.deal === 'rent' ? 'rent' : ''}">${esc(x.deal === 'rent' ? w.forRent : w.forSale)}<span> · ${esc(ago(x.published_at))}</span></span><b class="price" style="font-size:24px">${esc(fmtPrice(x))}</b><span style="font-size:15px;color:var(--t2)">${facts}</span><span style="font-size:15px;color:var(--t3)">${esc(addrLine(x) + (x.street ? ', ' + hoodName(x) : ''))}</span></div></div>
-  <div class="grid2" style="gap:10px"><button class="btn soft" data-a="view" data-id="${x.id}">${IC.eye}${esc(w.view)}</button><button class="btn soft" data-a="copy" data-id="${x.id}">${IC.link}${esc(w.copy)}</button></div>
-  <div style="display:flex;flex-direction:column;gap:12px;margin-top:10px"><h2 style="font-size:18px;font-weight:600;color:var(--ink);line-height:1.35;text-align:center">${esc(w.postQ)}</h2><a class="btn pri big" href="${CFG.maker}" data-a="post" data-id="${x.id}">${IC.post}${esc(w.makePost)}</a></div>
-  <a class="btn soft" href="#/add">${IC.plus}${esc(w.another)}</a><a href="#/listings" style="text-align:center;font-size:15px;font-weight:600;color:var(--t2);text-decoration:underline">${esc(w.back)}</a></main>`;
+  const where = [streetLine(x), hoodName(x), cityName(x)].filter(Boolean).join(', ');
+  return header() + `<main style="padding:22px 20px 110px;gap:14px"><div style="display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center"><span class="celeb" data-celeb><span style="width:60px;height:60px;border-radius:50%;background:#DCFCE7;display:flex;align-items:center;justify-content:center;color:var(--green)">${IC.big}</span></span><h1 style="font-size:26px;font-weight:700;color:var(--ink)">${esc(upd ? w.updated_h : w.live_h)}</h1><p style="font-size:15px;color:var(--t3)">${esc(upd ? w.updated_p : w.live_p)}</p></div>
+  <div class="card lcard">${x.photos?.[0] ? `<img src="${esc(x.photos[0])}" alt="">` : ''}<div class="bd"><span class="lab ${x.deal === 'rent' ? 'rent' : ''}">${esc(x.deal === 'rent' ? w.forRent : w.forSale)}<span> · ${esc(w.listed(ago(x.published_at)))}</span></span><b class="price" style="font-size:25px">${esc(fmtPrice(x))}</b>${x.headline ? `<span class="hl">${esc(x.headline)}</span>` : ''}<span style="font-size:16px;color:var(--t2)">${facts}</span><span style="font-size:16px;color:var(--t3)">${esc(where)}</span></div></div>
+  <a class="btn pri big" href="${CFG.maker}" data-a="post" data-id="${x.id}">${IC.post}${esc(w.makePost)}</a>
+  <div class="grid2" style="gap:10px"><button class="btn ghost" data-a="view" data-id="${x.id}">${IC.eye}${esc(w.view)}</button><button class="btn ghost" data-a="copy" data-id="${x.id}">${IC.link}${esc(w.copy)}</button></div>
+  <a href="#/add" style="text-align:center;font-size:15px;font-weight:600;color:var(--blue);padding:8px">${esc(w.another)}</a></main>` + nav(0);
 }
-function vPosts() { const w = t(); return header() + `<main><div class="ptitle"><h1>${esc(w.posts_h)}</h1><p>${esc(w.posts_p)}</p></div><div class="card" style="padding:18px;display:flex;flex-direction:column;gap:14px;margin-top:8px"><p style="font-size:15px;line-height:1.5;color:var(--t2)">${esc(w.posts_soon)}</p><a class="btn soft" href="${CFG.maker}">${IC.post}${esc(w.openMaker)}</a></div></main>` + nav(1); }
+function vPosts() { const w = t(); return header() + `<main>${topSwitch(1)}<div class="ptitle"><h1>${esc(w.posts_h)}</h1><p>${esc(w.posts_p)}</p></div><div class="card" style="padding:18px;display:flex;flex-direction:column;gap:14px;margin-top:8px"><p style="font-size:15px;line-height:1.5;color:var(--t2)">${esc(w.posts_soon)}</p><a class="btn soft" href="${CFG.maker}">${IC.post}${esc(w.openMaker)}</a></div></main>` + nav(1); }
 function vProfile() {
   const w = t(), m = S.me || {};
   const row = (ic, title, sub, attrs) => `<button class="mi" ${attrs} style="padding:14px"><span style="width:40px;height:40px;border-radius:10px;background:#F5F5F4;display:flex;align-items:center;justify-content:center;color:var(--t2);flex:none">${ic}</span><span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px"><span style="font-size:15px;font-weight:600">${esc(title)}</span><span class="meta">${esc(sub)}</span></span></button>`;
-  return header() + `<main><div class="ptitle"><h1>${esc(w.prof_h)}</h1><p>${esc(w.prof_p)}</p></div>
-  <section class="card" style="overflow:hidden"><div style="padding:16px;display:flex;flex-direction:column;gap:12px"><div style="display:flex;align-items:center;gap:12px"><span class="ava" style="width:56px;height:56px">${m.headshot_url ? `<img src="${esc(m.headshot_url)}" alt="">` : IC.user}</span><div style="flex:1;min-width:0"><div style="font-size:17px;font-weight:600;color:var(--ink)">${esc(m.name || '')}</div><div class="meta">${esc([m.office, m.phone].filter(Boolean).join(' · '))}</div></div></div>
-  <div style="display:flex;align-items:center;gap:8px;background:#F7F5F2;border-radius:10px;padding:10px 12px"><span style="color:var(--blue);display:flex">${IC.link}</span><b dir="ltr" style="flex:1;font-size:15px;font-weight:600;color:var(--ink);text-align:start">diradeals.com/${esc(m.slug || '')}</b></div>
-  <div class="grid2" style="gap:10px"><button class="btn ghost" data-a="view-page">${IC.eye}${esc(w.viewPage)}</button><button class="btn pri" data-a="share-page">${IC.share}${esc(w.share)}</button></div></div></section>
-  <section class="card" style="overflow:hidden">${row(IC.edit, w.editDetails, [m.name, m.phone].filter(Boolean).join(' · '), 'data-a="edit-details"')}
+  return (NAVB ? header() : backHeader(w.prof_h)) + `<main>${NAVB ? `<div class="ptitle"><h1>${esc(w.prof_h)}</h1></div>` : ''}
+  <section class="card" style="padding:16px;display:flex;flex-direction:column;gap:12px"><h2 style="font-size:17px;font-weight:700;color:var(--ink)">${esc(w.pageH)}</h2>
+  <button data-a="copy-page" style="display:flex;align-items:center;gap:8px;background:#F7F5F2;border:1px solid #E7E3DD;border-radius:10px;padding:12px;cursor:pointer;text-align:start"><span style="color:var(--blue);display:flex">${IC.link}</span><b dir="ltr" style="flex:1;font-size:16px;font-weight:600;color:var(--ink);text-align:start">diradeals.com/${esc(m.slug || '')}</b><span style="color:var(--t3);display:flex">${IC.copy}</span></button>
+  <p style="font-size:15px;line-height:1.45;color:var(--t3)">${esc(w.pageP)}</p>
+  <div class="grid2" style="gap:10px"><button class="btn ghost" data-a="view-page">${IC.eye}${esc(w.viewPage)}</button><button class="btn pri" data-a="share-page">${IC.share}${esc(w.share)}</button></div></section>
+  <section class="card" style="overflow:hidden">${row(m.headshot_url ? `<img src="${esc(m.headshot_url)}" alt="" style="width:40px;height:40px;border-radius:50%;object-fit:cover">` : IC.edit, w.editDetails, [m.name, m.office, m.phone].filter(Boolean).join(' · '), 'data-a="edit-details"')}
   <div class="mi" style="padding:14px;cursor:default"><span style="width:40px;height:40px;border-radius:10px;background:#F5F5F4;display:flex;align-items:center;justify-content:center;flex:none">${I('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>')}</span><span style="flex:1;font-size:15px;font-weight:600">${esc(w.lang)}</span><div class="seg" style="grid-template-columns:1fr 1fr;width:150px"><button aria-pressed="${S.lang === 'en'}" data-a="lang" data-v="en">English</button><button aria-pressed="${S.lang === 'he'}" data-a="lang" data-v="he">עברית</button></div></div>
-  ${row(I('<path d="M15 4h4v16h-4M10 17l-5-5 5-5M5 12h11"/>'), w.signout, '', 'data-a="signout"')}</section></main>` + nav(2);
+  ${row(I('<path d="M15 4h4v16h-4M10 17l-5-5 5-5M5 12h11"/>'), w.signout, '', 'data-a="signout"')}</section></main>` + (NAVB ? '' : '');
 }
 
 /* ---------- sheets ---------- */
@@ -368,7 +401,7 @@ function menu(id) {
   <a class="mi" href="${CFG.maker}" data-a="post" data-id="${id}">${IC.post}<span>${esc(w.m_post)}<small>${esc(w.m_postSub)}</small></span></a>
   <button class="mi" data-a="view" data-id="${id}">${IC.eye}${esc(w.m_view)}</button>
   <button class="mi" data-a="copy" data-id="${id}">${IC.link}${esc(w.m_copy)}</button>
-  <button class="mi" data-a="m-status" data-id="${id}">${IC.check}${esc(sold ? w.m_active : x.deal === 'rent' ? w.m_rented : w.m_sold)}</button>
+  ${sold ? `<button class="mi" data-a="m-status" data-id="${id}">${IC.undo}<span>${esc(w.m_active)}<small>${esc(w.m_activeSub)}</small></span></button>` : `<button class="mi" data-a="m-status" data-id="${id}">${IC.check}${esc(x.deal === 'rent' ? w.m_rented : w.m_sold)}</button>`}
   <button class="mi danger" data-a="m-del" data-id="${id}">${IC.trash}${esc(w.m_del)}</button>
   <button class="btn soft" style="min-height:50px;margin-top:8px" data-a="close-sheet">${esc(w.cancel)}</button>`);
 }
@@ -396,10 +429,18 @@ async function render() {
   }
   app().innerHTML = html; window.scrollTo(0, 0);
   if (r === 'details') checkSlug();
+  if (r === 'live') celebrate(extra !== 'updated' && S.listings.filter(l => !l.is_draft).length === 1);
+}
+function celebrate(first) {
+  setTimeout(() => $('[data-celeb]')?.classList.add('gone'), 3000);
+  if (!first || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const box = document.createElement('div'); box.className = 'confetti'; const C = ['#0A6CD6', '#16A34A', '#F59E0B', '#EF4444', '#8B5CF6', '#06B6D4'];
+  box.innerHTML = Array.from({ length: 90 }, () => `<i style="left:${Math.random() * 100}%;background:${C[Math.random() * C.length | 0]};animation-duration:${1.6 + Math.random() * 1.6}s;animation-delay:${Math.random() * .5}s;width:${6 + Math.random() * 5}px"></i>`).join('');
+  document.body.appendChild(box); setTimeout(() => box.remove(), 4000);
 }
 window.addEventListener('hashchange', () => {
   const r = (location.hash.split('/')[1] || ''), F = S.form;
-  if (r !== 'add' && r !== 'edit') { if (F && F.is_draft && (F.id || meaningful(F)) && r !== 'live') { clearTimeout(saveTimer); saveDraft(F).then(() => toast(t().savedDraft)); } if (rec) stopRec(); S.form = null; }
+  if (r !== 'add' && r !== 'edit') { if (F && F.is_draft && (F.id || meaningful(F)) && r !== 'live') { clearTimeout(saveTimer); saveDraft(F).then(() => toast(t().savedDraft)); } if (rec) stopRec(true); S.form = null; }
   render();
 });
 
@@ -433,7 +474,7 @@ async function onSession(s) {
 let slugTimer;
 async function checkSlug() {
   const inp = $('#slug'), out = $('[data-slug-state]'); if (!inp || !out) return;
-  const v = inp.value.trim().toLowerCase(); if (inp.value !== v) inp.value = v;
+  const v = inp.value.trim().toLowerCase(); if (inp.value !== v) inp.value = v; const u = $('[data-slug-url]'); if (u) u.textContent = 'diradeals.com/' + v;
   clearTimeout(slugTimer); out.innerHTML = '';
   if (!v) return;
   if (!/^[a-z0-9]([a-z0-9-]{1,28})[a-z0-9]$/.test(v) || v.includes('--')) { out.innerHTML = `<span class="err" style="font-size:12px">${esc(t().badSlug)}</span>`; return; }
@@ -442,36 +483,58 @@ async function checkSlug() {
 async function saveDetails() {
   const f = $('[data-form="details"]'), w = t(), err = $('[data-err]'), btn = $('[data-a="save-details"]');
   const v = k => (f.elements[k]?.value || '').trim();
-  const name = v('name'), phone = v('phone'), slug = v('slug').toLowerCase();
+  const name = v('name'), phone = v('phone'), office = v('office'), slug = v('slug').toLowerCase();
   const fail = m => { err.textContent = m; err.hidden = false; err.scrollIntoView({ block: 'center' }); };
   if (!name) return fail(w.needName);
   if (phone.replace(/\D/g, '').length < 9) return fail(w.needPhone);
+  if (!office) return fail(w.needOffice);
   btn.disabled = true;
   try {
-    await db.updateMe(S.me.id, { name, phone, office: v('office') || null, license_no: v('license_no') || null });
+    await db.updateMe(S.me.id, { name, phone, office, license_no: v('license_no') || null });
     if (slug && slug !== S.me.slug) { try { S.me.slug = await db.claimSlug(slug); } catch (e) { btn.disabled = false; return fail(/taken/.test(e.message) ? w.taken : w.badSlug); } }
-    Object.assign(S.me, { name, phone, office: v('office') || null, license_no: v('license_no') || null });
+    Object.assign(S.me, { name, phone, office, license_no: v('license_no') || null }); S.det = null;
     const wasNew = location.hash === '#/details' && !S.listings.length;
     S.form = null; go(wasNew ? '#/listings' : '#/profile'); if (!wasNew) toast(w.saved);
   } catch (e) { console.error(e); btn.disabled = false; fail(w.err); }
 }
+function cropSheet(file) {
+  const w = t(), url = URL.createObjectURL(file), C = { x: 0, y: 0, z: 1, base: 1, img: null };
+  sheet(`<h2 style="font-size:18px;font-weight:700;color:var(--ink);text-align:center;padding:4px 0 10px">${esc(w.cropH)}</h2><div class="crop" data-crop><img alt="" src="${url}"></div><input type="range" min="1" max="3" step="0.01" value="1" data-cropz style="width:100%;margin:16px 0 6px;accent-color:var(--blue)"><button class="btn pri big full" data-a="crop-done">${esc(w.done)}</button><button class="btn soft full" style="min-height:48px" data-a="close-sheet">${esc(w.cancel)}</button>`);
+  const box = $('[data-crop]'), img = box.querySelector('img'), R0 = 260;
+  const draw = () => { const s = C.base * C.z, iw = img.naturalWidth * s, ih = img.naturalHeight * s; C.x = Math.max(Math.min(C.x, (iw - R0) / 2), -(iw - R0) / 2); C.y = Math.max(Math.min(C.y, (ih - R0) / 2), -(ih - R0) / 2); img.style.width = iw + 'px'; img.style.height = ih + 'px'; img.style.transform = `translate(calc(-50% + ${C.x}px), calc(-50% + ${C.y}px))`; };
+  img.onload = () => { C.base = R0 / Math.min(img.naturalWidth, img.naturalHeight); draw(); };
+  let p = null;
+  box.onpointerdown = e => { p = { x: e.clientX, y: e.clientY, cx: C.x, cy: C.y }; box.setPointerCapture(e.pointerId); };
+  box.onpointermove = e => { if (!p) return; C.x = p.cx + e.clientX - p.x; C.y = p.cy + e.clientY - p.y; draw(); };
+  box.onpointerup = () => { p = null; };
+  $('[data-cropz]').oninput = e => { C.z = +e.target.value; draw(); };
+  S.crop = async () => {
+    const out = 600, s = C.base * C.z, k = out / R0, c = document.createElement('canvas'); c.width = c.height = out;
+    const g = c.getContext('2d'), iw = img.naturalWidth * s * k, ih = img.naturalHeight * s * k;
+    g.drawImage(img, out / 2 - iw / 2 + C.x * k, out / 2 - ih / 2 + C.y * k, iw, ih);
+    const blob = await new Promise(r => c.toBlob(r, 'image/jpeg', 0.88)); URL.revokeObjectURL(url); closeSheet(); return blob;
+  };
+}
 async function uploadHeadshot(file) {
-  try { const b = await resize(file, 600); const url = await db.upload(`${S.me.id}/profile/${rid()}.jpg`, b); await db.updateMe(S.me.id, { headshot_url: url }); S.me.headshot_url = url; render(); } catch (e) { console.error(e); toast(t().err); }
+  try { const b = file; const url = await db.upload(`${S.me.id}/profile/${rid()}.jpg`, b); await db.updateMe(S.me.id, { headshot_url: url }); S.me.headshot_url = url; render(); } catch (e) { console.error(e); toast(t().err); }
 }
 
 /* ---------- listing form logic ---------- */
 let saveTimer, saving = Promise.resolve();
 function rowFromForm(F) {
   const num = v => v === '' || v == null ? null : Number(String(v).replace(/[^\d.]/g, '')) || (String(v).trim() === '0' ? 0 : null);
+  const noFloor = NO_FLOOR.includes(F.property_type), garden = F.property_type === 'garden';
   const r = {
-    deal: F.deal, property_type: F.property_type || 'flat', price: num(F.price), rooms: num(F.rooms), size_sqm: num(F.size_sqm) && Math.round(num(F.size_sqm)), floor: F.floor === '' ? null : Math.round(Number(F.floor)) || 0,
-    city_id: F.city_id ? +F.city_id : (S.hoods.find(h => h.id == F.neighborhood_id)?.city_id ?? null), neighborhood_id: F.neighborhood_id ? +F.neighborhood_id : null, street: F.street.trim() || null,
-    features: F.features.filter(k => k !== 'parking'), parking: F.parking || null, photos: F.photos, main_photo_url: F.photos[0] || null, lang: S.lang, description: F.description.trim() || null
+    deal: F.deal, property_type: F.property_type || 'flat', price: num(F.price), price_hidden: !!F.price_hidden, rooms: num(F.rooms), size_sqm: num(F.size_sqm) && Math.round(num(F.size_sqm)),
+    floor: noFloor ? null : garden ? 0 : F.floor === '' ? null : Math.round(Number(F.floor)) || 0,
+    city_id: F.city_id ? +F.city_id : (S.hoods.find(h => h.id == F.neighborhood_id)?.city_id ?? null), neighborhood_id: F.neighborhood_id ? +F.neighborhood_id : null, street: F.street.trim() || null, house_no: F.house_no.trim() || null,
+    features: F.features.filter(k => FEAT_KEYS.includes(k) && !COL_FEATS.includes(k) && (!RENT_ONLY.includes(k) || F.deal === 'rent')), exclusive: !!F.exclusive, ready_now: !!F.ready_now, parking: F.parking || null,
+    photos: F.photos, main_photo_url: F.photos[0] || null, lang: S.lang, headline: F.headline.trim() || null, description: F.description.trim() || null
   };
-  r['description_' + S.lang] = r.description;
+  r['title_' + S.lang] = r.headline; r['description_' + S.lang] = r.description;
   return r;
 }
-const meaningful = F => !!(F.price || F.rooms || F.street || F.photos.length || F.description || F.neighborhood_id);
+const meaningful = F => !!(F.price || F.rooms || F.street || F.photos.length || F.description || F.headline || F.neighborhood_id);
 function scheduleSave() { const F = S.form; if (!F || !F.is_draft || !meaningful(F)) return; clearTimeout(saveTimer); setSaveState(t().saving); saveTimer = setTimeout(() => saveDraft(), 900); }
 function setSaveState(s) { const el = $('[data-savestate]'); if (el) el.textContent = s; }
 function saveDraft(F0) {
@@ -489,7 +552,7 @@ function saveDraft(F0) {
 function replaceListing(x) { const i = S.listings.findIndex(l => l.id === x.id); if (i >= 0) S.listings[i] = x; else S.listings.unshift(x); }
 function findDup(F) {
   const norm = s => (s || '').toLowerCase().replace(/[^a-z0-9֐-׿]/g, '');
-  return S.listings.find(x => x.id !== F.id && !x.is_draft && ((F.street && norm(x.street) && norm(x.street) === norm(F.street)) || (F.rooms && F.price && +x.rooms === +F.rooms && +x.price === +String(F.price).replace(/\D/g, '') && (!F.neighborhood_id || x.neighborhood_id == F.neighborhood_id)) || (F.photos[0] && x.photos?.[0] === F.photos[0]))) || null;
+  return S.listings.find(x => x.id !== F.id && !x.is_draft && ((F.street && norm(x.street) && norm(x.street) === norm(F.street) && !(F.house_no && x.house_no && norm(F.house_no) !== norm(x.house_no))) || (F.rooms && F.price && +x.rooms === +F.rooms && +x.price === +String(F.price).replace(/\D/g, '') && (!F.neighborhood_id || x.neighborhood_id == F.neighborhood_id)) || (F.photos[0] && x.photos?.[0] === F.photos[0]))) || null;
 }
 async function addPhotos(files) {
   const F = S.form; files = [...files].filter(f => f.type.startsWith('image/')); if (!files.length) return;
@@ -502,7 +565,7 @@ async function addPhotos(files) {
   if (F.is_draft) scheduleSave(); else F.dirty = true;
 }
 const PT_MAP = { apt: 'flat', garden: 'garden', penthouse: 'penthouse', duplex: 'duplex', house: 'house', cottage: 'cottage', semi: 'semi', studio: 'flat', unit: 'flat' };
-const FT_MAP = { safe: 'safe_room', storage: 'storage', elevator: 'elevator', balcony: 'balcony', garden: 'garden', ac: 'ac' };
+const FT_MAP = { safe: 'safe_room', storage: 'storage', elevator: 'elevator', shabbat: 'shabbat_elevator', sukkah: 'sukkah_balcony', balcony: 'balcony', garden: 'garden', ac: 'ac', renovated: 'renovated', view: 'view', accessible: 'accessible', furnished: 'furnished' };
 function matchPlace(txt, list) { if (!txt) return null; const n = s => (s || '').toLowerCase().replace(/[׳'"״\s.-]/g, ''); const q = n(txt); return list.find(p => n(p.name_en) === q || n(p.name_he) === q) || list.find(p => (n(p.name_en) && q.includes(n(p.name_en))) || (n(p.name_he) && q.includes(n(p.name_he)))) || null; }
 function applyAI(o) {
   const F = S.form;
@@ -512,20 +575,24 @@ function applyAI(o) {
   if (o.floor != null && /^\d+/.test(o.floor)) F.floor = parseInt(o.floor, 10);
   const city = matchPlace(o.city, S.cities), hood = matchPlace(o.hood, S.hoods.filter(h => !city || h.city_id === city.id));
   if (hood) { F.neighborhood_id = hood.id; F.city_id = hood.city_id; } else if (city) F.city_id = city.id;
-  if (o.street) F.street = o.street;
-  (o.feats || []).forEach(k => { if (k === 'parking') F.parking = 1; else if (FT_MAP[k] && !F.features.includes(FT_MAP[k])) F.features.push(FT_MAP[k]); });
-  if (o.headline && !F.description) F.description = o.headline;
+  if (o.street) { const m = /^(.*[^\d\s])\s+(\d+[A-Za-zא-ת]?)$/.exec(o.street.trim()); if (m && !F.house_no) { F.street = m[1]; F.house_no = m[2]; } else F.street = o.street; }
+  (o.feats || []).forEach(k => { if (k === 'parking') F.parking = F.parking || 1; else if (k === 'exclusive') F.exclusive = true; else if (k === 'immediate') F.ready_now = true; else if (FT_MAP[k] && !F.features.includes(FT_MAP[k])) F.features.push(FT_MAP[k]); });
+  if (o.parkings > 1) F.parking = Math.min(o.parkings, 3);
+  if (o.deal === 'new' && /בלעדי|exclusiv/i.test(F.aiText)) F.exclusive = true;
+  if (o.headline && !F.headline) F.headline = o.headline.slice(0, 60);
+  if (o.desc && !F.description) F.description = o.desc;
   F.filled = true; F.dup = findDup(F);
 }
+const foundNothing = o => o.price == null && o.rooms == null && o.sqm == null && !o.street && !o.hood && !o.city && !o.ptype;
 async function fillAI(extra = {}) {
   const F = S.form, txt = F.aiText.trim();
   if (!txt && !extra.images) return;
-  F.busy = 'ai'; render();
+  F.busy = 'ai'; F.aiMsg = ''; F.filled = false; render();
   try {
     const url = /^https?:\/\/\S+$/.test(txt) ? txt : null;
-    const o = await ai(url ? { url } : extra.images ? { images: extra.images, text: txt } : { text: txt });
-    applyAI(o);
-  } catch (e) { toast(e.code === 'blocked' ? t().aiBlocked : t().aiFail, 4000); }
+    const o = await ai({ v: 4, ...(url ? { url } : extra.images ? { images: extra.images, text: txt } : { text: txt }) });
+    if (foundNothing(o)) F.aiMsg = extra.images ? t().aiNoneImg : t().aiNoneTxt; else applyAI(o);
+  } catch (e) { F.aiMsg = e.code === 'blocked' ? t().aiBlocked : t().aiFail; }
   F.busy = ''; if (S.form === F) { render(); scheduleSave(); }
 }
 let rec;
@@ -534,18 +601,32 @@ async function startRec() {
   try {
     const stream = await navigator.mediaDevices.getUserMedia({ audio: true }); const chunks = []; const mr = new MediaRecorder(stream);
     mr.ondataavailable = e => e.data.size && chunks.push(e.data);
-    mr.onstop = async () => { stream.getTracks().forEach(x => x.stop()); const F = S.form; if (!F) return; F.busy = 'ai'; render();
-      try { const audio = await toDataUrl(new Blob(chunks, { type: mr.mimeType || 'audio/webm' })); const r = await ai({ mode: 'audio', audio }); F.aiText = (F.aiText ? F.aiText + '\n' : '') + (r.text || ''); F.busy = ''; await fillAI(); } catch { F.busy = ''; render(); toast(t().aiFail); } };
-    mr.start(); rec = { mr, timer: setTimeout(() => stopRec(), 120000) }; S.form.busy = 'rec'; render();
+    const r0 = rec = { mr, stream, t0: Date.now(), cancel: false, timer: setTimeout(() => stopRec(), 120000) };
+    mr.onstop = async () => { stream.getTracks().forEach(x => x.stop()); r0.ac?.close().catch(() => {}); const F = S.form; if (!F) return; if (r0.cancel) { F.busy = ''; return render(); } F.busy = 'ai'; render();
+      try { const audio = await toDataUrl(new Blob(chunks, { type: mr.mimeType || 'audio/webm' })); const r = await ai({ mode: 'audio', audio }); let tx = (r.text || '').trim(); tx = tx.charAt(0).toUpperCase() + tx.slice(1); F.aiText = (F.aiText ? F.aiText + '\n' : '') + tx; F.busy = ''; await fillAI(); } catch { F.busy = ''; F.aiMsg = t().aiFail; render(); } };
+    mr.start(); S.form.busy = 'rec'; render();
+    try { const AC = window.AudioContext || window.webkitAudioContext; r0.ac = new AC(); const an = r0.ac.createAnalyser(); an.fftSize = 256; r0.ac.createMediaStreamSource(stream).connect(an); r0.an = an; } catch {}
+    const tick = () => { if (rec !== r0) return; const cv = $('[data-wave]'), tm = $('[data-rectime]'); const sec = Math.floor((Date.now() - r0.t0) / 1000); if (tm) tm.textContent = Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0');
+      if (cv && r0.an) { const g = cv.getContext('2d'), d = new Uint8Array(r0.an.frequencyBinCount); r0.an.getByteFrequencyData(d); g.clearRect(0, 0, cv.width, cv.height); const n = 28, bw = cv.width / n; g.fillStyle = '#DC2626'; for (let i = 0; i < n; i++) { const v = d[Math.floor(i * d.length / n / 1.6)] / 255, h = Math.max(4, v * cv.height); g.beginPath(); g.roundRect ? g.roundRect(i * bw + 2, (cv.height - h) / 2, bw - 4, h, 3) : g.rect(i * bw + 2, (cv.height - h) / 2, bw - 4, h); g.fill(); } }
+      requestAnimationFrame(tick); };
+    requestAnimationFrame(tick);
   } catch { toast(t().micNo); }
 }
-function stopRec() { if (!rec) return; clearTimeout(rec.timer); rec.mr.state !== 'inactive' && rec.mr.stop(); rec = null; }
+function stopRec(cancel) { if (!rec) return; const r0 = rec; r0.cancel = !!cancel; clearTimeout(r0.timer); rec = null; r0.mr.state !== 'inactive' ? r0.mr.stop() : r0.stream.getTracks().forEach(x => x.stop()); }
+function missingOf(F) {
+  const r = rowFromForm(F), M = {};
+  if (r.price == null) M.price = 1; if (r.rooms == null) M.rooms = 1; if (r.size_sqm == null) M.size = 1;
+  if (FLOOR_REQ.includes(r.property_type) && r.floor == null) M.floor = 1;
+  if (!r.city_id) M.city = 1; else if (S.hoods.some(h => h.city_id === r.city_id) && !r.neighborhood_id) M.hood = 1;
+  if (!r.street) M.street = 1; if (!F.photos.length) M.photos = 1;
+  return M;
+}
 async function publish() {
   const F = S.form, w = t(); clearTimeout(saveTimer); await saving;
-  const r = rowFromForm(F), miss = [];
-  if (r.price == null) miss.push(w.needPrice); if (r.rooms == null) miss.push(w.needRooms); if (!r.neighborhood_id && !r.city_id) miss.push(w.needArea); if (!F.photos.length) miss.push(w.needPhotos);
-  if (miss.length) { F.missing = miss; render(); setTimeout(() => $('.err')?.scrollIntoView({ block: 'center' })); return; }
-  if (!F.dupOk && (F.dup = findDup(F))) { F.missing = null; render(); return; }
+  const M = missingOf(F), r = rowFromForm(F);
+  if (Object.keys(M).length) { F.missing = M; render(); setTimeout(() => ($('.inp.bad') || $('.ferr'))?.scrollIntoView({ block: 'center', behavior: 'smooth' })); return; }
+  F.missing = null;
+  if (!F.dupOk && (F.dup = findDup(F))) { render(); return; }
   const wasDraft = F.is_draft; F.busy = 'pub'; render();
   try {
     const row = { ...r, is_draft: false, publish: true };
@@ -557,7 +638,7 @@ async function publish() {
 }
 async function setStatus(id) {
   const x = S.listings.find(l => l.id === id), active = x.status === 'active';
-  try { replaceListing(await db.update(id, { status: active ? (x.deal === 'rent' ? 'rented' : 'sold') : 'active' })); closeSheet(); render(); toast(active ? t().markedSold : t().markedActive); } catch (e) { console.error(e); toast(t().err); }
+  try { replaceListing(await db.update(id, { status: active ? (x.deal === 'rent' ? 'rented' : 'sold') : 'active' })); closeSheet(); render(); toast(active ? (x.deal === 'rent' ? t().markedRented : t().markedSold) : t().markedActive, 2600, active ? { label: t().undo, fn: () => setStatus(id) } : null); } catch (e) { console.error(e); toast(t().err); }
 }
 async function delListing(id) {
   const x = S.listings.find(l => l.id === id);
@@ -572,14 +653,19 @@ document.addEventListener('click', async e => {
   const handled = {
     'close-sheet': () => closeSheet(), menu: () => menu(id), 'm-edit': () => { closeSheet(); go('#/edit/' + id); }, 'm-status': () => setStatus(id), 'm-del': () => confirmDel(id), 'm-del-yes': () => delListing(id),
     view: () => openSite(S.listings.find(l => l.id === id)), copy: () => copy(listingUrl(S.listings.find(l => l.id === id))),
-    drafts: () => go('#/drafts'), 'soon-batch': () => toast(t().pasteManyP),
+    drafts: () => go('#/drafts'),
     'f-deal': () => { S.filter.deal = el.dataset.v; render(); },
     deal: () => { F.deal = el.dataset.v; render(); F.is_draft ? scheduleSave() : (F.dirty = true); },
-    feat: () => { const k = el.dataset.v; if (k === 'parking') F.parking = F.parking ? 0 : 1; else F.features = F.features.includes(k) ? F.features.filter(x => x !== k) : [...F.features, k]; el.setAttribute('aria-pressed', String(k === 'parking' ? !!F.parking : F.features.includes(k))); F.is_draft ? scheduleSave() : (F.dirty = true); },
+    feat: () => { const k = el.dataset.v; if (COL_FEATS.includes(k)) F[k] = !F[k]; else F.features = F.features.includes(k) ? F.features.filter(x => x !== k) : [...F.features, k]; el.setAttribute('aria-pressed', String(COL_FEATS.includes(k) ? F[k] : F.features.includes(k))); F.is_draft ? scheduleSave() : (F.dirty = true); },
+    parking: () => { F.parking = +el.dataset.v; render(); F.is_draft ? scheduleSave() : (F.dirty = true); },
+    'price-hide': () => {},
+    'rec-cancel': () => stopRec(true),
     'ph-del': () => { const [u] = F.photos.splice(+el.dataset.i, 1); render(); F.is_draft ? scheduleSave() : (F.dirty = true); if (F.is_draft && pathOf(u)) db.unload([pathOf(u)]).catch(() => {}); },
     'ph-main': () => { const [u] = F.photos.splice(+el.dataset.i, 1); F.photos.unshift(u); render(); F.is_draft ? scheduleSave() : (F.dirty = true); },
     fill: () => fillAI(), rec: () => startRec(), 'rec-stop': () => stopRec(), 'dup-ok': () => { F.dupOk = true; render(); }, publish: () => publish(),
+    'crop-done': async () => { const b = await S.crop(); uploadHeadshot(b); },
     'save-details': () => saveDetails(), 'edit-details': () => go('#/details'), 'view-page': () => toast(t().pageSoon, 3200),
+    'copy-page': () => copy(pageUrl()),
     'share-page': async () => { const u = pageUrl(); if (navigator.share) { try { await navigator.share({ url: u }); } catch {} } else copy(u); },
     lang: () => { setLang(el.dataset.v); render(); }, signout: async () => { await db.signOut(); location.hash = ''; },
     google: async () => { try { await db.google(); } catch { toast(t().err); } },
@@ -601,27 +687,32 @@ document.addEventListener('submit', async e => {
 });
 document.addEventListener('input', e => {
   const el = e.target;
-  if (el.id === 'slug') { if (S.form) S.form.slug = el.value; return checkSlug(); }
-  if (el.closest('[data-form="details"]')) { const p = $(`[data-p="${el.name}"]`); if (p) p.textContent = el.value || (el.name === 'name' ? t().name : ''); if (el.name === 'name' && !S.form?.slug && (!S.me.slug || /^[0-9a-f]{8}$/.test(S.me.slug))) { const s = $('#slug'); if (s) { s.value = suggestSlug({ name: el.value }); checkSlug(); } } return; }
+  if (el.id === 'slug') { (S.det ||= {}).slug = el.value; return checkSlug(); }
+  if (el.closest('[data-form="details"]')) { (S.det ||= {})[el.name] = el.value; const p = $(`[data-p="${el.name}"]`); if (p) p.textContent = el.value || (el.name === 'name' ? t().name : ''); if (el.name === 'name' && (!S.me.slug || /^[0-9a-f]{8}$/.test(S.me.slug))) { const s = $('#slug'); if (s && S.det.slug == null) { s.value = suggestSlug({ name: el.value }); checkSlug(); } } return; }
   const k = el.dataset.f, F = S.form; if (!k || !F) return;
-  F[k] = k === 'price' ? el.value.replace(/[^\d]/g, '') : el.value;
-  if (k === 'aiText') return;
-  F.missing = null; F.is_draft ? scheduleSave() : (F.dirty = true);
+  if (k === 'price') { const raw = el.value.replace(/[^\d]/g, '').slice(0, 10); F.price = raw; const f = fmtNum(raw); if (el.value !== f) { el.value = f; el.setSelectionRange(f.length, f.length); } }
+  else F[k] = el.value;
+  if (k === 'headline') { const c = $('[data-hlcount]'); if (c) c.textContent = el.value.length + '/60'; }
+  if (k === 'aiText') { if (F.aiMsg) F.aiMsg = ''; return; }
+  if (F.missing) { el.classList.remove('bad'); el.closest('.pfx')?.classList.remove('bad'); }
+  F.is_draft ? scheduleSave() : (F.dirty = true);
 });
 document.addEventListener('change', async e => {
   const el = e.target, a = el.dataset.a, F = S.form;
   if (a === 'f-area') { S.filter.area = el.value; return render(); }
   if (a === 'f-sort') { S.filter.sort = el.value; return render(); }
-  if (a === 'headshot' && el.files[0]) return uploadHeadshot(el.files[0]);
+  if (a === 'headshot' && el.files[0]) { const f = el.files[0]; el.value = ''; return cropSheet(f); }
   if (a === 'photos') return addPhotos(el.files);
   if (a === 'shot') { const imgs = []; for (const f of [...el.files].slice(0, 5)) imgs.push(await toDataUrl(await resize(f, 1400))); return fillAI({ images: imgs }); }
+  if (a === 'price-hide' && F) { F.price_hidden = el.checked; render(); return F.is_draft ? scheduleSave() : (F.dirty = true); }
   const k = el.dataset.f; if (!k || !F) return;
+  if (k === 'price') return;
   F[k] = el.value;
+  if (k === 'property_type' || k === 'deal') render();
   if (k === 'city_id') { if (F.neighborhood_id && S.hoods.find(h => h.id == F.neighborhood_id)?.city_id != el.value) F.neighborhood_id = ''; render(); }
   if (k === 'neighborhood_id' && el.value) { F.city_id = S.hoods.find(h => h.id == el.value)?.city_id || F.city_id; render(); }
-  if (k === 'price') { el.value = F.price ? Number(F.price).toLocaleString('en-US') : ''; }
   if (k === 'street' || k === 'price' || k === 'rooms') { const d = findDup(F); if (d && !F.dupOk && d !== F.dup) { F.dup = d; render(); } }
-  F.missing = null; F.is_draft ? scheduleSave() : (F.dirty = true);
+  F.is_draft ? scheduleSave() : (F.dirty = true);
 });
 window.addEventListener('beforeunload', e => { if (S.form && !S.form.is_draft && S.form.dirty) { e.preventDefault(); e.returnValue = ''; } });
 
