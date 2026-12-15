@@ -25,7 +25,7 @@ const W = {
     addr: 'Your Dira Deals username', addrHelp: 'Your full name works best, like yossi-gorin.', yourPage: 'Your page:', available: 'Available', taken: 'Taken. Try another.', badSlug: 'Use 3 to 30 letters, numbers or dashes.', create: 'Continue', save: 'Save',
     needName: 'Add your name.', needPhone: 'Add a phone number buyers can call.',
     tabs: ['Listings', 'Posts', 'Profile'],
-    my_h: 'My listings', my_p: 'Your Dira Deals listings appear here.', add: 'Add a listing', week: 'Your stats · last 7 days', views: 'Views', calls: 'Calls', wa: 'WhatsApp',
+    my_h: 'My listings', my_p: 'Homes on Dira Deals', add: 'Add a listing', week: 'Your stats · last 7 days', views: 'Views', calls: 'Calls', wa: 'WhatsApp',
     nListings: n => n === 1 ? '1 listing' : n + ' listings', allAreas: 'All areas', newest: 'Newest first', oldest: 'Oldest first', priceHi: 'Highest price', priceLo: 'Lowest price',
     all: 'All', forSale: 'For sale', forRent: 'For rent', sold: 'Sold', rented: 'Rented', published: 'Published', draft: 'Draft',
     makePost: 'Create a post', makeSold: 'Create a Sold post', more: 'More options', vc: (v, c) => (v === 1 ? '1 view' : v + ' views') + ' · ' + (c === 1 ? '1 call' : c + ' calls'),
@@ -49,7 +49,7 @@ const W = {
     soonSite: 'The Dira Deals website opens soon. Your listing is saved and will appear there.',
     m_edit: 'Edit listing', m_post: 'Create a post', m_postSub: 'For Instagram, Facebook or WhatsApp', m_view: 'View on Dira Deals', m_copy: 'Copy link', m_sold: 'Mark as \'Sold\'', m_rented: 'Mark as \'Rented\'', m_activeSale: 'Mark as \'For Sale\' again', m_activeRent: 'Mark as \'For Rent\' again', m_activeSub: 'Removes the Sold tag', m_activeSubRent: 'Removes the Rented tag', m_del: 'Delete listing', cancel: 'Cancel',
     delQ: 'Delete this listing? It comes off Dira Deals and can\'t be undone.', del: 'Delete', deleted: 'Listing deleted', markedSold: 'Marked as sold', markedRented: 'Marked as rented', markedActive: 'For sale again', markedActiveRent: 'For rent again',
-    posts_h: 'My posts', posts_p: 'Your social media posts made from your listings appear here.', posts_soon: 'Posts made from your listings will show here after the next update. For now, make posts in the card maker.', openMaker: 'Open the card maker',
+    posts_h: 'My posts', posts_p: 'For Instagram, Facebook and WhatsApp', posts_soon: 'Every post you create from a listing will be saved here. That comes in the next update. For now, create posts in the card maker.', openMaker: 'Open the card maker',
     prof_h: 'Profile', pageH: 'Your Dira Deals page', pageP: 'Add this link to your Instagram, Facebook and WhatsApp profiles.', username: 'Username', youH: 'You', edit: 'Edit', settingsH: 'Settings', viewPage: 'Open page', share: 'Share', editDetails: 'Edit your details', lang: 'Language', signout: 'Sign out', pageSoon: 'Your page goes live with the Dira Deals website.',
     err: 'Something went wrong. Try again.', offline: 'No connection. Your changes will be saved when you\'re back online.', micNo: 'Microphone not available on this browser.'
   },
@@ -64,7 +64,7 @@ const W = {
     addr: 'שם המשתמש שלכם ב-Dira Deals', addrHelp: 'השם המלא עובד הכי טוב, כמו yossi-gorin.', yourPage: 'העמוד שלכם:', available: 'פנוי', taken: 'תפוס. נסו אחר.', badSlug: '3 עד 30 אותיות באנגלית, ספרות או מקפים.', create: 'המשך', save: 'שמירה',
     needName: 'הוסיפו את השם שלכם.', needPhone: 'הוסיפו טלפון שקונים יכולים להתקשר אליו.',
     tabs: ['נכסים', 'פוסטים', 'פרופיל'],
-    my_h: 'הנכסים שלי', my_p: 'הנכסים שלכם ב-Dira Deals מופיעים כאן.', add: 'הוספת נכס', week: 'הנתונים שלכם · 7 הימים האחרונים', views: 'צפיות', calls: 'שיחות', wa: 'וואטסאפ',
+    my_h: 'הנכסים שלי', my_p: 'דירות ב-Dira Deals', add: 'הוספת נכס', week: 'הנתונים שלכם · 7 הימים האחרונים', views: 'צפיות', calls: 'שיחות', wa: 'וואטסאפ',
     nListings: n => n === 1 ? 'נכס אחד' : n + ' נכסים', allAreas: 'כל האזורים', newest: 'החדשים קודם', oldest: 'הישנים קודם', priceHi: 'המחיר הגבוה', priceLo: 'המחיר הנמוך',
     all: 'הכל', forSale: 'למכירה', forRent: 'להשכרה', sold: 'נמכר', rented: 'הושכר', published: 'פורסם', draft: 'טיוטה',
     makePost: 'יצירת פוסט', makeSold: 'יצירת פוסט "נמכר"', more: 'אפשרויות נוספות', vc: (v, c) => (v === 1 ? 'צפייה אחת' : v + ' צפיות') + ' · ' + (c === 1 ? 'שיחה אחת' : c + ' שיחות'),
@@ -88,7 +88,7 @@ const W = {
     soonSite: 'אתר Dira Deals נפתח בקרוב. הנכס שמור ויופיע שם.',
     m_edit: 'עריכת הנכס', m_post: 'יצירת פוסט', m_postSub: 'לאינסטגרם, לפייסבוק או לוואטסאפ', m_view: 'צפייה ב-Dira Deals', m_copy: 'העתקת קישור', m_sold: 'סימון כ"נמכר"', m_rented: 'סימון כ"הושכר"', m_activeSale: 'סימון כ"למכירה"', m_activeRent: 'סימון כ"להשכרה"', m_activeSub: 'מסיר את תג הנמכר', m_activeSubRent: 'מסיר את תג ההושכר', m_del: 'מחיקת הנכס', cancel: 'ביטול',
     delQ: 'למחוק את הנכס? הוא יורד מ-Dira Deals ואי אפשר לבטל.', del: 'מחיקה', deleted: 'הנכס נמחק', markedSold: 'סומן כנמכר', markedRented: 'סומן כהושכר', markedActive: 'שוב למכירה', markedActiveRent: 'שוב להשכרה',
-    posts_h: 'הפוסטים שלי', posts_p: 'הפוסטים לרשתות החברתיות שיצרתם מהנכסים שלכם מופיעים כאן.', posts_soon: 'פוסטים מהנכסים שלכם יופיעו כאן אחרי העדכון הבא. בינתיים, יוצרים פוסטים בעורך הכרטיסים.', openMaker: 'פתיחת עורך הכרטיסים',
+    posts_h: 'הפוסטים שלי', posts_p: 'לאינסטגרם, לפייסבוק ולוואטסאפ', posts_soon: 'כל פוסט שתיצרו מנכס יישמר כאן. זה מגיע בעדכון הבא. בינתיים, יוצרים פוסטים בעורך הכרטיסים.', openMaker: 'פתיחת עורך הכרטיסים',
     prof_h: 'פרופיל', pageH: 'העמוד שלכם ב-Dira Deals', pageP: 'הוסיפו את הקישור לפרופילים שלכם באינסטגרם, בפייסבוק ובוואטסאפ.', username: 'שם משתמש', youH: 'אתם', edit: 'עריכה', settingsH: 'הגדרות', viewPage: 'פתיחת העמוד', share: 'שיתוף', editDetails: 'עריכת הפרטים', lang: 'שפה', signout: 'יציאה', pageSoon: 'העמוד שלכם עולה יחד עם אתר Dira Deals.',
     err: 'משהו השתבש. נסו שוב.', offline: 'אין חיבור. השינויים יישמרו כשתחזרו לרשת.', micNo: 'המיקרופון לא זמין בדפדפן הזה.'
   }
@@ -114,7 +114,7 @@ const $ = (s, r = document) => r.querySelector(s);
 const I = (p, w = 20, extra = '') => `<svg width="${w}" height="${w}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ${extra}>${p}</svg>`;
 const IC = {
   plus: I('<path d="M12 5v14M5 12h14"/>', 20, 'stroke-width="2.4"'), back: I('<path d="M15 18l-6-6 6-6"/>', 22, 'class="flip"'), dots: `<svg width="20" height="20" viewBox="0 0 24 24" fill="#57534E" aria-hidden="true"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg>`,
-  post: I('<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 15h8M8 11h5"/>', 16), home: I('<path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/>', 22), posts: I('<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 15h8M8 11h5"/>', 22),
+  post: I('<rect x="3.5" y="3.5" width="17" height="17" rx="3.5"/><circle cx="9" cy="9" r="1.7"/><path d="m20.5 15.5-4.5-4.5-9.5 9.5"/>', 16), home: I('<path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/>', 22), posts: I('<rect x="3.5" y="3.5" width="17" height="17" rx="3.5"/><circle cx="9" cy="9" r="1.7"/><path d="m20.5 15.5-4.5-4.5-9.5 9.5"/>', 22),
   user: I('<circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.6 3.1-6 7-6s7 2.4 7 6"/>', 22), spark: I('<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/>', 18),
   mic: I('<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>', 17), img: I('<rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="m21 16-5-5-9 9"/>', 17),
   check: I('<path d="m5 12 5 5 9-10"/>', 16), edit: I('<path d="M4 20h4L19 9l-4-4L4 16z"/>'), eye: I('<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>', 18),
