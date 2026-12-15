@@ -49,7 +49,7 @@ const W = {
     soonSite: 'The Dira Deals website opens soon. Your listing is saved and will appear there.',
     m_edit: 'Edit listing', m_post: 'Create a post', m_postSub: 'For Instagram, Facebook or WhatsApp', m_view: 'View on Dira Deals', m_copy: 'Copy link', m_sold: 'Mark as \'Sold\'', m_rented: 'Mark as \'Rented\'', m_activeSale: 'Mark as \'For Sale\' again', m_activeRent: 'Mark as \'For Rent\' again', m_activeSub: 'Removes the Sold tag', m_activeSubRent: 'Removes the Rented tag', m_del: 'Delete listing', cancel: 'Cancel',
     delQ: 'Delete this listing? It comes off Dira Deals and can\'t be undone.', del: 'Delete', deleted: 'Listing deleted', markedSold: 'Marked as sold', markedRented: 'Marked as rented', markedActive: 'For sale again', markedActiveRent: 'For rent again',
-    p_title: 'Create a post', p_post: 'Post', p_story: 'Story', p_style: 'Style', p_framed: 'Framed', p_full: 'Full photo', p_addPhoto: 'Add photo', p_photosHelp: 'Tap to choose up to 4. The numbers show the order.', p_alsoListing: 'Also add new photos to the listing', p_bg: 'Background', p_tag: 'Tag color', p_font: 'Font', p_fonts: ['Modern', 'Round', 'Strong'], p_translate: 'Translate the headline', p_caption: 'Caption', p_saveImg: 'Save image', p_working: 'One moment…', p_needPhoto: 'Choose at least one photo.', p_capCopied: 'Caption copied. Paste it in your post.', p_savedCap: 'Image saved. Caption copied.', p_saved: 'Image saved', p_delete: 'Delete post', p_custom: 'Custom color', p_delQ: 'Delete this post? The listing stays.',
+    p_title: 'Create a post', p_post: 'Post', p_story: 'Story', p_style: 'Style', p_framed: 'Framed', p_full: 'Full photo', p_fade: 'Fade', p_addPhoto: 'Add photo', p_photosHelp: 'Tap to choose up to 4. The numbers show the order.', p_alsoListing: 'Also add new photos to the listing', p_bg: 'Background', p_tag: 'Tag color', p_font: 'Font', p_fonts: ['Modern', 'Round', 'Strong', 'Classic'], p_translate: 'Translate the headline', p_caption: 'Caption', p_saveImg: 'Save image', p_working: 'One moment…', p_needPhoto: 'Choose at least one photo.', p_capCopied: 'Caption copied. Paste it in your post.', p_savedCap: 'Image saved. Caption copied.', p_saved: 'Image saved', p_delete: 'Delete post', p_custom: 'Custom color', p_delQ: 'Delete this post? The listing stays.',
     posts_h: 'My posts', posts_p: 'For Instagram, Facebook and WhatsApp', posts_soon: 'No posts yet. Tap "Create a post" on any listing.', untitled: 'New listing', openMaker: 'Open the card maker',
     prof_h: 'Profile', pageH: 'Your Dira Deals page', pageP: 'Add this link to your Instagram, Facebook and WhatsApp profiles.', username: 'Username', youH: 'You', edit: 'Edit', settingsH: 'Settings', viewPage: 'Open page', share: 'Share', editDetails: 'Edit your details', lang: 'Language', signout: 'Sign out', pageSoon: 'Your page goes live with the Dira Deals website.',
     err: 'Something went wrong. Try again.', offline: 'No connection. Your changes will be saved when you\'re back online.', micNo: 'Microphone not available on this browser.'
@@ -89,7 +89,7 @@ const W = {
     soonSite: 'אתר Dira Deals נפתח בקרוב. הנכס שמור ויופיע שם.',
     m_edit: 'עריכת הנכס', m_post: 'יצירת פוסט', m_postSub: 'לאינסטגרם, לפייסבוק או לוואטסאפ', m_view: 'צפייה ב-Dira Deals', m_copy: 'העתקת קישור', m_sold: 'סימון כ"נמכר"', m_rented: 'סימון כ"הושכר"', m_activeSale: 'סימון כ"למכירה"', m_activeRent: 'סימון כ"להשכרה"', m_activeSub: 'מסיר את תג הנמכר', m_activeSubRent: 'מסיר את תג ההושכר', m_del: 'מחיקת הנכס', cancel: 'ביטול',
     delQ: 'למחוק את הנכס? הוא יורד מ-Dira Deals ואי אפשר לבטל.', del: 'מחיקה', deleted: 'הנכס נמחק', markedSold: 'סומן כנמכר', markedRented: 'סומן כהושכר', markedActive: 'שוב למכירה', markedActiveRent: 'שוב להשכרה',
-    p_title: 'יצירת פוסט', p_post: 'פוסט', p_story: 'סטורי', p_style: 'סגנון', p_framed: 'ממוסגר', p_full: 'תמונה מלאה', p_addPhoto: 'הוספת תמונה', p_photosHelp: 'בחרו עד 4. המספרים מראים את הסדר.', p_alsoListing: 'להוסיף תמונות חדשות גם לנכס', p_bg: 'רקע', p_tag: 'צבע תגית', p_font: 'גופן', p_fonts: ['מודרני', 'עגול', 'חזק'], p_translate: 'תרגום הכותרת', p_caption: 'כיתוב', p_saveImg: 'שמירת תמונה', p_working: 'רגע…', p_needPhoto: 'בחרו לפחות תמונה אחת.', p_capCopied: 'הכיתוב הועתק. הדביקו אותו בפוסט.', p_savedCap: 'התמונה נשמרה. הכיתוב הועתק.', p_saved: 'התמונה נשמרה', p_delete: 'מחיקת הפוסט', p_custom: 'צבע אחר', p_delQ: 'למחוק את הפוסט? הנכס נשאר.',
+    p_title: 'יצירת פוסט', p_post: 'פוסט', p_story: 'סטורי', p_style: 'סגנון', p_framed: 'ממוסגר', p_full: 'תמונה מלאה', p_fade: 'גרדיאנט', p_addPhoto: 'הוספת תמונה', p_photosHelp: 'בחרו עד 4. המספרים מראים את הסדר.', p_alsoListing: 'להוסיף תמונות חדשות גם לנכס', p_bg: 'רקע', p_tag: 'צבע תגית', p_font: 'גופן', p_fonts: ['מודרני', 'עגול', 'חזק', 'קלאסי'], p_translate: 'תרגום הכותרת', p_caption: 'כיתוב', p_saveImg: 'שמירת תמונה', p_working: 'רגע…', p_needPhoto: 'בחרו לפחות תמונה אחת.', p_capCopied: 'הכיתוב הועתק. הדביקו אותו בפוסט.', p_savedCap: 'התמונה נשמרה. הכיתוב הועתק.', p_saved: 'התמונה נשמרה', p_delete: 'מחיקת הפוסט', p_custom: 'צבע אחר', p_delQ: 'למחוק את הפוסט? הנכס נשאר.',
     posts_h: 'הפוסטים שלי', posts_p: 'לאינסטגרם, לפייסבוק ולוואטסאפ', posts_soon: 'עדיין אין פוסטים. לחצו על "יצירת פוסט" בכל נכס.', untitled: 'נכס חדש', openMaker: 'פתיחת עורך הכרטיסים',
     prof_h: 'פרופיל', pageH: 'העמוד שלכם ב-Dira Deals', pageP: 'הוסיפו את הקישור לפרופילים שלכם באינסטגרם, בפייסבוק ובוואטסאפ.', username: 'שם משתמש', youH: 'אתם', edit: 'עריכה', settingsH: 'הגדרות', viewPage: 'פתיחת העמוד', share: 'שיתוף', editDetails: 'עריכת הפרטים', lang: 'שפה', signout: 'יציאה', pageSoon: 'העמוד שלכם עולה יחד עם אתר Dira Deals.',
     err: 'משהו השתבש. נסו שוב.', offline: 'אין חיבור. השינויים יישמרו כשתחזרו לרשת.', micNo: 'המיקרופון לא זמין בדפדפן הזה.'
@@ -441,13 +441,14 @@ const POST_TAG = ['#0A6CD6', '#F5C518', '#C9A24B', '#EA580C', '#B91C1C', '#DB277
 const POST_FONTS = [
   { en: "'Figtree', sans-serif", he: "'Heebo', sans-serif" },
   { en: "'Varela Round', sans-serif", he: "'Varela Round', sans-serif" },
-  { en: "'Rubik', sans-serif", he: "'Rubik', sans-serif" }
+  { en: "'Rubik', sans-serif", he: "'Rubik', sans-serif" },
+  { en: "'Jost', sans-serif", he: "'Heebo', sans-serif", headEn: "'Prata', serif", headHe: "'Frank Ruhl Libre', serif" }
 ];
 let postFontsLoaded = false;
 function loadPostFonts() {
   if (postFontsLoaded) return; postFontsLoaded = true;
   const l = document.createElement('link'); l.rel = 'stylesheet'; l.crossOrigin = 'anonymous';
-  l.href = 'https://fonts.googleapis.com/css2?family=Varela+Round&family=Rubik:wght@500;700;800&family=Figtree:wght@400;600;800&family=Heebo:wght@400;600;800&display=swap';
+  l.href = 'https://fonts.googleapis.com/css2?family=Varela+Round&family=Rubik:wght@500;700;800&family=Prata&family=Frank+Ruhl+Libre:wght@500;700&family=Jost:wght@400;500;600&family=Figtree:wght@400;600;800&family=Heebo:wght@400;600;800&display=swap';
   document.head.appendChild(l);
 }
 const lum = hex => { const n = parseInt(hex.slice(1), 16), c = [n >> 16 & 255, n >> 8 & 255, n & 255].map(v => { v /= 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }); return .2126 * c[0] + .7152 * c[1] + .0722 * c[2]; };
@@ -489,10 +490,10 @@ function postGrid(urls, gap, bg, rad) {
 }
 // The card is laid out at 360 px wide; it is saved at 3x (1080 x 1350 post, 1080 x 1920 story).
 function postCard(x, P) {
-  const story = P.kind === 'story', CW = 360, H = story ? 640 : 450, lang = P.lang, dir = lang === 'he' ? 'rtl' : 'ltr', full = P.style === 'full';
+  const story = P.kind === 'story', CW = 360, H = story ? 640 : 450, lang = P.lang, dir = lang === 'he' ? 'rtl' : 'ltr';
   const bg = P.bg, light = isLight(bg), fg = light ? '#1C1917' : '#FFFFFF', sub = light ? '#57534E' : 'rgba(255,255,255,.85)', line = light ? 'rgba(28,25,23,.14)' : 'rgba(255,255,255,.22)';
   const chipbg = light ? 'rgba(28,25,23,.07)' : 'rgba(255,255,255,.16)', tagfg = isLight(P.tag) ? '#1C1917' : '#FFFFFF';
-  const ff = POST_FONTS[Math.min(P.font || 0, POST_FONTS.length - 1)][lang], m = S.me || {}, head = inLang(P.headline ?? postHeadline(x, P), lang);
+  const FO = POST_FONTS[Math.min(P.font || 0, POST_FONTS.length - 1)], ff = FO[lang], hf = (lang === 'he' ? FO.headHe : FO.headEn) || ff, m = S.me || {}, head = inLang(P.headline ?? postHeadline(x, P), lang);
   const feats = [...(x.exclusive ? ['exclusive'] : []), ...(x.ready_now ? ['ready_now'] : []), ...(x.features || [])].slice(0, story ? 4 : 0);
   const FW = W[lang].feats, start = lang === 'he' ? 'right' : 'left';
   const chips = feats.map(k => `<span style="font-size:12.5px;font-weight:600;padding:4px 10px;border-radius:999px;background:${chipbg};color:${fg};white-space:nowrap">${esc(FW[k] || k)}</span>`).join('');
@@ -502,16 +503,17 @@ function postCard(x, P) {
   const brand = m.logo_url ? `<span style="flex:none;display:flex;align-items:center;justify-content:center;${light ? '' : 'background:#fff;border-radius:8px;padding:5px 8px;'}"><img src="${esc(m.logo_url)}" crossorigin="anonymous" alt="" style="max-height:${story ? 36 : 30}px;max-width:104px;object-fit:contain;display:block"></span>` : (m.office ? `<span style="font-size:13px;font-weight:600;color:${sub};max-width:130px;text-align:end;line-height:1.25">${esc(m.office)}</span>` : '');
   const agent = `<span style="display:flex;align-items:center;gap:10px;margin-top:${story ? 6 : 2}px;padding-top:${story ? 10 : 8}px;border-top:1px solid ${line}">${m.headshot_url ? `<img src="${esc(m.headshot_url)}" crossorigin="anonymous" alt="" style="width:${story ? 44 : 36}px;height:${story ? 44 : 36}px;border-radius:50%;object-fit:cover;flex:none">` : ''}<span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:1px"><span style="font-size:${story ? 15 : 14}px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(m.name || '')}</span><span dir="ltr" style="font-size:${story ? 15 : 14}px;font-weight:600;text-align:${start}">${esc(m.phone || '')}</span>${story && m.slug ? `<span dir="ltr" style="font-size:12px;color:${sub};text-align:${start}">diradeals.com/${esc(m.slug)}</span>` : ''}</span>${brand}</span>`;
   const info = `<div style="flex:none;display:flex;flex-direction:column;gap:${story ? 8 : 6}px;color:${fg}">
-    ${head ? `<span style="font-size:${story ? 18 : 15}px;font-weight:700;line-height:1.25">${esc(head)}</span>` : ''}
-    <b dir="ltr" style="font-size:${story ? 40 : 32}px;font-weight:800;line-height:1;text-align:${start};letter-spacing:-.01em">${esc(postPrice(x, lang))}</b>
+    ${head ? `<span style="font-size:${story ? 18 : 15}px;font-weight:${hf === ff ? 700 : 500};line-height:1.25;font-family:${hf}">${esc(head)}</span>` : ''}
+    <b dir="ltr" style="font-family:${hf};font-size:${story ? 40 : 32}px;font-weight:${hf === ff ? 800 : 400};line-height:1;text-align:${start};letter-spacing:-.01em">${esc(postPrice(x, lang))}</b>
     <span style="font-size:${story ? 16 : 15}px;color:${sub};font-weight:500">${esc(postFacts(x, lang, story))}</span>
     ${chips ? `<span style="display:flex;flex-wrap:wrap;gap:5px">${chips}</span>` : ''}
     ${desc ? `<span style="font-size:14px;line-height:1.45;color:${sub};display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden">${esc(desc)}</span>` : ''}
     ${street ? `<span style="font-size:14px;color:${sub}">${esc(street)}</span>` : ''}
     ${agent}</div>`;
   const border = bg.toUpperCase() === '#FFFFFF' ? 'box-shadow:inset 0 0 0 1px #E7E5E4;' : '';
-  if (full) {
-    // Full photo: the photo fills the whole card and the text sits on a fade into the chosen color.
+  if (P.style === 'full') return `<div class="pcard" dir="${dir}" style="width:${CW}px;height:${H}px;background:${bg};${border}display:flex;flex-direction:column;font-family:${ff};overflow:hidden"><div style="position:relative;flex:1;min-height:0">${postGrid(P.photos, 3, bg, 0)}${tagEl}</div><div style="padding:12px 14px 14px">${info}</div></div>`;
+  if (P.style === 'fade') {
+    // Fade: the photo fills the whole card and the text sits on a fade into the chosen color.
     const fade = `linear-gradient(to bottom, ${bg}00 0%, ${bg}B3 ${story ? 42 : 30}%, ${bg}F2 ${story ? 62 : 52}%, ${bg} 100%)`;
     return `<div class="pcard" dir="${dir}" style="position:relative;width:${CW}px;height:${H}px;background:${bg};font-family:${ff};overflow:hidden">${postGrid(P.photos, 3, bg, 0)}<div style="position:absolute;left:0;right:0;bottom:0;padding:${story ? '150px 18px 22px' : '90px 16px 16px'};background:${fade}">${info}</div>${tagEl}</div>`;
   }
@@ -538,14 +540,15 @@ function vPost(listingId, postId) {
   const tile = (k, name, svg) => `<button class="stile" aria-pressed="${P.style === k}" data-a="p-style" data-v="${k}">${svg}<span>${esc(name)}</span></button>`;
   const fr = '<svg width="34" height="40" viewBox="0 0 28 34" aria-hidden="true"><rect x=".75" y=".75" width="26.5" height="32.5" rx="3" fill="#fff" stroke="#A8A29E" stroke-width="1.5"/><rect x="4.5" y="4.5" width="19" height="15" rx="1.5" fill="#78716C"/><rect x="4.5" y="23" width="12" height="2.5" rx="1" fill="#A8A29E"/><rect x="4.5" y="27.5" width="8" height="2.5" rx="1" fill="#D6D3D1"/></svg>';
   const fp = '<svg width="34" height="40" viewBox="0 0 28 34" aria-hidden="true"><rect x=".75" y=".75" width="26.5" height="32.5" rx="3" fill="#fff" stroke="#A8A29E" stroke-width="1.5"/><path d="M3.75 .75h20.5a3 3 0 0 1 3 3V20H.75V3.75a3 3 0 0 1 3-3z" fill="#78716C"/><rect x="4.5" y="23" width="12" height="2.5" rx="1" fill="#A8A29E"/><rect x="4.5" y="27.5" width="8" height="2.5" rx="1" fill="#D6D3D1"/></svg>';
-  const fonts = POST_FONTS.map((f, i) => `<button class="ftile" aria-pressed="${Math.min(P.font || 0, POST_FONTS.length - 1) === i}" data-a="p-font" data-v="${i}"><span style="font-family:${f[P.lang]};font-size:26px;font-weight:600">${P.lang === 'he' ? 'אב' : 'Aa'}</span><span class="fn">${esc(w.p_fonts[i])}</span></button>`).join('');
+  const fd = '<svg width="34" height="40" viewBox="0 0 28 34" aria-hidden="true"><defs><linearGradient id="fdg" x1="0" y1="0" x2="0" y2="1"><stop offset=".35" stop-color="#78716C"/><stop offset=".75" stop-color="#fff"/></linearGradient></defs><rect x=".75" y=".75" width="26.5" height="32.5" rx="3" fill="url(#fdg)" stroke="#A8A29E" stroke-width="1.5"/><rect x="4.5" y="23" width="12" height="2.5" rx="1" fill="#A8A29E"/><rect x="4.5" y="27.5" width="8" height="2.5" rx="1" fill="#D6D3D1"/></svg>';
+  const fonts = POST_FONTS.map((f, i) => `<button class="ftile" aria-pressed="${Math.min(P.font || 0, POST_FONTS.length - 1) === i}" data-a="p-font" data-v="${i}"><span style="font-family:${(P.lang === 'he' ? f.headHe : f.headEn) || f[P.lang]};font-size:26px;font-weight:600">${P.lang === 'he' ? 'אב' : 'Aa'}</span><span class="fn">${esc(w.p_fonts[i])}</span></button>`).join('');
   const strip = all.map(u => { const i = P.photos.indexOf(u); return `<button class="ptile${i >= 0 ? ' on' : ''}" data-a="p-photo" data-v="${esc(u)}" aria-pressed="${i >= 0}"><img src="${esc(u)}" alt="">${i >= 0 ? `<span class="num">${i + 1}</span>` : '<span class="num off"></span>'}</button>`; }).join('');
   const sec = (title, inner, extra = '') => `<section class="psec"><div class="psec-h"><h2>${esc(title)}</h2>${extra}</div>${inner}</section>`;
   return backHeader(w.p_title, postId ? '#/posts' : '#/listings').replace('</h1>', `</h1>${postId ? `<button class="iconbtn" data-a="p-del" aria-label="${esc(w.p_delete)}" style="margin-inline-start:auto">${IC.trash}</button>` : ''}`) + `<main style="gap:14px;padding-bottom:120px">
   <div class="seg" style="grid-template-columns:1fr 1fr"><button aria-pressed="${!story}" data-a="p-kind" data-v="post">${esc(w.p_post)}</button><button aria-pressed="${story}" data-a="p-kind" data-v="story">${esc(w.p_story)}</button></div>
   <div class="pprev" style="width:${pw}px;height:${ph}px;direction:ltr"><div style="transform:scale(${sc});transform-origin:top left;width:360px">${postCard(x, P)}</div></div>
   <div class="card ppanel">
-  ${sec(w.p_style, `<div class="grid2" style="gap:10px">${tile('framed', w.p_framed, fr)}${tile('full', w.p_full, fp)}</div>`)}
+  ${sec(w.p_style, `<div class="sgrid">${tile('framed', w.p_framed, fr)}${tile('full', w.p_full, fp)}${tile('fade', w.p_fade, fd)}</div>`)}
   ${sec(w.photos, `<div class="pstrip-w"><div class="pstrip">${strip}<label class="ptile add">${I('<path d="M12 5v14M5 12h14"/>', 22)}<span>${esc(w.p_addPhoto)}</span><input type="file" accept="image/*" multiple data-a="p-upload" hidden></label></div></div><p class="help">${esc(w.p_photosHelp)}</p><label class="switch"><input type="checkbox" data-a="p-addlisting" ${P.addToListing ? 'checked' : ''}><span>${esc(w.p_alsoListing)}</span></label>`)}
   ${sec(w.p_bg, sw(POST_BG, P.bg, 'p-bg'))}
   ${sec(w.p_tag, sw(POST_TAG, P.tag, 'p-tag'))}

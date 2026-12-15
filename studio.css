@@ -236,3 +236,6 @@ html[dir=rtl] .empty-ill .phtag .tag{transform-origin:top right}
 .ptile:not(.on):not(.add) img{opacity:.55}
 .logobox{width:72px;height:48px;border:1px solid var(--line);border-radius:10px;display:flex;align-items:center;justify-content:center;padding:4px;background:#fff;flex:none}
 .logobox img{max-width:100%;max-height:100%;object-fit:contain}
+.sgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.sgrid .stile{flex-direction:column;gap:6px;min-height:84px;padding:8px 4px;font-size:15px}
+.fgrid{grid-template-columns:repeat(2,1fr)}
