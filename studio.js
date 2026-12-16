@@ -49,7 +49,7 @@ const W = {
     soonSite: 'The Dira Deals website opens soon. Your listing is saved and will appear there.',
     m_edit: 'Edit listing', m_post: 'Create a post', m_postSub: 'For Instagram, Facebook or WhatsApp', m_view: 'View on Dira Deals', m_copy: 'Copy link', m_sold: 'Mark as \'Sold\'', m_rented: 'Mark as \'Rented\'', m_activeSale: 'Mark as \'For Sale\' again', m_activeRent: 'Mark as \'For Rent\' again', m_activeSub: 'Removes the Sold tag', m_activeSubRent: 'Removes the Rented tag', m_del: 'Delete listing', cancel: 'Cancel',
     delQ: 'Delete this listing? It comes off Dira Deals and can\'t be undone.', del: 'Delete', deleted: 'Listing deleted', markedSold: 'Marked as sold', markedRented: 'Marked as rented', markedActive: 'For sale again', markedActiveRent: 'For rent again',
-    p_title: 'Create a post', p_post: 'Post', p_story: 'Story', p_style: 'Style', p_framed: 'Framed', p_full: 'Full photo', p_fade: 'Fade', p_addPhoto: 'Add photo', p_photosHelp: 'Choose up to 4 photos.', p_alsoListing: 'Add the extra photos to the listing', p_moveHint: 'Hold a photo to move it. Pinch to zoom.', p_moveHintSt: 'Drag the sticker to move it, pinch to resize. Hold a photo to move it.', p_sticker: 'Sticker', p_none: 'None', p_bg: 'Background', p_tag: 'Tag color', p_font: 'Font', p_fonts: ['Modern', 'Round', 'Strong', 'Classic'], p_translate: 'Translate the headline', p_caption: 'Caption', p_saveImg: 'Save image', p_working: 'One moment…', p_needPhoto: 'Choose at least one photo.', p_capCopied: 'Caption copied. To keep the image, tap "Save Image".', p_savedCap: 'Image saved. Caption copied.', p_saved: 'Image saved', p_shareSave: 'Share / Save', p_download: 'Download image', p_tapSave: 'Tap "Save Image" to add it to your photos.', p_ready: 'Your image is ready.', p_delete: 'Delete post', p_custom: 'Custom color', p_delQ: 'Delete this post? The listing stays.',
+    p_title: 'Create a post', p_post: 'Post', p_story: 'Story', p_style: 'Style', p_framed: 'Framed', p_full: 'Full photo', p_fade: 'Fade', p_addPhoto: 'Add photo', p_photosHelp: 'Choose up to 4 photos.', p_alsoListing: 'Add the extra photos to the listing', p_moveHint: 'Hold a photo to move it. Pinch to zoom.', p_moveHintSt: 'Drag the sticker to move it, pinch to resize. Drop it on the bin to remove it.', p_sticker: 'Sticker', p_stickers: 'Stickers', p_none: 'None', p_bg: 'Background', p_tag: 'Tag color', p_font: 'Font', p_fonts: ['Modern', 'Round', 'Strong', 'Classic'], p_translate: 'Translate the headline', p_caption: 'Caption', p_saveImg: 'Save image', p_working: 'One moment…', p_needPhoto: 'Choose at least one photo.', p_capCopied: 'Caption copied. To keep the image, tap "Save Image".', p_savedCap: 'Image saved. Caption copied.', p_saved: 'Image saved', p_shareSave: 'Share / Save', p_download: 'Download image', p_tapSave: 'Tap "Save Image" to add it to your photos.', p_ready: 'Your image is ready.', p_delete: 'Delete post', p_custom: 'Custom color', p_delQ: 'Delete this post? The listing stays.',
     posts_h: 'My posts', posts_p: 'For Instagram, Facebook and WhatsApp', posts_soon: 'No posts yet. Tap "Create a post" on any listing.', untitled: 'New listing', openMaker: 'Open the card maker',
     prof_h: 'Profile', pageH: 'Your Dira Deals page', pageP: 'Add this link to your Instagram, Facebook and WhatsApp profiles.', username: 'Username', youH: 'You', edit: 'Edit', settingsH: 'Settings', viewPage: 'Open page', share: 'Share', editDetails: 'Edit your details', lang: 'Language', signout: 'Sign out', pageSoon: 'Your page goes live with the Dira Deals website.',
     err: 'Something went wrong. Try again.', offline: 'No connection. Your changes will be saved when you\'re back online.', micNo: 'Microphone not available on this browser.'
@@ -89,7 +89,7 @@ const W = {
     soonSite: 'אתר Dira Deals נפתח בקרוב. הנכס שמור ויופיע שם.',
     m_edit: 'עריכת הנכס', m_post: 'יצירת פוסט', m_postSub: 'לאינסטגרם, לפייסבוק או לוואטסאפ', m_view: 'צפייה ב-Dira Deals', m_copy: 'העתקת קישור', m_sold: 'סימון כ"נמכר"', m_rented: 'סימון כ"הושכר"', m_activeSale: 'סימון כ"למכירה"', m_activeRent: 'סימון כ"להשכרה"', m_activeSub: 'מסיר את תג הנמכר', m_activeSubRent: 'מסיר את תג ההושכר', m_del: 'מחיקת הנכס', cancel: 'ביטול',
     delQ: 'למחוק את הנכס? הוא יורד מ-Dira Deals ואי אפשר לבטל.', del: 'מחיקה', deleted: 'הנכס נמחק', markedSold: 'סומן כנמכר', markedRented: 'סומן כהושכר', markedActive: 'שוב למכירה', markedActiveRent: 'שוב להשכרה',
-    p_title: 'יצירת פוסט', p_post: 'פוסט', p_story: 'סטורי', p_style: 'סגנון', p_framed: 'ממוסגר', p_full: 'תמונה מלאה', p_fade: 'גרדיאנט', p_addPhoto: 'הוספת תמונה', p_photosHelp: 'בחרו עד 4 תמונות.', p_alsoListing: 'להוסיף את התמונות הנוספות לנכס', p_moveHint: 'החזיקו תמונה כדי להזיז אותה. צבטו כדי להגדיל.', p_moveHintSt: 'גררו את המדבקה כדי להזיז אותה, צבטו לשינוי גודל. החזיקו תמונה כדי להזיז אותה.', p_sticker: 'מדבקה', p_none: 'בלי', p_bg: 'רקע', p_tag: 'צבע תגית', p_font: 'גופן', p_fonts: ['מודרני', 'עגול', 'חזק', 'קלאסי'], p_translate: 'תרגום הכותרת', p_caption: 'כיתוב', p_saveImg: 'שמירת תמונה', p_working: 'רגע…', p_needPhoto: 'בחרו לפחות תמונה אחת.', p_capCopied: 'הכיתוב הועתק. לשמירת התמונה בחרו "שמור תמונה".', p_savedCap: 'התמונה נשמרה. הכיתוב הועתק.', p_saved: 'התמונה נשמרה', p_shareSave: 'שיתוף / שמירה', p_download: 'הורדת תמונה', p_tapSave: 'בחרו "שמור תמונה" כדי לשמור אותה בתמונות.', p_ready: 'התמונה מוכנה.', p_delete: 'מחיקת הפוסט', p_custom: 'צבע אחר', p_delQ: 'למחוק את הפוסט? הנכס נשאר.',
+    p_title: 'יצירת פוסט', p_post: 'פוסט', p_story: 'סטורי', p_style: 'סגנון', p_framed: 'ממוסגר', p_full: 'תמונה מלאה', p_fade: 'גרדיאנט', p_addPhoto: 'הוספת תמונה', p_photosHelp: 'בחרו עד 4 תמונות.', p_alsoListing: 'להוסיף את התמונות הנוספות לנכס', p_moveHint: 'החזיקו תמונה כדי להזיז אותה. צבטו כדי להגדיל.', p_moveHintSt: 'גררו את המדבקה כדי להזיז אותה, צבטו לשינוי גודל. גררו לפח כדי להסיר.', p_sticker: 'מדבקה', p_stickers: 'מדבקות', p_none: 'בלי', p_bg: 'רקע', p_tag: 'צבע תגית', p_font: 'גופן', p_fonts: ['מודרני', 'עגול', 'חזק', 'קלאסי'], p_translate: 'תרגום הכותרת', p_caption: 'כיתוב', p_saveImg: 'שמירת תמונה', p_working: 'רגע…', p_needPhoto: 'בחרו לפחות תמונה אחת.', p_capCopied: 'הכיתוב הועתק. לשמירת התמונה בחרו "שמור תמונה".', p_savedCap: 'התמונה נשמרה. הכיתוב הועתק.', p_saved: 'התמונה נשמרה', p_shareSave: 'שיתוף / שמירה', p_download: 'הורדת תמונה', p_tapSave: 'בחרו "שמור תמונה" כדי לשמור אותה בתמונות.', p_ready: 'התמונה מוכנה.', p_delete: 'מחיקת הפוסט', p_custom: 'צבע אחר', p_delQ: 'למחוק את הפוסט? הנכס נשאר.',
     posts_h: 'הפוסטים שלי', posts_p: 'לאינסטגרם, לפייסבוק ולוואטסאפ', posts_soon: 'עדיין אין פוסטים. לחצו על "יצירת פוסט" בכל נכס.', untitled: 'נכס חדש', openMaker: 'פתיחת עורך הכרטיסים',
     prof_h: 'פרופיל', pageH: 'העמוד שלכם ב-Dira Deals', pageP: 'הוסיפו את הקישור לפרופילים שלכם באינסטגרם, בפייסבוק ובוואטסאפ.', username: 'שם משתמש', youH: 'אתם', edit: 'עריכה', settingsH: 'הגדרות', viewPage: 'פתיחת העמוד', share: 'שיתוף', editDetails: 'עריכת הפרטים', lang: 'שפה', signout: 'יציאה', pageSoon: 'העמוד שלכם עולה יחד עם אתר Dira Deals.',
     err: 'משהו השתבש. נסו שוב.', offline: 'אין חיבור. השינויים יישמרו כשתחזרו לרשת.', micNo: 'המיקרופון לא זמין בדפדפן הזה.'
@@ -115,6 +115,7 @@ const $ = (s, r = document) => r.querySelector(s);
 /* ---------- icons ---------- */
 const I = (p, w = 20, extra = '') => `<svg width="${w}" height="${w}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ${extra}>${p}</svg>`;
 const IC = {
+  sticker: I('<path d="M20.5 12.5V7a3.5 3.5 0 0 0-3.5-3.5H7A3.5 3.5 0 0 0 3.5 7v10A3.5 3.5 0 0 0 7 20.5h5.5z"/><path d="M20.5 12.5h-4.5a3.5 3.5 0 0 0-3.5 3.5v4.5"/><path d="M8.5 9.5h.01M14.5 9.5h.01" stroke-width="2.6"/><path d="M8.5 13.5c.8 1 2 1.5 3.3 1.4"/>', 22),
   plus: I('<path d="M12 5v14M5 12h14"/>', 20, 'stroke-width="2.4"'), back: I('<path d="M15 18l-6-6 6-6"/>', 22, 'class="flip"'), dots: `<svg width="20" height="20" viewBox="0 0 24 24" fill="#57534E" aria-hidden="true"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg>`,
   post: I('<rect x="3.5" y="3.5" width="17" height="17" rx="3.5"/><circle cx="9" cy="9" r="1.7"/><path d="m20.5 15.5-4.5-4.5-9.5 9.5"/>', 16), home: I('<path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/>', 22), posts: I('<rect x="3.5" y="3.5" width="17" height="17" rx="3.5"/><circle cx="9" cy="9" r="1.7"/><path d="m20.5 15.5-4.5-4.5-9.5 9.5"/>', 22),
   user: I('<circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.6 3.1-6 7-6s7 2.4 7 6"/>', 22), spark: I('<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/>', 18),
@@ -491,7 +492,13 @@ function postGrid(urls, gap, bg, rad, crops = {}) {
 }
 // The card is laid out at 360 px wide; it is saved at 3x (1080 x 1350 post, 1080 x 1920 story).
 const STICKERS = ['exclusive', 'exclusive-black', 'exclusive-white', 'price-drop', 'price-drop-white', 'sold-box', 'great-investment', 'dream-home', 'dream-home-silver'];
-const ST_DEF = { post: { x: .74, y: .22, s: .4 }, story: { x: .72, y: .2, s: .42 } };
+const ST_DEF = { post: { x: .5, y: .34, s: .3 }, story: { x: .5, y: .32, s: .3 } };
+function stCenter() {
+  const card = $('.pprev .pcard'), cell = card?.querySelector('[data-pi]'); const s = .3;
+  if (!card || !cell) return { x: .5, y: .4, s };
+  const c = card.getBoundingClientRect(), g = cell.parentElement.getBoundingClientRect();
+  return { x: (g.left + g.width / 2 - c.left) / c.width, y: (g.top + g.height / 2 - c.top) / c.height, s };
+}
 function stPos(P) { return { ...ST_DEF[P.kind], ...(P.stPos?.[P.kind] || {}) }; }
 function postCard(x, P) {
   const html = postCardBase(x, P).replace(/(class="pcard" dir="\w+" style=")/, '$1position:relative;');
@@ -558,14 +565,13 @@ function vPost(listingId, postId) {
   return backHeader(w.p_title, postId ? '#/posts' : '#/listings').replace('</h1>', `</h1>${postId ? `<button class="iconbtn" data-a="p-del" aria-label="${esc(w.p_delete)}" style="margin-inline-start:auto">${IC.trash}</button>` : ''}`) + `<main style="gap:14px;padding-bottom:120px">
   <div class="seg" style="grid-template-columns:1fr 1fr"><button aria-pressed="${!story}" data-a="p-kind" data-v="post">${esc(w.p_post)}</button><button aria-pressed="${story}" data-a="p-kind" data-v="story">${esc(w.p_story)}</button></div>
   <div class="pprev" style="width:${pw}px;height:${ph}px;direction:ltr"><div style="transform:scale(${sc});transform-origin:top left;width:360px">${postCard(x, P)}</div></div>
-  <p class="help" style="text-align:center;margin-top:-4px">${esc(P.sticker ? w.p_moveHintSt : w.p_moveHint)}</p>
+  <div class="ptools"><button class="btn ghost stbtn" data-a="p-stsheet" aria-label="${esc(w.p_sticker)}">${IC.sticker}<span>${esc(w.p_sticker)}</span></button><p class="help">${esc(P.sticker ? w.p_moveHintSt : w.p_moveHint)}</p></div>
   <div class="card ppanel">
   ${sec(w.p_style, `<div class="sgrid">${tile('framed', w.p_framed, fr)}${tile('full', w.p_full, fp)}${tile('fade', w.p_fade, fd)}</div>`)}
   ${sec(w.photos, `<div class="pstrip-w"><div class="pstrip">${strip}<label class="ptile add">${I('<path d="M12 5v14M5 12h14"/>', 22)}<span>${esc(w.p_addPhoto)}</span><input type="file" accept="image/*" multiple data-a="p-upload" hidden></label></div></div><p class="help">${esc(w.p_photosHelp)}</p><label class="switch"><input type="checkbox" data-a="p-addlisting" ${P.addToListing ? 'checked' : ''}><span>${esc(w.p_alsoListing)}</span></label>`)}
   ${sec(w.p_bg, sw(POST_BG, P.bg, 'p-bg'))}
   ${sec(w.p_tag, sw(POST_TAG, P.tag, 'p-tag'))}
   ${sec(w.p_font, `<div class="fgrid">${fonts}</div>`)}
-  ${sec(w.p_sticker, `<div class="stgrid">${STICKERS.map(k => `<button class="sttile" aria-pressed="${P.sticker === k}" data-a="p-st" data-v="${k}"><img src="stickers/${k}-${P.lang}.svg" alt=""></button>`).join('')}</div>`)}
   ${sec(w.lang, `<div class="seg" style="grid-template-columns:1fr 1fr"><button aria-pressed="${P.lang === 'en'}" data-a="p-lang" data-v="en">English</button><button aria-pressed="${P.lang === 'he'}" data-a="p-lang" data-v="he">עברית</button></div>${!postHeadline(x, P) && (x.title_en || x.title_he || x.headline) ? `<button class="btn soft sm" data-a="p-translate" ${S.post.busy === 'tr' ? 'disabled' : ''}>${IC.spark}${esc(S.post.busy === 'tr' ? w.reading : w.p_translate)}</button>` : ''}`)}
   ${sec(w.p_caption, S.post.capEdit ? `<textarea class="inp" rows="6" data-a="p-cap" dir="auto">${esc(P.caption)}</textarea>` : `<p class="pcap" dir="auto">${esc(P.caption)}</p>`, `<button class="linkbtn" data-a="p-capedit">${esc(S.post.capEdit ? w.done : w.edit)}</button>`)}
   </div></main>
@@ -610,12 +616,15 @@ function bindPreview() {
   // Sticker: drag right away, pinch to resize
   const stEl = () => box.querySelector('[data-st]');
   let sg = null;
-  const stStart = (pt, d) => { const P = S.post.P, card = box.querySelector('.pcard').getBoundingClientRect(); sg = { base: stPos(P), p0: pt, d0: d || 0, card }; stEl().classList.add('pmove'); };
+  const bin = () => box.querySelector('.stbin') || box.appendChild(Object.assign(document.createElement('div'), { className: 'stbin', innerHTML: IC.trash }));
+  const overBin = pt => { const r = bin().getBoundingClientRect(); return pt.x > r.left - 14 && pt.x < r.right + 14 && pt.y > r.top - 14 && pt.y < r.bottom + 14; };
+  const stStart = (pt, d) => { const P = S.post.P, card = box.querySelector('.pcard').getBoundingClientRect(); sg = { base: stPos(P), p0: pt, d0: d || 0, card, last: pt }; stEl().classList.add('pmove'); bin().classList.add('on'); };
   const stMove = (pt, d) => { const P = S.post.P, q = { ...sg.base };
     q.x = Math.max(0, Math.min(1, q.x + (pt.x - sg.p0.x) / sg.card.width)); q.y = Math.max(0, Math.min(1, q.y + (pt.y - sg.p0.y) / sg.card.height));
-    if (d && sg.d0) q.s = Math.max(.15, Math.min(.9, sg.base.s * d / sg.d0));
-    P.stPos ||= {}; P.stPos[P.kind] = q; const el = stEl(); el.style.left = q.x * 100 + '%'; el.style.top = q.y * 100 + '%'; el.style.width = q.s * 360 + 'px'; };
-  const stEnd = () => { if (sg) { sg = null; render(); } };
+    if (d && sg.d0) { q.s = Math.max(.12, Math.min(.9, sg.base.s * d / sg.d0)); sg.pinched = true; }
+    P.stPos ||= {}; P.stPos[P.kind] = q; const el = stEl(); el.style.left = q.x * 100 + '%'; el.style.top = q.y * 100 + '%'; el.style.width = q.s * 360 + 'px';
+    sg.last = pt; const o = !d && overBin(pt); bin().classList.toggle('hot', o); el.style.opacity = o ? '.45' : ''; };
+  const stEnd = () => { if (sg) { const P = S.post.P; if (overBin(sg.last) && !sg.pinched) { P.sticker = null; if (P.stPos) delete P.stPos[P.kind]; } sg = null; render(); } };
   box.addEventListener('touchstart', e => {
     const t = e.touches, onSt = e.target.closest?.('[data-st]') || (sg && t.length === 2);
     if (onSt && stEl()) { e.preventDefault(); clearTimeout(timer); g = null; stStart(mid(t), t.length === 2 ? dist(t) : 0); return; }
@@ -994,7 +1003,8 @@ document.addEventListener('click', async e => {
   const handled = {
     'close-sheet': () => closeSheet(), 'close-sheet-go': () => closeSheet(),
     'p-kind': () => { S.post.P.kind = el.dataset.v; render(); }, 'p-style': () => { S.post.P.style = el.dataset.v; render(); },
-    'p-st': () => { const P = S.post.P, v = el.dataset.v; P.sticker = P.sticker === v ? null : v; render(); },
+    'p-stsheet': () => { const P = S.post.P, w = t(); sheet(`<h2 style="font-size:20px;font-weight:700;margin:4px 4px 14px">${esc(w.p_stickers)}</h2><div class="stgrid">${STICKERS.map(k => `<button class="sttile" aria-pressed="${P.sticker === k}" data-a="p-st" data-v="${k}"><img src="stickers/${k}-${P.lang}.svg" alt=""></button>`).join('')}</div>`); },
+    'p-st': () => { const P = S.post.P, v = el.dataset.v; closeSheet(); P.sticker = v; P.stPos ||= {}; P.stPos[P.kind] = stCenter(); render(); },
     'p-photo': () => { const P = S.post.P, u = el.dataset.v, i = P.photos.indexOf(u); if (i >= 0) { if (P.photos.length > 1) P.photos.splice(i, 1); } else if (P.photos.length < 4) P.photos.push(u); else return toast(t().p_photosHelp); render(); },
     'p-bg': () => { S.post.P.bg = el.dataset.v; render(); }, 'p-tag': () => { S.post.P.tag = el.dataset.v; render(); },
     'p-font': () => { S.post.P.font = +el.dataset.v; render(); },
