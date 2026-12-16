@@ -49,7 +49,7 @@ const W = {
     soonSite: 'The Dira Deals website opens soon. Your listing is saved and will appear there.',
     m_edit: 'Edit listing', m_post: 'Create a post', m_postSub: 'For Instagram, Facebook or WhatsApp', m_view: 'View on Dira Deals', m_copy: 'Copy link', m_sold: 'Mark as \'Sold\'', m_rented: 'Mark as \'Rented\'', m_activeSale: 'Mark as \'For Sale\' again', m_activeRent: 'Mark as \'For Rent\' again', m_activeSub: 'Removes the Sold tag', m_activeSubRent: 'Removes the Rented tag', m_del: 'Delete listing', cancel: 'Cancel',
     delQ: 'Delete this listing? It comes off Dira Deals and can\'t be undone.', del: 'Delete', deleted: 'Listing deleted', markedSold: 'Marked as sold', markedRented: 'Marked as rented', markedActive: 'For sale again', markedActiveRent: 'For rent again',
-    p_title: 'Create a post', p_post: 'Post', p_story: 'Story', p_style: 'Style', p_framed: 'Framed', p_full: 'Full photo', p_fade: 'Fade', p_addPhoto: 'Add photo', p_photosHelp: 'Tap to choose up to 4. The numbers show the order.', p_alsoListing: 'Also add new photos to the listing', p_bg: 'Background', p_tag: 'Tag color', p_font: 'Font', p_fonts: ['Modern', 'Round', 'Strong', 'Classic'], p_translate: 'Translate the headline', p_caption: 'Caption', p_saveImg: 'Save image', p_working: 'One moment…', p_needPhoto: 'Choose at least one photo.', p_capCopied: 'Caption copied. Paste it in your post.', p_savedCap: 'Image saved. Caption copied.', p_saved: 'Image saved', p_delete: 'Delete post', p_custom: 'Custom color', p_delQ: 'Delete this post? The listing stays.',
+    p_title: 'Create a post', p_post: 'Post', p_story: 'Story', p_style: 'Style', p_framed: 'Framed', p_full: 'Full photo', p_fade: 'Fade', p_addPhoto: 'Add photo', p_photosHelp: 'Tap to choose up to 4. The numbers show the order.', p_alsoListing: 'Save new photos to the listing', p_bg: 'Background', p_tag: 'Tag color', p_font: 'Font', p_fonts: ['Modern', 'Round', 'Strong', 'Classic'], p_translate: 'Translate the headline', p_caption: 'Caption', p_saveImg: 'Save image', p_working: 'One moment…', p_needPhoto: 'Choose at least one photo.', p_capCopied: 'Caption copied. Paste it in your post.', p_savedCap: 'Image saved. Caption copied.', p_saved: 'Image saved', p_tapSave: 'Tap "Save Image" to add it to your photos.', p_ready: 'Your image is ready.', p_delete: 'Delete post', p_custom: 'Custom color', p_delQ: 'Delete this post? The listing stays.',
     posts_h: 'My posts', posts_p: 'For Instagram, Facebook and WhatsApp', posts_soon: 'No posts yet. Tap "Create a post" on any listing.', untitled: 'New listing', openMaker: 'Open the card maker',
     prof_h: 'Profile', pageH: 'Your Dira Deals page', pageP: 'Add this link to your Instagram, Facebook and WhatsApp profiles.', username: 'Username', youH: 'You', edit: 'Edit', settingsH: 'Settings', viewPage: 'Open page', share: 'Share', editDetails: 'Edit your details', lang: 'Language', signout: 'Sign out', pageSoon: 'Your page goes live with the Dira Deals website.',
     err: 'Something went wrong. Try again.', offline: 'No connection. Your changes will be saved when you\'re back online.', micNo: 'Microphone not available on this browser.'
@@ -89,7 +89,7 @@ const W = {
     soonSite: 'אתר Dira Deals נפתח בקרוב. הנכס שמור ויופיע שם.',
     m_edit: 'עריכת הנכס', m_post: 'יצירת פוסט', m_postSub: 'לאינסטגרם, לפייסבוק או לוואטסאפ', m_view: 'צפייה ב-Dira Deals', m_copy: 'העתקת קישור', m_sold: 'סימון כ"נמכר"', m_rented: 'סימון כ"הושכר"', m_activeSale: 'סימון כ"למכירה"', m_activeRent: 'סימון כ"להשכרה"', m_activeSub: 'מסיר את תג הנמכר', m_activeSubRent: 'מסיר את תג ההושכר', m_del: 'מחיקת הנכס', cancel: 'ביטול',
     delQ: 'למחוק את הנכס? הוא יורד מ-Dira Deals ואי אפשר לבטל.', del: 'מחיקה', deleted: 'הנכס נמחק', markedSold: 'סומן כנמכר', markedRented: 'סומן כהושכר', markedActive: 'שוב למכירה', markedActiveRent: 'שוב להשכרה',
-    p_title: 'יצירת פוסט', p_post: 'פוסט', p_story: 'סטורי', p_style: 'סגנון', p_framed: 'ממוסגר', p_full: 'תמונה מלאה', p_fade: 'גרדיאנט', p_addPhoto: 'הוספת תמונה', p_photosHelp: 'בחרו עד 4. המספרים מראים את הסדר.', p_alsoListing: 'להוסיף תמונות חדשות גם לנכס', p_bg: 'רקע', p_tag: 'צבע תגית', p_font: 'גופן', p_fonts: ['מודרני', 'עגול', 'חזק', 'קלאסי'], p_translate: 'תרגום הכותרת', p_caption: 'כיתוב', p_saveImg: 'שמירת תמונה', p_working: 'רגע…', p_needPhoto: 'בחרו לפחות תמונה אחת.', p_capCopied: 'הכיתוב הועתק. הדביקו אותו בפוסט.', p_savedCap: 'התמונה נשמרה. הכיתוב הועתק.', p_saved: 'התמונה נשמרה', p_delete: 'מחיקת הפוסט', p_custom: 'צבע אחר', p_delQ: 'למחוק את הפוסט? הנכס נשאר.',
+    p_title: 'יצירת פוסט', p_post: 'פוסט', p_story: 'סטורי', p_style: 'סגנון', p_framed: 'ממוסגר', p_full: 'תמונה מלאה', p_fade: 'גרדיאנט', p_addPhoto: 'הוספת תמונה', p_photosHelp: 'בחרו עד 4. המספרים מראים את הסדר.', p_alsoListing: 'לשמור תמונות חדשות בנכס', p_bg: 'רקע', p_tag: 'צבע תגית', p_font: 'גופן', p_fonts: ['מודרני', 'עגול', 'חזק', 'קלאסי'], p_translate: 'תרגום הכותרת', p_caption: 'כיתוב', p_saveImg: 'שמירת תמונה', p_working: 'רגע…', p_needPhoto: 'בחרו לפחות תמונה אחת.', p_capCopied: 'הכיתוב הועתק. הדביקו אותו בפוסט.', p_savedCap: 'התמונה נשמרה. הכיתוב הועתק.', p_saved: 'התמונה נשמרה', p_tapSave: 'בחרו "שמור תמונה" כדי לשמור אותה בתמונות.', p_ready: 'התמונה מוכנה.', p_delete: 'מחיקת הפוסט', p_custom: 'צבע אחר', p_delQ: 'למחוק את הפוסט? הנכס נשאר.',
     posts_h: 'הפוסטים שלי', posts_p: 'לאינסטגרם, לפייסבוק ולוואטסאפ', posts_soon: 'עדיין אין פוסטים. לחצו על "יצירת פוסט" בכל נכס.', untitled: 'נכס חדש', openMaker: 'פתיחת עורך הכרטיסים',
     prof_h: 'פרופיל', pageH: 'העמוד שלכם ב-Dira Deals', pageP: 'הוסיפו את הקישור לפרופילים שלכם באינסטגרם, בפייסבוק ובוואטסאפ.', username: 'שם משתמש', youH: 'אתם', edit: 'עריכה', settingsH: 'הגדרות', viewPage: 'פתיחת העמוד', share: 'שיתוף', editDetails: 'עריכת הפרטים', lang: 'שפה', signout: 'יציאה', pageSoon: 'העמוד שלכם עולה יחד עם אתר Dira Deals.',
     err: 'משהו השתבש. נסו שוב.', offline: 'אין חיבור. השינויים יישמרו כשתחזרו לרשת.', micNo: 'המיקרופון לא זמין בדפדפן הזה.'
@@ -579,24 +579,47 @@ async function savePost(x, P, blob) {
     history.replaceState(null, '', '#/post/' + x.id + '/' + rec.id); S.lastH = location.hash;
   } catch (e) { console.error(e); }
 }
-async function postAction(kind) {
+function postKey(P) { const { caption, ...r } = P; return S.post.listingId + JSON.stringify(r); }
+let preT;
+// Build the image in the background, so Share can open the share sheet right on the tap (iPhone needs that)
+function prerender() {
+  clearTimeout(preT); const P = S.post?.P; if (!P || !P.photos.length) return;
+  const k = postKey(P); if (S.post.ready?.key === k || S.post.pending === k) return;
+  preT = setTimeout(async () => {
+    if (!S.post) return; const P = S.post.P, k = postKey(P), x = S.listings.find(l => l.id === S.post.listingId);
+    S.post.pending = k;
+    try { const blob = await postImage(x, P); if (S.post && postKey(S.post.P) === k) S.post.ready = { key: k, blob }; } catch (e) { console.error(e); }
+    if (S.post && S.post.pending === k) S.post.pending = '';
+  }, 600);
+}
+function canShareFiles() { try { return !!navigator.canShare?.({ files: [new File([new Blob(['x'], { type: 'image/jpeg' })], 'a.jpg', { type: 'image/jpeg' })] }); } catch { return false; } }
+function postName(x, P) { return `dira-${(x.street || 'listing').replace(/[^\w֐-׿]+/g, '-').toLowerCase()}-${P.kind}.jpg`; }
+// Must run straight from a tap, with nothing awaited before navigator.share
+function postDeliver(kind) {
+  const w = t(), x = S.listings.find(l => l.id === S.post.listingId), P = S.post.P, blob = S.post.ready.blob, name = postName(x, P);
+  if (canShareFiles()) {
+    if (kind === 'share') navigator.clipboard?.writeText(P.caption).then(() => toast(w.p_capCopied, 3500)).catch(() => {});
+    navigator.share({ files: [new File([blob], name, { type: 'image/jpeg' })] })
+      .then(() => savePost(x, P, blob)).catch(e => { if (e.name !== 'AbortError') { console.error(e); toast(w.err); } });
+    if (kind === 'save') toast(w.p_tapSave, 4500);
+  } else {
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 4000);
+    if (kind === 'share') { navigator.clipboard?.writeText(P.caption).catch(() => {}); toast(w.p_savedCap, 3500); } else toast(w.p_saved);
+    savePost(x, P, blob);
+  }
+}
+function postAction(kind) {
   const w = t(), x = S.listings.find(l => l.id === S.post.listingId), P = S.post.P;
   if (!P.photos.length) return toast(w.p_needPhoto);
-  S.post.busy = kind; render();
-  try {
-    const blob = await postImage(x, P);
-    const name = `dira-${(x.street || 'listing').replace(/[^\w֐-׿]+/g, '-').toLowerCase()}-${P.kind}.jpg`;
-    const file = new File([blob], name, { type: 'image/jpeg' });
-    if (kind === 'share' && navigator.canShare?.({ files: [file] })) {
-      try { await navigator.clipboard?.writeText(P.caption); toast(w.p_capCopied, 3500); } catch {}
-      try { await navigator.share({ files: [file], text: P.caption }); } catch (e) { if (e.name !== 'AbortError') throw e; }
-    } else {
-      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 4000);
-      if (kind === 'share') { try { await navigator.clipboard?.writeText(P.caption); } catch {} toast(w.p_savedCap, 3500); } else toast(w.p_saved);
-    }
-    await savePost(x, P, blob);
-  } catch (e) { console.error(e); toast(w.err); }
-  S.post.busy = ''; render();
+  if (S.post.ready?.key === postKey(P)) return postDeliver(kind);
+  // Not built yet: build it, then (on phones) ask for one more tap to open the share sheet
+  S.post.busy = kind; render(); clearTimeout(preT);
+  const k = postKey(P);
+  postImage(x, P).then(blob => {
+    if (!S.post) return; S.post.ready = { key: k, blob }; S.post.busy = ''; render();
+    if (canShareFiles()) sheet(`<p style="font-size:17px;line-height:1.5;color:var(--ink);padding:8px 4px 12px">${esc(w.p_ready)}</p><button class="btn pri full" style="min-height:50px" data-a="p-go" data-v="${kind}">${kind === 'share' ? IC.share + esc(w.share) : esc(w.p_saveImg)}</button>`);
+    else postDeliver(kind);
+  }).catch(e => { console.error(e); toast(w.err); if (S.post) { S.post.busy = ''; render(); } });
 }
 async function postUpload(files) {
   const w = t(), x = S.listings.find(l => l.id === S.post.listingId), P = S.post.P;
@@ -673,6 +696,7 @@ async function render() {
   const moved = S.lastH !== h; S.lastH = h; const y = window.scrollY;
   app().innerHTML = html; if (moved) { window.scrollTo(0, 0); const m = app().querySelector('main'); if (m) { m.classList.add('enter'); } } else window.scrollTo(0, y);
   if (r === 'details') checkSlug();
+  if (r === 'post') prerender();
   if (r === 'live') celebrate(extra !== 'updated' && S.listings.filter(l => !l.is_draft).length === 1);
 }
 function celebrate(first) {
@@ -906,7 +930,7 @@ document.addEventListener('click', async e => {
     'p-font': () => { S.post.P.font = +el.dataset.v; render(); },
     'p-lang': () => { const P = S.post.P, x = S.listings.find(l => l.id === S.post.listingId); if (P.lang === el.dataset.v) return; P.lang = el.dataset.v; P.caption = postCaption(x, P.lang); render(); },
     'p-translate': () => postTranslate(), 'p-capedit': () => { S.post.capEdit = !S.post.capEdit; render(); },
-    'p-save': () => postAction('save'), 'p-share': () => postAction('share'),
+    'p-save': () => postAction('save'), 'p-share': () => postAction('share'), 'p-go': () => { const k = el.dataset.v; closeSheet(); postDeliver(k); },
     'p-del': () => sheet(`<p style="font-size:17px;line-height:1.5;color:var(--ink);padding:8px 4px 12px">${esc(t().p_delQ)}</p><button class="btn full" style="min-height:50px;background:var(--red);color:#fff" data-a="p-del-yes">${esc(t().p_delete)}</button><button class="btn soft full" style="min-height:48px" data-a="close-sheet">${esc(t().cancel)}</button>`),
     'p-del-yes': async () => { try { await db.removePost(S.post.postId); S.posts = S.posts.filter(p => p.id !== S.post.postId); S.post = null; closeSheet(); go('#/posts'); } catch (e) { toast(t().err); } }, menu: () => menu(id), 'm-edit': () => { closeSheet(); go('#/edit/' + id); }, 'm-status': () => setStatus(id), 'm-del': () => confirmDel(id), 'm-del-yes': () => delListing(id),
     view: () => openSite(S.listings.find(l => l.id === id)), copy: () => copy(listingUrl(S.listings.find(l => l.id === id))),
