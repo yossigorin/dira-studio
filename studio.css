@@ -275,3 +275,14 @@ html[dir=rtl] .empty-ill .phtag .tag{transform-origin:top right}
 .spin.sm{width:16px;height:16px;border-width:2px}
 .irow .addr,.irow .meta{white-space:normal;overflow:visible;text-overflow:clip}
 .dpill{font-size:13px;font-weight:600;color:#92400E;background:#FEF3C7;border-radius:999px;padding:3px 10px;flex:none}
+.coach{position:absolute;z-index:20;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none;animation:fadein .25s ease}
+.coach.out{opacity:0;transition:opacity .25s}
+.c-hand{position:relative;width:64px;height:64px;border-radius:50%;background:rgba(28,25,23,.55);display:flex;align-items:center;justify-content:center;color:#fff;animation:c-drag 2.4s ease-in-out infinite}
+.c-hand svg{stroke:#fff}
+.c-dot{position:absolute;top:50%;width:12px;height:12px;margin-top:-6px;border-radius:50%;background:#fff;opacity:0;animation:c-pinch 2.4s ease-in-out infinite}
+.c-dot.a{left:50%;margin-left:-18px}.c-dot.b{left:50%;margin-left:6px;animation-name:c-pinch2}
+.c-txt{background:rgba(28,25,23,.82);color:#fff;font-size:15px;font-weight:600;padding:7px 12px;border-radius:999px;white-space:nowrap}
+@keyframes c-drag{0%,100%{transform:translateX(0)}20%{transform:translateX(-18px)}40%{transform:translateX(18px)}55%{transform:translateX(0)}}
+@keyframes c-pinch{0%,55%{opacity:0;transform:translateX(0)}65%{opacity:.9}85%{opacity:.9;transform:translateX(-14px)}100%{opacity:0;transform:translateX(-14px)}}
+@keyframes c-pinch2{0%,55%{opacity:0;transform:translateX(0)}65%{opacity:.9}85%{opacity:.9;transform:translateX(14px)}100%{opacity:0;transform:translateX(14px)}}
+@media (prefers-reduced-motion:reduce){.c-hand,.c-dot{animation:none}}
