@@ -286,3 +286,4 @@ html[dir=rtl] .empty-ill .phtag .tag{transform-origin:top right}
 @keyframes c-pinch{0%,55%{opacity:0;transform:translateX(0)}65%{opacity:.9}85%{opacity:.9;transform:translateX(-14px)}100%{opacity:0;transform:translateX(-14px)}}
 @keyframes c-pinch2{0%,55%{opacity:0;transform:translateX(0)}65%{opacity:.9}85%{opacity:.9;transform:translateX(14px)}100%{opacity:0;transform:translateX(14px)}}
 @media (prefers-reduced-motion:reduce){.c-hand,.c-dot{animation:none}}
+.c-txt{white-space:normal;text-align:center;max-width:220px}
