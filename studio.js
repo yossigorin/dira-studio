@@ -750,9 +750,13 @@ function coach(kind) {
   const key = kind === 'st' ? 'ds-hint-st' : 'ds-hint-photo'; let seen = false; try { seen = !!localStorage.getItem(key); } catch {}
   if (seen) return;
   const target = kind === 'st' ? box.querySelector('[data-st]') : box.querySelector('[data-pi]'); if (!target) return;
-  const b = box.getBoundingClientRect(), r = target.getBoundingClientRect();
+  const b = box.getBoundingClientRect();
+  // photo hint: centered on the whole photo area, not on one photo
+  const rs = kind === 'st' ? [target.getBoundingClientRect()] : [...box.querySelectorAll('[data-pi]')].map(n => n.getBoundingClientRect());
+  const L = Math.min(...rs.map(q => q.left)), T = Math.min(...rs.map(q => q.top)), R2 = Math.max(...rs.map(q => q.right)), B2 = Math.max(...rs.map(q => q.bottom));
+  const r = { left: L, top: T, width: R2 - L, height: B2 - T };
   const el = document.createElement('div'); el.className = 'coach'; el.setAttribute('aria-hidden', 'true');
-  el.style.left = (r.left - b.left + r.width / 2) + 'px'; el.style.top = (r.top - b.top + Math.min(r.height / 2, 150)) + 'px';
+  el.style.left = (r.left - b.left + r.width / 2) + 'px'; el.style.top = (r.top - b.top + r.height / 2) + 'px';
   el.innerHTML = `<span class="c-hand"><i class="c-dot a"></i><i class="c-dot b"></i>${I('<path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V10m0-1.5a1.5 1.5 0 0 1 3 0V11m0-1a1.5 1.5 0 0 1 3 0v4.5a6 6 0 0 1-6 6h-1.2a5 5 0 0 1-4-2l-3-4a1.5 1.5 0 0 1 2.3-1.9L9 14V11"/>', 30)}</span><span class="c-txt">${esc(kind === 'st' ? t().p_hintSt : t().p_hintPhoto)}</span>`;
   box.appendChild(el);
   // keep the text pill inside the card while the hand stays on the photo

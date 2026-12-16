@@ -275,7 +275,7 @@ html[dir=rtl] .empty-ill .phtag .tag{transform-origin:top right}
 .spin.sm{width:16px;height:16px;border-width:2px}
 .irow .addr,.irow .meta{white-space:normal;overflow:visible;text-overflow:clip}
 .dpill{font-size:13px;font-weight:600;color:#92400E;background:#FEF3C7;border-radius:999px;padding:3px 10px;flex:none}
-.coach{position:absolute;z-index:20;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none;animation:fadein .25s ease}
+.coach{position:absolute;z-index:20;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:18px;pointer-events:none;animation:fadein .25s ease}
 .coach.out{opacity:0;transition:opacity .25s}
 .c-hand{position:relative;width:64px;height:64px;border-radius:50%;background:rgba(28,25,23,.55);display:flex;align-items:center;justify-content:center;color:#fff;animation:c-drag 2.4s ease-in-out infinite}
 .c-hand svg{stroke:#fff}
