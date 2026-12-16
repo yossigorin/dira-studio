@@ -748,6 +748,9 @@ function coach(kind) {
   el.style.left = (r.left - b.left + r.width / 2) + 'px'; el.style.top = (r.top - b.top + Math.min(r.height / 2, 150)) + 'px';
   el.innerHTML = `<span class="c-hand"><i class="c-dot a"></i><i class="c-dot b"></i>${I('<path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V10m0-1.5a1.5 1.5 0 0 1 3 0V11m0-1a1.5 1.5 0 0 1 3 0v4.5a6 6 0 0 1-6 6h-1.2a5 5 0 0 1-4-2l-3-4a1.5 1.5 0 0 1 2.3-1.9L9 14V11"/>', 30)}</span><span class="c-txt">${esc(kind === 'st' ? t().p_hintSt : t().p_hintPhoto)}</span>`;
   box.appendChild(el);
+  // keep the text pill inside the card while the hand stays on the photo
+  const tx = el.querySelector('.c-txt'), tr = tx.getBoundingClientRect(), pad = 10;
+  const dx = Math.max(b.left + pad - tr.left, 0) + Math.min(b.right - pad - tr.right, 0); if (dx) tx.style.transform = `translateX(${dx}px)`;
   const done = () => { try { localStorage.setItem(key, '1'); } catch {} el.classList.add('out'); setTimeout(() => el.remove(), 300); box.removeEventListener('pointerdown', done, true); box.removeEventListener('touchstart', done, true); };
   box.addEventListener('pointerdown', done, true); box.addEventListener('touchstart', done, { capture: true, passive: true }); setTimeout(done, 6000);
 }
