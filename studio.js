@@ -155,10 +155,9 @@ const real = {
   async places() { const [c, n] = await Promise.all([sb.from('cities').select('id,slug,name_en,name_he,sort').order('sort'), sb.from('neighborhoods').select('id,city_id,slug,name_en,name_he,sort').order('sort')]); if (c.error || n.error) throw c.error || n.error; return { cities: c.data, hoods: n.data }; },
   async listings(uid) { const { data, error } = await sb.from('listings').select('*').eq('agent_id', uid).order('updated_at', { ascending: false }); if (error) throw error; return data; },
   async events(ids) { if (!ids.length) return []; const { data, error } = await sb.from('listing_events').select('listing_id,kind,created_at').in('listing_id', ids).limit(20000); if (error) return []; return data; },
-  async insert(row0) { const { source, ...row } = row0; const { data, error } = await sb.from('listings').insert(row).select('*').single(); if (error) throw error; return data; },
+  async insert(row) { const { data, error } = await sb.from('listings').insert(row).select('*').single(); if (error) throw error; return data; },
   async update(id, f) { const { data, error } = await sb.from('listings').update(f).eq('id', id).select('*').single(); if (error) throw error; return data; },
   async remove(id) { const { error } = await sb.from('listings').delete().eq('id', id); if (error) throw error; },
-  // TODO with the import build: add listings.source column; until then it's dropped for the real database
   async upload(path, blob) { const { error } = await sb.storage.from('photos').upload(path, blob, { contentType: blob.type || 'image/jpeg', upsert: false }); if (error) throw error; return sb.storage.from('photos').getPublicUrl(path).data.publicUrl; },
   async unload(paths) { if (paths.length) await sb.storage.from('photos').remove(paths); },
   async token() { const s = await this.session(); return s?.access_token || ''; },
