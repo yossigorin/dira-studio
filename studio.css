@@ -252,7 +252,9 @@ html[dir=rtl] .empty-ill .phtag .tag{transform-origin:top right}
 .pprev img[data-st].pmove{outline:2px dashed #fff;outline-offset:2px;filter:drop-shadow(0 0 1px #0A6CD6)}
 .ptools{display:flex;align-items:center;gap:12px;margin-top:-4px}
 .ptools .help{flex:1;margin:0}
-.btn.stbtn{min-height:48px;padding:0 14px;gap:6px;font-size:15px;flex:none}
+.ptop{display:flex;gap:10px;align-items:stretch}
+.stbtn{flex:none;width:52px;min-height:48px;border-radius:12px;border:1.5px solid var(--line,#E7E5E4);background:#fff;display:flex;align-items:center;justify-content:center;color:var(--ink,#1C1917);cursor:pointer}
+.stbtn svg{width:24px;height:24px}
 .pprev{position:relative}
 .stbin{position:absolute;left:50%;bottom:14px;transform:translateX(-50%) scale(.8);width:52px;height:52px;border-radius:50%;background:rgba(28,25,23,.72);color:#fff;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .15s,transform .15s,background .15s;z-index:10}
 .stbin.on{opacity:1;transform:translateX(-50%) scale(1)}

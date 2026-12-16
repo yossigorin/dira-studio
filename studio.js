@@ -286,7 +286,7 @@ function vSignup() {
   ${CFG.google ? `<button type="button" class="btn ghost big" data-a="google" style="border-color:#D6D2CC">${GOOGLE_G}${esc(w.google)}</button>` : ''}
   ${CFG.email || !CFG.google ? `<input class="inp" type="email" name="email" autocomplete="email" required placeholder="${esc(w.emailPh)}" dir="ltr" aria-label="${esc(w.emailPh)}">
   <button class="btn ${CFG.google ? 'soft' : 'pri'} big" type="submit">${IC.mail}${esc(w.sendLink)}</button>` : ''}
-  <p class="help center">${esc(CFG.email || !CFG.google ? w.nopw : w.gnote)}</p><p class="small center" style="line-height:1.45">${esc(w.terms).replace(/(Terms|לתנאי השימוש)/, '<a href="terms.html" target="_blank" style="color:inherit">$1</a>').replace(/(Privacy policy|למדיניות הפרטיות)/, '<a href="privacy.html" target="_blank" style="color:inherit">$1</a>')}</p></form></main>`;
+  <p class="help center">${esc(CFG.email || !CFG.google ? w.nopw : w.gnote)}</p><p class="small center" style="line-height:1.45">${esc(w.terms).replace(/(Terms|לתנאי השימוש)/, '<a href="terms.html" target="_blank" style="color:inherit;display:inline-block;padding:8px 2px;margin:-8px -2px">$1</a>').replace(/(Privacy policy|למדיניות הפרטיות)/, '<a href="privacy.html" target="_blank" style="color:inherit;display:inline-block;padding:8px 2px;margin:-8px -2px">$1</a>')}</p></form></main>`;
 }
 
 function vDetails(edit) {
@@ -492,9 +492,9 @@ function postGrid(urls, gap, bg, rad, crops = {}) {
 }
 // The card is laid out at 360 px wide; it is saved at 3x (1080 x 1350 post, 1080 x 1920 story).
 const STICKERS = ['exclusive', 'exclusive-black', 'exclusive-white', 'price-drop', 'price-drop-white', 'sold-box', 'great-investment', 'dream-home', 'dream-home-silver'];
-const ST_DEF = { post: { x: .5, y: .34, s: .3 }, story: { x: .5, y: .32, s: .3 } };
+const ST_DEF = { post: { x: .5, y: .34, s: .33 }, story: { x: .5, y: .32, s: .33 } };
 function stCenter() {
-  const card = $('.pprev .pcard'), cell = card?.querySelector('[data-pi]'); const s = .3;
+  const card = $('.pprev .pcard'), cell = card?.querySelector('[data-pi]'); const s = .33;
   if (!card || !cell) return { x: .5, y: .4, s };
   const c = card.getBoundingClientRect(), g = cell.parentElement.getBoundingClientRect();
   return { x: (g.left + g.width / 2 - c.left) / c.width, y: (g.top + g.height / 2 - c.top) / c.height, s };
@@ -563,9 +563,8 @@ function vPost(listingId, postId) {
   const strip = all.map(u => { const i = P.photos.indexOf(u); return `<button class="ptile${i >= 0 ? ' on' : ''}" data-a="p-photo" data-v="${esc(u)}" aria-pressed="${i >= 0}"><img src="${esc(u)}" alt="">${i >= 0 ? `<span class="num">${i + 1}</span>` : '<span class="num off"></span>'}</button>`; }).join('');
   const sec = (title, inner, extra = '') => `<section class="psec"><div class="psec-h"><h2>${esc(title)}</h2>${extra}</div>${inner}</section>`;
   return backHeader(w.p_title, postId ? '#/posts' : '#/listings').replace('</h1>', `</h1>${postId ? `<button class="iconbtn" data-a="p-del" aria-label="${esc(w.p_delete)}" style="margin-inline-start:auto">${IC.trash}</button>` : ''}`) + `<main style="gap:14px;padding-bottom:120px">
-  <div class="seg" style="grid-template-columns:1fr 1fr"><button aria-pressed="${!story}" data-a="p-kind" data-v="post">${esc(w.p_post)}</button><button aria-pressed="${story}" data-a="p-kind" data-v="story">${esc(w.p_story)}</button></div>
+  <div class="ptop"><div class="seg" style="grid-template-columns:1fr 1fr;flex:1"><button aria-pressed="${!story}" data-a="p-kind" data-v="post">${esc(w.p_post)}</button><button aria-pressed="${story}" data-a="p-kind" data-v="story">${esc(w.p_story)}</button></div><button class="stbtn" data-a="p-stsheet" aria-label="${esc(w.p_sticker)}" title="${esc(w.p_sticker)}">${IC.sticker}</button></div>
   <div class="pprev" style="width:${pw}px;height:${ph}px;direction:ltr"><div style="transform:scale(${sc});transform-origin:top left;width:360px">${postCard(x, P)}</div></div>
-  <div class="ptools"><button class="btn ghost stbtn" data-a="p-stsheet" aria-label="${esc(w.p_sticker)}">${IC.sticker}<span>${esc(w.p_sticker)}</span></button><p class="help">${esc(P.sticker ? w.p_moveHintSt : w.p_moveHint)}</p></div>
   <div class="card ppanel">
   ${sec(w.p_style, `<div class="sgrid">${tile('framed', w.p_framed, fr)}${tile('full', w.p_full, fp)}${tile('fade', w.p_fade, fd)}</div>`)}
   ${sec(w.photos, `<div class="pstrip-w"><div class="pstrip">${strip}<label class="ptile add">${I('<path d="M12 5v14M5 12h14"/>', 22)}<span>${esc(w.p_addPhoto)}</span><input type="file" accept="image/*" multiple data-a="p-upload" hidden></label></div></div><p class="help">${esc(w.p_photosHelp)}</p><label class="switch"><input type="checkbox" data-a="p-addlisting" ${P.addToListing ? 'checked' : ''}><span>${esc(w.p_alsoListing)}</span></label>`)}
