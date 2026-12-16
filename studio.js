@@ -373,7 +373,7 @@ function mapCols(head) { const m = {}; head.forEach((h, i) => { const t = String
 function parsePrice(v) { const t = String(v ?? '').toLowerCase().replace(/[₪,\s]|ש"ח|ש״ח|nis/g, ''); if (!t) return null; const m = /^(\d+(?:\.\d+)?)(m|mil|million|מיליון)?/.exec(t); if (!m) return null; const n = parseFloat(m[1]) * (m[2] ? 1e6 : 1); return n > 0 ? Math.round(n) : null; }
 const PTYPES = [[/garden|דירת גן/i, 'garden'], [/penthouse|פנטהאוז|פנטהאוס/i, 'penthouse'], [/duplex|דופלקס/i, 'duplex'], [/semi|דו.?משפחתי/i, 'semi'], [/cottage|קוטג/i, 'cottage'], [/house|villa|בית|וילה/i, 'house'], [/apart|flat|דירה/i, 'flat']];
 const FEAT_WORDS = [[/sukkah|סוכה/i, 'sukkah_balcony'], [/mamad|safe.?room|ממ"ד|ממ״ד|ממד/i, 'safe_room'], [/storage|מחסן/i, 'storage'], [/shabbat elevator|elevator incl shabbat|מעלית שבת/i, 'shabbat_elevator'], [/elevator|מעלית/i, 'elevator'], [/garden|גינה/i, 'garden'], [/balcon|porch|מרפסת|rooftop|גג/i, 'balcony'], [/view|נוף/i, 'view'], [/a\/c|air.?con|מיזוג/i, 'ac'], [/accessib|נגיש/i, 'accessible'], [/furnished|מרוהט/i, 'furnished'], [/renovat|upgraded|משופץ|משודרג/i, 'renovated']];
-const alias = s => String(s || '').replace(/ramat\s*beit\s*shemesh/i, 'RBS').replace(/\baleph\b/i, 'A').replace(/\bbet\b/i, 'B').replace(/\bgimm?el\b/i, 'G').replace(/\bdalet\b/i, 'D');
+const alias = s => String(s || '').replace(/ramat\s*beit\s*shemesh/i, 'RBS').replace(/\baleph\b/i, 'A').replace(/\bbet\b/i, 'B').replace(/\bgimm?el\b/i, 'Gimel').replace(/\bdal[ea]t\b|\bdaled\b/i, 'Daled');
 function rowToForm(r, m) {
   const g = k => m[k] == null ? '' : String(r[m[k]] ?? '').trim(), notes = g('notes'), all = [g('type'), notes].join(' ');
   const F = { ...emptyForm(), aiText: '' };
