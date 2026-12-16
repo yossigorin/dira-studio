@@ -490,7 +490,7 @@ function postGrid(urls, gap, bg, rad, crops = {}) {
   return `<div style="position:absolute;inset:0;display:grid;grid-template-columns:${tpl[0]};grid-template-rows:${tpl[1]};gap:${gap}px;background:${bg};border-radius:${rad}px;overflow:hidden">${cells}</div>`;
 }
 // The card is laid out at 360 px wide; it is saved at 3x (1080 x 1350 post, 1080 x 1920 story).
-const STICKERS = ['exclusive', 'price-drop', 'sold', 'sold-box', 'great-investment', 'dream-home'];
+const STICKERS = ['exclusive', 'price-drop', 'sold', 'sold-box', 'great-investment', 'dream-home', 'dream-home-silver'];
 const ST_DEF = { post: { x: .74, y: .22, s: .4 }, story: { x: .72, y: .2, s: .42 } };
 function stPos(P) { return { ...ST_DEF[P.kind], ...(P.stPos?.[P.kind] || {}) }; }
 function postCard(x, P) {
