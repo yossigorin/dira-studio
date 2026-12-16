@@ -245,8 +245,8 @@ html[dir=rtl] .empty-ill .phtag .tag{transform-origin:top right}
 .pprev .pmove{outline:3px solid #0A6CD6;outline-offset:-3px;z-index:1}
 .btn.addbtn svg{width:22px;height:22px}
 .stgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.sttile{aspect-ratio:1;border:1.5px solid var(--line,#E7E5E4);border-radius:12px;background:#F5F5F4;display:flex;align-items:center;justify-content:center;padding:6px;cursor:pointer;font:inherit;font-size:15px;color:var(--ink2,#57534E)}
-.sttile img{width:100%;height:100%;object-fit:contain;pointer-events:none}
+.sttile{aspect-ratio:1;min-height:96px;border:1.5px solid var(--line,#E7E5E4);border-radius:12px;background:#F5F5F4;display:flex;align-items:center;justify-content:center;padding:6px;cursor:pointer;font:inherit;font-size:15px;color:var(--ink2,#57534E)}
+.sttile img{display:block;width:100%;height:auto;max-height:100%;aspect-ratio:1/1;object-fit:contain;pointer-events:none}
 .sttile[aria-pressed=true]{border-color:#0A6CD6;background:#EAF2FD;box-shadow:0 0 0 1px #0A6CD6}
 .pprev [data-st]{cursor:grab;touch-action:none}
 .pprev img[data-st].pmove{outline:2px dashed #fff;outline-offset:2px;filter:drop-shadow(0 0 1px #0A6CD6)}
