@@ -261,3 +261,4 @@ html[dir=rtl] .empty-ill .phtag .tag{transform-origin:top right}
 .stbin.hot{background:#D92D20;transform:translateX(-50%) scale(1.15)}
 .stbin svg{stroke:#fff}
 .sheet .stgrid{margin-bottom:8px}
+.ptools{display:flex;justify-content:flex-end;margin-top:-6px}
