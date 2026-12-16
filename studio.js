@@ -562,10 +562,10 @@ function vPost(listingId, postId) {
   <div class="card ppanel">
   ${sec(w.p_style, `<div class="sgrid">${tile('framed', w.p_framed, fr)}${tile('full', w.p_full, fp)}${tile('fade', w.p_fade, fd)}</div>`)}
   ${sec(w.photos, `<div class="pstrip-w"><div class="pstrip">${strip}<label class="ptile add">${I('<path d="M12 5v14M5 12h14"/>', 22)}<span>${esc(w.p_addPhoto)}</span><input type="file" accept="image/*" multiple data-a="p-upload" hidden></label></div></div><p class="help">${esc(w.p_photosHelp)}</p><label class="switch"><input type="checkbox" data-a="p-addlisting" ${P.addToListing ? 'checked' : ''}><span>${esc(w.p_alsoListing)}</span></label>`)}
-  ${sec(w.p_sticker, `<div class="stgrid"><button class="sttile none" aria-pressed="${!P.sticker}" data-a="p-st" data-v="">${esc(w.p_none)}</button>${STICKERS.map(k => `<button class="sttile" aria-pressed="${P.sticker === k}" data-a="p-st" data-v="${k}"><img src="stickers/${k}-${P.lang}.svg" alt=""></button>`).join('')}</div>`)}
   ${sec(w.p_bg, sw(POST_BG, P.bg, 'p-bg'))}
   ${sec(w.p_tag, sw(POST_TAG, P.tag, 'p-tag'))}
   ${sec(w.p_font, `<div class="fgrid">${fonts}</div>`)}
+  ${sec(w.p_sticker, `<div class="stgrid">${STICKERS.map(k => `<button class="sttile" aria-pressed="${P.sticker === k}" data-a="p-st" data-v="${k}"><img src="stickers/${k}-${P.lang}.svg" alt=""></button>`).join('')}</div>`)}
   ${sec(w.lang, `<div class="seg" style="grid-template-columns:1fr 1fr"><button aria-pressed="${P.lang === 'en'}" data-a="p-lang" data-v="en">English</button><button aria-pressed="${P.lang === 'he'}" data-a="p-lang" data-v="he">עברית</button></div>${!postHeadline(x, P) && (x.title_en || x.title_he || x.headline) ? `<button class="btn soft sm" data-a="p-translate" ${S.post.busy === 'tr' ? 'disabled' : ''}>${IC.spark}${esc(S.post.busy === 'tr' ? w.reading : w.p_translate)}</button>` : ''}`)}
   ${sec(w.p_caption, S.post.capEdit ? `<textarea class="inp" rows="6" data-a="p-cap" dir="auto">${esc(P.caption)}</textarea>` : `<p class="pcap" dir="auto">${esc(P.caption)}</p>`, `<button class="linkbtn" data-a="p-capedit">${esc(S.post.capEdit ? w.done : w.edit)}</button>`)}
   </div></main>
@@ -994,7 +994,7 @@ document.addEventListener('click', async e => {
   const handled = {
     'close-sheet': () => closeSheet(), 'close-sheet-go': () => closeSheet(),
     'p-kind': () => { S.post.P.kind = el.dataset.v; render(); }, 'p-style': () => { S.post.P.style = el.dataset.v; render(); },
-    'p-st': () => { const P = S.post.P; P.sticker = el.dataset.v || null; render(); },
+    'p-st': () => { const P = S.post.P, v = el.dataset.v; P.sticker = P.sticker === v ? null : v; render(); },
     'p-photo': () => { const P = S.post.P, u = el.dataset.v, i = P.photos.indexOf(u); if (i >= 0) { if (P.photos.length > 1) P.photos.splice(i, 1); } else if (P.photos.length < 4) P.photos.push(u); else return toast(t().p_photosHelp); render(); },
     'p-bg': () => { S.post.P.bg = el.dataset.v; render(); }, 'p-tag': () => { S.post.P.tag = el.dataset.v; render(); },
     'p-font': () => { S.post.P.font = +el.dataset.v; render(); },
