@@ -29,6 +29,11 @@ const W = {
     nListings: n => n === 1 ? '1 listing' : n + ' listings', allAreas: 'All areas', newest: 'Newest first', oldest: 'Oldest first', priceHi: 'Highest price', priceLo: 'Lowest price',
     all: 'All', forSale: 'For sale', forRent: 'For rent', sold: 'Sold', rented: 'Rented', published: 'Published', draft: 'Draft',
     makePost: 'Create a post', makeSold: 'Create a Sold post', more: 'More options', vc: (v, c) => (v === 1 ? '1 view' : v + ' views') + ' · ' + (c === 1 ? '1 call' : c + ' calls'),
+    i_title: 'Add from a spreadsheet', i_h: 'Upload your list', i_p: 'Excel or CSV. On Google Sheets: File, Download, Excel.', i_note: 'Each property becomes a draft. You check it, add photos and publish. Owner details and private notes are left out, and the file isn\'t saved.', i_pick: 'Choose a file', i_reading: 'Reading your list…',
+    i_found: n => n === 1 ? '1 listing found' : n + ' listings found', i_left: n => n === 1 ? '1 row left out' : n + ' rows left out', i_why: { sold: 'Sold or under contract', empty: 'Not enough details' }, i_create: n => n === 1 ? 'Create 1 draft' : 'Create ' + n + ' drafts', i_other: 'Choose another file',
+    i_done: n => n === 1 ? '1 draft created. Add photos and publish.' : n + ' drafts created. Add photos and publish.', i_bad: 'Couldn\'t read this file. Try an Excel or CSV file.', i_none: 'No listings found in this file.',
+    i_fromSheet: 'From your spreadsheet', i_need: 'Add', i_needs: { photos: 'photos', price: 'price', rooms: 'rooms', size: 'size', floor: 'floor', city: 'city', hood: 'neighborhood', street: 'street' },
+    i_addH: 'Add listings', add_one: 'One listing', add_oneP: 'Paste the text or a link, record, or fill in the form.', add_sheet: 'From a spreadsheet', add_sheetP: 'Upload your list in Excel or CSV. Each property becomes a draft.', haveList: 'Have a list? Upload a spreadsheet',
     drafts: n => n === 1 ? '1 draft waiting' : n + ' drafts waiting', cont: 'Continue', draftsH: 'Drafts', none_h: 'No listings yet', none_p: 'Add your first listing to Dira Deals.',
     pasteMany: 'Paste several listings at once', pasteManyP: 'Coming in the next update.',
     added: d => 'Added ' + d, listed: d => 'Listed ' + d, onRequest: 'Price on request', undo: 'Undo', today: 'today', yesterday: 'yesterday', daysAgo: n => n + ' days ago', weeksAgo: n => n === 1 ? '1 week ago' : n + ' weeks ago', monthsAgo: n => n === 1 ? '1 month ago' : n + ' months ago',
@@ -69,6 +74,11 @@ const W = {
     nListings: n => n === 1 ? 'נכס אחד' : n + ' נכסים', allAreas: 'כל האזורים', newest: 'החדשים קודם', oldest: 'הישנים קודם', priceHi: 'המחיר הגבוה', priceLo: 'המחיר הנמוך',
     all: 'הכל', forSale: 'למכירה', forRent: 'להשכרה', sold: 'נמכר', rented: 'הושכר', published: 'פורסם', draft: 'טיוטה',
     makePost: 'יצירת פוסט', makeSold: 'יצירת פוסט "נמכר"', more: 'אפשרויות נוספות', vc: (v, c) => (v === 1 ? 'צפייה אחת' : v + ' צפיות') + ' · ' + (c === 1 ? 'שיחה אחת' : c + ' שיחות'),
+    i_title: 'הוספה מגיליון', i_h: 'העלו את הרשימה שלכם', i_p: 'Excel או CSV. ב-Google Sheets: קובץ, הורדה, Excel.', i_note: 'כל נכס הופך לטיוטה. אתם בודקים, מוסיפים תמונות ומפרסמים. פרטי בעלים והערות פרטיות לא נכללים, והקובץ לא נשמר.', i_pick: 'בחירת קובץ', i_reading: 'קוראים את הרשימה…',
+    i_found: n => n === 1 ? 'נמצא נכס אחד' : 'נמצאו ' + n + ' נכסים', i_left: n => n === 1 ? 'שורה אחת לא נכללה' : n + ' שורות לא נכללו', i_why: { sold: 'נמכר או בתהליך חתימה', empty: 'אין מספיק פרטים' }, i_create: n => n === 1 ? 'יצירת טיוטה אחת' : 'יצירת ' + n + ' טיוטות', i_other: 'בחירת קובץ אחר',
+    i_done: n => n === 1 ? 'נוצרה טיוטה אחת. הוסיפו תמונות ופרסמו.' : 'נוצרו ' + n + ' טיוטות. הוסיפו תמונות ופרסמו.', i_bad: 'לא הצלחנו לקרוא את הקובץ. נסו קובץ Excel או CSV.', i_none: 'לא נמצאו נכסים בקובץ.',
+    i_fromSheet: 'מהגיליון שלכם', i_need: 'להוסיף', i_needs: { photos: 'תמונות', price: 'מחיר', rooms: 'חדרים', size: 'גודל', floor: 'קומה', city: 'עיר', hood: 'שכונה', street: 'רחוב' },
+    i_addH: 'הוספת נכסים', add_one: 'נכס אחד', add_oneP: 'הדביקו טקסט או קישור, הקליטו, או מלאו את הטופס.', add_sheet: 'מגיליון', add_sheetP: 'העלו את הרשימה שלכם ב-Excel או CSV. כל נכס הופך לטיוטה.', haveList: 'יש לכם רשימה? העלו גיליון',
     drafts: n => n === 1 ? 'טיוטה אחת מחכה' : n + ' טיוטות מחכות', cont: 'המשך', draftsH: 'טיוטות', none_h: 'עדיין אין נכסים', none_p: 'הוסיפו את הנכס הראשון שלכם ל-Dira Deals.',
     pasteMany: 'הדבקת כמה נכסים בבת אחת', pasteManyP: 'מגיע בעדכון הבא.',
     added: d => 'נוסף ' + d, listed: d => 'פורסם ' + d, onRequest: 'מחיר לפי בקשה', undo: 'ביטול', today: 'היום', yesterday: 'אתמול', daysAgo: n => 'לפני ' + n + ' ימים', weeksAgo: n => n === 1 ? 'לפני שבוע' : n === 2 ? 'לפני שבועיים' : 'לפני ' + n + ' שבועות', monthsAgo: n => n === 1 ? 'לפני חודש' : 'לפני ' + n + ' חודשים',
@@ -145,9 +155,10 @@ const real = {
   async places() { const [c, n] = await Promise.all([sb.from('cities').select('id,slug,name_en,name_he,sort').order('sort'), sb.from('neighborhoods').select('id,city_id,slug,name_en,name_he,sort').order('sort')]); if (c.error || n.error) throw c.error || n.error; return { cities: c.data, hoods: n.data }; },
   async listings(uid) { const { data, error } = await sb.from('listings').select('*').eq('agent_id', uid).order('updated_at', { ascending: false }); if (error) throw error; return data; },
   async events(ids) { if (!ids.length) return []; const { data, error } = await sb.from('listing_events').select('listing_id,kind,created_at').in('listing_id', ids).limit(20000); if (error) return []; return data; },
-  async insert(row) { const { data, error } = await sb.from('listings').insert(row).select('*').single(); if (error) throw error; return data; },
+  async insert(row0) { const { source, ...row } = row0; const { data, error } = await sb.from('listings').insert(row).select('*').single(); if (error) throw error; return data; },
   async update(id, f) { const { data, error } = await sb.from('listings').update(f).eq('id', id).select('*').single(); if (error) throw error; return data; },
   async remove(id) { const { error } = await sb.from('listings').delete().eq('id', id); if (error) throw error; },
+  // TODO with the import build: add listings.source column; until then it's dropped for the real database
   async upload(path, blob) { const { error } = await sb.storage.from('photos').upload(path, blob, { contentType: blob.type || 'image/jpeg', upsert: false }); if (error) throw error; return sb.storage.from('photos').getPublicUrl(path).data.publicUrl; },
   async unload(paths) { if (paths.length) await sb.storage.from('photos').remove(paths); },
   async token() { const s = await this.session(); return s?.access_token || ''; },
@@ -323,7 +334,7 @@ function vListings() {
   const w = t(), live = S.listings.filter(x => !x.is_draft), drafts = S.listings.filter(x => x.is_draft), f = S.filter, st = counts();
   if (!S.listings.length) return header() + `<main>${topSwitch(0)}<div class="ptitle"><h1>${esc(w.my_h)}</h1><p>${esc(w.my_p)}</p></div>
   <section style="margin-top:28px;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center"><div class="empty-ill" aria-hidden="true"><div class="ghostcard" style="top:22px;left:calc(50% - 150px);transform:rotate(-7deg);opacity:.6"><div class="p"></div><div class="l" style="width:40%"></div><div class="l" style="width:70%"></div></div><div class="ghostcard" style="top:22px;left:50%;transform:rotate(7deg);opacity:.6"><div class="p"></div><div class="l" style="width:40%"></div><div class="l" style="width:70%"></div></div><div class="ghostcard" style="top:0;left:calc(50% - 75px);z-index:2"><div class="p" style="position:relative"><span class="phtag">${tag('live', t().forSale)}</span></div><div class="l" style="width:40%"></div><div class="l" style="width:70%"></div><div class="l" style="width:55%"></div></div></div>
-  <h2 style="font-size:20px;font-weight:600;color:var(--ink);margin-top:8px">${esc(w.none_h)}</h2><p style="font-size:15px;line-height:1.5;color:var(--t3);max-width:290px">${esc(w.none_p)}</p><a class="btn pri big full" href="#/add" style="margin-top:6px">${IC.plus}${esc(w.add)}</a></section></main>` + nav(0);
+  <h2 style="font-size:20px;font-weight:600;color:var(--ink);margin-top:8px">${esc(w.none_h)}</h2><p style="font-size:15px;line-height:1.5;color:var(--t3);max-width:290px">${esc(w.none_p)}</p><a class="btn pri big full" href="#/add" style="margin-top:6px">${IC.plus}${esc(w.add)}</a><a class="linkbtn" href="#/import">${esc(w.haveList)}</a></section></main>` + nav(0);
   const areas = [...new Set(live.map(x => x.neighborhood_id ? 'h' + x.neighborhood_id : x.city_id ? 'c' + x.city_id : null).filter(Boolean))];
   let L = live.filter(x => f.deal === 'all' ? true : f.deal === 'sold' ? x.status !== 'active' : x.status === 'active' && x.deal === f.deal);
   if (f.area !== 'all') L = L.filter(x => (x.neighborhood_id ? 'h' + x.neighborhood_id : 'c' + x.city_id) === f.area);
@@ -332,7 +343,7 @@ function vListings() {
   const n = k => live.filter(x => k === 'sold' ? x.status !== 'active' : x.status === 'active' && x.deal === k).length;
   const chip = (k, label) => `<button class="chip" aria-pressed="${f.deal === k}" data-a="f-deal" data-v="${k}">${esc(label)}</button>`;
   const areaName = k => k[0] === 'h' ? pn(S.hoods.find(h => 'h' + h.id === k)) : pn(S.cities.find(c => 'c' + c.id === k));
-  return header() + `<main>${topSwitch(0)}<div class="ptitle row"><div><h1>${esc(w.my_h)}</h1><p>${esc(w.my_p)}</p></div><a class="btn pri sm addbtn" href="#/add">${IC.plus}${esc(w.addShort)}</a></div>
+  return header() + `<main>${topSwitch(0)}<div class="ptitle row"><div><h1>${esc(w.my_h)}</h1><p>${esc(w.my_p)}</p></div><button class="btn pri sm addbtn" data-a="add-menu">${IC.plus}${esc(w.addShort)}</button></div>
   ${drafts.length ? `<button class="banner" data-a="drafts">${tag('draft', w.draft)}<span style="flex:1;font-size:15px;font-weight:600;color:var(--ink)">${esc(w.drafts(drafts.length))}</span><span style="color:var(--blue);font-weight:600;font-size:15px">${esc(w.cont)}</span></button>` : ''}
   <section style="display:flex;flex-direction:column;gap:8px"><h2 class="sec-h">${esc(w.last7)}</h2><div class="card stats"><div><b>${st.v}</b><span>${esc(w.views)}</span></div><div><b>${st.c}</b><span>${esc(w.calls)}</span></div><div><b>${st.w}</b><span>${esc(w.wa)}</span></div></div></section>
   ${live.length ? `<div style="display:flex;flex-direction:column;gap:10px;margin-top:6px"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><h2 style="font-size:15px;font-weight:600;color:var(--ink)">${esc(w.nListings(L.length))}</h2><span style="display:flex;gap:4px">
@@ -352,7 +363,76 @@ function rowCard(x, p) {
 function vDrafts() {
   const w = t(), D = S.listings.filter(x => x.is_draft);
   if (!D.length) { setTimeout(() => go('#/listings')); return ''; }
-  return backHeader(w.draftsH) + `<main><div style="display:flex;flex-direction:column;gap:10px">${D.map(x => `<a class="card lrow" href="#/edit/${x.id}" style="color:inherit"><span class="phw">${x.photos?.[0] ? `<img class="ph" src="${esc(x.photos[0])}" alt="">` : `<span class="ph" style="display:flex;align-items:center;justify-content:center;color:#A8A29E">${IC.img}</span>`}</span><div class="bd">${fmtPrice(x) ? `<b class="price">${esc(fmtPrice(x))}</b>` : ''}<span class="addr">${esc(x.headline || (addrLine(x) !== '—' ? addrLine(x) : w.untitled))}</span><span class="meta">${esc(metaLine(x))}</span><span style="display:flex;align-items:center;gap:8px;margin-top:4px">${tag('draft', w.draft)}<span class="small">${esc(ago(x.updated_at))}</span></span><span class="btn soft sm" style="align-self:flex-start;margin-top:4px">${esc(w.cont)}</span></div></a>`).join('')}</div></main>`;
+  return backHeader(w.draftsH) + `<main><div style="display:flex;flex-direction:column;gap:10px">${D.map(x => `<a class="card lrow" href="#/edit/${x.id}" style="color:inherit"><span class="phw">${x.photos?.[0] ? `<img class="ph" src="${esc(x.photos[0])}" alt="">` : `<span class="ph" style="display:flex;align-items:center;justify-content:center;color:#A8A29E">${IC.img}</span>`}</span><div class="bd">${fmtPrice(x) ? `<b class="price">${esc(fmtPrice(x))}</b>` : ''}<span class="addr">${esc(x.headline || (addrLine(x) !== '—' ? addrLine(x) : w.untitled))}</span><span class="meta">${esc(metaLine(x))}</span>${x.source === 'sheet' ? `<span class="need">${esc(w.i_fromSheet)}${x.photos?.length ? '' : ' · ' + esc(w.i_need + ' ' + w.i_needs.photos)}</span>` : ''}<span style="display:flex;align-items:center;gap:8px;margin-top:4px">${tag('draft', w.draft)}<span class="small">${esc(ago(x.updated_at))}</span></span><span class="btn soft sm" style="align-self:flex-start;margin-top:4px">${esc(w.cont)}</span></div></a>`).join('')}</div></main>`;
+}
+
+/* import from a spreadsheet: read in the browser, no AI, nothing stored but the drafts */
+let xlsxP; const loadXlsx = () => xlsxP ||= new Promise((ok, no) => { const sc = document.createElement('script'); sc.src = 'vendor/xlsx.min.js'; sc.onload = () => ok(window.XLSX); sc.onerror = no; document.head.appendChild(sc); });
+const COLS = [['status', /status|סטטוס|מצב/i], ['deal', /deal|עסקה|sale.?rent|מכירה|השכרה/i], ['type', /type|סוג/i], ['street', /address|street|כתובת|רחוב/i], ['hood', /neigh|area|שכונה|אזור/i], ['city', /city|town|עיר|יישוב/i],
+  ['rooms', /room|חדר/i], ['sqm', /sqm|size|m2|m²|מ"ר|מ״ר|שטח|גודל/i], ['floor', /floor|קומה/i], ['price', /price|asking|מחיר/i], ['excl', /exclusiv|בלעדי/i], ['notes', /note|desc|detail|הערות|תיאור|פרטים/i]];
+function mapCols(head) { const m = {}; head.forEach((h, i) => { const t = String(h || '').trim(); if (!t || /owner|phone|commission|בעלים|טלפון|עמלה/i.test(t)) return; const c = COLS.find(([k, re]) => m[k] == null && re.test(t)); if (c) m[c[0]] = i; }); return m; }
+function parsePrice(v) { const t = String(v ?? '').toLowerCase().replace(/[₪,\s]|ש"ח|ש״ח|nis/g, ''); if (!t) return null; const m = /^(\d+(?:\.\d+)?)(m|mil|million|מיליון)?/.exec(t); if (!m) return null; const n = parseFloat(m[1]) * (m[2] ? 1e6 : 1); return n > 0 ? Math.round(n) : null; }
+const PTYPES = [[/garden|דירת גן/i, 'garden'], [/penthouse|פנטהאוז|פנטהאוס/i, 'penthouse'], [/duplex|דופלקס/i, 'duplex'], [/semi|דו.?משפחתי/i, 'semi'], [/cottage|קוטג/i, 'cottage'], [/house|villa|בית|וילה/i, 'house'], [/apart|flat|דירה/i, 'flat']];
+const FEAT_WORDS = [[/sukkah|סוכה/i, 'sukkah_balcony'], [/mamad|safe.?room|ממ"ד|ממ״ד|ממד/i, 'safe_room'], [/storage|מחסן/i, 'storage'], [/shabbat elevator|elevator incl shabbat|מעלית שבת/i, 'shabbat_elevator'], [/elevator|מעלית/i, 'elevator'], [/garden|גינה/i, 'garden'], [/balcon|porch|מרפסת|rooftop|גג/i, 'balcony'], [/view|נוף/i, 'view'], [/a\/c|air.?con|מיזוג/i, 'ac'], [/accessib|נגיש/i, 'accessible'], [/furnished|מרוהט/i, 'furnished'], [/renovat|upgraded|משופץ|משודרג/i, 'renovated']];
+const alias = s => String(s || '').replace(/ramat\s*beit\s*shemesh/i, 'RBS').replace(/\baleph\b/i, 'A').replace(/\bbet\b/i, 'B').replace(/\bgimm?el\b/i, 'G').replace(/\bdalet\b/i, 'D');
+function rowToForm(r, m) {
+  const g = k => m[k] == null ? '' : String(r[m[k]] ?? '').trim(), notes = g('notes'), all = [g('type'), notes].join(' ');
+  const F = { ...emptyForm(), aiText: '' };
+  F.deal = /rent|השכר|שכירות/i.test(g('deal') + ' ' + g('price')) ? 'rent' : 'sale';
+  F.property_type = (PTYPES.find(([re]) => re.test(g('type'))) || [, 'flat'])[1];
+  const pr = parsePrice(g('price')); F.price = pr ?? ''; if (pr == null && /on request|לפי בקשה|בפנייה/i.test(notes)) F.price_hidden = true;
+  const rm = parseFloat(g('rooms').replace(/[^\d.]/g, '')); F.rooms = isNaN(rm) ? '' : rm;
+  const sq = parseFloat(g('sqm').replace(/[^\d.]/g, '')); F.size_sqm = isNaN(sq) ? '' : Math.round(sq);
+  const fl = g('floor'); F.floor = /^(0|ground|entrance|קרקע|כניסה)/i.test(fl) ? 0 : /^\d+/.test(fl) ? parseInt(fl, 10) : F.property_type === 'garden' ? 0 : '';
+  const city = matchPlace(g('city'), S.cities), hood = matchPlace(alias(g('hood')), S.hoods.filter(h => !city || h.city_id === city.id)) || matchPlace(g('hood'), S.hoods);
+  if (hood) { F.neighborhood_id = hood.id; F.city_id = hood.city_id; } else if (city) F.city_id = city.id;
+  const ad = g('street').replace(/\s*(apt|apartment|דירה)\s*\d+.*$/i, '').replace(/\/\d+.*$/, '').trim(), am = /^(.*?[^\d\s])\s+(\d+[A-Za-zא-ת]?)$/.exec(ad);
+  if (am) { F.street = am[1]; F.house_no = am[2]; } else F.street = ad;
+  FEAT_WORDS.forEach(([re, k]) => { if (re.test(all) && !F.features.includes(k) && !(k === 'elevator' && F.features.includes('shabbat_elevator')) && !(k === 'furnished' && F.deal !== 'rent')) F.features.push(k); });
+  const pk = /(\d)\s*(parkings?|parking spots?|cars|חניות)|parking\s*(\d)/i.exec(all); F.parking = pk ? Math.min(3, +(pk[1] || pk[3])) : /parking|חניה/i.test(all) ? 1 : 0;
+  F.ready_now = /immediate|available now|כניסה מיידית/i.test(all); F.exclusive = !!g('excl') && !/^(no|לא)$/i.test(g('excl'));
+  const he = HEB.test(notes + g('street')); F.lang = he ? 'he' : 'en';
+  F.description = /^sold\b|^נמכר/i.test(notes) ? '' : notes;
+  const tn = { en: { flat: 'Apartment', garden: 'Garden apartment', penthouse: 'Penthouse', duplex: 'Duplex', cottage: 'Cottage', semi: 'Semi-detached house', house: 'House' }, he: { flat: 'דירה', garden: 'דירת גן', penthouse: 'פנטהאוז', duplex: 'דופלקס', cottage: 'קוטג׳', semi: 'דו-משפחתי', house: 'בית' } }[he ? 'he' : 'en'][F.property_type];
+  const place = hood ? (he ? hood.name_he : hood.name_en) : (g('hood') || (city ? (he ? city.name_he : city.name_en) : ''));
+  F.headline = (place ? (he ? `${tn} ב${place}` : `${tn} in ${place}`) : tn).slice(0, 60);
+  const skip = /sold|pending|contract|נמכר|בחתימה|בתהליך/i.test(g('status')) ? 'sold' : (!g('street') && pr == null && isNaN(rm)) ? 'empty' : null;
+  return { F, skip, on: true };
+}
+async function importFile(file) {
+  const w = t(); S.imp = { step: 'reading', name: file.name }; render();
+  try {
+    const X = await loadXlsx(), wb = X.read(await file.arrayBuffer(), { type: 'array' }), rows = X.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { header: 1, raw: false, defval: '' }).filter(r => r.some(c => String(c).trim()));
+    const hi = rows.findIndex(r => Object.keys(mapCols(r)).length >= 3); if (hi < 0) throw new Error('no header');
+    const m = mapCols(rows[hi]), items = rows.slice(hi + 1).map(r => rowToForm(r, m));
+    S.imp = { step: 'review', name: file.name, items: items.filter(x => !x.skip), left: items.filter(x => x.skip) };
+    if (!S.imp.items.length) { S.imp.step = 'pick'; toast(w.i_none); }
+  } catch (e) { console.error(e); S.imp = { step: 'pick' }; toast(w.i_bad); }
+  render();
+}
+function vImport() {
+  const w = t(), Im = S.imp || (S.imp = { step: 'pick' });
+  const pick = (label, cls) => `<label class="btn ${cls}">${label}<input type="file" accept=".xlsx,.xls,.csv,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel" data-a="imp-file" hidden></label>`;
+  if (Im.step !== 'review') return backHeader(w.i_title) + `<main><section class="card" style="padding:22px 18px;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center">
+    <span class="imp-ic">${I('<rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M4 9h16M4 15h16M10 3v18"/>', 30)}</span>
+    <h2 style="font-size:20px;font-weight:600;color:var(--ink)">${esc(w.i_h)}</h2><p style="font-size:15px;color:var(--t2);line-height:1.5">${esc(w.i_p)}</p>
+    ${Im.step === 'reading' ? `<span class="btn pri big full" aria-busy="true"><span class="spin sm"></span>${esc(w.i_reading)}</span>` : pick(IC.plus + esc(w.i_pick), 'pri big full')}
+    <p class="help" style="line-height:1.5">${esc(w.i_note)}</p></section></main>`;
+  const on = Im.items.filter(x => x.on).length;
+  const card = (x, i) => { const r = rowFromForm(x.F), M = missingOf(x.F), need = Object.keys(M).map(k => w.i_needs[k]).filter(Boolean);
+    return `<label class="card irow"><input type="checkbox" ${x.on ? 'checked' : ''} data-a="imp-on" data-i="${i}"><div class="bd"><b class="price">${esc(fmtPrice(r) || '—')}</b><span class="addr">${esc(x.F.headline)}</span><span class="meta">${esc([addrLine(r) !== '—' ? addrLine(r) : '', metaLine(r)].filter(Boolean).join(' · '))}</span>${need.length ? `<span class="need">${IC.warn}${esc(w.i_need + ': ' + need.join(', '))}</span>` : ''}</div></label>`; };
+  return backHeader(w.i_title) + `<main><div class="ptitle"><h1>${esc(w.i_found(Im.items.length))}</h1><p>${esc(Im.name)}</p></div>
+  ${Im.left.length ? `<div class="card" style="padding:12px 14px;font-size:15px;color:var(--t2)">${esc(w.i_left(Im.left.length))}: ${esc([...new Set(Im.left.map(x => w.i_why[x.skip]))].join(', '))}</div>` : ''}
+  <div style="display:flex;flex-direction:column;gap:10px">${Im.items.map(card).join('')}</div>
+  <div style="display:flex;justify-content:center;margin-top:4px">${pick(esc(w.i_other), 'linkbtn')}</div></main>
+  <div class="bottombar"><div class="in"><button class="btn pri full" data-a="imp-create" ${on && !Im.busy ? '' : 'disabled'}>${Im.busy ? '<span class="spin sm"></span>' : ''}${esc(w.i_create(on))}</button></div></div>`;
+}
+async function importCreate() {
+  const w = t(), Im = S.imp, go1 = Im.items.filter(x => x.on); Im.busy = true; render();
+  try {
+    for (const x of go1) { const r = rowFromForm(x.F), L = x.F.lang === 'he' ? 'he' : 'en'; const row = { ...r, agent_id: S.me.id, is_draft: true, source: 'sheet' }; row['title_' + L] = x.F.headline; row['description_' + L] = x.F.description || null; S.listings.unshift(await db.insert(row)); }
+    S.imp = null; go('#/drafts'); setTimeout(() => toast(w.i_done(go1.length), 4000), 50);
+  } catch (e) { console.error(e); Im.busy = false; render(); toast(w.err); }
 }
 
 /* form */
@@ -767,6 +847,7 @@ async function render() {
     case 'edit': { const x = S.listings.find(l => l.id === id); if (!x) { go('#/listings'); return; } if (!S.form || S.form.id !== id) S.form = formFrom(x); html = vForm(); break; }
     case 'live': html = vLive(id, extra); break;
     case 'drafts': html = vDrafts(); break;
+    case 'import': if (!(S.lastH || '').startsWith('#/import')) S.imp = null; html = vImport(); break;
     case 'posts': html = vPosts(); break;
     case 'profile': html = vProfile(); break;
     default: html = vListings();
@@ -1015,6 +1096,8 @@ document.addEventListener('click', async e => {
     'p-del-yes': async () => { try { await db.removePost(S.post.postId); S.posts = S.posts.filter(p => p.id !== S.post.postId); S.post = null; closeSheet(); go('#/posts'); } catch (e) { toast(t().err); } }, menu: () => menu(id), 'm-edit': () => { closeSheet(); go('#/edit/' + id); }, 'm-status': () => setStatus(id), 'm-del': () => confirmDel(id), 'm-del-yes': () => delListing(id),
     view: () => openSite(S.listings.find(l => l.id === id)), copy: () => copy(listingUrl(S.listings.find(l => l.id === id))),
     drafts: () => go('#/drafts'),
+    'imp-create': () => importCreate(),
+    'add-menu': () => { const w = t(); sheet(`<h2 style="font-size:20px;font-weight:700;margin:4px 4px 12px">${esc(w.i_addH)}</h2><div style="display:flex;flex-direction:column;gap:10px"><a class="card opt" href="#/add">${IC.plus}<span><b>${esc(w.add_one)}</b><small>${esc(w.add_oneP)}</small></span></a><a class="card opt" href="#/import">${I('<rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M4 9h16M4 15h16M10 3v18"/>', 22)}<span><b>${esc(w.add_sheet)}</b><small>${esc(w.add_sheetP)}</small></span></a></div>`); },
     'f-deal': () => { S.filter.deal = el.dataset.v; render(); },
     deal: () => { F.deal = el.dataset.v; render(); F.is_draft ? scheduleSave() : (F.dirty = true); },
     feat: () => { const k = el.dataset.v; if (COL_FEATS.includes(k)) F[k] = !F[k]; else F.features = F.features.includes(k) ? F.features.filter(x => x !== k) : [...F.features, k]; el.setAttribute('aria-pressed', String(COL_FEATS.includes(k) ? F[k] : F.features.includes(k))); F.is_draft ? scheduleSave() : (F.dirty = true); },
@@ -1073,6 +1156,8 @@ document.addEventListener('change', async e => {
   if (a === 'headshot' && el.files[0]) { const f = el.files[0]; el.value = ''; return cropSheet(f); }
   if (a === 'logo' && el.files[0]) { const f = el.files[0]; el.value = ''; return uploadLogo(f); }
   if (a === 'photos') return addPhotos(el.files);
+  if (a === 'imp-file') return el.files[0] && importFile(el.files[0]);
+  if (a === 'imp-on') { S.imp.items[+el.dataset.i].on = el.checked; return render(); }
   if (a === 'shot') { const imgs = []; for (const f of [...el.files].slice(0, 5)) imgs.push(await toDataUrl(await resize(f, 1400))); return fillAI({ images: imgs }); }
   if (a === 'price-hide' && F) { F.price_hidden = el.checked; render(); return F.is_draft ? scheduleSave() : (F.dirty = true); }
   const k = el.dataset.f; if (!k || !F) return;
