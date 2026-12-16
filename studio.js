@@ -4,7 +4,7 @@ import { createClient } from './vendor/supabase.min.js';
 const CFG = {
   url: 'https://onvjkrdalprfjamoezsd.supabase.co',
   key: 'sb_publishable__wihyTVOKR6ceg9bxLrj_w_88I8kUB0', // publishable key: safe in the browser, the database rules protect the data
-  site: 'https://diradeals.com',
+  site: 'https://dira-deals.netlify.app', // switch to https://diradeals.com when the domain is connected
   google: true,
   email: /[?&]email\b/.test(location.search), // email sign-in hidden (Supabase's built-in sender is limited); add ?email to the address to use it
   ai: '/.netlify/functions/read-listing',
@@ -51,12 +51,12 @@ const W = {
     feats: { exclusive: 'Exclusive', ready_now: 'Immediate entry', renovated: 'Renovated', sukkah_balcony: 'Sukkah balcony', safe_room: 'Safe room', storage: 'Storage room', shabbat_elevator: 'Shabbat elevator', elevator: 'Elevator', garden: 'Garden', balcony: 'Balcony', view: 'View', ac: 'Air conditioning', accessible: 'Accessible', furnished: 'Furnished' },
     live_h: 'Your listing is live', live_p: 'Buyers can see your listing on Dira Deals and contact you directly.', updated_h: 'Changes saved', updated_p: 'Your listing on Dira Deals is up to date.',
     view: 'View on Dira Deals', copy: 'Copy link', copied: 'Link copied', postQ: 'Want a post for Instagram, Facebook or WhatsApp?', another: 'Add another listing', back: 'Back to my listings',
-    soonSite: 'The Dira Deals website opens soon. Your listing is saved and will appear there.',
+    soonSite: 'This listing is not on the Dira Deals website yet. Publish it to show it there.',
     m_edit: 'Edit listing', m_post: 'Create a post', m_postSub: 'For Instagram, Facebook or WhatsApp', m_view: 'View on Dira Deals', m_copy: 'Copy link', m_sold: 'Mark as \'Sold\'', m_rented: 'Mark as \'Rented\'', m_activeSale: 'Mark as \'For Sale\' again', m_activeRent: 'Mark as \'For Rent\' again', m_activeSub: 'Removes the Sold tag', m_activeSubRent: 'Removes the Rented tag', m_del: 'Delete listing', cancel: 'Cancel',
     delQ: 'Delete this listing? It comes off Dira Deals and can\'t be undone.', del: 'Delete', deleted: 'Listing deleted', markedSold: 'Marked as sold', markedRented: 'Marked as rented', markedActive: 'For sale again', markedActiveRent: 'For rent again',
     p_hintPhoto: 'Hold to move, pinch to zoom', p_hintSt: 'Drag to move, pinch to resize', p_title: 'Create a post', p_post: 'Post', p_story: 'Story', p_style: 'Style', p_framed: 'Framed', p_full: 'Full photo', p_fade: 'Fade', p_addPhoto: 'Add photo', p_photosHelp: 'Choose up to 4 photos.', p_alsoListing: 'Add the extra photos to the listing', p_moveHint: 'Hold a photo to move it. Pinch to zoom.', p_moveHintSt: 'Drag the sticker to move it, pinch to resize. Drop it on the bin to remove it.', p_sticker: 'Sticker', p_stickers: 'Stickers', p_none: 'None', p_bg: 'Background', p_tag: 'Tag color', p_font: 'Font', p_fonts: ['Modern', 'Round', 'Strong', 'Classic'], p_translate: 'Translate the headline', p_caption: 'Caption', p_saveImg: 'Save image', p_working: 'One moment…', p_needPhoto: 'Choose at least one photo.', p_capCopied: 'Caption copied. To keep the image, tap "Save Image".', p_savedCap: 'Image saved. Caption copied.', p_saved: 'Image saved', p_shareSave: 'Share / Save', p_download: 'Download image', p_tapSave: 'Tap "Save Image" to add it to your photos.', p_ready: 'Your image is ready.', p_delete: 'Delete post', p_custom: 'Custom color', p_delQ: 'Delete this post? The listing stays.',
     posts_h: 'My posts', posts_p: 'For Instagram, Facebook and WhatsApp', posts_soon: 'No posts yet. Tap "Create a post" on any listing.', untitled: 'New listing', openMaker: 'Open the card maker',
-    prof_h: 'Profile', pageH: 'Your Dira Deals page', pageP: 'Add this link to your Instagram, Facebook and WhatsApp profiles.', username: 'Username', youH: 'You', edit: 'Edit', settingsH: 'Settings', viewPage: 'Open page', share: 'Share', editDetails: 'Edit your details', lang: 'Language', signout: 'Sign out', pageSoon: 'Your page goes live with the Dira Deals website.',
+    prof_h: 'Profile', pageH: 'Your Dira Deals page', pageP: 'Add this link to your Instagram, Facebook and WhatsApp profiles.', username: 'Username', youH: 'You', edit: 'Edit', settingsH: 'Settings', viewPage: 'Open page', share: 'Share', editDetails: 'Edit your details', myPageH: 'Your page', myPageP: 'What buyers see on your Dira Deals page.', aboutEn: 'About you in English', aboutHe: 'About you in Hebrew', aboutPh: 'Where you work, who you help, how long you have been doing it.', aboutHelp: 'Shown on your page with Pro.', langsL: 'Languages you speak', waL: 'WhatsApp number', waHelp: 'Only if it is different from your phone.', langNames: { en: 'English', he: 'Hebrew', fr: 'French', ru: 'Russian', es: 'Spanish', am: 'Amharic' }, lang: 'Language', signout: 'Sign out', pageSoon: 'Your page goes live with the Dira Deals website.',
     err: 'Something went wrong. Try again.', offline: 'No connection. Your changes will be saved when you\'re back online.', micNo: 'Microphone not available on this browser.'
   },
   he: {
@@ -101,7 +101,7 @@ const W = {
     delQ: 'למחוק את הנכס? הוא יורד מ-Dira Deals ואי אפשר לבטל.', del: 'מחיקה', deleted: 'הנכס נמחק', markedSold: 'סומן כנמכר', markedRented: 'סומן כהושכר', markedActive: 'שוב למכירה', markedActiveRent: 'שוב להשכרה',
     p_hintPhoto: 'החזיקו להזזה, צבטו להגדלה', p_hintSt: 'גררו להזזה, צבטו לשינוי גודל', p_title: 'יצירת פוסט', p_post: 'פוסט', p_story: 'סטורי', p_style: 'סגנון', p_framed: 'ממוסגר', p_full: 'תמונה מלאה', p_fade: 'גרדיאנט', p_addPhoto: 'הוספת תמונה', p_photosHelp: 'בחרו עד 4 תמונות.', p_alsoListing: 'להוסיף את התמונות הנוספות לנכס', p_moveHint: 'החזיקו תמונה כדי להזיז אותה. צבטו כדי להגדיל.', p_moveHintSt: 'גררו את המדבקה כדי להזיז אותה, צבטו לשינוי גודל. גררו לפח כדי להסיר.', p_sticker: 'מדבקה', p_stickers: 'מדבקות', p_none: 'בלי', p_bg: 'רקע', p_tag: 'צבע תגית', p_font: 'גופן', p_fonts: ['מודרני', 'עגול', 'חזק', 'קלאסי'], p_translate: 'תרגום הכותרת', p_caption: 'כיתוב', p_saveImg: 'שמירת תמונה', p_working: 'רגע…', p_needPhoto: 'בחרו לפחות תמונה אחת.', p_capCopied: 'הכיתוב הועתק. לשמירת התמונה בחרו "שמור תמונה".', p_savedCap: 'התמונה נשמרה. הכיתוב הועתק.', p_saved: 'התמונה נשמרה', p_shareSave: 'שיתוף / שמירה', p_download: 'הורדת תמונה', p_tapSave: 'בחרו "שמור תמונה" כדי לשמור אותה בתמונות.', p_ready: 'התמונה מוכנה.', p_delete: 'מחיקת הפוסט', p_custom: 'צבע אחר', p_delQ: 'למחוק את הפוסט? הנכס נשאר.',
     posts_h: 'הפוסטים שלי', posts_p: 'לאינסטגרם, לפייסבוק ולוואטסאפ', posts_soon: 'עדיין אין פוסטים. לחצו על "יצירת פוסט" בכל נכס.', untitled: 'נכס חדש', openMaker: 'פתיחת עורך הכרטיסים',
-    prof_h: 'פרופיל', pageH: 'העמוד שלכם ב-Dira Deals', pageP: 'הוסיפו את הקישור לפרופילים שלכם באינסטגרם, בפייסבוק ובוואטסאפ.', username: 'שם משתמש', youH: 'אתם', edit: 'עריכה', settingsH: 'הגדרות', viewPage: 'פתיחת העמוד', share: 'שיתוף', editDetails: 'עריכת הפרטים', lang: 'שפה', signout: 'יציאה', pageSoon: 'העמוד שלכם עולה יחד עם אתר Dira Deals.',
+    prof_h: 'פרופיל', pageH: 'העמוד שלכם ב-Dira Deals', pageP: 'הוסיפו את הקישור לפרופילים שלכם באינסטגרם, בפייסבוק ובוואטסאפ.', username: 'שם משתמש', youH: 'אתם', edit: 'עריכה', settingsH: 'הגדרות', viewPage: 'פתיחת העמוד', share: 'שיתוף', editDetails: 'עריכת הפרטים', myPageH: 'העמוד שלכם', myPageP: 'מה שקונים רואים בעמוד שלכם ב-Dira Deals.', aboutEn: 'עליכם באנגלית', aboutHe: 'עליכם בעברית', aboutPh: 'איפה אתם עובדים, למי אתם עוזרים וכמה זמן אתם בתחום.', aboutHelp: 'מוצג בעמוד שלכם עם Pro.', langsL: 'שפות שאתם מדברים', waL: 'מספר וואטסאפ', waHelp: 'רק אם הוא שונה מהטלפון.', langNames: { en: 'אנגלית', he: 'עברית', fr: 'צרפתית', ru: 'רוסית', es: 'ספרדית', am: 'אמהרית' }, lang: 'שפה', signout: 'יציאה', pageSoon: 'העמוד שלכם עולה יחד עם אתר Dira Deals.',
     err: 'משהו השתבש. נסו שוב.', offline: 'אין חיבור. השינויים יישמרו כשתחזרו לרשת.', micNo: 'המיקרופון לא זמין בדפדפן הזה.'
   }
 };
@@ -148,7 +148,7 @@ const real = {
   async verifyCode(email, token) { const { error } = await sb.auth.verifyOtp({ email, token, type: 'email' }); if (error) throw error; },
   async google() { const { error } = await sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.origin + location.pathname } }); if (error) throw error; },
   async signOut() { await sb.auth.signOut(); },
-  async me(uid) { const { data, error } = await sb.from('agents').select('id,slug,name,phone,whatsapp,office,license_no,headshot_url,logo_url,plan,plan_until,verified').eq('id', uid).single(); if (error) throw error; return data; },
+  async me(uid) { const { data, error } = await sb.from('agents').select('id,slug,name,phone,whatsapp,office,license_no,headshot_url,logo_url,plan,plan_until,verified,bio_en,bio_he,languages').eq('id', uid).single(); if (error) throw error; return data; },
   async updateMe(uid, f) { const { error } = await sb.from('agents').update(f).eq('id', uid); if (error) throw error; },
   async slugAvailable(s) { const { data, error } = await sb.rpc('slug_available', { s }); if (error) throw error; return data; },
   async claimSlug(s) { const { data, error } = await sb.rpc('claim_slug', { s }); if (error) throw error; return data; },
@@ -314,6 +314,11 @@ function vDetails(edit) {
   <div class="fld"><span class="lbl">${esc(w.logo)} <span class="opt">(${esc(w.optional)})</span></span><div style="display:flex;align-items:center;gap:12px">${m.logo_url ? `<span class="logobox"><img src="${esc(m.logo_url)}" alt=""></span>` : ''}<label class="btn soft" style="min-height:44px">${esc(m.logo_url ? w.logoChange : w.logoAdd)}<input type="file" accept="image/*" data-a="logo" hidden></label>${m.logo_url ? `<button class="linkbtn" data-a="logo-del">${esc(w.remove)}</button>` : ''}</div><span class="help">${esc(w.logoHelp)}</span></div>
   <label class="fld"><span class="lbl">${esc(w.lic)} <span class="opt">(${esc(w.optional)})</span></span><input class="inp" name="license_no" value="${esc(v('license_no'))}" inputmode="numeric" dir="ltr"><span class="help"><span class="vbadge">${IC.check}${esc(w.verified)}</span>${esc(w.licHelp)}</span></label>
   <div class="fld"><label class="lbl" for="slug">${esc(w.addr)}${req}</label><div class="inp slug"><input id="slug" name="slug" value="${esc(slug)}" autocapitalize="off" autocomplete="off" spellcheck="false" dir="ltr"><span data-slug-state></span></div><span class="help" dir="auto">${esc(w.yourPage)} <b dir="ltr" data-slug-url style="color:var(--ink);font-weight:600">diradeals.com/${esc(slug)}</b></span><span class="help">${esc(w.addrHelp)}</span></div>
+  ${edit ? `<div class="divider" style="margin:6px -16px"></div><div class="ptitle" style="padding:0"><h2 style="font-size:19px;font-weight:700;color:var(--ink)">${esc(w.myPageH)}</h2><p>${esc(w.myPageP)}</p></div>
+  <label class="fld"><span class="lbl">${esc(w.aboutEn)} <span class="pro-t">PRO</span></span><textarea class="inp" name="bio_en" rows="4" dir="ltr" maxlength="600" placeholder="${esc(S.lang === 'en' ? w.aboutPh : '')}">${esc(v('bio_en'))}</textarea></label>
+  <label class="fld"><span class="lbl">${esc(w.aboutHe)} <span class="pro-t">PRO</span></span><textarea class="inp" name="bio_he" rows="4" dir="rtl" maxlength="600" placeholder="${esc(S.lang === 'he' ? w.aboutPh : '')}">${esc(v('bio_he'))}</textarea><span class="help">${esc(w.aboutHelp)}</span></label>
+  <div class="fld"><span class="lbl">${esc(w.langsL)}</span><div class="langchips">${Object.entries(w.langNames).map(([k, n]) => `<label class="lchip"><input type="checkbox" name="lang_${k}" ${(D.languages ?? m.languages ?? []).includes(k) ? 'checked' : ''}><span>${esc(n)}</span></label>`).join('')}</div></div>
+  <label class="fld"><span class="lbl">${esc(w.waL)} <span class="opt">(${esc(w.optional)})</span></span><input class="inp" name="whatsapp" value="${esc(v('whatsapp'))}" type="tel" inputmode="tel" dir="ltr" placeholder="052-123-4567"><span class="help">${esc(w.waHelp)}</span></label>` : ''}
   <p class="err" data-err hidden></p>
   </form></main>
   <div class="bottombar"><div class="in"><button class="btn pri big full" data-a="save-details">${esc(edit ? w.save : w.create)}</button></div></div>`;
@@ -937,9 +942,10 @@ async function saveDetails() {
   if (!office) return fail(w.needOffice);
   btn.disabled = true;
   try {
-    await db.updateMe(S.me.id, { name, phone, office, license_no: v('license_no') || null });
+    const extra = S.detEdit ? { bio_en: v('bio_en') || null, bio_he: v('bio_he') || null, whatsapp: v('whatsapp') || null, languages: ['en', 'he', 'fr', 'ru', 'es', 'am'].filter(k => f.elements['lang_' + k]?.checked) } : {};
+    await db.updateMe(S.me.id, { name, phone, office, license_no: v('license_no') || null, ...extra });
     if (slug && slug !== S.me.slug) { try { S.me.slug = await db.claimSlug(slug); } catch (e) { btn.disabled = false; return fail(/taken/.test(e.message) ? w.taken : w.badSlug); } }
-    Object.assign(S.me, { name, phone, office, license_no: v('license_no') || null }); S.det = null;
+    Object.assign(S.me, { name, phone, office, license_no: v('license_no') || null, ...extra }); S.det = null;
     const wasNew = !S.detEdit; S.detEdit = false;
     S.form = null; go(wasNew ? '#/listings' : '#/profile'); if (!wasNew) toast(w.saved);
   } catch (e) { console.error(e); btn.disabled = false; fail(w.err); }
@@ -1091,7 +1097,7 @@ async function delListing(id) {
   const x = S.listings.find(l => l.id === id);
   try { await db.remove(id); await db.unload((x.photos || []).map(pathOf).filter(Boolean)).catch(() => {}); S.listings = S.listings.filter(l => l.id !== id); closeSheet(); render(); toast(t().deleted); } catch (e) { console.error(e); toast(t().err); }
 }
-function openSite(x) { toast(t().soonSite, 3600); } // the website isn't live yet; switch to window.open(listingUrl(x)) at launch
+function openSite(x) { if (x.is_draft || x.publish === false || x.status === 'hidden') return toast(t().soonSite, 3600); window.open(listingUrl(x), '_blank', 'noopener'); }
 
 /* ---------- events ---------- */
 document.addEventListener('click', async e => {
@@ -1127,7 +1133,7 @@ document.addEventListener('click', async e => {
     fill: () => fillAI(), rec: () => startRec(), 'rec-stop': () => stopRec(), 'dup-ok': () => { F.dupOk = true; render(); }, publish: () => publish(),
     'logo-del': async () => { try { await db.updateMe(S.me.id, { logo_url: null }); S.me.logo_url = null; render(); } catch { toast(t().err); } },
     'crop-done': async () => { const b = await S.crop(); uploadHeadshot(b); },
-    'save-details': () => saveDetails(), 'edit-details': () => { S.detEdit = true; go('#/details'); }, 'view-page': () => toast(t().pageSoon, 3200),
+    'save-details': () => saveDetails(), 'edit-details': () => { S.detEdit = true; go('#/details'); }, 'view-page': () => window.open(`${CFG.site}/${S.lang}/agent/${S.me.slug}`, '_blank', 'noopener'),
     'copy-page': () => copy(pageUrl()),
     'share-page': async () => { const u = pageUrl(); if (navigator.share) { try { await navigator.share({ url: u }); } catch {} } else copy(u); },
     lang: () => { setLang(el.dataset.v); render(); }, signout: async () => { await db.signOut(); location.hash = ''; },
@@ -1152,6 +1158,7 @@ document.addEventListener('input', e => {
   if (e.target.dataset?.a === 'p-cap' && S.post) { S.post.P.caption = e.target.value; return; }
   const el = e.target;
   if (el.id === 'slug') { (S.det ||= {}).slug = el.value; return checkSlug(); }
+  if (el.type === 'checkbox' && el.name?.startsWith('lang_')) { const D = S.det ||= {}; const L = new Set(D.languages ?? S.me.languages ?? []); el.checked ? L.add(el.name.slice(5)) : L.delete(el.name.slice(5)); D.languages = [...L]; return; }
   if (el.closest('[data-form="details"]')) { (S.det ||= {})[el.name] = el.value; const p = $(`[data-p="${el.name}"]`); if (p) p.textContent = el.value || (el.name === 'name' ? t().name : ''); if (el.name === 'name' && (!S.me.slug || /^[0-9a-f]{8}$/.test(S.me.slug))) { const s = $('#slug'); if (s && S.det.slug == null) { s.value = suggestSlug({ name: el.value }); checkSlug(); } } return; }
   const k = el.dataset.f, F = S.form; if (!k || !F) return;
   if (k === 'price') { const raw = el.value.replace(/[^\d]/g, '').slice(0, 10); F.price = raw; const f = fmtNum(raw); if (el.value !== f) { el.value = f; el.setSelectionRange(f.length, f.length); } }

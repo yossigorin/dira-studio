@@ -287,3 +287,7 @@ html[dir=rtl] .empty-ill .phtag .tag{transform-origin:top right}
 @keyframes c-pinch2{0%,55%{opacity:0;transform:translateX(0)}65%{opacity:.9}85%{opacity:.9;transform:translateX(14px)}100%{opacity:0;transform:translateX(14px)}}
 @media (prefers-reduced-motion:reduce){.c-hand,.c-dot{animation:none}}
 
+
+.pro-t{display:inline-flex;align-items:center;background:#EEF5FD;color:var(--blue);font-size:12px;font-weight:700;letter-spacing:.06em;padding:3px 7px;border-radius:999px;margin-inline-start:6px;vertical-align:middle}
+.langchips{display:flex;flex-wrap:wrap;gap:8px}.lchip{position:relative;cursor:pointer}.lchip input{position:absolute;opacity:0;inset:0;cursor:pointer}.lchip span{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid #D6D3D1;background:#fff;font-size:15px;font-weight:500;color:var(--ink)}.lchip input:checked+span{background:var(--ink);border-color:var(--ink);color:#fff}.lchip input:focus-visible+span{outline:2px solid var(--blue);outline-offset:2px}
+textarea.inp{min-height:110px;padding-top:12px;padding-bottom:12px;resize:vertical;line-height:1.5;font:inherit;font-size:16px}
