@@ -297,7 +297,7 @@ function vSignup() {
   ${CFG.google ? `<button type="button" class="btn ghost big" data-a="google" style="border-color:#D6D2CC">${GOOGLE_G}${esc(w.google)}</button>` : ''}
   ${CFG.email || !CFG.google ? `<input class="inp" type="email" name="email" autocomplete="email" required placeholder="${esc(w.emailPh)}" dir="ltr" aria-label="${esc(w.emailPh)}">
   <button class="btn ${CFG.google ? 'soft' : 'pri'} big" type="submit">${IC.mail}${esc(w.sendLink)}</button>` : ''}
-  <p class="help center">${esc(CFG.email || !CFG.google ? w.nopw : w.gnote)}</p><p class="small center" style="line-height:1.45">${esc(w.terms).replace(/(Terms|לתנאי השימוש)/, '<a href="terms.html" target="_blank" style="color:inherit;display:inline-block;padding:8px 2px;margin:-8px -2px">$1</a>').replace(/(Privacy policy|למדיניות הפרטיות)/, '<a href="privacy.html" target="_blank" style="color:inherit;display:inline-block;padding:8px 2px;margin:-8px -2px">$1</a>')}</p></form></main>`;
+  <p class="help center">${esc(CFG.email || !CFG.google ? w.nopw : w.gnote)}</p><p class="small center" style="line-height:1.45">${esc(w.terms).replace(/(Terms|לתנאי השימוש)/, '<a href="terms.html" target="_blank" style="color:inherit;display:inline-block;padding:14px 2px;margin:-14px -2px">$1</a>').replace(/(Privacy policy|למדיניות הפרטיות)/, '<a href="privacy.html" target="_blank" style="color:inherit;display:inline-block;padding:14px 2px;margin:-14px -2px">$1</a>')}</p></form></main>`;
 }
 
 function vDetails(edit) {

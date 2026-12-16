@@ -273,3 +273,4 @@ html[dir=rtl] .empty-ill .phtag .tag{transform-origin:top right}
 .card.opt b{display:block;font-size:17px;font-weight:600;color:var(--ink)}
 .card.opt small{display:block;font-size:15px;color:var(--t2);line-height:1.45;margin-top:2px}
 .spin.sm{width:16px;height:16px;border-width:2px}
+.irow .addr,.irow .meta{white-space:normal;overflow:visible;text-overflow:clip}
