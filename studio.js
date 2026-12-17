@@ -529,8 +529,8 @@ function vProfile() {
 }
 
 /* ---------- posts: make a post or story from a listing ---------- */
-const POST_BG = ['#FFFFFF', '#EFE8DC', '#D9C7A7', '#C9A24B', '#57534E', '#1C1917', '#0A6CD6', '#1D3FAE', '#0F2A44', '#1F4E46', '#6B1E2E'];
-const POST_TAG = ['#0A6CD6', '#F5C518', '#C9A24B', '#EA580C', '#B91C1C', '#DB2777', '#6D28D9', '#0F766E', '#16A34A', '#1C1917', '#FFFFFF'];
+const POST_BG = ['#FFFFFF', '#EFE8DC', '#D9C7A7', '#C9A24B', '#57534E', '#000000', '#0A6CD6', '#1D3FAE', '#0F2A44', '#1F4E46', '#6B1E2E'];
+const POST_TAG = ['#0A6CD6', '#F5C518', '#C9A24B', '#EA580C', '#B91C1C', '#DB2777', '#6D28D9', '#0F766E', '#16A34A', '#57534E', '#000000'];
 const POST_FONTS = [
   { en: "'Figtree', sans-serif", he: "'Heebo', sans-serif" },
   { en: "'Varela Round', sans-serif", he: "'Varela Round', sans-serif" },
