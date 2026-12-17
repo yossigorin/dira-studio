@@ -281,7 +281,7 @@ const backHeader = (title, to = '#/listings') => `<header class="top"><div class
 function nav(i) { const w = t(), it = [['#/listings', IC.home], ['#/posts', IC.posts]]; if (NAVB) return ''; return `<nav class="nav"><div class="in">${it.map(([h, ic], k) => `<a href="${h}" ${k === i ? 'aria-current="page"' : ''}>${ic}${esc(w.tabs[k])}</a>`).join('')}</div></nav>`; }
 function topSwitch(i) { if (!NAVB || i < 0) return ''; const w = t(); return `<div class="seg topsw" style="grid-template-columns:1fr 1fr">${[['#/listings', w.tabs[0]], ['#/posts', w.tabs[1]]].map(([h, l], k) => `<a href="${h}" aria-pressed="${k === i}">${esc(l)}</a>`).join('')}</div>`; }
 const TAGP = '<svg class="tp" viewBox="0 0 12 22" aria-hidden="true"><path d="M12.5 0H10a3 3 0 0 0-2.2 1L1 9.6a2.2 2.2 0 0 0 0 2.8L7.8 21a3 3 0 0 0 2.2 1h2.5z" fill="var(--tb)"/></svg>';
-const tag = (cls, txt) => `<span class="tag ${cls}">${TAGP}<span class="tb">${esc(txt)}</span></span>`;
+const tag = (cls, txt) => `<span class="tag ${cls}"><span class="tb">${esc(txt)}</span></span>`;
 
 /* ---------- screens ---------- */
 function vSignup() {
