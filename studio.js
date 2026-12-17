@@ -24,7 +24,18 @@ const W = {
     office: 'Company', officeHelp: 'Your agency or business name.', needOffice: 'Add your company name.', optional: 'optional', required: 'Required', lic: 'License number', verified: 'Verified', licHelp: 'badge on your listings. We check the number first.', logo: 'Company logo', logoHelp: 'Shows on your posts next to your name. A PNG with a clear background looks best.', logoAdd: 'Add logo', logoChange: 'Change', remove: 'Remove',
     addr: 'Your Dira Deals username', addrHelp: 'Your full name works best, like yossi-gorin.', yourPage: 'Your page:', available: 'Available', taken: 'Taken. Try another.', badSlug: 'Use 3 to 30 letters, numbers or dashes.', create: 'Continue', save: 'Save',
     needName: 'Add your name.', needPhone: 'Add a phone number buyers can call.',
-    tabs: ['Listings', 'Posts', 'Profile'],
+    tabs: ['Listings', 'Posts', 'Videos'], profile: 'Profile', ddLink: 'Dira Deals',
+    v_h: 'My videos', v_p: 'Your videos appear on your Dira Deals page and can go on the home page.', v_rec: 'Record a video', v_upl: 'Upload from phone',
+    v_none: 'No videos yet. Start with a short intro: your name, the neighborhoods you work in, and who you help.',
+    v_tip: 'Intro idea: your name, the neighborhoods you work in, and who you help.', v_cam: 'Allow the camera and microphone to record. You can also upload a video from your phone.',
+    v_abt: 'What is it about?', v_me: 'About me', v_lst: 'A listing', v_pick: 'Choose a listing', v_title: 'Title', v_where: 'Where it goes',
+    v_w1: 'My page', v_w2: 'The home page', v_w2h: 'We check it first, usually within a day.', v_w3: 'The listing page', v_pub: 'Publish video', v_pubH: 'You can share it to WhatsApp status or Instagram next.',
+    v_new: 'New video', v_edit: 'Edit video', v_saveCh: 'Save changes', v_stA: 'Your page and the home page', v_stB: 'Home page: in review', v_stC: 'Your page', v_stR: 'Your page. Not approved for the home page', v_stL: 'The listing page', v_stOff: 'Hidden',
+    v_views: n => n === 1 ? '1 view' : n + ' views', v_long: 'Videos can be up to 60 seconds. Trim it on your phone first.', v_big: 'This video is too large. Try a shorter one.',
+    v_prep: 'Preparing your video…', v_upping: 'Uploading…', v_live: 'Your video is live', v_liveP: 'It is on your Dira Deals page now.', v_liveH: 'It is on your page now. The home page shows it after a quick check.',
+    v_share: 'Share video', v_watch: 'Watch', v_editD: 'Edit details', v_del: 'Delete video', v_delQ: 'Delete this video? It comes off Dira Deals too.', v_hiMe: n => `Hi, I'm ${n}`,
+    v_rev: 'Waiting for your review', v_revP: 'Home page requests from agents.', v_ok: 'Approve', v_no: 'Not now', v_flip: 'Flip camera', v_stop: 'Stop', v_start: 'Start recording', v_retake: 'Retake',
+    m_search: 'Search address or neighborhood', m_attn: 'Needs attention', m_noPh: 'No photos yet', m_noPost: d => `No post in ${d} days`, m_noPostEver: 'No post yet', m_none: 'Nothing matches. Try another search.',
     my_h: 'My listings', my_p: 'Published on Dira Deals', addShort: 'Add', last7: 'Last 7 days', add: 'Add a listing', week: 'Your stats · last 7 days', views: 'Views', calls: 'Calls', wa: 'WhatsApp',
     nListings: n => n === 1 ? '1 listing' : n + ' listings', allAreas: 'All areas', newest: 'Newest first', oldest: 'Oldest first', priceHi: 'Highest price', priceLo: 'Lowest price',
     all: 'All', forSale: 'For sale', forRent: 'For rent', sold: 'Sold', rented: 'Rented', published: 'Published', draft: 'Draft',
@@ -69,7 +80,18 @@ const W = {
     office: 'חברה', officeHelp: 'שם המשרד או העסק שלכם.', needOffice: 'הוסיפו את שם החברה.', optional: 'לא חובה', required: 'חובה', lic: 'מספר רישיון', verified: 'מאומת', licHelp: 'בנכסים שלכם. אנחנו בודקים את המספר קודם.', logo: 'לוגו החברה', logoHelp: 'מופיע בפוסטים ליד השם שלכם. PNG עם רקע שקוף נראה הכי טוב.', logoAdd: 'הוספת לוגו', logoChange: 'החלפה', remove: 'הסרה',
     addr: 'שם המשתמש שלכם ב-Dira Deals', addrHelp: 'השם המלא עובד הכי טוב, כמו yossi-gorin.', yourPage: 'העמוד שלכם:', available: 'פנוי', taken: 'תפוס. נסו אחר.', badSlug: '3 עד 30 אותיות באנגלית, ספרות או מקפים.', create: 'המשך', save: 'שמירה',
     needName: 'הוסיפו את השם שלכם.', needPhone: 'הוסיפו טלפון שקונים יכולים להתקשר אליו.',
-    tabs: ['נכסים', 'פוסטים', 'פרופיל'],
+    tabs: ['נכסים', 'פוסטים', 'סרטונים'], profile: 'פרופיל', ddLink: 'Dira Deals',
+    v_h: 'הסרטונים שלי', v_p: 'הסרטונים מופיעים בעמוד שלכם ב-Dira Deals ויכולים להופיע בדף הבית.', v_rec: 'צילום סרטון', v_upl: 'העלאה מהטלפון',
+    v_none: 'עדיין אין סרטונים. התחילו בהיכרות קצרה: השם שלכם, השכונות שאתם עובדים בהן, ובמי אתם עוזרים.',
+    v_tip: 'רעיון להיכרות: השם שלכם, השכונות שאתם עובדים בהן, ובמי אתם עוזרים.', v_cam: 'אשרו גישה למצלמה ולמיקרופון כדי לצלם. אפשר גם להעלות סרטון מהטלפון.',
+    v_abt: 'על מה הסרטון?', v_me: 'עליי', v_lst: 'נכס', v_pick: 'בחרו נכס', v_title: 'כותרת', v_where: 'איפה הוא יופיע',
+    v_w1: 'העמוד שלי', v_w2: 'דף הבית', v_w2h: 'אנחנו בודקים אותו קודם, בדרך כלל תוך יום.', v_w3: 'עמוד הנכס', v_pub: 'פרסום הסרטון', v_pubH: 'בשלב הבא אפשר לשתף אותו בסטטוס בוואטסאפ או באינסטגרם.',
+    v_new: 'סרטון חדש', v_edit: 'עריכת סרטון', v_saveCh: 'שמירת השינויים', v_stA: 'העמוד שלכם ודף הבית', v_stB: 'דף הבית: בבדיקה', v_stC: 'העמוד שלכם', v_stR: 'העמוד שלכם. לא אושר לדף הבית', v_stL: 'עמוד הנכס', v_stOff: 'מוסתר',
+    v_views: n => n === 1 ? 'צפייה אחת' : n + ' צפיות', v_long: 'סרטון יכול להיות עד 60 שניות. קצרו אותו בטלפון קודם.', v_big: 'הסרטון גדול מדי. נסו סרטון קצר יותר.',
+    v_prep: 'מכינים את הסרטון…', v_upping: 'מעלים…', v_live: 'הסרטון באוויר', v_liveP: 'הוא כבר בעמוד שלכם ב-Dira Deals.', v_liveH: 'הוא כבר בעמוד שלכם. דף הבית יציג אותו אחרי בדיקה קצרה.',
+    v_share: 'שיתוף הסרטון', v_watch: 'צפייה', v_editD: 'עריכת פרטים', v_del: 'מחיקת הסרטון', v_delQ: 'למחוק את הסרטון? הוא יוסר גם מ-Dira Deals.', v_hiMe: n => `היי, אני ${n}`,
+    v_rev: 'ממתינים לבדיקה שלך', v_revP: 'בקשות של מתווכים להופיע בדף הבית.', v_ok: 'אישור', v_no: 'לא עכשיו', v_flip: 'החלפת מצלמה', v_stop: 'עצירה', v_start: 'התחלת צילום', v_retake: 'צילום מחדש',
+    m_search: 'חיפוש כתובת או שכונה', m_attn: 'דורשים טיפול', m_noPh: 'עדיין אין תמונות', m_noPost: d => `אין פוסט כבר ${d} יום`, m_noPostEver: 'עדיין אין פוסט', m_none: 'לא נמצא. נסו חיפוש אחר.',
     my_h: 'הנכסים שלי', my_p: 'מפורסמים ב-Dira Deals', addShort: 'הוספה', last7: '7 ימים אחרונים', add: 'הוספת נכס', week: 'הנתונים שלכם · 7 הימים האחרונים', views: 'צפיות', calls: 'שיחות', wa: 'וואטסאפ',
     nListings: n => n === 1 ? 'נכס אחד' : n + ' נכסים', allAreas: 'כל האזורים', newest: 'החדשים קודם', oldest: 'הישנים קודם', priceHi: 'המחיר הגבוה', priceLo: 'המחיר הנמוך',
     all: 'הכל', forSale: 'למכירה', forRent: 'להשכרה', sold: 'נמכר', rented: 'הושכר', published: 'פורסם', draft: 'טיוטה',
@@ -119,8 +141,8 @@ const PTYPE_KEYS = ['flat', 'garden', 'penthouse', 'duplex', 'cottage', 'semi', 
 /* ---------- state ---------- */
 const S = {
   lang: (() => { try { const v = localStorage.getItem('ds-lang'); if (v === 'en' || v === 'he') return v; } catch {} return (navigator.language || '').toLowerCase().startsWith('he') ? 'he' : 'en'; })(),
-  session: null, me: null, cities: [], hoods: [], listings: [], events: [], posts: [], post: null, loaded: false,
-  filter: { deal: 'all', area: 'all', sort: 'new' }, form: null, sent: null
+  session: null, me: null, cities: [], hoods: [], listings: [], events: [], posts: [], videos: [], queue: [], admin: false, vd: null, post: null, loaded: false,
+  filter: { deal: 'all', area: 'all', sort: 'new', q: '' }, form: null, sent: null
 };
 const t = () => W[S.lang];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -129,6 +151,10 @@ const $ = (s, r = document) => r.querySelector(s);
 /* ---------- icons ---------- */
 const I = (p, w = 20, extra = '') => `<svg width="${w}" height="${w}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ${extra}>${p}</svg>`;
 const IC = {
+  vid: I('<rect x="3" y="6" width="13" height="12" rx="2.5"/><path d="m16 10.5 5-3v9l-5-3z"/>', 22), out: I('<path d="M7 17 17 7M9 7h8v8"/>', 15),
+  vcam: I('<rect x="3" y="6" width="13" height="12" rx="2.5"/><path d="m16 10.5 5-3v9l-5-3z"/>', 20), play: '<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="#fff"/></svg>',
+  flipcam: I('<path d="M4 9a8 8 0 0 1 14-3l2 2M20 15a8 8 0 0 1-14 3l-2-2"/><path d="M20 4v4h-4M4 20v-4h4"/>', 22), close: I('<path d="M6 6l12 12M18 6 6 18"/>', 22),
+  search: I('<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>', 18),
   sticker: I('<path d="M20.5 12.5V7a3.5 3.5 0 0 0-3.5-3.5H7A3.5 3.5 0 0 0 3.5 7v10A3.5 3.5 0 0 0 7 20.5h5.5z"/><path d="M20.5 12.5h-4.5a3.5 3.5 0 0 0-3.5 3.5v4.5"/><path d="M8.5 9.5h.01M14.5 9.5h.01" stroke-width="2.6"/><path d="M8.5 13.5c.8 1 2 1.5 3.3 1.4"/>', 22),
   plus: I('<path d="M12 5v14M5 12h14"/>', 20, 'stroke-width="2.4"'), back: I('<path d="M15 18l-6-6 6-6"/>', 22, 'class="flip"'), dots: `<svg width="20" height="20" viewBox="0 0 24 24" fill="#57534E" aria-hidden="true"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg>`,
   post: I('<rect x="3.5" y="3.5" width="17" height="17" rx="3.5"/><circle cx="9" cy="9" r="1.7"/><path d="m20.5 15.5-4.5-4.5-9.5 9.5"/>', 16), home: I('<path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/>', 22), posts: I('<rect x="3.5" y="3.5" width="17" height="17" rx="3.5"/><circle cx="9" cy="9" r="1.7"/><path d="m20.5 15.5-4.5-4.5-9.5 9.5"/>', 22),
@@ -168,7 +194,16 @@ const real = {
   async posts(uid) { const { data, error } = await sb.from('posts').select('*').eq('agent_id', uid).order('updated_at', { ascending: false }); if (error) throw error; return data; },
   async insertPost(row) { const { data, error } = await sb.from('posts').insert(row).select('*').single(); if (error) throw error; return data; },
   async updatePost(id, f) { const { data, error } = await sb.from('posts').update(f).eq('id', id).select('*').single(); if (error) throw error; return data; },
-  async removePost(id) { const { error } = await sb.from('posts').delete().eq('id', id); if (error) throw error; }
+  async removePost(id) { const { error } = await sb.from('posts').delete().eq('id', id); if (error) throw error; },
+  async videos(uid) { const { data, error } = await sb.from('videos').select('*').eq('agent_id', uid).order('created_at', { ascending: false }); if (error) throw error; return data; },
+  async insertVideo(row) { const { data, error } = await sb.from('videos').insert(row).select('*').single(); if (error) throw error; return data; },
+  async updateVideo(id, f) { const { data, error } = await sb.from('videos').update(f).eq('id', id).select('*').single(); if (error) throw error; return data; },
+  async removeVideo(id) { const { error } = await sb.from('videos').delete().eq('id', id); if (error) throw error; },
+  async uploadVideo(path, blob) { const { error } = await sb.storage.from('videos').upload(path, blob, { contentType: blob.type || 'video/mp4', upsert: false }); if (error) throw error; return sb.storage.from('videos').getPublicUrl(path).data.publicUrl; },
+  async unloadVideo(paths) { if (paths.length) await sb.storage.from('videos').remove(paths); },
+  async isAdmin(uid) { const { data } = await sb.from('admins').select('user_id').eq('user_id', uid).maybeSingle(); return !!data; },
+  async reviewQueue() { const { data, error } = await sb.from('videos').select('*, agents(name, slug)').eq('home_status', 'review').order('created_at'); if (error) throw error; return data; },
+  async review(id, ok) { const { error } = await sb.rpc('review_video', { vid: id, ok }); if (error) throw error; }
 };
 
 // In-memory stand-in for tests and demos (?fake). Same shape as the real layer.
@@ -196,7 +231,14 @@ const fake = (() => {
     async posts() { return (D.posts || []).map(p => ({ ...p })); },
     async insertPost(row) { const now = new Date().toISOString(); const p = { id: 'p-' + uid(), created_at: now, updated_at: now, ...row }; (D.posts ||= []).unshift(p); persist(); return { ...p }; },
     async updatePost(id, f) { const p = D.posts.find(q => q.id === id); Object.assign(p, f, { updated_at: new Date().toISOString() }); persist(); return { ...p }; },
-    async removePost(id) { D.posts = D.posts.filter(p => p.id !== id); persist(); }
+    async removePost(id) { D.posts = D.posts.filter(p => p.id !== id); persist(); },
+    async videos() { return (D.videos || []).map(v => ({ ...v })); },
+    async insertVideo(row) { const now = new Date().toISOString(); const v = { id: 'v-' + uid(), views: 0, created_at: now, updated_at: now, ...row }; if (!['none', 'review'].includes(v.home_status)) v.home_status = 'review'; (D.videos ||= []).unshift(v); persist(); return { ...v }; },
+    async updateVideo(id, f) { const v = D.videos.find(q => q.id === id); Object.assign(v, f, { updated_at: new Date().toISOString() }); persist(); return { ...v }; },
+    async removeVideo(id) { D.videos = D.videos.filter(v => v.id !== id); persist(); },
+    async uploadVideo(_p, blob) { return URL.createObjectURL(blob); }, async unloadVideo() {},
+    async isAdmin() { return !!window.__admin; }, async reviewQueue() { return (D.videos || []).filter(v => v.home_status === 'review').map(v => ({ ...v, agents: { name: D.agent?.name } })); },
+    async review(id, ok) { const v = D.videos.find(q => q.id === id); v.home_status = ok ? 'approved' : 'rejected'; persist(); }
   };
 })();
 const db = FAKE ? fake : real;
@@ -278,10 +320,10 @@ const pathOf = url => { const m = /\/object\/public\/photos\/(.+)$/.exec(url || 
 const rid = () => Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
 
 /* ---------- shell ---------- */
-const header = () => `<header class="top"><div class="row"><a class="wm" href="#/listings" aria-label="Dira Studio">${LOGO}<span class="st">Dira Studio<span class="by">${t().by}</span></span></a><a class="ava${location.hash.startsWith('#/profile') ? ' on' : ''}" href="#/profile" aria-label="${esc(t().tabs[2])}" ${location.hash.startsWith('#/profile') ? 'aria-current="page"' : ''}>${S.me?.headshot_url ? `<img src="${esc(S.me.headshot_url)}" alt="">` : IC.user}</a></div></header>`;
+const header = () => `<header class="top"><div class="row"><a class="wm" href="#/listings" aria-label="Dira Studio">${LOGO}<span class="st">Dira Studio<span class="by">${t().by}</span></span></a><a class="ddl" href="${CFG.site}/${S.lang}" target="_blank" rel="noopener">${esc(t().ddLink)}${IC.out}</a><a class="ava${location.hash.startsWith('#/profile') ? ' on' : ''}" href="#/profile" aria-label="${esc(t().profile)}" ${location.hash.startsWith('#/profile') ? 'aria-current="page"' : ''}>${S.me?.headshot_url ? `<img src="${esc(S.me.headshot_url)}" alt="">` : IC.user}</a></div></header>`;
 const NAVB = /[?&]navb\b/.test(location.search);
 const backHeader = (title, to = '#/listings') => `<header class="top"><div class="row back"><a class="iconbtn" href="${to}" aria-label="Back">${IC.back}</a><h1>${esc(title)}</h1></div></header>`;
-function nav(i) { const w = t(), it = [['#/listings', IC.home], ['#/posts', IC.posts]]; if (NAVB) return ''; return `<nav class="nav"><div class="in">${it.map(([h, ic], k) => `<a href="${h}" ${k === i ? 'aria-current="page"' : ''}>${ic}${esc(w.tabs[k])}</a>`).join('')}</div></nav>`; }
+function nav(i) { const w = t(), it = [['#/listings', IC.home], ['#/posts', IC.posts], ['#/videos', IC.vid]]; if (NAVB) return ''; return `<nav class="nav"><div class="in">${it.map(([h, ic], k) => `<a href="${h}" ${k === i ? 'aria-current="page"' : ''}>${ic}${esc(w.tabs[k])}</a>`).join('')}</div></nav>`; }
 function topSwitch(i) { if (!NAVB || i < 0) return ''; const w = t(); return `<div class="seg topsw" style="grid-template-columns:1fr 1fr">${[['#/listings', w.tabs[0]], ['#/posts', w.tabs[1]]].map(([h, l], k) => `<a href="${h}" aria-pressed="${k === i}">${esc(l)}</a>`).join('')}</div>`; }
 const TAGP = '<svg class="tp" viewBox="0 0 12 22" aria-hidden="true"><path d="M12.5 0H10a3 3 0 0 0-2.2 1L1 9.6a2.2 2.2 0 0 0 0 2.8L7.8 21a3 3 0 0 0 2.2 1h2.5z" fill="var(--tb)"/></svg>';
 const tag = (cls, txt) => `<span class="tag ${cls}"><span class="tb">${esc(txt)}</span></span>`;
@@ -344,11 +386,12 @@ function vListings() {
   <section style="margin-top:28px;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center"><div class="empty-ill" aria-hidden="true"><div class="ghostcard" style="top:22px;left:calc(50% - 150px);transform:rotate(-7deg);opacity:.6"><div class="p"></div><div class="l" style="width:40%"></div><div class="l" style="width:70%"></div></div><div class="ghostcard" style="top:22px;left:50%;transform:rotate(7deg);opacity:.6"><div class="p"></div><div class="l" style="width:40%"></div><div class="l" style="width:70%"></div></div><div class="ghostcard" style="top:0;left:calc(50% - 75px);z-index:2"><div class="p" style="position:relative"><span class="phtag">${tag('live', t().forSale)}</span></div><div class="l" style="width:40%"></div><div class="l" style="width:70%"></div><div class="l" style="width:55%"></div></div></div>
   <h2 style="font-size:20px;font-weight:600;color:var(--ink);margin-top:8px">${esc(w.none_h)}</h2><p style="font-size:15px;line-height:1.5;color:var(--t3);max-width:290px">${esc(w.none_p)}</p><a class="btn pri big full" href="#/add" style="margin-top:6px">${IC.plus}${esc(w.add)}</a><a class="linkbtn" href="#/import">${esc(w.haveList)}</a></section></main>` + nav(0);
   const areas = [...new Set(live.map(x => x.neighborhood_id ? 'h' + x.neighborhood_id : x.city_id ? 'c' + x.city_id : null).filter(Boolean))];
-  let L = live.filter(x => f.deal === 'all' ? true : f.deal === 'sold' ? x.status !== 'active' : x.status === 'active' && x.deal === f.deal);
+  let L = live.filter(x => f.deal === 'all' ? true : f.deal === 'attn' ? !!attnOf(x) : f.deal === 'sold' ? x.status !== 'active' : x.status === 'active' && x.deal === f.deal);
+  const qq = (f.q || '').trim().toLowerCase(); if (qq) L = L.filter(x => [addrLine(x), hoodName(x), cityName(x), x.title_en, x.title_he, x.headline, x.street].join(' ').toLowerCase().includes(qq));
   if (f.area !== 'all') L = L.filter(x => (x.neighborhood_id ? 'h' + x.neighborhood_id : 'c' + x.city_id) === f.area);
   const ts = x => new Date(x.published_at || x.created_at).getTime();
   L.sort({ new: (a, b) => ts(b) - ts(a), old: (a, b) => ts(a) - ts(b), hi: (a, b) => (b.price || 0) - (a.price || 0), lo: (a, b) => (a.price || 0) - (b.price || 0) }[f.sort]);
-  const n = k => live.filter(x => k === 'sold' ? x.status !== 'active' : x.status === 'active' && x.deal === k).length;
+  const n = k => live.filter(x => k === 'attn' ? !!attnOf(x) : k === 'sold' ? x.status !== 'active' : x.status === 'active' && x.deal === k).length, many = live.length > 10;
   const chip = (k, label) => `<button class="chip" aria-pressed="${f.deal === k}" data-a="f-deal" data-v="${k}">${esc(label)}</button>`;
   const areaName = k => k[0] === 'h' ? pn(S.hoods.find(h => 'h' + h.id === k)) : pn(S.cities.find(c => 'c' + c.id === k));
   return header() + `<main>${topSwitch(0)}<div class="ptitle"><h1>${esc(w.my_h)}</h1><p>${esc(w.my_p)}</p></div><button class="btn pri addbig" data-a="add-menu">${IC.plus}${esc(w.add_h)}</button>
@@ -357,8 +400,23 @@ function vListings() {
   ${live.length ? `<div style="display:flex;flex-direction:column;gap:10px;margin-top:6px"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><h2 style="font-size:15px;font-weight:600;color:var(--ink)">${esc(w.nListings(L.length))}</h2><span style="display:flex;gap:4px">
   ${areas.length > 1 ? `<label class="btn sm" style="position:relative;padding:0 6px;border:0">${esc(f.area === 'all' ? w.allAreas : areaName(f.area))}${IC.chev}<select data-a="f-area" aria-label="${esc(w.allAreas)}" style="position:absolute;inset:0;opacity:0"><option value="all">${esc(w.allAreas)}</option>${areas.map(k => `<option value="${k}" ${f.area === k ? 'selected' : ''}>${esc(areaName(k))}</option>`).join('')}</select></label>` : ''}
   <label class="btn sm" style="position:relative;padding:0 6px;border:0">${esc({ new: w.newest, old: w.oldest, hi: w.priceHi, lo: w.priceLo }[f.sort])}${IC.chev}<select data-a="f-sort" aria-label="${esc(w.newest)}" style="position:absolute;inset:0;opacity:0">${[['new', w.newest], ['old', w.oldest], ['hi', w.priceHi], ['lo', w.priceLo]].map(([k, v]) => `<option value="${k}" ${f.sort === k ? 'selected' : ''}>${esc(v)}</option>`).join('')}</select></label></span></div>
-  <div class="chips scroll">${chip('all', w.all + ' ' + live.length)}${n('sale') ? chip('sale', w.forSale + ' ' + n('sale')) : ''}${n('rent') ? chip('rent', w.forRent + ' ' + n('rent')) : ''}${n('sold') ? chip('sold', w.sold + ' ' + n('sold')) : ''}</div></div>` : ''}
-  <div style="display:flex;flex-direction:column;gap:10px">${L.map(x => rowCard(x, st.per[x.id])).join('')}</div></main>` + nav(0);
+  ${live.length >= 6 ? `<label class="inp msearch">${IC.search}<input type="search" data-a="m-q" value="${esc(f.q || '')}" placeholder="${esc(w.m_search)}" aria-label="${esc(w.m_search)}"></label>` : ''}
+  <div class="chips scroll">${chip('all', w.all + ' ' + live.length)}${n('sale') ? chip('sale', w.forSale + ' ' + n('sale')) : ''}${n('rent') ? chip('rent', w.forRent + ' ' + n('rent')) : ''}${n('attn') ? chip('attn', w.m_attn + ' ' + n('attn')) : ''}${n('sold') ? chip('sold', w.sold + ' ' + n('sold')) : ''}</div></div>` : ''}
+  ${!L.length && live.length ? `<p class="help" style="text-align:center;padding:16px 0">${esc(w.m_none)}</p>` : ''}
+  ${many ? `<div style="display:flex;flex-direction:column">${L.map(x => crow(x)).join('')}</div>` : `<div style="display:flex;flex-direction:column;gap:10px">${L.map(x => rowCard(x, st.per[x.id])).join('')}</div>`}</main>` + nav(0);
+}
+// What needs the agent's attention on an active listing: no photos, or no post for two weeks.
+function attnOf(x) {
+  const w = t(); if (x.status !== 'active') return '';
+  if (!(x.photos || []).length) return w.m_noPh;
+  const ps = (S.posts || []).filter(p => p.listing_id === x.id).map(p => new Date(p.updated_at || p.created_at).getTime());
+  const last = ps.length ? Math.max(...ps) : new Date(x.published_at || x.created_at).getTime(), d = Math.floor((Date.now() - last) / 864e5);
+  return d >= 14 ? w.m_noPost(d) : '';
+}
+function crow(x) {
+  const w = t(), sold = x.status !== 'active', warn = attnOf(x), ph = x.main_photo_url || x.photos?.[0];
+  const [sl, bg, fg] = sold ? [x.status === 'rented' ? w.rented : w.sold, '#FEE2E2', '#991B1B'] : [x.deal === 'rent' ? w.forRent : w.forSale, '#DCFCE7', '#166534'];
+  return `<button class="crow" data-a="menu" data-id="${x.id}">${ph ? `<img src="${esc(ph)}" alt="" loading="lazy">` : `<span class="noph">${IC.img}</span>`}<span class="bd"><span class="a1"><b>${esc(addrLine(x))}</b><span class="spill" style="background:${bg};color:${fg}">${esc(sl)}</span></span><span class="pr price">${esc(fmtPrice(x))}</span><span class="mt">${esc(metaLine(x))}</span>${warn ? `<span class="cwarn">${esc(warn)}</span>` : ''}</span></button>`;
 }
 function rowCard(x, p) {
   const w = t(), sold = x.status !== 'active';
@@ -846,6 +904,145 @@ function vPostsGrid() {
   return `<div class="pgrid">${S.posts.map(p => { const x = S.listings.find(l => l.id === p.listing_id); return `<a class="pthumb" href="#/post/${p.listing_id}/${p.id}"><span class="im ${p.kind}">${p.thumb_url ? `<img src="${esc(p.thumb_url)}" alt="" loading="lazy">` : ''}${p.kind === 'story' ? `<span class="kind">${esc(w.p_story)}</span>` : ''}</span><span class="cap">${esc(x ? addrLine(x) : '')}</span><span class="small">${esc(ago(p.updated_at || p.created_at))}</span></a>`; }).join('')}</div>`;
 }
 
+
+/* ---------- videos: record or upload a 60-second clip, publish it to Dira Deals ---------- */
+const VMAX = 60, VBYTES = 48 * 1024 * 1024;
+const fmtDur = s => { s = Math.max(0, Math.round(s || 0)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
+function vStatus(v) {
+  const w = t();
+  if (!v.on_page && !v.on_listing && v.home_status === 'none') return [w.v_stOff, '#A8A29E'];
+  if (v.home_status === 'approved') return [w.v_stA, '#16A34A'];
+  if (v.home_status === 'review') return [w.v_stB, '#D97706'];
+  if (v.home_status === 'rejected') return [w.v_stR, '#0A6CD6'];
+  return [v.on_page ? w.v_stC : w.v_stL, '#0A6CD6'];
+}
+const vThumb = (v, extra = '') => `<span class="vth"${extra}>${v.poster_url ? `<img src="${esc(v.poster_url)}" alt="" loading="lazy">` : ''}<span class="sh"></span><span class="tm" dir="ltr">${fmtDur(v.duration_s)}</span><span class="pl">${IC.play}</span>${v.title ? `<span class="vt">${esc(v.title)}</span>` : ''}</span>`;
+function vVideos() {
+  const w = t(), V = S.videos;
+  const q = S.admin && S.queue.length ? `<section class="card" style="padding:14px;display:flex;flex-direction:column;gap:10px"><div><h2 style="font-size:17px;font-weight:600;color:var(--ink)">${esc(w.v_rev)}</h2><p class="help">${esc(w.v_revP)}</p></div>${S.queue.map(v => `<div style="display:flex;gap:12px;align-items:center"><button class="vmini" data-a="v-watch" data-url="${esc(v.url)}" aria-label="${esc(w.v_watch)}">${vThumb(v)}</button><div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:6px"><b style="font-size:15px;color:var(--ink)">${esc(v.agents?.name || '')}</b><span class="help" style="margin:0">${esc(v.title || '')}</span><span style="display:flex;gap:8px"><button class="btn pri sm" data-a="v-ok" data-id="${v.id}">${esc(w.v_ok)}</button><button class="btn ghost sm" data-a="v-no" data-id="${v.id}">${esc(w.v_no)}</button></span></div></div>`).join('')}</section>` : '';
+  return header() + `<main><div class="ptitle"><h1>${esc(w.v_h)}</h1><p>${esc(w.v_p)}</p></div>
+  <button class="btn pri addbig" data-a="v-rec">${IC.vcam}${esc(w.v_rec)}</button>
+  <label class="btn ghost" style="min-height:48px;position:relative">${IC.img}${esc(w.v_upl)}<input type="file" accept="video/*" data-a="v-file" style="position:absolute;inset:0;opacity:0;cursor:pointer"></label>
+  ${q}
+  ${V.length ? `<div class="vgrid">${V.map(v => { const [st, c] = vStatus(v); return `<button class="vitem" data-a="v-menu" data-id="${v.id}">${vThumb(v)}<span class="vst"><span class="dot" style="background:${c}"></span>${esc(st)}</span><span class="vvw">${esc(w.v_views(v.views || 0))}</span></button>`; }).join('')}</div>` : `<div class="card" style="padding:18px"><p style="font-size:15px;line-height:1.5;color:var(--t2)">${esc(w.v_none)}</p></div>`}
+  </main>` + nav(2);
+}
+function vVidForm(id) {
+  const w = t(), ed = id ? S.videos.find(v => v.id === id) : null;
+  if (id && !ed) { setTimeout(() => go('#/videos')); return ''; }
+  if (!id && !S.vd) { setTimeout(() => go('#/videos')); return ''; }
+  const D = S.vf ||= ed ? { id, kind: ed.kind, listing_id: ed.listing_id || '', title: ed.title || '', on_page: ed.on_page, home: ed.home_status !== 'none' && ed.home_status !== 'rejected', on_listing: ed.on_listing } : { kind: 'about', listing_id: '', title: w.v_hiMe((S.me?.name || '').split(' ')[0] || ''), on_page: true, home: true, on_listing: false, auto: true };
+  const live = S.listings.filter(x => !x.is_draft && x.status === 'active');
+  const src = ed ? ed.url : S.vd.url, poster = ed ? ed.poster_url : S.vd.poster;
+  const chk = (k, on, lab, help = '') => `<label class="vchk"><input type="checkbox" data-a="vf-chk" data-k="${k}" ${on ? 'checked' : ''}><span><b>${esc(lab)}</b>${help ? `<small>${esc(help)}</small>` : ''}</span></label>`;
+  return backHeader(ed ? w.v_edit : w.v_new, '#/videos') + `<main style="padding-bottom:170px">
+  <div style="display:flex;justify-content:center"><video class="vprev" src="${esc(src)}" ${poster ? `poster="${esc(poster)}"` : ''} controls playsinline preload="metadata"></video></div>
+  <section class="card" style="padding:16px;display:flex;flex-direction:column;gap:14px"><span class="lbl" style="font-size:15px">${esc(w.v_abt)}</span>
+  <div class="seg" style="grid-template-columns:1fr 1fr">${[['about', w.v_me], ['listing', w.v_lst]].map(([k, l]) => `<button aria-pressed="${D.kind === k}" data-a="vf-kind" data-v="${k}">${esc(l)}</button>`).join('')}</div>
+  ${D.kind === 'listing' ? `<label class="fld"><span class="lbl">${esc(w.v_pick)}</span><select class="inp fsel" data-a="vf-listing"><option value="">${esc(w.v_pick)}</option>${live.map(x => `<option value="${x.id}" ${D.listing_id === x.id ? 'selected' : ''}>${esc([addrLine(x), roomsTxt(x.rooms)].filter(Boolean).join(' · '))}</option>`).join('')}</select></label>` : ''}
+  <label class="fld"><span class="lbl">${esc(w.v_title)}</span><input class="inp" data-a="vf-title" maxlength="70" value="${esc(D.title)}"></label></section>
+  <section class="card" style="padding:8px 16px 4px;display:flex;flex-direction:column"><span class="lbl" style="font-size:15px;padding:8px 0 10px">${esc(w.v_where)}</span>
+  ${chk('on_page', D.on_page, w.v_w1)}${chk('home', D.home, w.v_w2, ed?.home_status === 'approved' ? '' : w.v_w2h)}${D.kind === 'listing' ? chk('on_listing', D.on_listing, w.v_w3) : ''}</section>
+  ${ed ? `<button class="btn soft full" style="min-height:48px;color:var(--red)" data-a="v-del" data-id="${ed.id}">${IC.trash}${esc(w.v_del)}</button>` : ''}
+  </main><div class="vbar"><button class="btn pri full" style="min-height:54px;font-size:17px" data-a="vf-save">${esc(ed ? w.v_saveCh : w.v_pub)}</button>${ed ? '' : `<p class="help" style="text-align:center;margin:0">${esc(w.v_pubH)}</p>`}</div>`;
+}
+// Recorder: full-screen camera with a 60-second limit. Lives outside render() so the camera keeps running.
+let R = null;
+function recPick() { const c = ['video/mp4;codecs=avc1,mp4a', 'video/mp4', 'video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/webm']; return c.find(m => window.MediaRecorder?.isTypeSupported?.(m)) || ''; }
+async function recOpen(facing = 'user') {
+  const w = t(); recClose(true);
+  const el = document.createElement('div'); el.className = 'vrec'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.dir = S.lang === 'he' ? 'rtl' : 'ltr';
+  el.innerHTML = `<video class="cam" playsinline muted autoplay></video><div class="rtop"><button class="rbtn" data-a="rec-x" aria-label="${esc(w.p_close || 'Close')}">${IC.close}</button><span class="rtime" dir="ltr"><span class="rdot"></span><span data-rt>0:00</span> / 1:00</span><span style="width:44px"></span></div>
+  <p class="rtip">${esc(w.v_tip)}</p><div class="rbot"><label class="rside">${IC.img}<span>${esc(w.v_upl)}</span><input type="file" accept="video/*" data-a="v-file" style="position:absolute;inset:0;opacity:0"></label><button class="rgo" data-a="rec-go" aria-label="${esc(w.v_start)}"><span></span></button><button class="rside" data-a="rec-flip" aria-label="${esc(w.v_flip)}"><span class="rround">${IC.flipcam}</span></button></div>`;
+  document.body.appendChild(el); document.body.style.overflow = 'hidden';
+  R = { el, facing, chunks: [], t0: 0, timer: null };
+  try {
+    R.stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: facing, width: { ideal: 720 }, height: { ideal: 1280 }, aspectRatio: { ideal: 9 / 16 } }, audio: { echoCancellation: true, noiseSuppression: true } });
+    if (!R || R.el !== el) { R?.stream?.getTracks().forEach(x => x.stop()); return; }
+    const v = el.querySelector('.cam'); v.srcObject = R.stream; v.classList.toggle('mirror', facing === 'user'); await v.play().catch(() => {});
+  } catch (e) { console.error(e); el.querySelector('.rtip').textContent = w.v_cam; el.querySelector('.rgo').disabled = true; }
+}
+function recClose(quiet) { if (!R) return; clearInterval(R.timer); try { R.mr?.state === 'recording' && (R.cancel = true, R.mr.stop()); } catch {} R.stream?.getTracks().forEach(x => x.stop()); R.el.remove(); R = null; document.body.style.overflow = ''; }
+function recToggle() {
+  if (!R?.stream) return;
+  if (R.mr?.state === 'recording') return R.mr.stop();
+  const mime = recPick(); R.chunks = []; R.cancel = false;
+  R.mr = new MediaRecorder(R.stream, mime ? { mimeType: mime, videoBitsPerSecond: 2_200_000, audioBitsPerSecond: 96_000 } : undefined);
+  R.mr.ondataavailable = e => e.data.size && R?.chunks.push(e.data);
+  R.mr.onstop = () => { if (!R || R.cancel) return; const type = (R.mr.mimeType || mime || 'video/webm').split(';')[0]; const blob = new Blob(R.chunks, { type }); const dur = (Date.now() - R.t0) / 1000; recClose(true); takeVideo(blob, Math.min(dur, VMAX)); };
+  R.mr.start(1000); R.t0 = Date.now(); R.el.classList.add('on'); R.el.querySelector('.rgo').setAttribute('aria-label', t().v_stop); R.el.querySelector('.rtip').hidden = true;
+  R.timer = setInterval(() => { if (!R) return; const s = (Date.now() - R.t0) / 1000; R.el.querySelector('[data-rt]').textContent = fmtDur(Math.min(s, VMAX)); if (s >= VMAX) R.mr.stop(); }, 250);
+}
+function vidMeta(url) { return new Promise(ok => { const v = document.createElement('video'); v.preload = 'metadata'; v.muted = true; v.playsInline = true; v.src = url; v.onloadedmetadata = () => { const d = v.duration; if (d === Infinity || !isFinite(d)) { v.currentTime = 1e9; v.ontimeupdate = () => { v.ontimeupdate = null; ok({ v, dur: v.duration }); }; } else ok({ v, dur: d }); }; v.onerror = () => ok({ v: null, dur: 0 }); setTimeout(() => ok({ v, dur: v.duration || 0 }), 6000); }); }
+function vidPoster(url) { return new Promise(ok => { const v = document.createElement('video'); v.muted = true; v.playsInline = true; v.preload = 'auto'; v.src = url; const grab = () => { try { const W0 = v.videoWidth, H0 = v.videoHeight; if (!W0) return ok(null); const sc = Math.min(1, 720 / Math.max(W0, H0)); const c = document.createElement('canvas'); c.width = Math.round(W0 * sc); c.height = Math.round(H0 * sc); c.getContext('2d').drawImage(v, 0, 0, c.width, c.height); c.toBlob(b => ok(b), 'image/jpeg', .82); } catch { ok(null); } }; v.onloadeddata = () => { v.currentTime = Math.min(.6, (v.duration || 1) / 2); }; v.onseeked = grab; v.onerror = () => ok(null); setTimeout(() => ok(null), 8000); }); }
+// Big phone videos are re-recorded at a lower bitrate in the browser (takes as long as the clip).
+async function vidShrink(file, dur, onp) {
+  const url = URL.createObjectURL(file), v = document.createElement('video'); v.src = url; v.playsInline = true; v.muted = false; v.volume = 0.0001; await new Promise(r => { v.onloadedmetadata = r; v.onerror = r; });
+  const sc = Math.min(1, 1280 / Math.max(v.videoWidth, v.videoHeight)); const c = document.createElement('canvas'); c.width = Math.round(v.videoWidth * sc / 2) * 2; c.height = Math.round(v.videoHeight * sc / 2) * 2; const g = c.getContext('2d');
+  const vs = c.captureStream(30); let as = null;
+  try { const ac = new (window.AudioContext || window.webkitAudioContext)(); const src = ac.createMediaElementSource(v); const dst = ac.createMediaStreamDestination(); src.connect(dst); as = dst.stream; } catch {}
+  const st = new MediaStream([...vs.getVideoTracks(), ...(as ? as.getAudioTracks() : [])]); const mime = recPick();
+  const mr = new MediaRecorder(st, mime ? { mimeType: mime, videoBitsPerSecond: 2_000_000, audioBitsPerSecond: 96_000 } : undefined); const ch = [];
+  mr.ondataavailable = e => e.data.size && ch.push(e.data);
+  const done = new Promise(r => mr.onstop = r);
+  let raf; const draw = () => { g.drawImage(v, 0, 0, c.width, c.height); onp && onp(v.currentTime / (dur || v.duration || 1)); if (!v.ended) raf = requestAnimationFrame(draw); };
+  mr.start(1000); await v.play(); draw(); await new Promise(r => v.onended = r); cancelAnimationFrame(raf); mr.stop(); await done; URL.revokeObjectURL(url);
+  return new Blob(ch, { type: (mr.mimeType || mime || 'video/webm').split(';')[0] });
+}
+async function takeVideo(blob, dur) {
+  const w = t(); const url = URL.createObjectURL(blob);
+  if (!dur) dur = (await vidMeta(url)).dur;
+  if (dur > VMAX + 1.5) { URL.revokeObjectURL(url); return toast(w.v_long, 4000); }
+  let b = blob;
+  if (b.size > VBYTES) {
+    if (!window.MediaRecorder || !HTMLCanvasElement.prototype.captureStream) { URL.revokeObjectURL(url); return toast(w.v_big, 4000); }
+    sheet(`<div style="padding:12px 4px 20px;display:flex;flex-direction:column;gap:12px;align-items:center;text-align:center"><span class="spin"></span><b style="font-size:17px;color:var(--ink)">${esc(w.v_prep)}</b><span class="help" data-pp>0%</span></div>`);
+    try { b = await vidShrink(blob, dur, p => { const e = $('[data-pp]'); if (e) e.textContent = Math.round(Math.min(1, p) * 100) + '%'; }); } catch (e) { console.error(e); closeSheet(); return toast(w.v_big, 4000); }
+    closeSheet(); if (b.size > VBYTES) { URL.revokeObjectURL(url); return toast(w.v_big, 4000); }
+  }
+  const url2 = b === blob ? url : URL.createObjectURL(b);
+  const pb = await vidPoster(url2);
+  S.vd = { blob: b, url: url2, dur, posterBlob: pb, poster: pb ? URL.createObjectURL(pb) : '' }; S.vf = null; go('#/vnew');
+}
+async function vfSave() {
+  const w = t(), D = S.vf; if (!D) return;
+  if (D.kind === 'listing' && !D.listing_id) { $('[data-a="vf-listing"]')?.classList.add('bad'); return toast(w.v_pick); }
+  const btn = $('[data-a="vf-save"]'); if (btn) { btn.disabled = true; btn.textContent = w.v_upping; }
+  const ed = D.id ? S.videos.find(v => v.id === D.id) : null;
+  const want = D.home ? (ed && ['approved', 'review'].includes(ed.home_status) ? ed.home_status : 'review') : 'none';
+  const f = { kind: D.kind, listing_id: D.kind === 'listing' ? D.listing_id : null, title: D.title.trim() || null, on_page: !!D.on_page, on_listing: D.kind === 'listing' && !!D.on_listing, home_status: want };
+  try {
+    if (ed) { const v = await db.updateVideo(ed.id, f); S.videos = S.videos.map(x => x.id === v.id ? v : x); S.vf = null; go('#/videos'); return toast(w.saved); }
+    const uid = S.me.id, key = rid(), ext = S.vd.blob.type.includes('mp4') ? 'mp4' : S.vd.blob.type.includes('quicktime') ? 'mov' : 'webm';
+    const url = await db.uploadVideo(`${uid}/${key}.${ext}`, S.vd.blob);
+    const poster = S.vd.posterBlob ? await db.uploadVideo(`${uid}/${key}.jpg`, S.vd.posterBlob).catch(() => null) : null;
+    const v = await db.insertVideo({ agent_id: uid, url, poster_url: poster, duration_s: Math.round(S.vd.dur || 0), ...f });
+    S.videos = [v, ...S.videos]; const blob = S.vd.blob; S.vd = null; S.vf = null; go('#/videos');
+    setTimeout(() => vLiveSheet(v, blob), 60);
+  } catch (e) { console.error(e); toast(t().err); if (btn) { btn.disabled = false; btn.textContent = ed ? w.v_saveCh : w.v_pub; } }
+}
+function vLiveSheet(v, blob) {
+  const w = t(); S.vShare = blob ? { v, blob } : { v };
+  sheet(`<div style="display:flex;flex-direction:column;gap:12px;padding:4px 4px 8px"><h2 style="font-size:20px;font-weight:700;color:var(--ink)">${esc(w.v_live)}</h2><p style="font-size:15px;line-height:1.5;color:var(--t2)">${esc(v.home_status === 'review' ? w.v_liveH : w.v_liveP)}</p><button class="btn pri full" style="min-height:52px" data-a="v-share" data-id="${v.id}">${IC.share}${esc(w.v_share)}</button><button class="btn soft full" style="min-height:48px" data-a="close-sheet">${esc(w.done)}</button></div>`);
+}
+async function vShare(id) {
+  const v = S.videos.find(x => x.id === id); if (!v) return; const u = `${CFG.site}/${S.lang}/agent/${S.me.slug}?v=${v.id}`;
+  try {
+    let blob = S.vShare?.v?.id === id ? S.vShare.blob : null;
+    if (!blob && navigator.canShare) { const r = await fetch(v.url); blob = await r.blob(); }
+    if (blob) { const f = new File([blob], `dira-video.${blob.type.includes('mp4') ? 'mp4' : 'webm'}`, { type: blob.type }); if (navigator.canShare?.({ files: [f] })) { await navigator.share({ files: [f], text: (v.title ? v.title + '\n' : '') + u }); return; } }
+    if (navigator.share) { await navigator.share({ title: v.title || '', url: u }); return; }
+  } catch (e) { if (e?.name === 'AbortError') return; console.error(e); }
+  copy(u); toast(t().copied || 'Link copied');
+}
+function vMenu(id) {
+  const w = t(), v = S.videos.find(x => x.id === id); if (!v) return;
+  sheet(`<div class="menu"><button class="mi" data-a="v-watch" data-url="${esc(v.url)}">${IC.play.replace('#fff', 'currentColor')}<span>${esc(w.v_watch)}</span></button><button class="mi" data-a="v-share" data-id="${id}">${IC.share}<span>${esc(w.v_share)}</span></button><button class="mi" data-a="v-edit" data-id="${id}">${IC.edit}<span>${esc(w.v_editD)}</span></button><button class="mi" data-a="v-del" data-id="${id}" style="color:var(--red)">${IC.trash}<span>${esc(w.v_del)}</span></button></div>`);
+}
+function vWatch(url) {
+  closeSheet(); const el = document.createElement('div'); el.className = 'vrec'; el.innerHTML = `<video class="cam" src="${esc(url)}" playsinline controls autoplay></video><div class="rtop"><button class="rbtn" data-a="w-x" aria-label="Close">${IC.close}</button></div>`; document.body.appendChild(el); document.body.style.overflow = 'hidden';
+}
+
 /* ---------- sheets ---------- */
 function sheet(html) { closeSheet(); document.querySelectorAll('.toast').forEach(x => x.remove()); const bg = document.createElement('div'); bg.className = 'sheet-bg'; bg.dataset.a = 'close-sheet'; const sh = document.createElement('div'); sh.className = 'sheet'; sh.setAttribute('role', 'dialog'); sh.setAttribute('aria-modal', 'true'); sh.innerHTML = '<span class="grab"></span>' + html; document.body.append(bg, sh); sh.querySelector('button')?.focus(); }
 function closeSheet() { document.querySelectorAll('.sheet,.sheet-bg').forEach(e => e.remove()); }
@@ -889,6 +1086,9 @@ async function render() {
     case 'import': if (!(S.lastH || '').startsWith('#/import')) S.imp = null; html = vImport(); break;
     case 'posts': html = vPosts(); break;
     case 'profile': html = vProfile(); break;
+    case 'videos': html = vVideos(); break;
+    case 'vnew': html = vVidForm(); break;
+    case 'vedit': html = vVidForm(id); break;
     default: html = vListings();
   }
   const moved = S.lastH !== h; S.lastH = h; const y = window.scrollY;
@@ -921,6 +1121,8 @@ async function loadAll() {
   const [me, pl, ls] = await Promise.all([db.me(uid), S.cities.length ? null : db.places(), db.listings(uid)]);
   S.me = me; if (pl) { S.cities = pl.cities; S.hoods = pl.hoods; } S.listings = ls;
   try { S.posts = await db.posts(uid); } catch (e) { console.error(e); S.posts = []; }
+  try { S.videos = await db.videos(uid); } catch (e) { console.error(e); S.videos = []; }
+  try { S.admin = await db.isAdmin(uid); S.queue = S.admin ? await db.reviewQueue() : []; } catch { S.admin = false; S.queue = []; }
   const gm = S.session.user.user_metadata || {};
   if (!S.me.name && (gm.full_name || gm.name)) S.me.name = gm.full_name || gm.name; // prefill from Google; saved with Your details
   const pic = gm.avatar_url || gm.picture;
@@ -1155,7 +1357,17 @@ document.addEventListener('click', async e => {
     lang: () => { setLang(el.dataset.v); render(); }, signout: async () => { await db.signOut(); location.hash = ''; },
     google: async () => { try { await db.google(); } catch { toast(t().err); } },
     resend: async () => { try { await db.sendLink(S.sent); toast(t().sent_h); } catch { toast(t().err); } }, 'other-email': () => { S.sent = null; render(); },
-    post: () => {}
+    post: () => {},
+    'v-rec': () => recOpen(), 'rec-x': () => recClose(), 'rec-go': () => recToggle(), 'rec-flip': () => { if (R?.mr?.state === 'recording') return; recOpen(R?.facing === 'user' ? 'environment' : 'user'); },
+    'w-x': () => { document.querySelectorAll('.vrec').forEach(x => x.remove()); document.body.style.overflow = ''; },
+    'v-menu': () => vMenu(id), 'v-watch': () => vWatch(el.dataset.url), 'v-share': () => { closeSheet(); vShare(id); },
+    'v-edit': () => { closeSheet(); S.vf = null; go('#/vedit/' + id); },
+    'v-del': () => sheet(`<p style="font-size:17px;line-height:1.5;color:var(--ink);padding:8px 4px 12px">${esc(t().v_delQ)}</p><button class="btn full" style="min-height:50px;background:var(--red);color:#fff" data-a="v-del-yes" data-id="${id}">${esc(t().v_del)}</button><button class="btn soft full" style="min-height:48px;margin-top:8px" data-a="close-sheet">${esc(t().cancel || 'Cancel')}</button>`),
+    'v-del-yes': async () => { const v = S.videos.find(x => x.id === id); try { await db.removeVideo(id); S.videos = S.videos.filter(x => x.id !== id); const p = [v?.url, v?.poster_url].map(u => u && (u.split('/videos/')[1] || '')).filter(Boolean); db.unloadVideo(p).catch(() => {}); closeSheet(); S.vf = null; go('#/videos'); render(); } catch { toast(t().err); } },
+    'v-ok': async () => { try { await db.review(id, true); S.queue = S.queue.filter(v => v.id !== id); S.videos = S.videos.map(v => v.id === id ? { ...v, home_status: 'approved' } : v); render(); } catch { toast(t().err); } },
+    'v-no': async () => { try { await db.review(id, false); S.queue = S.queue.filter(v => v.id !== id); S.videos = S.videos.map(v => v.id === id ? { ...v, home_status: 'rejected' } : v); render(); } catch { toast(t().err); } },
+    'vf-kind': () => { const D = S.vf; D.kind = el.dataset.v; if (D.kind === 'listing') D.on_listing = true; if (D.auto) { const x = S.listings.find(l => l.id === D.listing_id); D.title = D.kind === 'about' ? t().v_hiMe((S.me?.name || '').split(' ')[0] || '') : x ? addrLine(x) : ''; } render(); },
+    'vf-save': () => vfSave()
   }[a];
   if (!handled) return;
   if (el.tagName === 'A' && a !== 'post') e.preventDefault();
@@ -1172,6 +1384,8 @@ document.addEventListener('submit', async e => {
 });
 document.addEventListener('input', e => {
   if (e.target.dataset?.a === 'p-cap' && S.post) { S.post.P.caption = e.target.value; return; }
+  if (e.target.dataset?.a === 'vf-title' && S.vf) { S.vf.title = e.target.value; S.vf.auto = false; return; }
+  if (e.target.dataset?.a === 'm-q') { S.filter.q = e.target.value; clearTimeout(S.qT); S.qT = setTimeout(() => { const p = e.target.selectionStart; render(); const i = $('[data-a="m-q"]'); if (i) { i.focus(); i.setSelectionRange(p, p); } }, 250); return; }
   const el = e.target;
   if (el.id === 'slug') { (S.det ||= {}).slug = el.value; return checkSlug(); }
   if (el.type === 'checkbox' && el.name?.startsWith('lang_')) { const D = S.det ||= {}; const L = new Set(D.languages ?? S.me.languages ?? []); el.checked ? L.add(el.name.slice(5)) : L.delete(el.name.slice(5)); D.languages = [...L]; return; }
@@ -1186,6 +1400,9 @@ document.addEventListener('input', e => {
 });
 document.addEventListener('change', async e => {
   { const el = e.target, a = el.dataset?.a;
+    if (a === 'v-file' && el.files[0]) { const f = el.files[0]; el.value = ''; recClose(true); return takeVideo(f, 0); }
+    if (a === 'vf-chk' && S.vf) { S.vf[el.dataset.k] = el.checked; return; }
+    if (a === 'vf-listing' && S.vf) { S.vf.listing_id = el.value; el.classList.remove('bad'); const x = S.listings.find(l => l.id === el.value); if (S.vf.auto && x) { S.vf.title = addrLine(x); render(); } return; }
     if (a === 'p-bg-custom') { S.post.P.bg = el.value; return render(); }
     if (a === 'p-tag-custom') { S.post.P.tag = el.value; return render(); }
     if (a === 'p-addlisting') { S.post.P.addToListing = el.checked; return; }
