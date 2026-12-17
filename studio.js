@@ -554,10 +554,14 @@ function postFacts(x, lang, story) {
   const f = [];
   if (x.rooms != null) f.push(`${x.rooms} ${p.rooms}`);
   if (x.size_sqm) f.push(`${x.size_sqm} ${p.sqm}`);
-  if (story && x.floor != null && !NO_FLOOR.includes(x.property_type)) f.push(+x.floor === 0 ? p.ground : `${p.floor} ${x.floor}`);
-  const where = pnL(hood, lang) || pnL(city, lang);
-  if (where) f.push(where);
+  if (x.floor != null && !NO_FLOOR.includes(x.property_type)) f.push(+x.floor === 0 ? p.ground : `${p.floor} ${x.floor}`);
   return f.join(' · ');
+}
+// Location line under the price (Yossi 17 Dec): street + neighborhood (or city), never the house number.
+function postWhere(x, lang) {
+  const hood = S.hoods.find(h => h.id == x.neighborhood_id), city = S.cities.find(c => c.id == x.city_id);
+  const area = pnL(hood, lang) || inLang(x.neighborhood_text, lang) || pnL(city, lang) || inLang(x.city_text, lang);
+  return [inLang(x.street, lang), area].filter(Boolean).join(', ');
 }
 function postPrice(x, lang) { const p = PW[lang]; if (x.price_hidden || x.price == null) return p.onRequest; const n = '₪' + Number(x.price).toLocaleString('en-US'); return x.deal === 'rent' ? n + ' ' + p.month : n; }
 function postTagText(x, lang) { const p = PW[lang]; return x.status === 'sold' ? p.sold : x.status === 'rented' ? p.rented : x.deal === 'rent' ? p.forRent : p.forSale; }
@@ -612,16 +616,16 @@ function postCardBase(x, P) {
   const tagEl = TAGMODE() !== 'photo' ? '' : `<span style="position:absolute;top:12px;${start}:12px;background:${P.tag};color:${tagfg};font-size:13px;font-weight:700;letter-spacing:.06em;border-radius:6px;padding:5px 10px;font-family:${ff};box-shadow:0 2px 6px rgba(0,0,0,.18)">${esc(postTagText(x, lang))}</span>`;
   const tagIn = `<span style="flex:none;background:${P.tag};color:${tagfg};font-size:13px;font-weight:700;letter-spacing:${lang === 'he' ? 0 : '.06em'};border-radius:6px;padding:6px 10px;font-family:${ff};line-height:1">${esc(postTagText(x, lang))}</span>`;
   const desc = story ? inLang((lang === 'he' ? x.description_he : x.description_en) || (x.lang === lang ? x.description : '') || '', lang) : '';
-  const street = story && x.street ? inLang([x.street, x.house_no].filter(Boolean).join(' '), lang) : '';
+  const where = postWhere(x, lang);
   const brand = m.logo_url ? `<span style="flex:none;display:flex;align-items:center;justify-content:center;${light ? '' : 'background:#fff;border-radius:8px;padding:5px 8px;'}"><img src="${esc(m.logo_url)}" crossorigin="anonymous" alt="" style="max-height:${story ? 36 : 30}px;max-width:104px;object-fit:contain;display:block"></span>` : (m.office ? `<span style="font-size:13px;font-weight:600;color:${sub};max-width:130px;text-align:end;line-height:1.25">${esc(m.office)}</span>` : '');
   const agent = `<span style="display:flex;align-items:center;gap:10px;margin-top:${story ? 6 : 2}px;padding-top:${story ? 10 : 8}px;border-top:1px solid ${line}">${m.headshot_url ? `<img src="${esc(m.headshot_url)}" crossorigin="anonymous" alt="" style="width:${story ? 44 : 36}px;height:${story ? 44 : 36}px;border-radius:50%;object-fit:cover;flex:none">` : ''}<span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:1px"><span style="font-size:${story ? 15 : 14}px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(m.name || '')}</span><span dir="ltr" style="font-size:${story ? 15 : 14}px;font-weight:600;text-align:${start}">${esc(m.phone || '')}</span>${story && m.slug ? `<span dir="ltr" style="font-size:12px;color:${sub};text-align:${start}">diradeals.com/${esc(m.slug)}</span>` : ''}</span>${brand}</span>`;
-  const info = `<div style="flex:none;display:flex;flex-direction:column;gap:${story ? 8 : 6}px;color:${fg}">
+  const info = `<div style="flex:none;display:flex;flex-direction:column;gap:${story ? 8 : 7}px;color:${fg}">
     ${head ? `<span style="font-size:${story ? 18 : 15}px;font-weight:${hf === ff ? 700 : 500};line-height:1.25;font-family:${hf}">${esc(head)}</span>` : ''}
     ${TAGMODE() === 'above' ? `<span style="display:flex">${tagIn}</span>` : ''}${TAGROW() ? `<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 10px">` : ''}<b dir="ltr" style="font-family:${hf};font-size:${story ? 40 : 32}px;font-weight:${hf === ff ? 800 : 400};line-height:1;text-align:${start};letter-spacing:-.01em">${esc(postPrice(x, lang))}</b>${TAGROW() ? `${tagIn}</div>` : ''}
+    ${where ? `<span style="font-size:${story ? 17 : 16}px;font-weight:700;line-height:1.25;margin-top:-2px">${esc(where)}</span>` : ''}
     <span style="font-size:${story ? 16 : 15}px;color:${sub};font-weight:500">${esc(postFacts(x, lang, story))}</span>
     ${chips ? `<span style="display:flex;flex-wrap:wrap;gap:5px">${chips}</span>` : ''}
     ${desc ? `<span style="font-size:14px;line-height:1.45;color:${sub};display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden">${esc(desc)}</span>` : ''}
-    ${street ? `<span style="font-size:14px;color:${sub}">${esc(street)}</span>` : ''}
     ${agent}</div>`;
   const border = bg.toUpperCase() === '#FFFFFF' ? 'box-shadow:inset 0 0 0 1px #E7E5E4;' : '';
   if (P.style === 'full') return `<div class="pcard" dir="${dir}" style="width:${CW}px;height:${H}px;background:${bg};${border}display:flex;flex-direction:column;font-family:${ff};overflow:hidden"><div style="position:relative;flex:1;min-height:0">${postGrid(P.photos, 3, bg, 0, P.crops)}${tagEl}</div><div style="padding:12px 14px 14px">${info}</div></div>`;
