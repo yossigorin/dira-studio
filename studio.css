@@ -157,7 +157,7 @@ html[dir=rtl] .tag .tp{transform:scaleX(-1)}
 .recl{font-size:15px;font-weight:600;color:#991B1B}
 .btn.rec{background:var(--red);color:#fff}
 .divider{height:1px;background:var(--line2);margin:2px -14px}
-.okline{display:flex;align-items:center;gap:6px;font-size:15px;font-weight:600;color:var(--green)}
+.okline{display:flex;align-items:flex-start;gap:6px;font-size:15px;line-height:1.4;font-weight:600;color:var(--green)}.okline svg{flex:none;margin-top:1px}
 .cnt{font-size:15px;color:var(--t4);font-variant-numeric:tabular-nums}
 .pfx{display:flex;align-items:center;gap:6px}
 .pfx span{color:var(--t4);font-size:17px}
