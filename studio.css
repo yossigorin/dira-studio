@@ -296,3 +296,5 @@ textarea.inp{min-height:110px;padding-top:12px;padding-bottom:12px;resize:vertic
 
 .livelinks{display:flex;align-items:center;justify-content:center;gap:10px;color:var(--t4)}.livelinks button{display:inline-flex;align-items:center;gap:6px;border:0;background:none;font:inherit;font-size:15px;font-weight:600;color:var(--blue);min-height:44px;padding:0 6px;cursor:pointer}.livelinks svg{width:18px;height:18px}
 [dir=rtl] .pro-t{letter-spacing:0;font-size:12.5px}
+
+.btn.addbig{width:100%;min-height:60px;font-size:19px;font-weight:700;gap:10px;border-radius:14px;margin:2px 0 6px}.btn.addbig svg{width:24px;height:24px}
