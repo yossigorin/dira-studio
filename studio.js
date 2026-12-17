@@ -530,7 +530,7 @@ function vProfile() {
 
 /* ---------- posts: make a post or story from a listing ---------- */
 const POST_BG = ['#FFFFFF', '#EFE8DC', '#D9C7A7', '#C9A24B', '#57534E', '#000000', '#0A6CD6', '#1D3FAE', '#0F2A44', '#1F4E46', '#6B1E2E'];
-const POST_TAG = ['#0A6CD6', '#F5C518', '#C9A24B', '#EA580C', '#B91C1C', '#DB2777', '#6D28D9', '#0F766E', '#16A34A', '#57534E', '#000000'];
+const POST_TAG = ['#0A6CD6', '#F5C518', '#C9A24B', '#EA580C', '#B91C1C', '#DB2777', '#6D28D9', '#0F766E', '#16A34A', '#57534E', '#000000', '#FFFFFF', '#EFE8DC'];
 const POST_FONTS = [
   { en: "'Figtree', sans-serif", he: "'Heebo', sans-serif" },
   { en: "'Varela Round', sans-serif", he: "'Varela Round', sans-serif" },
@@ -649,7 +649,7 @@ function vPost(listingId, postId) {
   const { P } = S.post, story = P.kind === 'story';
   const room = Math.min(358, (document.documentElement.clientWidth || 390) - 32), pw = story ? Math.min(250, room) : room, sc = pw / 360, ph = (story ? 640 : 450) * sc;
   const all = [...new Set([...(x.photos || []), ...P.photos])];
-  const sw = (list, cur, a) => `<div class="swatches">${list.map(c => `<button class="sw" style="background:${c}" aria-label="${c}" aria-pressed="${cur.toUpperCase() === c.toUpperCase()}" data-a="${a}" data-v="${c}"></button>`).join('')}<label class="sw custom" aria-label="${esc(w.p_custom)}" ${list.some(c => c.toUpperCase() === cur.toUpperCase()) ? '' : `aria-pressed="true" style="background:${cur}"`}>${list.some(c => c.toUpperCase() === cur.toUpperCase()) ? '+' : ''}<input type="color" value="${cur}" data-a="${a}-custom"></label></div>`;
+  const sw = (list, cur, a) => `<div class="swatches" style="grid-template-columns:repeat(${list.length + 1 > 12 ? 7 : 6},38px)">${list.map(c => `<button class="sw" style="background:${c}" aria-label="${c}" aria-pressed="${cur.toUpperCase() === c.toUpperCase()}" data-a="${a}" data-v="${c}"></button>`).join('')}<label class="sw custom" aria-label="${esc(w.p_custom)}" ${list.some(c => c.toUpperCase() === cur.toUpperCase()) ? '' : `aria-pressed="true" style="background:${cur}"`}>${list.some(c => c.toUpperCase() === cur.toUpperCase()) ? '+' : ''}<input type="color" value="${cur}" data-a="${a}-custom"></label></div>`;
   const tile = (k, name, svg) => `<button class="stile" aria-pressed="${P.style === k}" data-a="p-style" data-v="${k}">${svg}<span>${esc(name)}</span></button>`;
   const fr = '<svg width="34" height="40" viewBox="0 0 28 34" aria-hidden="true"><rect x=".75" y=".75" width="26.5" height="32.5" rx="3" fill="#fff" stroke="#A8A29E" stroke-width="1.5"/><rect x="4.5" y="4.5" width="19" height="15" rx="1.5" fill="#78716C"/><rect x="4.5" y="23" width="12" height="2.5" rx="1" fill="#A8A29E"/><rect x="4.5" y="27.5" width="8" height="2.5" rx="1" fill="#D6D3D1"/></svg>';
   const fp = '<svg width="34" height="40" viewBox="0 0 28 34" aria-hidden="true"><rect x=".75" y=".75" width="26.5" height="32.5" rx="3" fill="#fff" stroke="#A8A29E" stroke-width="1.5"/><path d="M3.75 .75h20.5a3 3 0 0 1 3 3V20H.75V3.75a3 3 0 0 1 3-3z" fill="#78716C"/><rect x="4.5" y="23" width="12" height="2.5" rx="1" fill="#A8A29E"/><rect x="4.5" y="27.5" width="8" height="2.5" rx="1" fill="#D6D3D1"/></svg>';
