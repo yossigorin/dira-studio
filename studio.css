@@ -49,7 +49,9 @@ main{flex:1;padding:22px 16px 110px;display:flex;flex-direction:column;gap:14px}
 .inp{display:flex;align-items:center;width:100%;min-height:48px;padding:0 14px;border:1px solid #BDB8B2;border-radius:10px;background:#fff;font:inherit;font-size:17px;color:var(--ink);outline:0}
 .inp:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(10,108,214,.15)}
 textarea.inp{padding:12px 14px;line-height:1.5;min-height:110px;resize:vertical}
-select.inp{appearance:none;-webkit-appearance:none;background:#fff}
+select.inp{appearance:none;-webkit-appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2378716C' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center;padding-inline-end:34px}
+html[dir=rtl] select.inp{background-position:left 12px center;padding-left:34px;padding-right:14px}
+html[dir=rtl] select.inp[dir=ltr]{text-align:right}
 .help{font-size:15px;line-height:1.45;color:var(--t3)}
 .err{font-size:15px;color:var(--red);font-weight:600;line-height:1.4}
 .inp.bad{border-color:#E57373;background:#FFFBFB}
@@ -298,3 +300,7 @@ textarea.inp{min-height:110px;padding-top:12px;padding-bottom:12px;resize:vertic
 [dir=rtl] .pro-t{letter-spacing:0;font-size:12.5px}
 
 .btn.addbig{width:100%;min-height:60px;font-size:19px;font-weight:700;gap:10px;border-radius:14px;margin:2px 0 6px}.btn.addbig svg{width:24px;height:24px}
+
+.pt.add.nudge{border-color:#0A6CD6;color:#0A6CD6;background:#EEF5FD;animation:nudge 1.2s ease-in-out 3}@keyframes nudge{50%{transform:scale(1.06)}}
+@media (prefers-reduced-motion:reduce){.pt.add.nudge{animation:none}}
+html[dir=rtl] input.inp[data-f=size_sqm]{text-align:right}

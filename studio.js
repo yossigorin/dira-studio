@@ -37,15 +37,15 @@ const W = {
     drafts: n => n === 1 ? '1 draft waiting' : n + ' drafts waiting', cont: 'Continue', draftsH: 'Drafts', none_h: 'No listings yet', none_p: 'Add your first listing to Dira Deals.',
     pasteMany: 'Paste several listings at once', pasteManyP: 'Coming in the next update.',
     added: d => 'Added ' + d, listed: d => 'Listed ' + d, onRequest: 'Price on request', undo: 'Undo', today: 'today', yesterday: 'yesterday', daysAgo: n => n + ' days ago', weeksAgo: n => n === 1 ? '1 week ago' : n + ' weeks ago', monthsAgo: n => n === 1 ? '1 month ago' : n + ' months ago',
-    rooms: 'rooms', room1: 'room', sqm: 'm²', floor: 'Floor', ground: 'Entrance level', month: '/ month',
+    rooms: 'rooms', room1: 'room', sqm: 'm²', floor: 'Floor', ground: 'Entrance level', groundShort: 'entrance', month: '/ month',
     add_h: 'Add a listing', edit_h: 'Edit listing', ai_h: 'Your listing', aiPh: 'Beautiful 4-room garden apartment in RBS A, Nachal Dolev 21…',
     aiHelp: 'Paste the text or a link, or record yourself. Tap the arrow and we fill in the details below.', send: 'Fill in the details',
     record: 'Record', stop: 'Done', listening: 'Listening… describe the home', cancelRec: 'Cancel', shot: 'Screenshot', fill: 'Fill in the form', reading: 'Reading your listing…', orForm: 'Or fill in the form yourself below.',
-    filled: 'Done. Check the details below.', aiFail: 'Couldn\'t read it. Try again.', aiNoneImg: 'Couldn\'t find listing details in this image. Try a screenshot of the listing itself.', aiNoneTxt: 'Couldn\'t find listing details in that text. Try pasting the full listing.', aiBlocked: 'That site blocks reading links. Paste the text or add a screenshot.',
+    filled: 'Done. Check the details below.', filledPh: 'Done. Now add photos, then check the details.', aiFail: 'Couldn\'t read it. Try again.', aiNoneImg: 'Couldn\'t find listing details in this image. Try a screenshot of the listing itself.', aiNoneTxt: 'Couldn\'t find listing details in that text. Try pasting the full listing.', aiBlocked: 'That site blocks reading links. Paste the text or add a screenshot.',
     dup: (a, r, p, d) => 'Is this the same home as ' + a + ', ' + r + ', ' + p + ', added ' + d + '?', openThat: 'Open that one', different: 'No, it\'s different',
     photos: 'Photos', photosHelp: 'Hold and drag to reorder.', main: 'Main', shotHelp: 'Screenshots are only read by the AI. Photos go on the listing.', uploading: 'Uploading…', addPhotos: 'Add photos',
     type: 'Type', price: 'Price', roomsL: 'Rooms', roomsHelp: 'The living room counts as a room.', floorHelp: 'Floor 0 is the entrance level.', size: 'Size (m²)', floorL: 'Floor', area: 'Neighborhood', city: 'City', street: 'Street', houseNo: 'Number', houseNoHelp: 'Leave the number empty to hide it.', sHome: 'The home', sLoc: 'Location', headline: 'Title', moreH: 'Property features', moreP: 'Like a safe room or storage, plus a description.', headlineHelp: 'One short line buyers see first. Up to 60 characters.', headlinePh: 'Nachal Dolev garden apartment with parking', descHelp: 'More about the home. Shows on the listing page and in your post caption.', priceHide: 'Hide price', priceHideHelp: 'Buyers see "Price on request".', parkingL: 'Parking', none: 'None',
-    features: 'Features', desc: 'Description', publish: 'Publish to Dira Deals', saveChanges: 'Save changes', publishHelp: 'Create a post from it next.', exclL: 'Exclusive listing', exclHelp: 'You are the only agent selling this home. Buyers see an Exclusive tag.',
+    features: 'Features', desc: 'Description', publish: 'Publish to Dira Deals', saveChanges: 'Save changes', publishHelp: 'Create a post from it next.', exclL: 'Mark as exclusive', exclHelp: 'You are the only agent selling this home. Buyers see an Exclusive tag.',
     savedDraft: 'Saved as a draft', saving: 'Saving…', saved: 'Saved', need: 'Fill in the fields marked in red.', e_price: 'Add the price', e_rooms: 'Add the rooms', e_size: 'Add the size', e_floor: 'Add the floor', e_city: 'Choose the city', e_hood: 'Choose the neighborhood', e_street: 'Add the street', e_photos: 'Add at least one photo',
     choose: 'Choose', ptypes: { flat: 'Apartment', garden: 'Garden apartment', penthouse: 'Penthouse', duplex: 'Duplex', cottage: 'Cottage', semi: 'Semi-detached', house: 'House' },
     feats: { exclusive: 'Exclusive', ready_now: 'Immediate entry', renovated: 'Renovated', sukkah_balcony: 'Sukkah balcony', safe_room: 'Safe room', storage: 'Storage room', shabbat_elevator: 'Shabbat elevator', elevator: 'Elevator', garden: 'Garden', balcony: 'Balcony', view: 'View', ac: 'Air conditioning', accessible: 'Accessible', furnished: 'Furnished' },
@@ -82,15 +82,15 @@ const W = {
     drafts: n => n === 1 ? 'טיוטה אחת מחכה' : n + ' טיוטות מחכות', cont: 'המשך', draftsH: 'טיוטות', none_h: 'עדיין אין נכסים', none_p: 'הוסיפו את הנכס הראשון שלכם ל-Dira Deals.',
     pasteMany: 'הדבקת כמה נכסים בבת אחת', pasteManyP: 'מגיע בעדכון הבא.',
     added: d => 'נוסף ' + d, listed: d => 'פורסם ' + d, onRequest: 'מחיר לפי בקשה', undo: 'ביטול', today: 'היום', yesterday: 'אתמול', daysAgo: n => 'לפני ' + n + ' ימים', weeksAgo: n => n === 1 ? 'לפני שבוע' : n === 2 ? 'לפני שבועיים' : 'לפני ' + n + ' שבועות', monthsAgo: n => n === 1 ? 'לפני חודש' : 'לפני ' + n + ' חודשים',
-    rooms: 'חדרים', room1: 'חדר', sqm: 'מ״ר', floor: 'קומה', ground: 'קומת כניסה', month: 'לחודש',
+    rooms: 'חדרים', room1: 'חדר', sqm: 'מ״ר', floor: 'קומה', ground: 'קומת כניסה', groundShort: 'כניסה', month: 'לחודש',
     add_h: 'הוספת נכס', edit_h: 'עריכת הנכס', ai_h: 'הנכס שלכם', aiPh: 'דירת גן מהממת 4 חדרים ברמב״ש א׳, נחל דולב 21…',
     aiHelp: 'הדביקו את הטקסט או קישור, או הקליטו את עצמכם. לחצו על החץ ואנחנו נמלא את הפרטים למטה.', send: 'מילוי הפרטים',
     record: 'הקלטה', stop: 'סיום', listening: 'מקשיבים… תארו את הנכס', cancelRec: 'ביטול', shot: 'צילום מסך', fill: 'מילוי הטופס', reading: 'קוראים את המודעה…', orForm: 'או מלאו את הטופס בעצמכם למטה.',
-    filled: 'מוכן. בדקו את הפרטים למטה.', aiFail: 'לא הצלחנו לקרוא. נסו שוב.', aiNoneImg: 'לא מצאנו פרטי נכס בתמונה הזו. נסו צילום מסך של המודעה עצמה.', aiNoneTxt: 'לא מצאנו פרטי נכס בטקסט. נסו להדביק את כל המודעה.', aiBlocked: 'האתר הזה חוסם קריאת קישורים. הדביקו את הטקסט או הוסיפו צילום מסך.',
+    filled: 'מוכן. בדקו את הפרטים למטה.', filledPh: 'מוכן. עכשיו הוסיפו תמונות, ואז בדקו את הפרטים.', aiFail: 'לא הצלחנו לקרוא. נסו שוב.', aiNoneImg: 'לא מצאנו פרטי נכס בתמונה הזו. נסו צילום מסך של המודעה עצמה.', aiNoneTxt: 'לא מצאנו פרטי נכס בטקסט. נסו להדביק את כל המודעה.', aiBlocked: 'האתר הזה חוסם קריאת קישורים. הדביקו את הטקסט או הוסיפו צילום מסך.',
     dup: (a, r, p, d) => 'האם זה אותו נכס כמו ' + a + ', ' + r + ', ' + p + ', שנוסף ' + d + '?', openThat: 'לפתיחת הנכס', different: 'לא, זה נכס אחר',
     photos: 'תמונות', photosHelp: 'לחצו ארוכה וגררו כדי לשנות סדר.', main: 'ראשית', shotHelp: 'צילומי מסך נקראים רק על ידי ה-AI. התמונות עולות לנכס.', uploading: 'מעלים…', addPhotos: 'הוספת תמונות',
     type: 'סוג', price: 'מחיר', floorHelp: 'קומה 0 היא קומת הכניסה.', roomsL: 'חדרים', size: 'שטח (מ״ר)', floorL: 'קומה', area: 'שכונה', city: 'עיר', street: 'רחוב', houseNo: 'מספר', houseNoHelp: 'השאירו ריק כדי להסתיר את המספר.', sHome: 'הנכס', sLoc: 'מיקום', headline: 'כותרת', moreH: 'מאפייני הנכס', moreP: 'כמו ממ״ד או מחסן, ותיאור.', headlineHelp: 'שורה קצרה שקונים רואים קודם. עד 60 תווים.', headlinePh: 'דירת גן בנחל דולב עם חניה', descHelp: 'עוד על הנכס. מופיע בעמוד הנכס ובטקסט של הפוסט.', priceHide: 'הסתרת המחיר', priceHideHelp: 'קונים רואים "מחיר לפי בקשה".', parkingL: 'חניה', none: 'אין',
-    features: 'מאפיינים', desc: 'תיאור', publish: 'פרסום ב-Dira Deals', saveChanges: 'שמירת השינויים', publishHelp: 'בשלב הבא: יצירת פוסט מהנכס.', exclL: 'נכס בבלעדיות', exclHelp: 'רק אתם משווקים את הנכס הזה. קונים יראו תגית בלעדיות.',
+    features: 'מאפיינים', desc: 'תיאור', publish: 'פרסום ב-Dira Deals', saveChanges: 'שמירת השינויים', publishHelp: 'בשלב הבא: יצירת פוסט מהנכס.', exclL: 'סימון כנכס בבלעדיות', exclHelp: 'רק אתם משווקים את הנכס הזה. קונים יראו תגית בלעדיות.',
     savedDraft: 'נשמר כטיוטה', saving: 'שומרים…', saved: 'נשמר', need: 'מלאו את השדות שמסומנים באדום.', e_price: 'הוסיפו מחיר', e_rooms: 'הוסיפו מספר חדרים', e_size: 'הוסיפו שטח', e_floor: 'הוסיפו קומה', e_city: 'בחרו עיר', e_hood: 'בחרו שכונה', e_street: 'הוסיפו רחוב', e_photos: 'הוסיפו לפחות תמונה אחת',
     choose: 'בחירה', ptypes: { flat: 'דירה', garden: 'דירת גן', penthouse: 'פנטהאוז', duplex: 'דופלקס', cottage: 'קוטג׳', semi: 'דו־משפחתי', house: 'בית' },
     feats: { exclusive: 'בלעדיות', ready_now: 'כניסה מיידית', renovated: 'משופצת', sukkah_balcony: 'מרפסת סוכה', safe_room: 'ממ״ד', storage: 'מחסן', shabbat_elevator: 'מעלית שבת', elevator: 'מעלית', garden: 'גינה', balcony: 'מרפסת', view: 'נוף', ac: 'מיזוג', accessible: 'נגישה', furnished: 'מרוהטת' },
@@ -108,6 +108,9 @@ const W = {
 const FEAT_KEYS = ['exclusive', 'ready_now', 'renovated', 'sukkah_balcony', 'safe_room', 'storage', 'shabbat_elevator', 'elevator', 'garden', 'balcony', 'view', 'ac', 'accessible', 'furnished'];
 const COL_FEATS = ['exclusive', 'ready_now']; // own columns, not in features
 const RENT_ONLY = ['furnished'];
+const ROOM_OPTS = ['1', '1.5', '2', '2.5', '3', '3.5', '4', '4.5', '5', '5.5', '6', '6.5', '7', '8', '9', '10'];
+const FLOOR_OPTS = Array.from({ length: 43 }, (_, i) => String(i - 2)); // -2 to 40
+const withVal = (opts, v) => (v === '' || v == null || opts.includes(String(v)) ? opts : [...opts, String(v)].sort((a, b) => a - b));
 const HIDDEN_FEATS = ['renovated', 'accessible']; // not offered in the form (Yossi 16 Dec); kept so older listings still read
 const NO_FLOOR = ['cottage', 'semi', 'house'];
 const FLOOR_REQ = ['flat', 'penthouse', 'duplex'];
@@ -465,7 +468,7 @@ function vForm() {
     <p class="help" style="margin-top:-6px">${esc(w.aiHelp)}</p>
     <div class="aibox"><textarea data-f="aiText" rows="4" placeholder="${esc(w.aiPh)}" aria-label="${esc(w.ai_h)}">${esc(F.aiText)}</textarea>
     <div class="aitools"><button class="aitool" data-a="rec" aria-label="${esc(w.record)}" title="${esc(w.record)}">${IC.mic}</button><button class="aisend" data-a="fill" aria-label="${esc(w.send)}" title="${esc(w.send)}" ${F.busy ? 'disabled' : ''}>${reading ? '<span class="spin" style="width:18px;height:18px;border-color:rgba(255,255,255,.4);border-top-color:#fff"></span>' : I('<path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/>', 20)}</button></div></div>
-    ${F.filled ? `<p class="okline">${IC.check}${esc(w.filled)}</p>` : ''}${F.aiMsg ? `<p class="err" role="alert">${esc(F.aiMsg)}</p>` : ''}`}
+    ${F.filled ? `<p class="okline">${IC.check}${esc(F.photos.length ? w.filled : w.filledPh)}</p>` : ''}${F.aiMsg ? `<p class="err" role="alert">${esc(F.aiMsg)}</p>` : ''}`}
     ${editing ? '' : '<div class="divider"></div>'}`;
   const photos = `<h2>${esc(w.photos)}${req}</h2>${F.photos.length > 1 ? `<p class="help" style="margin-top:-8px">${esc(w.photosHelp)}</p>` : ''}<div class="photos">${F.photos.map((u, i) => `<div class="pt ${i === 0 ? 'main' : ''}" data-ph="${i}"><img src="${esc(u)}" alt="" draggable="false"><button class="x" aria-label="Remove" data-a="ph-del" data-i="${i}">${IC.x}</button>${i === 0 ? `<span class="mk">${esc(w.main)}</span>` : ''}</div>`).join('')}${Array.from({ length: F.uploading }, () => `<div class="pt"><span class="up">${esc(w.uploading)}</span></div>`).join('')}<label class="pt add" ${M.photos ? 'style="border-color:var(--red)"' : ''}><span aria-label="${esc(w.addPhotos)}" style="display:flex">${I('<path d="M12 5v14M5 12h14"/>', 28)}</span><input type="file" accept="image/*" multiple data-a="photos" hidden></label></div>${ferr('photos')}`;
   return backHeader(editing ? w.edit_h : w.add_h).replace('</h1>', '</h1><span class="savest" data-savestate aria-live="polite"></span>') + `<main style="gap:16px;padding-bottom:170px">
@@ -479,9 +482,9 @@ function vForm() {
   <div class="fld"><label class="lbl" for="f-price">${esc(w.price)}${req}</label><div class="inp pfx${bad('price')}"><span>₪</span><input id="f-price" data-f="price" inputmode="numeric" dir="ltr" value="${esc(fmtNum(F.price))}"></div>${ferr('price')}
   <label class="switch"><input type="checkbox" data-a="price-hide" ${F.price_hidden ? 'checked' : ''}><span>${esc(w.priceHide)}</span></label>${F.price_hidden ? `<span class="help">${esc(w.priceHideHelp)}</span>` : ''}</div>
   <div class="grid2" style="grid-template-columns:repeat(${showFloor ? 3 : 2},minmax(0,1fr));align-items:start">
-  <label class="fld"><span class="lbl" style="white-space:nowrap">${esc(w.roomsL)}</span><input class="inp${bad('rooms')}" data-f="rooms" inputmode="decimal" dir="ltr" value="${esc(F.rooms)}">${ferr('rooms')}</label>
+  <label class="fld"><span class="lbl" style="white-space:nowrap">${esc(w.roomsL)}</span>${fsel('rooms', withVal(ROOM_OPTS, F.rooms).map(v => [v, v]), F.rooms, 'rooms').replace('<select ', '<select dir="ltr" ')}${ferr('rooms')}</label>
   <label class="fld"><span class="lbl" style="white-space:nowrap">${esc(w.size)}</span><input class="inp${bad('size')}" data-f="size_sqm" inputmode="numeric" dir="ltr" value="${esc(F.size_sqm)}">${ferr('size')}</label>
-  ${showFloor ? `<label class="fld"><span class="lbl" style="white-space:nowrap">${esc(w.floorL)}</span><input class="inp${bad('floor')}" data-f="floor" inputmode="numeric" dir="ltr" value="${esc(F.floor)}" placeholder="0">${ferr('floor')}</label>` : ''}</div>${(() => { const h = [S.lang === 'en' ? w.roomsHelp : '', showFloor ? w.floorHelp : ''].filter(Boolean); return h.length ? `<span class="help" style="margin-top:-6px">${h.map(esc).join('<br>')}</span>` : ''; })()}
+  ${showFloor ? `<label class="fld"><span class="lbl" style="white-space:nowrap">${esc(w.floorL)}</span>${fsel('floor', withVal(FLOOR_OPTS, F.floor).map(v => [v, +v === 0 ? '0 (' + w.groundShort + ')' : v]), F.floor, 'floor').replace('<select ', '<select dir="ltr" ')}${ferr('floor')}</label>` : ''}</div>${(() => { const h = [S.lang === 'en' ? w.roomsHelp : '', showFloor ? w.floorHelp : ''].filter(Boolean); return h.length ? `<span class="help" style="margin-top:-6px">${h.map(esc).join('<br>')}</span>` : ''; })()}
   <div class="fld"><span class="lbl">${esc(w.parkingL)}</span><div class="seg" style="grid-template-columns:repeat(4,1fr)">${[[0, w.none], [1, '1'], [2, '2'], [3, '3+']].map(([v, l]) => `<button aria-pressed="${(F.parking || 0) === v || (v === 3 && F.parking > 3)}" data-a="parking" data-v="${v}">${esc(l)}</button>`).join('')}</div></div></section>
   <section class="fcard"><h2>${esc(w.sLoc)}</h2>
   <label class="fld"><span class="lbl">${esc(w.city)}${req}</span>${fsel('city_id', S.cities.map(c => [c.id, pn(c)]), F.city_id, 'city')}${ferr('city')}</label>
@@ -1054,7 +1057,7 @@ async function fillAI(extra = {}) {
     const o = await ai({ v: 4, ...(url ? { url } : extra.images ? { images: extra.images, text: txt } : { text: txt }) });
     if (foundNothing(o)) F.aiMsg = extra.images ? t().aiNoneImg : t().aiNoneTxt; else applyAI(o);
   } catch (e) { F.aiMsg = e.code === 'blocked' ? t().aiBlocked : t().aiFail; }
-  F.busy = ''; if (S.form === F) { render(); scheduleSave(); }
+  F.busy = ''; if (S.form === F) { render(); scheduleSave(); if (F.filled && !F.photos.length) setTimeout(() => { const a = document.querySelector('.photos'); a?.closest('section')?.scrollIntoView({ behavior: 'smooth', block: 'center' }); a?.querySelector('.pt.add')?.classList.add('nudge'); }, 250); }
 }
 let rec;
 async function startRec() {
