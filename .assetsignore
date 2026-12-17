@@ -1,0 +1,6 @@
+.git
+netlify
+netlify.toml
+worker.mjs
+wrangler.jsonc
+.assetsignore
