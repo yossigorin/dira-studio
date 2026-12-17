@@ -599,7 +599,7 @@ function postCard(x, P) {
   const st = `<img data-st src="stickers/${P.sticker}-${P.lang}.svg" alt="" draggable="false" style="position:absolute;left:${(q.x * 100).toFixed(2)}%;top:${(q.y * 100).toFixed(2)}%;width:${(q.s * 360).toFixed(1)}px;height:auto;transform:translate(-50%,-50%);z-index:5">`;
   return html.slice(0, html.lastIndexOf('</div>')) + st + '</div>';
 }
-const TAGMODE = () => window.__tagMode || (window.__tagPhoto ? 'photo' : 'row');
+const TAGMODE = () => window.__tagMode || (window.__tagPhoto ? 'photo' : 'above'); // Yossi 17 Dec: tag above the price (B)
 const TAGROW = () => TAGMODE() === 'row'; // status tag sits on the price row (Yossi 17 Dec); window.__tagPhoto=1 shows the old on-photo tag for comparison
 function postCardBase(x, P) {
   const story = P.kind === 'story', CW = 360, H = story ? 640 : 450, lang = P.lang, dir = lang === 'he' ? 'rtl' : 'ltr';
