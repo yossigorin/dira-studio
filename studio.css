@@ -56,7 +56,7 @@ html[dir=rtl] select.inp[dir=ltr]{text-align:right}
 .err{font-size:15px;color:var(--red);font-weight:600;line-height:1.4}
 .inp.bad{border-color:#E57373;background:#FFFBFB}
 .ferr{font-size:15px;color:#B42318;font-weight:500}
-.req{font-size:12px;font-weight:600;color:var(--t4);margin-inline-start:6px}
+.req{font-size:12px;font-weight:400;color:var(--t4);margin-inline-start:6px}
 .grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
 .grid2>.btn{padding:0 10px;min-width:0;font-size:15px}
 .seg{display:grid;background:#F1F0EE;border-radius:10px;padding:3px}
