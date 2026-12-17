@@ -596,6 +596,7 @@ function postCard(x, P) {
   const st = `<img data-st src="stickers/${P.sticker}-${P.lang}.svg" alt="" draggable="false" style="position:absolute;left:${(q.x * 100).toFixed(2)}%;top:${(q.y * 100).toFixed(2)}%;width:${(q.s * 360).toFixed(1)}px;height:auto;transform:translate(-50%,-50%);z-index:5">`;
   return html.slice(0, html.lastIndexOf('</div>')) + st + '</div>';
 }
+const TAGROW = () => !window.__tagPhoto; // status tag sits on the price row (Yossi 17 Dec); window.__tagPhoto=1 shows the old on-photo tag for comparison
 function postCardBase(x, P) {
   const story = P.kind === 'story', CW = 360, H = story ? 640 : 450, lang = P.lang, dir = lang === 'he' ? 'rtl' : 'ltr';
   const bg = P.bg, light = isLight(bg), fg = light ? '#1C1917' : '#FFFFFF', sub = light ? '#57534E' : 'rgba(255,255,255,.85)', line = light ? 'rgba(28,25,23,.14)' : 'rgba(255,255,255,.22)';
@@ -604,14 +605,15 @@ function postCardBase(x, P) {
   const feats = [...(x.exclusive ? ['exclusive'] : []), ...(x.ready_now ? ['ready_now'] : []), ...(x.features || [])].slice(0, story ? 4 : 0);
   const FW = W[lang].feats, start = lang === 'he' ? 'right' : 'left';
   const chips = feats.map(k => `<span style="font-size:12.5px;font-weight:600;padding:4px 10px;border-radius:999px;background:${chipbg};color:${fg};white-space:nowrap">${esc(FW[k] || k)}</span>`).join('');
-  const tagEl = `<span style="position:absolute;top:12px;${start}:12px;background:${P.tag};color:${tagfg};font-size:13px;font-weight:700;letter-spacing:.06em;border-radius:6px;padding:5px 10px;font-family:${ff};box-shadow:0 2px 6px rgba(0,0,0,.18)">${esc(postTagText(x, lang))}</span>`;
+  const tagEl = TAGROW() ? '' : `<span style="position:absolute;top:12px;${start}:12px;background:${P.tag};color:${tagfg};font-size:13px;font-weight:700;letter-spacing:.06em;border-radius:6px;padding:5px 10px;font-family:${ff};box-shadow:0 2px 6px rgba(0,0,0,.18)">${esc(postTagText(x, lang))}</span>`;
+  const tagIn = `<span style="flex:none;background:${P.tag};color:${tagfg};font-size:13px;font-weight:700;letter-spacing:${lang === 'he' ? 0 : '.06em'};border-radius:6px;padding:6px 10px;font-family:${ff};line-height:1">${esc(postTagText(x, lang))}</span>`;
   const desc = story ? inLang((lang === 'he' ? x.description_he : x.description_en) || (x.lang === lang ? x.description : '') || '', lang) : '';
   const street = story && x.street ? inLang([x.street, x.house_no].filter(Boolean).join(' '), lang) : '';
   const brand = m.logo_url ? `<span style="flex:none;display:flex;align-items:center;justify-content:center;${light ? '' : 'background:#fff;border-radius:8px;padding:5px 8px;'}"><img src="${esc(m.logo_url)}" crossorigin="anonymous" alt="" style="max-height:${story ? 36 : 30}px;max-width:104px;object-fit:contain;display:block"></span>` : (m.office ? `<span style="font-size:13px;font-weight:600;color:${sub};max-width:130px;text-align:end;line-height:1.25">${esc(m.office)}</span>` : '');
   const agent = `<span style="display:flex;align-items:center;gap:10px;margin-top:${story ? 6 : 2}px;padding-top:${story ? 10 : 8}px;border-top:1px solid ${line}">${m.headshot_url ? `<img src="${esc(m.headshot_url)}" crossorigin="anonymous" alt="" style="width:${story ? 44 : 36}px;height:${story ? 44 : 36}px;border-radius:50%;object-fit:cover;flex:none">` : ''}<span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:1px"><span style="font-size:${story ? 15 : 14}px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(m.name || '')}</span><span dir="ltr" style="font-size:${story ? 15 : 14}px;font-weight:600;text-align:${start}">${esc(m.phone || '')}</span>${story && m.slug ? `<span dir="ltr" style="font-size:12px;color:${sub};text-align:${start}">diradeals.com/${esc(m.slug)}</span>` : ''}</span>${brand}</span>`;
   const info = `<div style="flex:none;display:flex;flex-direction:column;gap:${story ? 8 : 6}px;color:${fg}">
     ${head ? `<span style="font-size:${story ? 18 : 15}px;font-weight:${hf === ff ? 700 : 500};line-height:1.25;font-family:${hf}">${esc(head)}</span>` : ''}
-    <b dir="ltr" style="font-family:${hf};font-size:${story ? 40 : 32}px;font-weight:${hf === ff ? 800 : 400};line-height:1;text-align:${start};letter-spacing:-.01em">${esc(postPrice(x, lang))}</b>
+    ${TAGROW() ? `<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 10px">` : ''}<b dir="ltr" style="font-family:${hf};font-size:${story ? 40 : 32}px;font-weight:${hf === ff ? 800 : 400};line-height:1;text-align:${start};letter-spacing:-.01em">${esc(postPrice(x, lang))}</b>${TAGROW() ? `${tagIn}</div>` : ''}
     <span style="font-size:${story ? 16 : 15}px;color:${sub};font-weight:500">${esc(postFacts(x, lang, story))}</span>
     ${chips ? `<span style="display:flex;flex-wrap:wrap;gap:5px">${chips}</span>` : ''}
     ${desc ? `<span style="font-size:14px;line-height:1.45;color:${sub};display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden">${esc(desc)}</span>` : ''}
