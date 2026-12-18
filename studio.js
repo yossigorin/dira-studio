@@ -4,7 +4,7 @@ import { createClient } from './vendor/supabase.min.js';
 const CFG = {
   url: 'https://onvjkrdalprfjamoezsd.supabase.co',
   key: 'sb_publishable__wihyTVOKR6ceg9bxLrj_w_88I8kUB0', // publishable key: safe in the browser, the database rules protect the data
-  site: 'https://dira-deals.yossigorin.workers.dev', // switch to https://diradeals.com when the domain is connected
+  site: 'https://diradeals.com',
   google: true,
   email: /[?&]email\b/.test(location.search), // email sign-in hidden (Supabase's built-in sender is limited); add ?email to the address to use it
   ai: '/.netlify/functions/read-listing',
