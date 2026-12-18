@@ -24,8 +24,20 @@ const W = {
     office: 'Company', officeHelp: 'Your agency or business name.', needOffice: 'Add your company name.', optional: 'optional', required: 'Required', lic: 'License number', verified: 'Verified', licHelp: 'badge on your listings. We check the number first.', logo: 'Company logo', logoHelp: 'Shows on your posts next to your name. A PNG with a clear background looks best.', logoAdd: 'Add logo', logoChange: 'Change', remove: 'Remove',
     addr: 'Your Dira Deals username', addrHelp: 'Your full name works best, like yossi-gorin.', yourPage: 'Your page:', available: 'Available', taken: 'Taken. Try another.', badSlug: 'Use 3 to 30 letters, numbers or dashes.', create: 'Continue', save: 'Save',
     needName: 'Add your name.', needPhone: 'Add a phone number buyers can call.',
+    c_h: 'Create', c_l: 'Listing', c_ls: 'A home for sale or rent, published on Dira Deals.', c_p: 'Post', c_ps: 'A branded image of one of your listings, for Instagram, Facebook or WhatsApp.', c_v: 'Video', c_vs: 'Up to 60 seconds about you or a home, for your page and social media.',
+    em_h: 'Add your first listing', em_p: 'Paste the text from your ad or record it. We fill in the form.', csv: 'Upload a spreadsheet', csv_s: 'Have many listings? Add them all at once.',
+    np_h: 'New post', np_note: 'First, the property details. We fill them in from your text. Then you design the post. The home also goes on Dira Deals, free.',
+    fv_h: 'Video', fv_p: 'A short walkthrough, up to 60 seconds. It shows on the listing page.', fv_rec: 'Record', fv_up: 'Upload', fv_att: 'Video added', fv_chg: 'Change', fv_rm: 'Remove', fv_saved: 'On the listing page',
+    csv_row: 'Have a lot of listings?', csv_rowS: 'Upload a spreadsheet instead.', csv_go: 'Upload',
+    i_again: 'Upload your full list anytime. We add the new ones and update the ones you already have. Nothing is added twice.', i_new: 'New', i_same: 'No changes', i_updP: (a, b) => `Price updated: ${a} → ${b}`, i_upd: 'Details updated',
+    i_go: (n, u) => ([n ? `Add ${n}` : '', u ? `update ${u}` : ''].filter(Boolean).join(' and ').replace(/^./, c => c.toUpperCase())) || 'Nothing to add', i_updDone: n => n === 1 ? '1 listing updated' : n + ' listings updated',
+    p_keep: 'Save', p_out: 'Share or download', p_kept: 'Saved to My posts', p_view: 'View', p_o1: 'Share to Instagram, WhatsApp or Facebook', p_o1s: 'The caption is copied, ready to paste.', p_o2: 'Save to my phone', p_o2s: 'Adds the image to your photos.', p_o2d: 'Download the image', p_o2ds: 'Saves it to your computer.', p_either: 'Either way, it is also saved in My posts.',
+    p_fromL: 'Price, rooms and address come from the listing.', p_editL: 'Edit listing details', p_editLs: 'Changes show on this post and on Dira Deals.',
+    pm_edit: 'Edit post', pm_share: 'Share or download', pm_listing: 'Edit listing details', pm_del: 'Delete post',
+    v_pickH: 'Choose a listing', v_show: 'Show on Dira Deals', v_onL: 'On the listing page', v_onLs: 'Buyers see it with the photos.', v_app: 'Only in my app', v_apps: 'Not on Dira Deals.', v_shareAll: 'You can share any video to WhatsApp, Instagram or Facebook, whichever you pick.',
+    v_intro: 'This becomes your intro video on your Dira Deals page. It replaces your current one.', v_save: 'Save video', v_stApp: 'Only in your app', v_stIntroR: 'Your page · home page in review', v_noL: 'Add a listing first, then you can add a video to it.',
     tabs: ['Listings', 'Posts', 'Videos'], profile: 'Profile', ddLink: 'Dira Deals',
-    v_h: 'My videos', v_p: 'Your videos appear on your Dira Deals page and can go on the home page.', v_rec: 'Record a video', v_upl: 'Upload from phone',
+    v_h: 'My videos', v_p: 'Short clips about you or a home, for your page and social media.', v_rec: 'Record a video', v_upl: 'Upload from phone',
     v_none: 'No videos yet. Start with a short intro: your name, the neighborhoods you work in, and who you help.',
     v_tip: 'Intro idea: your name, the neighborhoods you work in, and who you help.', v_cam: 'Allow the camera and microphone to record. You can also upload a video from your phone.',
     v_abt: 'What is it about?', v_me: 'About me', v_lst: 'A listing', v_pick: 'Choose a listing', v_title: 'Title', v_where: 'Where it goes',
@@ -36,7 +48,7 @@ const W = {
     v_share: 'Share video', v_watch: 'Watch', v_editD: 'Edit details', v_del: 'Delete video', v_delQ: 'Delete this video? It comes off Dira Deals too.', v_hiMe: n => `Hi, I'm ${n}`,
     v_rev: 'Waiting for your review', v_revP: 'Home page requests from agents.', v_ok: 'Approve', v_no: 'Not now', v_flip: 'Flip camera', v_stop: 'Stop', v_start: 'Start recording', v_retake: 'Retake',
     m_search: 'Search address or neighborhood', m_attn: 'Needs attention', m_noPh: 'No photos yet', m_noPost: d => `No post in ${d} days`, m_noPostEver: 'No post yet', m_none: 'Nothing matches. Try another search.',
-    my_h: 'My listings', my_p: 'Published on Dira Deals', addShort: 'Add', last7: 'Last 7 days', add: 'Add a listing', week: 'Your stats · last 7 days', views: 'Views', calls: 'Calls', wa: 'WhatsApp',
+    my_h: 'My listings', my_p: 'Your homes on Dira Deals. Buyers find them and contact you directly.', addShort: 'Add', last7: 'Last 7 days', add: 'Add a listing', week: 'Your stats · last 7 days', views: 'Views', calls: 'Calls', wa: 'WhatsApp',
     nListings: n => n === 1 ? '1 listing' : n + ' listings', allAreas: 'All areas', newest: 'Newest first', oldest: 'Oldest first', priceHi: 'Highest price', priceLo: 'Lowest price',
     all: 'All', forSale: 'For sale', forRent: 'For rent', sold: 'Sold', rented: 'Rented', published: 'Published', draft: 'Draft',
     makePost: 'Create a post', makeSold: 'Create a Sold post', more: 'More options', vc: (v, c) => (v === 1 ? '1 view' : v + ' views') + ' · ' + (c === 1 ? '1 call' : c + ' calls'),
@@ -66,7 +78,7 @@ const W = {
     m_edit: 'Edit listing', m_post: 'Create a post', m_postSub: 'For Instagram, Facebook or WhatsApp', m_view: 'View on Dira Deals', m_copy: 'Copy link', m_sold: 'Mark as \'Sold\'', m_rented: 'Mark as \'Rented\'', m_activeSale: 'Mark as \'For Sale\' again', m_activeRent: 'Mark as \'For Rent\' again', m_activeSub: 'Removes the Sold tag', m_activeSubRent: 'Removes the Rented tag', m_del: 'Delete listing', cancel: 'Cancel',
     delQ: 'Delete this listing? It comes off Dira Deals and can\'t be undone.', del: 'Delete', deleted: 'Listing deleted', markedSold: 'Marked as sold', markedRented: 'Marked as rented', markedActive: 'For sale again', markedActiveRent: 'For rent again',
     p_hintPhoto: 'Hold to move, pinch to zoom', p_hintSt: 'Drag to move, pinch to resize', p_title: 'Create a post', p_post: 'Post', p_story: 'Story', p_style: 'Style', p_framed: 'Framed', p_full: 'Full photo', p_fade: 'Fade', p_addPhoto: 'Add photo', p_photosHelp: 'Choose up to 4 photos.', p_alsoListing: 'Add the extra photos to the listing', p_moveHint: 'Hold a photo to move it. Pinch to zoom.', p_moveHintSt: 'Drag the sticker to move it, pinch to resize. Drop it on the bin to remove it.', p_sticker: 'Sticker', p_stickers: 'Stickers', p_none: 'None', p_bg: 'Background', p_tag: 'Tag color', p_font: 'Font', p_fonts: ['Modern', 'Round', 'Strong', 'Classic'], p_translate: 'Translate the headline', p_caption: 'Caption', p_saveImg: 'Save image', p_working: 'One moment…', p_needPhoto: 'Choose at least one photo.', p_capCopied: 'Caption copied. To keep the image, tap "Save Image".', p_savedCap: 'Image saved. Caption copied.', p_saved: 'Image saved', p_shareSave: 'Share', p_download: 'Download image', p_tapSave: 'Tap "Save Image" to add it to your photos.', p_ready: 'Your image is ready.', p_delete: 'Delete post', p_custom: 'Custom color', p_delQ: 'Delete this post? The listing stays.',
-    posts_h: 'My posts', posts_p: 'For Instagram, Facebook and WhatsApp', posts_soon: 'No posts yet. Tap "Create a post" on any listing.', untitled: 'New listing', openMaker: 'Open the card maker',
+    posts_h: 'My posts', posts_p: 'Your saved posts and stories, ready to share anywhere or download.', posts_soon: 'No posts yet. Tap "Create a post" on any listing.', untitled: 'New listing', openMaker: 'Open the card maker',
     prof_h: 'Profile', pageH: 'Your Dira Deals page', pageP: 'Add this link to your Instagram, Facebook and WhatsApp profiles.', username: 'Username', youH: 'You', edit: 'Edit', settingsH: 'Settings', viewPage: 'Open page', share: 'Share', editDetails: 'Edit your details', proT: 'PRO', myPageH: 'Your page', myPageP: 'What buyers see on your Dira Deals page.', aboutEn: 'About you in English', aboutHe: 'About you in Hebrew', aboutPh: 'Where you work, who you help, how long you have been doing it.', aboutHelp: 'Shown on your page with Pro.', langsL: 'Languages you speak', waL: 'WhatsApp number', waHelp: 'Only if it is different from your phone.', langNames: { en: 'English', he: 'Hebrew', fr: 'French', ru: 'Russian', es: 'Spanish', am: 'Amharic' }, lang: 'Language', signout: 'Sign out', pageSoon: 'Your page goes live with the Dira Deals website.',
     err: 'Something went wrong. Try again.', offline: 'No connection. Your changes will be saved when you\'re back online.', micNo: 'Microphone not available on this browser.'
   },
@@ -80,8 +92,20 @@ const W = {
     office: 'חברה', officeHelp: 'שם המשרד או העסק שלכם.', needOffice: 'הוסיפו את שם החברה.', optional: 'לא חובה', required: 'חובה', lic: 'מספר רישיון', verified: 'מאומת', licHelp: 'בנכסים שלכם. אנחנו בודקים את המספר קודם.', logo: 'לוגו החברה', logoHelp: 'מופיע בפוסטים ליד השם שלכם. PNG עם רקע שקוף נראה הכי טוב.', logoAdd: 'הוספת לוגו', logoChange: 'החלפה', remove: 'הסרה',
     addr: 'שם המשתמש שלכם ב-Dira Deals', addrHelp: 'השם המלא עובד הכי טוב, כמו yossi-gorin.', yourPage: 'העמוד שלכם:', available: 'פנוי', taken: 'תפוס. נסו אחר.', badSlug: '3 עד 30 אותיות באנגלית, ספרות או מקפים.', create: 'המשך', save: 'שמירה',
     needName: 'הוסיפו את השם שלכם.', needPhone: 'הוסיפו טלפון שקונים יכולים להתקשר אליו.',
+    c_h: 'יצירה', c_l: 'נכס', c_ls: 'נכס למכירה או להשכרה, מתפרסם ב-Dira Deals.', c_p: 'פוסט', c_ps: 'תמונה ממותגת של אחד הנכסים שלכם, לאינסטגרם, לפייסבוק או לוואטסאפ.', c_v: 'סרטון', c_vs: 'עד 60 שניות עליכם או על נכס, לעמוד שלכם ולרשתות.',
+    em_h: 'הוסיפו את הנכס הראשון', em_p: 'הדביקו את הטקסט מהמודעה או הקליטו אותו. אנחנו ממלאים את הטופס.', csv: 'העלאת גיליון', csv_s: 'יש לכם הרבה נכסים? הוסיפו את כולם בבת אחת.',
+    np_h: 'פוסט חדש', np_note: 'קודם פרטי הנכס. אנחנו ממלאים אותם מהטקסט שלכם. אחר כך מעצבים את הפוסט. הנכס מופיע גם ב-Dira Deals, בחינם.',
+    fv_h: 'סרטון', fv_p: 'סיור קצר, עד 60 שניות. מופיע בעמוד הנכס.', fv_rec: 'צילום', fv_up: 'העלאה', fv_att: 'הסרטון נוסף', fv_chg: 'החלפה', fv_rm: 'הסרה', fv_saved: 'בעמוד הנכס',
+    csv_row: 'יש לכם הרבה נכסים?', csv_rowS: 'העלו גיליון במקום.', csv_go: 'העלאה',
+    i_again: 'אפשר להעלות את הרשימה המלאה בכל פעם. אנחנו מוסיפים את החדשים ומעדכנים את מה שכבר קיים. שום דבר לא נוסף פעמיים.', i_new: 'חדש', i_same: 'ללא שינוי', i_updP: (a, b) => `המחיר עודכן: ${a} ← ${b}`, i_upd: 'הפרטים עודכנו',
+    i_go: (n, u) => [n ? `הוספת ${n}` : '', u ? `עדכון ${u}` : ''].filter(Boolean).join(' ו') || 'אין מה להוסיף', i_updDone: n => n === 1 ? 'נכס אחד עודכן' : n + ' נכסים עודכנו',
+    p_keep: 'שמירה', p_out: 'שיתוף או הורדה', p_kept: 'נשמר בפוסטים שלי', p_view: 'לצפייה', p_o1: 'שיתוף לאינסטגרם, וואטסאפ או פייסבוק', p_o1s: 'הכיתוב מועתק ומוכן להדבקה.', p_o2: 'שמירה בטלפון', p_o2s: 'התמונה נוספת לתמונות שלכם.', p_o2d: 'הורדת התמונה', p_o2ds: 'נשמרת במחשב שלכם.', p_either: 'בכל מקרה, הפוסט נשמר גם בפוסטים שלי.',
+    p_fromL: 'המחיר, החדרים והכתובת מגיעים מהנכס.', p_editL: 'עריכת פרטי הנכס', p_editLs: 'השינויים יופיעו בפוסט וגם ב-Dira Deals.',
+    pm_edit: 'עריכת הפוסט', pm_share: 'שיתוף או הורדה', pm_listing: 'עריכת פרטי הנכס', pm_del: 'מחיקת הפוסט',
+    v_pickH: 'בחירת נכס', v_show: 'הצגה ב-Dira Deals', v_onL: 'בעמוד הנכס', v_onLs: 'קונים רואים אותו יחד עם התמונות.', v_app: 'רק באפליקציה שלי', v_apps: 'לא מופיע ב-Dira Deals.', v_shareAll: 'כל סרטון אפשר לשתף בוואטסאפ, באינסטגרם או בפייסבוק, איפה שתבחרו.',
+    v_intro: 'זה יהיה סרטון ההיכרות שלכם בעמוד שלכם ב-Dira Deals. הוא מחליף את הנוכחי.', v_save: 'שמירת הסרטון', v_stApp: 'רק באפליקציה שלכם', v_stIntroR: 'העמוד שלכם · דף הבית בבדיקה', v_noL: 'קודם הוסיפו נכס, ואז אפשר להוסיף לו סרטון.',
     tabs: ['נכסים', 'פוסטים', 'סרטונים'], profile: 'פרופיל', ddLink: 'Dira Deals',
-    v_h: 'הסרטונים שלי', v_p: 'הסרטונים מופיעים בעמוד שלכם ב-Dira Deals ויכולים להופיע בדף הבית.', v_rec: 'צילום סרטון', v_upl: 'העלאה מהטלפון',
+    v_h: 'הסרטונים שלי', v_p: 'סרטונים קצרים עליכם או על נכס, לעמוד שלכם ולרשתות.', v_rec: 'צילום סרטון', v_upl: 'העלאה מהטלפון',
     v_none: 'עדיין אין סרטונים. התחילו בהיכרות קצרה: השם שלכם, השכונות שאתם עובדים בהן, ובמי אתם עוזרים.',
     v_tip: 'רעיון להיכרות: השם שלכם, השכונות שאתם עובדים בהן, ובמי אתם עוזרים.', v_cam: 'אשרו גישה למצלמה ולמיקרופון כדי לצלם. אפשר גם להעלות סרטון מהטלפון.',
     v_abt: 'על מה הסרטון?', v_me: 'עליי', v_lst: 'נכס', v_pick: 'בחרו נכס', v_title: 'כותרת', v_where: 'איפה הוא יופיע',
@@ -92,7 +116,7 @@ const W = {
     v_share: 'שיתוף הסרטון', v_watch: 'צפייה', v_editD: 'עריכת פרטים', v_del: 'מחיקת הסרטון', v_delQ: 'למחוק את הסרטון? הוא יוסר גם מ-Dira Deals.', v_hiMe: n => `היי, אני ${n}`,
     v_rev: 'ממתינים לבדיקה שלך', v_revP: 'בקשות של מתווכים להופיע בדף הבית.', v_ok: 'אישור', v_no: 'לא עכשיו', v_flip: 'החלפת מצלמה', v_stop: 'עצירה', v_start: 'התחלת צילום', v_retake: 'צילום מחדש',
     m_search: 'חיפוש כתובת או שכונה', m_attn: 'דורשים טיפול', m_noPh: 'עדיין אין תמונות', m_noPost: d => `אין פוסט כבר ${d} יום`, m_noPostEver: 'עדיין אין פוסט', m_none: 'לא נמצא. נסו חיפוש אחר.',
-    my_h: 'הנכסים שלי', my_p: 'מפורסמים ב-Dira Deals', addShort: 'הוספה', last7: '7 ימים אחרונים', add: 'הוספת נכס', week: 'הנתונים שלכם · 7 הימים האחרונים', views: 'צפיות', calls: 'שיחות', wa: 'וואטסאפ',
+    my_h: 'הנכסים שלי', my_p: 'הנכסים שלכם ב-Dira Deals. קונים מוצאים אותם ופונים אליכם ישירות.', addShort: 'הוספה', last7: '7 ימים אחרונים', add: 'הוספת נכס', week: 'הנתונים שלכם · 7 הימים האחרונים', views: 'צפיות', calls: 'שיחות', wa: 'וואטסאפ',
     nListings: n => n === 1 ? 'נכס אחד' : n + ' נכסים', allAreas: 'כל האזורים', newest: 'החדשים קודם', oldest: 'הישנים קודם', priceHi: 'המחיר הגבוה', priceLo: 'המחיר הנמוך',
     all: 'הכל', forSale: 'למכירה', forRent: 'להשכרה', sold: 'נמכר', rented: 'הושכר', published: 'פורסם', draft: 'טיוטה',
     makePost: 'יצירת פוסט', makeSold: 'יצירת פוסט "נמכר"', more: 'אפשרויות נוספות', vc: (v, c) => (v === 1 ? 'צפייה אחת' : v + ' צפיות') + ' · ' + (c === 1 ? 'שיחה אחת' : c + ' שיחות'),
@@ -122,7 +146,7 @@ const W = {
     m_edit: 'עריכת הנכס', m_post: 'יצירת פוסט', m_postSub: 'לאינסטגרם, לפייסבוק או לוואטסאפ', m_view: 'צפייה ב-Dira Deals', m_copy: 'העתקת קישור', m_sold: 'סימון כ"נמכר"', m_rented: 'סימון כ"הושכר"', m_activeSale: 'סימון כ"למכירה"', m_activeRent: 'סימון כ"להשכרה"', m_activeSub: 'מסיר את תג הנמכר', m_activeSubRent: 'מסיר את תג ההושכר', m_del: 'מחיקת הנכס', cancel: 'ביטול',
     delQ: 'למחוק את הנכס? הוא יורד מ-Dira Deals ואי אפשר לבטל.', del: 'מחיקה', deleted: 'הנכס נמחק', markedSold: 'סומן כנמכר', markedRented: 'סומן כהושכר', markedActive: 'שוב למכירה', markedActiveRent: 'שוב להשכרה',
     p_hintPhoto: 'החזיקו להזזה, צבטו להגדלה', p_hintSt: 'גררו להזזה, צבטו לשינוי גודל', p_title: 'יצירת פוסט', p_post: 'פוסט', p_story: 'סטורי', p_style: 'סגנון', p_framed: 'ממוסגר', p_full: 'תמונה מלאה', p_fade: 'גרדיאנט', p_addPhoto: 'הוספת תמונה', p_photosHelp: 'בחרו עד 4 תמונות.', p_alsoListing: 'להוסיף את התמונות הנוספות לנכס', p_moveHint: 'החזיקו תמונה כדי להזיז אותה. צבטו כדי להגדיל.', p_moveHintSt: 'גררו את המדבקה כדי להזיז אותה, צבטו לשינוי גודל. גררו לפח כדי להסיר.', p_sticker: 'מדבקה', p_stickers: 'מדבקות', p_none: 'בלי', p_bg: 'רקע', p_tag: 'צבע תגית', p_font: 'גופן', p_fonts: ['מודרני', 'עגול', 'חזק', 'קלאסי'], p_translate: 'תרגום הכותרת', p_caption: 'כיתוב', p_saveImg: 'שמירת תמונה', p_working: 'רגע…', p_needPhoto: 'בחרו לפחות תמונה אחת.', p_capCopied: 'הכיתוב הועתק. לשמירת התמונה בחרו "שמור תמונה".', p_savedCap: 'התמונה נשמרה. הכיתוב הועתק.', p_saved: 'התמונה נשמרה', p_shareSave: 'שיתוף', p_download: 'הורדת תמונה', p_tapSave: 'בחרו "שמור תמונה" כדי לשמור אותה בתמונות.', p_ready: 'התמונה מוכנה.', p_delete: 'מחיקת הפוסט', p_custom: 'צבע אחר', p_delQ: 'למחוק את הפוסט? הנכס נשאר.',
-    posts_h: 'הפוסטים שלי', posts_p: 'לאינסטגרם, לפייסבוק ולוואטסאפ', posts_soon: 'עדיין אין פוסטים. לחצו על "יצירת פוסט" בכל נכס.', untitled: 'נכס חדש', openMaker: 'פתיחת עורך הכרטיסים',
+    posts_h: 'הפוסטים שלי', posts_p: 'הפוסטים והסטוריז ששמרתם, מוכנים לשיתוף בכל מקום או להורדה.', posts_soon: 'עדיין אין פוסטים. לחצו על "יצירת פוסט" בכל נכס.', untitled: 'נכס חדש', openMaker: 'פתיחת עורך הכרטיסים',
     prof_h: 'פרופיל', pageH: 'העמוד שלכם ב-Dira Deals', pageP: 'הוסיפו את הקישור לפרופילים שלכם באינסטגרם, בפייסבוק ובוואטסאפ.', username: 'שם משתמש', youH: 'אתם', edit: 'עריכה', settingsH: 'הגדרות', viewPage: 'פתיחת העמוד', share: 'שיתוף', editDetails: 'עריכת הפרטים', proT: 'פרו', myPageH: 'העמוד שלכם', myPageP: 'מה שקונים רואים בעמוד שלכם ב-Dira Deals.', aboutEn: 'עליכם באנגלית', aboutHe: 'עליכם בעברית', aboutPh: 'איפה אתם עובדים, למי אתם עוזרים וכמה זמן אתם בתחום.', aboutHelp: 'מוצג בעמוד שלכם עם Pro.', langsL: 'שפות שאתם מדברים', waL: 'מספר וואטסאפ', waHelp: 'רק אם הוא שונה מהטלפון.', langNames: { en: 'אנגלית', he: 'עברית', fr: 'צרפתית', ru: 'רוסית', es: 'ספרדית', am: 'אמהרית' }, lang: 'שפה', signout: 'יציאה', pageSoon: 'העמוד שלכם עולה יחד עם אתר Dira Deals.',
     err: 'משהו השתבש. נסו שוב.', offline: 'אין חיבור. השינויים יישמרו כשתחזרו לרשת.', micNo: 'המיקרופון לא זמין בדפדפן הזה.'
   }
@@ -151,6 +175,8 @@ const $ = (s, r = document) => r.querySelector(s);
 /* ---------- icons ---------- */
 const I = (p, w = 20, extra = '') => `<svg width="${w}" height="${w}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ${extra}>${p}</svg>`;
 const IC = {
+  globe: I('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>', 18), lock: I('<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>', 18),
+  sheet: I('<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 9h16M4 15h16M10 3v18"/>', 20), bookmark: I('<path d="M6 3h12v18l-6-4-6 4z"/>', 18), dl: I('<path d="M12 3v12M7 10l5 5 5-5M5 21h14"/>', 22),
   vid: I('<rect x="3" y="6" width="13" height="12" rx="2.5"/><path d="m16 10.5 5-3v9l-5-3z"/>', 22), out: I('<path d="M7 17 17 7M9 7h8v8"/>', 15),
   vcam: I('<rect x="3" y="6" width="13" height="12" rx="2.5"/><path d="m16 10.5 5-3v9l-5-3z"/>', 20), play: '<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="#fff"/></svg>',
   flipcam: I('<path d="M4 9a8 8 0 0 1 14-3l2 2M20 15a8 8 0 0 1-14 3l-2-2"/><path d="M20 4v4h-4M4 20v-4h4"/>', 22), close: I('<path d="M6 6l12 12M18 6 6 18"/>', 22),
@@ -323,7 +349,7 @@ const rid = () => Math.random().toString(36).slice(2, 10) + Date.now().toString(
 const header = () => `<header class="top"><div class="row"><a class="wm" href="#/listings" aria-label="Dira Studio">${LOGO}<span class="st">Dira Studio<span class="by">${t().by}</span></span></a><a class="ddl" href="${CFG.site}/${S.lang}" target="_blank" rel="noopener">${esc(t().ddLink)}${IC.out}</a><a class="ava${location.hash.startsWith('#/profile') ? ' on' : ''}" href="#/profile" aria-label="${esc(t().profile)}" ${location.hash.startsWith('#/profile') ? 'aria-current="page"' : ''}>${S.me?.headshot_url ? `<img src="${esc(S.me.headshot_url)}" alt="">` : IC.user}</a></div></header>`;
 const NAVB = /[?&]navb\b/.test(location.search);
 const backHeader = (title, to = '#/listings') => `<header class="top"><div class="row back"><a class="iconbtn" href="${to}" aria-label="Back">${IC.back}</a><h1>${esc(title)}</h1></div></header>`;
-function nav(i) { const w = t(), it = [['#/listings', IC.home], ['#/posts', IC.posts], ['#/videos', IC.vid]]; if (NAVB) return ''; return `<nav class="nav"><div class="in">${it.map(([h, ic], k) => `<a href="${h}" ${k === i ? 'aria-current="page"' : ''}>${ic}${esc(w.tabs[k])}</a>`).join('')}</div></nav>`; }
+function nav(i) { const w = t(), it = [['#/listings', IC.home], ['#/posts', IC.posts], ['#/videos', IC.vid]]; if (NAVB) return ''; return `<button class="fab" data-a="create" aria-label="${esc(w.c_h)}">${I('<path d="M12 5v14M5 12h14"/>', 28)}</button><nav class="nav"><div class="in">${it.map(([h, ic], k) => `<a href="${h}" ${k === i ? 'aria-current="page"' : ''}>${ic}${esc(w.tabs[k])}</a>`).join('')}</div></nav>`; }
 function topSwitch(i) { if (!NAVB || i < 0) return ''; const w = t(); return `<div class="seg topsw" style="grid-template-columns:1fr 1fr">${[['#/listings', w.tabs[0]], ['#/posts', w.tabs[1]]].map(([h, l], k) => `<a href="${h}" aria-pressed="${k === i}">${esc(l)}</a>`).join('')}</div>`; }
 const TAGP = '<svg class="tp" viewBox="0 0 12 22" aria-hidden="true"><path d="M12.5 0H10a3 3 0 0 0-2.2 1L1 9.6a2.2 2.2 0 0 0 0 2.8L7.8 21a3 3 0 0 0 2.2 1h2.5z" fill="var(--tb)"/></svg>';
 const tag = (cls, txt) => `<span class="tag ${cls}"><span class="tb">${esc(txt)}</span></span>`;
@@ -383,8 +409,7 @@ function counts() {
 function vListings() {
   const w = t(), live = S.listings.filter(x => !x.is_draft), drafts = S.listings.filter(x => x.is_draft), f = S.filter, st = counts();
   if (!S.listings.length) return header() + `<main>${topSwitch(0)}<div class="ptitle"><h1>${esc(w.my_h)}</h1><p>${esc(w.my_p)}</p></div>
-  <section style="margin-top:28px;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center"><div class="empty-ill" aria-hidden="true"><div class="ghostcard" style="top:22px;left:calc(50% - 150px);transform:rotate(-7deg);opacity:.6"><div class="p"></div><div class="l" style="width:40%"></div><div class="l" style="width:70%"></div></div><div class="ghostcard" style="top:22px;left:50%;transform:rotate(7deg);opacity:.6"><div class="p"></div><div class="l" style="width:40%"></div><div class="l" style="width:70%"></div></div><div class="ghostcard" style="top:0;left:calc(50% - 75px);z-index:2"><div class="p" style="position:relative"><span class="phtag">${tag('live', t().forSale)}</span></div><div class="l" style="width:40%"></div><div class="l" style="width:70%"></div><div class="l" style="width:55%"></div></div></div>
-  <h2 style="font-size:20px;font-weight:600;color:var(--ink);margin-top:8px">${esc(w.none_h)}</h2><p style="font-size:15px;line-height:1.5;color:var(--t3);max-width:290px">${esc(w.none_p)}</p><a class="btn pri big full" href="#/add" style="margin-top:6px">${IC.plus}${esc(w.add)}</a><a class="linkbtn" href="#/import">${esc(w.haveList)}</a></section></main>` + nav(0);
+  <section class="card" style="padding:18px;display:flex;flex-direction:column;gap:12px;margin-top:4px"><h2 style="font-size:19px;font-weight:600;color:var(--ink)">${esc(w.em_h)}</h2><p style="font-size:15px;line-height:1.5;color:var(--t2)">${esc(w.em_p)}</p><a class="btn pri big full" href="#/add">${IC.plus}${esc(w.add_h)}</a><a class="btn ghost full" style="min-height:50px" href="#/import"><span style="color:#16A34A;display:flex">${IC.sheet}</span>${esc(w.csv)}</a><p class="help center" style="margin:0">${esc(w.csv_s)}</p></section></main>` + nav(0);
   const areas = [...new Set(live.map(x => x.neighborhood_id ? 'h' + x.neighborhood_id : x.city_id ? 'c' + x.city_id : null).filter(Boolean))];
   let L = live.filter(x => f.deal === 'all' ? true : f.deal === 'attn' ? !!attnOf(x) : f.deal === 'sold' ? x.status !== 'active' : x.status === 'active' && x.deal === f.deal);
   const qq = (f.q || '').trim().toLowerCase(); if (qq) L = L.filter(x => [addrLine(x), hoodName(x), cityName(x), x.title_en, x.title_he, x.headline, x.street].join(' ').toLowerCase().includes(qq));
@@ -394,7 +419,7 @@ function vListings() {
   const n = k => live.filter(x => k === 'attn' ? !!attnOf(x) : k === 'sold' ? x.status !== 'active' : x.status === 'active' && x.deal === k).length, many = live.length > 10;
   const chip = (k, label) => `<button class="chip" aria-pressed="${f.deal === k}" data-a="f-deal" data-v="${k}">${esc(label)}</button>`;
   const areaName = k => k[0] === 'h' ? pn(S.hoods.find(h => 'h' + h.id === k)) : pn(S.cities.find(c => 'c' + c.id === k));
-  return header() + `<main>${topSwitch(0)}<div class="ptitle"><h1>${esc(w.my_h)}</h1><p>${esc(w.my_p)}</p></div><button class="btn pri addbig" data-a="add-menu">${IC.plus}${esc(w.add_h)}</button>
+  return header() + `<main>${topSwitch(0)}<div class="ptitle"><h1>${esc(w.my_h)}</h1><p>${esc(w.my_p)}</p></div>
   ${drafts.length ? `<button class="banner" data-a="drafts"><span class="dpill">${esc(w.draft)}</span><span style="flex:1;font-size:15px;font-weight:600;color:var(--ink)">${esc(w.drafts(drafts.length))}</span><span style="color:var(--blue);font-weight:600;font-size:15px">${esc(w.cont)}</span></button>` : ''}
   <section style="display:flex;flex-direction:column;gap:8px"><h2 class="sec-h">${esc(w.last7)}</h2><div class="card stats"><div><b>${st.v}</b><span>${esc(w.views)}</span></div><div><b>${st.c}</b><span>${esc(w.calls)}</span></div><div><b>${st.w}</b><span>${esc(w.wa)}</span></div></div></section>
   ${live.length ? `<div style="display:flex;flex-direction:column;gap:10px;margin-top:6px"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><h2 style="font-size:15px;font-weight:600;color:var(--ink)">${esc(w.nListings(L.length))}</h2><span style="display:flex;gap:4px">
@@ -472,7 +497,13 @@ async function importFile(file) {
     const hi = rows.findIndex(r => Object.keys(mapCols(r)).length >= 3); if (hi < 0) throw new Error('no header');
     const m = mapCols(rows[hi]), items = rows.slice(hi + 1).map(r => rowToForm(r, m));
     const nrm = v => (v || '').toLowerCase().replace(/[^a-z0-9֐-׿]/g, ''), key = (st, no) => nrm(st) && (nrm(st) + '|' + String(no || '').trim()); const have = new Set(S.listings.map(l => key(l.street, l.house_no)).filter(Boolean));
-    items.forEach(x => { if (!x.skip && have.has(key(x.F.street, x.F.house_no))) { x.dup = true; x.on = false; } });
+    const byKey = new Map(S.listings.map(l => [key(l.street, l.house_no), l]).filter(([k]) => k));
+    items.forEach(x => {
+      if (x.skip) return; const old = byKey.get(key(x.F.street, x.F.house_no)); if (!old) { x.isNew = true; return; }
+      const r = rowFromForm(x.F), ch = {};
+      for (const f of ['price', 'rooms', 'size_sqm', 'floor', 'deal', 'property_type']) if (r[f] != null && r[f] !== '' && String(r[f]) !== String(old[f] ?? '')) ch[f] = r[f];
+      if (Object.keys(ch).length) { x.upd = { id: old.id, ch, oldPrice: old.price }; x.on = true; } else { x.same = true; x.on = false; }
+    });
     S.imp = { step: 'review', name: file.name, items: items.filter(x => !x.skip), left: items.filter(x => x.skip) };
     if (!S.imp.items.length) { S.imp.step = 'pick'; toast(w.i_none); }
   } catch (e) { console.error(e); S.imp = { step: 'pick' }; toast(w.i_bad); }
@@ -488,18 +519,21 @@ function vImport() {
     <p class="help" style="line-height:1.5">${esc(w.i_note)}</p></section></main>`;
   const on = Im.items.filter(x => x.on).length;
   const card = (x, i) => { const r = rowFromForm(x.F), M = missingOf(x.F), need = Object.keys(M).map(k => w.i_needs[k]).filter(Boolean);
-    return `<label class="card irow"><input type="checkbox" ${x.on ? 'checked' : ''} data-a="imp-on" data-i="${i}"><div class="bd"><b class="price">${esc(fmtPrice(r) || '—')}</b><span class="addr">${esc(x.F.headline)}</span><span class="meta">${esc([addrLine(r) !== '—' ? addrLine(r) : '', metaLine(r)].filter(Boolean).join(' · '))}</span>${x.dup ? `<span class="need dup">${IC.warn}${esc(w.i_dup)}</span>` : need.length ? `<span class="need">${IC.warn}${esc(w.i_need + ': ' + need.join(', '))}</span>` : ''}</div></label>`; };
-  return backHeader(w.i_title) + `<main><div class="ptitle"><h1>${esc(w.i_found(Im.items.length))}</h1><p>${esc(w.i_tip)}</p></div>
+    return `<label class="card irow"><input type="checkbox" ${x.on ? 'checked' : ''} data-a="imp-on" data-i="${i}"><div class="bd"><b class="price">${esc(fmtPrice(r) || '—')}</b><span class="addr">${esc(x.F.headline)}</span><span class="meta">${esc([addrLine(r) !== '—' ? addrLine(r) : '', metaLine(r)].filter(Boolean).join(' · '))}</span>${x.upd ? `<span class="spill upd">${esc(x.upd.ch.price != null ? w.i_updP(fmtPrice({ ...rowFromForm(x.F), price: x.upd.oldPrice }), fmtPrice(rowFromForm(x.F))) : w.i_upd)}</span>` : x.same ? `<span class="spill same">${esc(w.i_same)}</span>` : x.isNew ? `<span class="spill new">${esc(w.i_new)}</span>` : ''}${x.same || x.upd ? '' : need.length ? `<span class="need">${IC.warn}${esc(w.i_need + ': ' + need.join(', '))}</span>` : ''}</div></label>`; };
+  const nNew = Im.items.filter(x => x.on && !x.upd).length, nUpd = Im.items.filter(x => x.on && x.upd).length;
+  return backHeader(w.i_title) + `<main><div class="npnote blue">${I('<path d="M4 12a8 8 0 0 1 14-5l2 2M20 12a8 8 0 0 1-14 5l-2-2"/><path d="M20 4v5h-5M4 20v-5h5"/>', 20)}<span>${esc(w.i_again)}</span></div><div class="ptitle"><h1>${esc(w.i_found(Im.items.length))}</h1><p>${esc(w.i_tip)}</p></div>
   ${Im.left.length ? `<div class="card" style="padding:12px 14px;font-size:15px;color:var(--t2)">${esc(w.i_left(Im.left.length, [...new Set(Im.left.map(x => w.i_why[x.skip]))].join(', ')))}</div>` : ''}
   <div style="display:flex;flex-direction:column;gap:10px">${Im.items.map(card).join('')}</div>
   <div style="display:flex;justify-content:center;margin-top:4px">${pick(esc(w.i_other), 'linkbtn')}</div></main>
-  <div class="bottombar"><div class="in"><button class="btn pri full" data-a="imp-create" ${on && !Im.busy ? '' : 'disabled'}>${Im.busy ? '<span class="spin sm"></span>' : ''}${esc(w.i_create(on))}</button></div></div>`;
+  <div class="bottombar"><div class="in"><button class="btn pri full" data-a="imp-create" ${on && !Im.busy ? '' : 'disabled'}>${Im.busy ? '<span class="spin sm"></span>' : ''}${esc(nUpd ? w.i_go(nNew, nUpd) : w.i_create(on))}</button></div></div>`;
 }
 async function importCreate() {
   const w = t(), Im = S.imp, go1 = Im.items.filter(x => x.on); Im.busy = true; render();
   try {
-    for (const x of go1) { const r = rowFromForm(x.F), L = x.F.lang === 'he' ? 'he' : 'en'; const row = { ...r, agent_id: S.me.id, is_draft: true, source: 'sheet' }; row['title_' + L] = x.F.headline; row['description_' + L] = x.F.description || null; S.listings.unshift(await db.insert(row)); }
-    S.imp = null; go('#/drafts'); setTimeout(() => toast(w.i_done(go1.length), 4000), 50);
+    const ups = go1.filter(x => x.upd); for (const x of ups) replaceListing(await db.update(x.upd.id, x.upd.ch));
+    const news = go1.filter(x => !x.upd);
+    for (const x of news) { const r = rowFromForm(x.F), L = x.F.lang === 'he' ? 'he' : 'en'; const row = { ...r, agent_id: S.me.id, is_draft: true, source: 'sheet' }; row['title_' + L] = x.F.headline; row['description_' + L] = x.F.description || null; S.listings.unshift(await db.insert(row)); }
+    S.imp = null; go(news.length ? '#/drafts' : '#/listings'); setTimeout(() => toast([news.length ? w.i_done(news.length) : '', ups.length ? w.i_updDone(ups.length) : ''].filter(Boolean).join(' · '), 4000), 50);
   } catch (e) { console.error(e); Im.busy = false; render(); toast(w.err); }
 }
 
@@ -529,9 +563,13 @@ function vForm() {
     ${F.filled ? `<p class="okline">${IC.check}${esc(F.photos.length ? w.filled : w.filledPh)}</p>` : ''}${F.aiMsg ? `<p class="err" role="alert">${esc(F.aiMsg)}</p>` : ''}`}
     ${editing ? '' : '<div class="divider"></div>'}`;
   const photos = `<h2>${esc(w.photos)}${req}</h2>${F.photos.length > 1 ? `<p class="help" style="margin-top:-8px">${esc(w.photosHelp)}</p>` : ''}<div class="photos">${F.photos.map((u, i) => `<div class="pt ${i === 0 ? 'main' : ''}" data-ph="${i}"><img src="${esc(u)}" alt="" draggable="false"><button class="x" aria-label="Remove" data-a="ph-del" data-i="${i}">${IC.x}</button>${i === 0 ? `<span class="mk">${esc(w.main)}</span>` : ''}</div>`).join('')}${Array.from({ length: F.uploading }, () => `<div class="pt"><span class="up">${esc(w.uploading)}</span></div>`).join('')}<label class="pt add" ${M.photos ? 'style="border-color:var(--red)"' : ''}><span aria-label="${esc(w.addPhotos)}" style="display:flex">${I('<path d="M12 5v14M5 12h14"/>', 28)}</span><input type="file" accept="image/*" multiple data-a="photos" hidden></label></div>${ferr('photos')}`;
-  return backHeader(editing ? w.edit_h : w.add_h).replace('</h1>', '</h1><span class="savest" data-savestate aria-live="polite"></span>') + `<main style="gap:16px;padding-bottom:170px">
+  const lv = F.id ? S.videos.find(v => v.listing_id === F.id && v.kind === 'listing') : null;
+  const vsec = `<section class="fcard"><h2 style="display:flex;align-items:baseline;gap:8px">${esc(w.fv_h)}<span class="opt" style="font-size:14px;font-weight:400">(${esc(w.optional)})</span></h2>${F.video || lv ? `<div style="display:flex;gap:12px;align-items:center"><span class="vth" style="width:72px;flex:none">${(F.video ? F.video.poster : lv.poster_url) ? `<img src="${esc(F.video ? F.video.poster : lv.poster_url)}" alt="">` : ''}<span class="tm" dir="ltr">${fmtDur(F.video ? F.video.dur : lv.duration_s)}</span></span><span style="flex:1;display:flex;flex-direction:column;gap:6px"><b style="font-size:15px;color:var(--ink)">${esc(F.video ? w.fv_att : w.fv_saved)}</b><span style="display:flex;gap:14px"><label class="linkbtn" style="position:relative">${esc(w.fv_chg)}<input type="file" accept="video/*" data-a="fv-file" style="position:absolute;inset:0;opacity:0"></label><button class="linkbtn" style="color:var(--red)" data-a="fv-rm" data-id="${lv ? lv.id : ''}">${esc(w.fv_rm)}</button></span></span></div>` : `<p class="help" style="margin-top:-6px">${esc(w.fv_p)}</p><div class="grid2" style="gap:8px"><button class="btn ghost" style="min-height:46px" data-a="fv-rec">${IC.vid}${esc(w.fv_rec)}</button><label class="btn ghost" style="min-height:46px;position:relative">${IC.img}${esc(w.fv_up)}<input type="file" accept="video/*" data-a="fv-file" style="position:absolute;inset:0;opacity:0;cursor:pointer"></label></div>`}</section>`;
+  return backHeader(F.forPost ? w.np_h : editing ? w.edit_h : w.add_h, S.backTo || '#/listings').replace('</h1>', '</h1><span class="savest" data-savestate aria-live="polite"></span>') + `<main style="gap:16px;padding-bottom:170px">
+  ${F.forPost ? `<div class="npnote">${I('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>', 20)}<span>${esc(w.np_note)}</span></div>` : ''}
   ${editing ? '' : `<section class="fcard">${ai.replace(/<div class="divider"><\/div>\s*$/, '')}</section>`}
   <section class="fcard">${photos}</section>
+  ${vsec}
   ${F.dup && !F.dupOk ? `<section class="warn"><p>${esc(w.dup(addrLine(F.dup), roomsTxt(F.dup.rooms), fmtPrice(F.dup), ago(F.dup.created_at)))}</p><div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn ghost sm" href="#/edit/${F.dup.id}">${esc(w.openThat)}</a><button class="btn ghost sm" data-a="dup-ok">${esc(w.different)}</button></div></section>` : ''}
   <section class="fcard">
   <div class="seg" style="grid-template-columns:1fr 1fr"><button aria-pressed="${F.deal === 'sale'}" data-a="deal" data-v="sale">${esc(w.forSale)}</button><button aria-pressed="${F.deal === 'rent'}" data-a="deal" data-v="rent">${esc(w.forRent)}</button></div>
@@ -555,7 +593,7 @@ function vForm() {
   <label class="fld"><span class="lbl">${esc(w.desc)} <span class="opt">(${esc(w.optional)})</span></span><textarea class="inp" data-f="description" rows="4" dir="auto">${esc(F.description)}</textarea><span class="help">${esc(w.descHelp)}</span></label></section>
   <section class="fcard"><h2>${esc(w.moreH)}</h2><div class="feat">${feats.map(k => `<button class="chip" aria-pressed="${isOn(k)}" data-a="feat" data-v="${k}">${esc(w.feats[k])}</button>`).join('')}</div></section>
   ${F.missing ? `<p class="err" data-sum style="display:flex;align-items:center;gap:8px">${IC.warn}${esc(w.need)}</p>` : ''}
-  </main><div class="bottombar"><div class="in"><button class="btn pri big full" data-a="publish" ${F.busy === 'pub' ? 'disabled' : ''}>${esc(editing ? w.saveChanges : w.publish)}</button>${editing ? '' : `<p class="help center" style="font-size:15px">${esc(w.publishHelp)}</p>`}</div></div>`;
+  </main><div class="bottombar"><div class="in"><button class="btn pri big full" data-a="publish" ${F.busy === 'pub' ? 'disabled' : ''}>${esc(editing ? w.saveChanges : w.publish)}</button>${editing ? '' : `<p class="help center" style="font-size:15px">${esc(w.publishHelp)}</p>`}</div></div>`.replace('</main>', `${!F.id && !F.forPost ? `<a class="csvrow" href="#/import"><span style="color:#16A34A;display:flex">${IC.sheet}</span><span style="flex:1;display:flex;flex-direction:column"><b>${esc(w.csv_row)}</b><small>${esc(w.csv_rowS)}</small></span><span class="go">${esc(w.csv_go)}</span></a>` : ''}</main>`);
 }
 function vLive(id, mode) {
   const w = t(), x = S.listings.find(l => l.id === id); if (!x) { setTimeout(() => go('#/listings')); return ''; }
@@ -708,6 +746,7 @@ function vPost(listingId, postId) {
     const saved = postId && S.posts.find(p => p.id === postId);
     S.post = { listingId, postId: postId || null, P: saved ? { ...newPost(x), ...saved.settings, kind: saved.kind } : newPost(x), capEdit: false, busy: '' };
   }
+  if (S.autoOut) { S.autoOut = false; setTimeout(() => postOut(), 300); }
   const { P } = S.post, story = P.kind === 'story';
   const room = Math.min(358, (document.documentElement.clientWidth || 390) - 32), pw = story ? Math.min(250, room) : room, sc = pw / 360, ph = (story ? 640 : 450) * sc;
   const all = [...new Set([...(x.photos || []), ...P.photos])];
@@ -722,6 +761,7 @@ function vPost(listingId, postId) {
   return backHeader(w.p_title, postId ? '#/posts' : '#/listings').replace('</h1>', `</h1>${postId ? `<button class="iconbtn" data-a="p-del" aria-label="${esc(w.p_delete)}" style="margin-inline-start:auto">${IC.trash}</button>` : ''}`) + `<main style="gap:14px;padding-bottom:120px">
   <div class="ptop"><div class="seg" style="grid-template-columns:1fr 1fr;flex:1"><button aria-pressed="${!story}" data-a="p-kind" data-v="post">${esc(w.p_post)}</button><button aria-pressed="${story}" data-a="p-kind" data-v="story">${esc(w.p_story)}</button></div><button class="stbtn" data-a="p-stsheet" aria-label="${esc(w.p_sticker)}" title="${esc(w.p_sticker)}">${IC.sticker}</button></div>
   <div class="pprev" style="width:${pw}px;height:${ph}px;direction:ltr"><div style="transform:scale(${sc});transform-origin:top left;width:360px">${postCard(x, P)}</div></div>
+  <div class="card fromL"><span>${esc(w.p_fromL)}</span><button class="btn ghost full" data-a="p-editL" data-id="${x.id}">${IC.edit}${esc(w.p_editL)}</button><small>${esc(w.p_editLs)}</small></div>
   <div class="card ppanel">
   ${sec(w.p_style, `<div class="sgrid">${tile('framed', w.p_framed, fr)}${tile('full', w.p_full, fp)}${tile('fade', w.p_fade, fd)}</div>`)}
   ${sec(w.photos, `<div class="pstrip-w"><div class="pstrip">${strip}<label class="ptile add">${I('<path d="M12 5v14M5 12h14"/>', 22)}<span>${esc(w.p_addPhoto)}</span><input type="file" accept="image/*" multiple data-a="p-upload" hidden></label></div></div><p class="help">${esc(w.p_photosHelp)}</p><label class="switch"><input type="checkbox" data-a="p-addlisting" ${P.addToListing ? 'checked' : ''}><span>${esc(w.p_alsoListing)}</span></label>`)}
@@ -731,7 +771,7 @@ function vPost(listingId, postId) {
   ${sec(w.lang, `<div class="seg" style="grid-template-columns:1fr 1fr"><button aria-pressed="${P.lang === 'en'}" data-a="p-lang" data-v="en">English</button><button aria-pressed="${P.lang === 'he'}" data-a="p-lang" data-v="he">עברית</button></div>${!postHeadline(x, P) && (x.title_en || x.title_he || x.headline) ? `<button class="btn soft sm" data-a="p-translate" ${S.post.busy === 'tr' ? 'disabled' : ''}>${IC.spark}${esc(S.post.busy === 'tr' ? w.reading : w.p_translate)}</button>` : ''}`)}
   ${sec(w.p_caption, S.post.capEdit ? `<textarea class="inp" rows="6" data-a="p-cap" dir="auto">${esc(P.caption)}</textarea>` : `<p class="pcap" dir="auto">${esc(P.caption)}</p>`, `<button class="linkbtn" data-a="p-capedit">${esc(S.post.capEdit ? w.done : w.edit)}</button>`)}
   </div></main>
-  <div class="bottombar"><div class="in"><button class="btn pri full" data-a="p-share" ${S.post.busy ? 'disabled' : ''}>${canShareFiles() ? IC.share : ''}${esc(S.post.busy ? w.p_working : canShareFiles() ? w.p_shareSave : w.p_download)}</button></div></div>`;
+  <div class="bottombar"><div class="in" style="display:grid;grid-template-columns:1fr 1.6fr;gap:10px"><button class="btn ghost" style="min-height:52px" data-a="p-keep" ${S.post.busy ? 'disabled' : ''}>${S.post.busy === 'keep' ? '<span class="spin sm"></span>' : IC.bookmark}${esc(w.p_keep)}</button><button class="btn pri" style="min-height:52px" data-a="p-out" ${S.post.busy ? 'disabled' : ''}>${S.post.busy === 'out' ? '<span class="spin sm" style="border-color:rgba(255,255,255,.4);border-top-color:#fff"></span>' : IC.share}${esc(w.p_out)}</button></div></div>`;
 }
 async function postImage(x, P) {
   const { domToBlob } = await import('./vendor/screenshot.min.js');
@@ -850,31 +890,37 @@ function prerender() {
 function canShareFiles() { try { return !!navigator.canShare?.({ files: [new File([new Blob(['x'], { type: 'image/jpeg' })], 'a.jpg', { type: 'image/jpeg' })] }); } catch { return false; } }
 function postName(x, P) { return `dira-${(x.street || 'listing').replace(/[^\w֐-׿]+/g, '-').toLowerCase()}-${P.kind}.jpg`; }
 // Must run straight from a tap, with nothing awaited before navigator.share
+function postKept() { const w = t(); toast(w.p_kept, 4000, { label: w.p_view, fn: () => go('#/posts') }); }
+function postReady() {
+  const P = S.post.P, x = S.listings.find(l => l.id === S.post.listingId);
+  if (S.post.ready?.key === postKey(P)) return Promise.resolve(S.post.ready.blob);
+  const k = postKey(P); return postImage(x, P).then(blob => { if (S.post) S.post.ready = { key: k, blob }; return blob; });
+}
+async function postKeep() {
+  const w = t(), P = S.post.P, x = S.listings.find(l => l.id === S.post.listingId);
+  if (!P.photos.length) return toast(w.p_needPhoto);
+  S.post.busy = 'keep'; render();
+  try { const blob = await postReady(); await savePost(x, P, blob); postKept(); } catch (e) { console.error(e); toast(w.err); }
+  if (S.post) { S.post.busy = ''; render(); }
+}
+// Share or download: the sheet's buttons are the tap that opens the phone's share sheet, so the image is built first.
+function postOut() {
+  const w = t(), P = S.post.P; if (!P.photos.length) return toast(w.p_needPhoto);
+  const phone = canShareFiles();
+  const opt = (k, ic, h, sub) => `<button class="mi popt" data-a="p-go" data-v="${k}" disabled><span class="pic">${ic}</span><span style="flex:1;display:flex;flex-direction:column;gap:2px;text-align:start"><b>${esc(h)}</b><small>${esc(sub)}</small></span></button>`;
+  sheet(`<h2 style="font-size:20px;font-weight:700;color:var(--ink);margin:4px 4px 8px">${esc(w.p_out)}</h2>${opt('share', IC.share, w.p_o1, w.p_o1s)}${opt('save', IC.dl, phone ? w.p_o2 : w.p_o2d, phone ? w.p_o2s : w.p_o2ds)}<p class="help center" style="margin:12px 0 0" data-pready>${esc(w.p_working)}</p>`);
+  postReady().then(() => { document.querySelectorAll('.popt').forEach(b => b.disabled = false); const p = $('[data-pready]'); if (p) p.textContent = w.p_either; }).catch(e => { console.error(e); closeSheet(); toast(w.err); });
+}
 function postDeliver(kind) {
   const w = t(), x = S.listings.find(l => l.id === S.post.listingId), P = S.post.P, blob = S.post.ready.blob, name = postName(x, P);
+  const done = () => savePost(x, P, blob).then(() => { if (kind === 'share') toast(w.p_capCopied + ' · ' + w.p_kept, 4500, { label: w.p_view, fn: () => go('#/posts') }); else postKept(); });
+  if (kind === 'share') navigator.clipboard?.writeText(P.caption).catch(() => {});
   if (canShareFiles()) {
-    if (kind === 'share') navigator.clipboard?.writeText(P.caption).then(() => toast(w.p_capCopied, 3500)).catch(() => {});
-    navigator.share({ files: [new File([blob], name, { type: 'image/jpeg' })] })
-      .then(() => savePost(x, P, blob)).catch(e => { if (e.name !== 'AbortError') { console.error(e); toast(w.err); } });
-    if (kind === 'save') toast(w.p_tapSave, 4500);
+    navigator.share({ files: [new File([blob], name, { type: 'image/jpeg' })] }).then(done).catch(e => { if (e.name !== 'AbortError') { console.error(e); toast(w.err); } else savePost(x, P, blob); });
   } else {
     const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 4000);
-    if (kind === 'share') { navigator.clipboard?.writeText(P.caption).catch(() => {}); toast(w.p_savedCap, 3500); } else toast(w.p_saved);
-    savePost(x, P, blob);
+    done();
   }
-}
-function postAction(kind) {
-  const w = t(), x = S.listings.find(l => l.id === S.post.listingId), P = S.post.P;
-  if (!P.photos.length) return toast(w.p_needPhoto);
-  if (S.post.ready?.key === postKey(P)) return postDeliver(kind);
-  // Not built yet: build it, then (on phones) ask for one more tap to open the share sheet
-  S.post.busy = kind; render(); clearTimeout(preT);
-  const k = postKey(P);
-  postImage(x, P).then(blob => {
-    if (!S.post) return; S.post.ready = { key: k, blob }; S.post.busy = ''; render();
-    if (canShareFiles()) sheet(`<p style="font-size:17px;line-height:1.5;color:var(--ink);padding:8px 4px 12px">${esc(w.p_ready)}</p><button class="btn pri full" style="min-height:50px" data-a="p-go" data-v="${kind}">${IC.share}${esc(w.p_shareSave)}</button>`);
-    else postDeliver(kind);
-  }).catch(e => { console.error(e); toast(w.err); if (S.post) { S.post.busy = ''; render(); } });
 }
 async function postUpload(files) {
   const w = t(), x = S.listings.find(l => l.id === S.post.listingId), P = S.post.P;
@@ -901,7 +947,7 @@ async function postTranslate() {
 function vPostsGrid() {
   const w = t();
   if (!S.posts.length) return '';
-  return `<div class="pgrid">${S.posts.map(p => { const x = S.listings.find(l => l.id === p.listing_id); return `<a class="pthumb" href="#/post/${p.listing_id}/${p.id}"><span class="im ${p.kind}">${p.thumb_url ? `<img src="${esc(p.thumb_url)}" alt="" loading="lazy">` : ''}${p.kind === 'story' ? `<span class="kind">${esc(w.p_story)}</span>` : ''}</span><span class="cap">${esc(x ? addrLine(x) : '')}</span><span class="small">${esc(ago(p.updated_at || p.created_at))}</span></a>`; }).join('')}</div>`;
+  return `<div class="pgrid">${S.posts.map(p => { const x = S.listings.find(l => l.id === p.listing_id); return `<a class="pthumb" href="#/post/${p.listing_id}/${p.id}" data-a="pm" data-id="${p.id}"><span class="im ${p.kind}">${p.thumb_url ? `<img src="${esc(p.thumb_url)}" alt="" loading="lazy">` : ''}${p.kind === 'story' ? `<span class="kind">${esc(w.p_story)}</span>` : ''}</span><span class="cap">${esc(x ? addrLine(x) : '')}</span><span class="small">${esc(ago(p.updated_at || p.created_at))}</span></a>`; }).join('')}</div>`;
 }
 
 
@@ -910,11 +956,8 @@ const VMAX = 60, VBYTES = 48 * 1024 * 1024;
 const fmtDur = s => { s = Math.max(0, Math.round(s || 0)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
 function vStatus(v) {
   const w = t();
-  if (!v.on_page && !v.on_listing && v.home_status === 'none') return [w.v_stOff, '#A8A29E'];
-  if (v.home_status === 'approved') return [w.v_stA, '#16A34A'];
-  if (v.home_status === 'review') return [w.v_stB, '#D97706'];
-  if (v.home_status === 'rejected') return [w.v_stR, '#0A6CD6'];
-  return [v.on_page ? w.v_stC : w.v_stL, '#0A6CD6'];
+  if (v.kind === 'about') { if (!v.on_page) return [w.v_stOff, '#A8A29E']; if (v.home_status === 'approved') return [w.v_stA, '#16A34A']; if (v.home_status === 'review') return [w.v_stIntroR, '#D97706']; if (v.home_status === 'rejected') return [w.v_stR, '#0A6CD6']; return [w.v_stC, '#0A6CD6']; }
+  return v.on_listing || v.on_page ? [w.v_stL, '#0A6CD6'] : [w.v_stApp, '#A8A29E'];
 }
 const vThumb = (v, extra = '') => `<span class="vth"${extra}>${v.poster_url ? `<img src="${esc(v.poster_url)}" alt="" loading="lazy">` : ''}<span class="sh"></span><span class="tm" dir="ltr">${fmtDur(v.duration_s)}</span><span class="pl">${IC.play}</span>${v.title ? `<span class="vt">${esc(v.title)}</span>` : ''}</span>`;
 function vVideos() {
@@ -931,20 +974,20 @@ function vVidForm(id) {
   const w = t(), ed = id ? S.videos.find(v => v.id === id) : null;
   if (id && !ed) { setTimeout(() => go('#/videos')); return ''; }
   if (!id && !S.vd) { setTimeout(() => go('#/videos')); return ''; }
-  const D = S.vf ||= ed ? { id, kind: ed.kind, listing_id: ed.listing_id || '', title: ed.title || '', on_page: ed.on_page, home: ed.home_status !== 'none' && ed.home_status !== 'rejected', on_listing: ed.on_listing } : { kind: 'about', listing_id: '', title: w.v_hiMe((S.me?.name || '').split(' ')[0] || ''), on_page: true, home: true, on_listing: false, auto: true };
-  const live = S.listings.filter(x => !x.is_draft && x.status === 'active');
-  const src = ed ? ed.url : S.vd.url, poster = ed ? ed.poster_url : S.vd.poster;
-  const chk = (k, on, lab, help = '') => `<label class="vchk"><input type="checkbox" data-a="vf-chk" data-k="${k}" ${on ? 'checked' : ''}><span><b>${esc(lab)}</b>${help ? `<small>${esc(help)}</small>` : ''}</span></label>`;
+  const D = S.vf ||= ed ? { id, kind: ed.kind, listing_id: ed.listing_id || '', title: ed.title || '', show: ed.kind === 'about' || ed.on_listing || ed.on_page } : { kind: 'about', listing_id: '', title: w.v_hiMe((S.me?.name || '').split(' ')[0] || ''), show: true, auto: true };
+  const src = ed ? ed.url : S.vd.url, poster = ed ? ed.poster_url : S.vd.poster, x = S.listings.find(l => l.id === D.listing_id);
+  const radio = (on, v, ic, h, sub) => `<button class="vradio" aria-pressed="${on}" data-a="vf-show" data-v="${v}"><span class="rd"></span><span style="display:flex;flex-direction:column;gap:2px;text-align:start"><b>${ic}${esc(h)}</b><small>${esc(sub)}</small></span></button>`;
+  const pickRow = x ? `<button class="prow sel" data-a="vf-pick">${x.main_photo_url || x.photos?.[0] ? `<img src="${esc(x.main_photo_url || x.photos[0])}" alt="">` : `<span class="noph">${IC.img}</span>`}<span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;text-align:start"><b>${esc(addrLine(x))}</b><small>${esc(metaLine(x))}</small></span><span style="color:var(--t3)">▾</span></button>` : `<button class="btn ghost full" style="min-height:52px" data-a="vf-pick">${IC.home}${esc(w.v_pick)}</button>`;
   return backHeader(ed ? w.v_edit : w.v_new, '#/videos') + `<main style="padding-bottom:170px">
   <div style="display:flex;justify-content:center"><video class="vprev" src="${esc(src)}" ${poster ? `poster="${esc(poster)}"` : ''} controls playsinline preload="metadata"></video></div>
-  <section class="card" style="padding:16px;display:flex;flex-direction:column;gap:14px"><span class="lbl" style="font-size:15px">${esc(w.v_abt)}</span>
+  <section class="card" style="padding:16px;display:flex;flex-direction:column;gap:12px"><span class="lbl" style="font-size:15px">${esc(w.v_abt)}</span>
   <div class="seg" style="grid-template-columns:1fr 1fr">${[['about', w.v_me], ['listing', w.v_lst]].map(([k, l]) => `<button aria-pressed="${D.kind === k}" data-a="vf-kind" data-v="${k}">${esc(l)}</button>`).join('')}</div>
-  ${D.kind === 'listing' ? `<label class="fld"><span class="lbl">${esc(w.v_pick)}</span><select class="inp fsel" data-a="vf-listing"><option value="">${esc(w.v_pick)}</option>${live.map(x => `<option value="${x.id}" ${D.listing_id === x.id ? 'selected' : ''}>${esc([addrLine(x), roomsTxt(x.rooms)].filter(Boolean).join(' · '))}</option>`).join('')}</select></label>` : ''}
+  ${D.kind === 'listing' ? pickRow : `<p class="help" style="margin:0">${esc(w.v_intro)}</p>`}
   <label class="fld"><span class="lbl">${esc(w.v_title)}</span><input class="inp" data-a="vf-title" maxlength="70" value="${esc(D.title)}"></label></section>
-  <section class="card" style="padding:8px 16px 4px;display:flex;flex-direction:column"><span class="lbl" style="font-size:15px;padding:8px 0 10px">${esc(w.v_where)}</span>
-  ${chk('on_page', D.on_page, w.v_w1)}${chk('home', D.home, w.v_w2, ed?.home_status === 'approved' ? '' : w.v_w2h)}${D.kind === 'listing' ? chk('on_listing', D.on_listing, w.v_w3) : ''}</section>
+  ${D.kind === 'listing' ? `<section class="card" style="padding:16px;display:flex;flex-direction:column;gap:10px"><span class="lbl" style="font-size:15px">${esc(w.v_show)}</span>${radio(D.show, '1', IC.globe, w.v_onL, w.v_onLs)}${radio(!D.show, '0', IC.lock, w.v_app, w.v_apps)}</section>` : ''}
+  <p class="help center" style="margin:0">${esc(w.v_shareAll)}</p>
   ${ed ? `<button class="btn soft full" style="min-height:48px;color:var(--red)" data-a="v-del" data-id="${ed.id}">${IC.trash}${esc(w.v_del)}</button>` : ''}
-  </main><div class="vbar"><button class="btn pri full" style="min-height:54px;font-size:17px" data-a="vf-save">${esc(ed ? w.v_saveCh : w.v_pub)}</button>${ed ? '' : `<p class="help" style="text-align:center;margin:0">${esc(w.v_pubH)}</p>`}</div>`;
+  </main><div class="vbar"><button class="btn pri full" style="min-height:54px;font-size:17px" data-a="vf-save">${esc(ed ? w.v_saveCh : w.v_save)}</button></div>`;
 }
 // Recorder: full-screen camera with a 60-second limit. Lives outside render() so the camera keeps running.
 let R = null;
@@ -1002,28 +1045,32 @@ async function takeVideo(blob, dur) {
   }
   const url2 = b === blob ? url : URL.createObjectURL(b);
   const pb = await vidPoster(url2);
-  S.vd = { blob: b, url: url2, dur, posterBlob: pb, poster: pb ? URL.createObjectURL(pb) : '' }; S.vf = null; go('#/vnew');
+  const vd = { blob: b, url: url2, dur, posterBlob: pb, poster: pb ? URL.createObjectURL(pb) : '' };
+  if (S.vTarget === 'form' && S.form) { S.vTarget = null; S.form.video = vd; render(); return; }
+  S.vd = vd; S.vf = null; go('#/vnew');
 }
 async function vfSave() {
   const w = t(), D = S.vf; if (!D) return;
-  if (D.kind === 'listing' && !D.listing_id) { $('[data-a="vf-listing"]')?.classList.add('bad'); return toast(w.v_pick); }
+  if (D.kind === 'listing' && !D.listing_id) { return toast(w.v_pick); }
   const btn = $('[data-a="vf-save"]'); if (btn) { btn.disabled = true; btn.textContent = w.v_upping; }
-  const ed = D.id ? S.videos.find(v => v.id === D.id) : null;
-  const want = D.home ? (ed && ['approved', 'review'].includes(ed.home_status) ? ed.home_status : 'review') : 'none';
-  const f = { kind: D.kind, listing_id: D.kind === 'listing' ? D.listing_id : null, title: D.title.trim() || null, on_page: !!D.on_page, on_listing: D.kind === 'listing' && !!D.on_listing, home_status: want };
+  const ed = D.id ? S.videos.find(v => v.id === D.id) : null, about = D.kind === 'about';
+  const f = about ? { kind: 'about', listing_id: null, title: D.title.trim() || null, on_page: true, on_listing: false, home_status: ed && ed.kind === 'about' && ['approved', 'review'].includes(ed.home_status) ? ed.home_status : 'review' }
+    : { kind: 'listing', listing_id: D.listing_id, title: D.title.trim() || null, on_page: !!D.show, on_listing: !!D.show, home_status: 'none' };
+  const retire = async keep => { for (const o of S.videos.filter(v => v.kind === 'about' && v.id !== keep && (v.on_page || v.home_status !== 'none'))) { try { const n = await db.updateVideo(o.id, { on_page: false, home_status: 'none' }); S.videos = S.videos.map(q => q.id === n.id ? n : q); } catch (e) { console.error(e); } } };
   try {
-    if (ed) { const v = await db.updateVideo(ed.id, f); S.videos = S.videos.map(x => x.id === v.id ? v : x); S.vf = null; go('#/videos'); return toast(w.saved); }
+    if (ed) { const v = await db.updateVideo(ed.id, f); S.videos = S.videos.map(x => x.id === v.id ? v : x); if (about) await retire(v.id); S.vf = null; go('#/videos'); return toast(w.saved); }
     const uid = S.me.id, key = rid(), ext = S.vd.blob.type.includes('mp4') ? 'mp4' : S.vd.blob.type.includes('quicktime') ? 'mov' : 'webm';
     const url = await db.uploadVideo(`${uid}/${key}.${ext}`, S.vd.blob);
     const poster = S.vd.posterBlob ? await db.uploadVideo(`${uid}/${key}.jpg`, S.vd.posterBlob).catch(() => null) : null;
     const v = await db.insertVideo({ agent_id: uid, url, poster_url: poster, duration_s: Math.round(S.vd.dur || 0), ...f });
-    S.videos = [v, ...S.videos]; const blob = S.vd.blob; S.vd = null; S.vf = null; go('#/videos');
+    S.videos = [v, ...S.videos]; if (about) await retire(v.id);
+    const blob = S.vd.blob; S.vd = null; S.vf = null; go('#/videos');
     setTimeout(() => vLiveSheet(v, blob), 60);
-  } catch (e) { console.error(e); toast(t().err); if (btn) { btn.disabled = false; btn.textContent = ed ? w.v_saveCh : w.v_pub; } }
+  } catch (e) { console.error(e); toast(t().err); if (btn) { btn.disabled = false; btn.textContent = ed ? w.v_saveCh : w.v_save; } }
 }
 function vLiveSheet(v, blob) {
   const w = t(); S.vShare = blob ? { v, blob } : { v };
-  sheet(`<div style="display:flex;flex-direction:column;gap:12px;padding:4px 4px 8px"><h2 style="font-size:20px;font-weight:700;color:var(--ink)">${esc(w.v_live)}</h2><p style="font-size:15px;line-height:1.5;color:var(--t2)">${esc(v.home_status === 'review' ? w.v_liveH : w.v_liveP)}</p><button class="btn pri full" style="min-height:52px" data-a="v-share" data-id="${v.id}">${IC.share}${esc(w.v_share)}</button><button class="btn soft full" style="min-height:48px" data-a="close-sheet">${esc(w.done)}</button></div>`);
+  sheet(`<div style="display:flex;flex-direction:column;gap:12px;padding:4px 4px 8px"><h2 style="font-size:20px;font-weight:700;color:var(--ink)">${esc(v.on_page ? w.v_live : w.saved)}</h2><p style="font-size:15px;line-height:1.5;color:var(--t2)">${esc(v.home_status === 'review' ? w.v_liveH : v.on_page ? w.v_liveP : w.v_apps)}</p><button class="btn pri full" style="min-height:52px" data-a="v-share" data-id="${v.id}">${IC.share}${esc(w.v_share)}</button><button class="btn soft full" style="min-height:48px" data-a="close-sheet">${esc(w.done)}</button></div>`);
 }
 async function vShare(id) {
   const v = S.videos.find(x => x.id === id); if (!v) return; const u = `${CFG.site}/${S.lang}/agent/${S.me.slug}?v=${v.id}`;
@@ -1041,6 +1088,29 @@ function vMenu(id) {
 }
 function vWatch(url) {
   closeSheet(); const el = document.createElement('div'); el.className = 'vrec'; el.innerHTML = `<video class="cam" src="${esc(url)}" playsinline controls autoplay></video><div class="rtop"><button class="rbtn" data-a="w-x" aria-label="Close">${IC.close}</button></div>`; document.body.appendChild(el); document.body.style.overflow = 'hidden';
+}
+
+/* ---------- create (+) and the listing picker ---------- */
+function createSheet() {
+  const w = t(), o = (a, ic, h, sub) => `<button class="mi popt" data-a="${a}"><span class="pic">${ic}</span><span style="flex:1;display:flex;flex-direction:column;gap:2px;text-align:start"><b>${esc(h)}</b><small>${esc(sub)}</small></span></button>`;
+  sheet(`<h2 style="font-size:20px;font-weight:700;color:var(--ink);margin:4px 4px 8px">${esc(w.c_h)}</h2>${o('c-listing', IC.home, w.c_l, w.c_ls)}${o('c-post', IC.posts, w.c_p, w.c_ps)}${o('c-video', IC.vid, w.c_v, w.c_vs)}`);
+}
+const liveListings = () => S.listings.filter(x => !x.is_draft && x.status !== 'hidden');
+function pickListing(cb, sel) {
+  const w = t(), L = liveListings(); S.pickCb = cb;
+  const row = x => { const ph = x.main_photo_url || x.photos?.[0]; return `<button class="mi prow${x.id === sel ? ' on' : ''}" data-a="pick-l" data-id="${x.id}" data-s="${esc([addrLine(x), hoodName(x), cityName(x)].join(' ').toLowerCase())}">${ph ? `<img src="${esc(ph)}" alt="" loading="lazy">` : `<span class="noph">${IC.img}</span>`}<span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;text-align:start"><b>${esc(addrLine(x))}</b><small>${esc(metaLine(x))}</small><b class="price" style="font-size:14px">${esc(fmtPrice(x))}</b></span>${x.id === sel ? `<span style="color:var(--blue);display:flex">${IC.check}</span>` : ''}</button>`; };
+  sheet(`<h2 style="font-size:20px;font-weight:700;color:var(--ink);margin:4px 4px 8px">${esc(w.v_pickH)}</h2>${L.length > 5 ? `<label class="inp msearch" style="margin-bottom:6px">${IC.search}<input type="search" data-a="pick-q" placeholder="${esc(w.m_search)}" aria-label="${esc(w.m_search)}"></label>` : ''}<div class="plist">${L.map(row).join('')}</div>`, true);
+}
+function createPost() {
+  closeSheet();
+  if (!liveListings().length) { S.form = { ...emptyForm(), isNew: true, forPost: true }; go('#/add'); return; }
+  setTimeout(() => pickListing(id => go('#/post/' + id)), 60);
+}
+function postMenu(pid) {
+  const w = t(), p = S.posts.find(q => q.id === pid); if (!p) return;
+  const x = S.listings.find(l => l.id === p.listing_id);
+  sheet(`<div style="display:flex;gap:12px;align-items:center;padding:4px 4px 12px">${p.thumb_url ? `<img src="${esc(p.thumb_url)}" alt="" style="width:56px;height:70px;object-fit:cover;border-radius:8px">` : ''}<b style="font-size:17px;color:var(--ink)">${esc(x ? addrLine(x) : '')}</b></div>
+  <button class="mi" data-a="pm-edit" data-id="${pid}">${IC.edit}<span>${esc(w.pm_edit)}</span></button><button class="mi" data-a="pm-share" data-id="${pid}">${IC.share}<span>${esc(w.pm_share)}</span></button>${x ? `<button class="mi" data-a="pm-listing" data-id="${pid}">${IC.home}<span>${esc(w.pm_listing)}</span></button>` : ''}<button class="mi" data-a="pm-del" data-id="${pid}" style="color:var(--red)">${IC.trash}<span>${esc(w.pm_del)}</span></button>`);
 }
 
 /* ---------- sheets ---------- */
@@ -1302,8 +1372,20 @@ async function publish() {
   try {
     const row = { ...r, is_draft: false, publish: true };
     const x = F.id ? await db.update(F.id, row) : await db.insert({ ...row, agent_id: S.me.id });
-    replaceListing(x); S.form = null;
+    replaceListing(x);
+    if (F.video) {
+      try {
+        const old = S.videos.filter(v => v.listing_id === x.id && v.kind === 'listing'), key = rid(), ext = F.video.blob.type.includes('mp4') ? 'mp4' : F.video.blob.type.includes('quicktime') ? 'mov' : 'webm';
+        const url = await db.uploadVideo(`${S.me.id}/${key}.${ext}`, F.video.blob), poster = F.video.posterBlob ? await db.uploadVideo(`${S.me.id}/${key}.jpg`, F.video.posterBlob).catch(() => null) : null;
+        const v = await db.insertVideo({ agent_id: S.me.id, kind: 'listing', listing_id: x.id, url, poster_url: poster, duration_s: Math.round(F.video.dur || 0), title: addrLine(x), on_page: true, on_listing: true, home_status: 'none' });
+        for (const o of old) await db.removeVideo(o.id).catch(() => {});
+        S.videos = [v, ...S.videos.filter(q => !old.includes(q))];
+      } catch (e) { console.error(e); toast(w.err); }
+    }
+    const forPost = F.forPost, back = S.backTo; S.form = null; S.backTo = null;
     if (!S.events.length) S.events = await db.events(S.listings.filter(l => !l.is_draft).map(l => l.id));
+    if (forPost) { go('#/post/' + x.id); return; }
+    if (back) { go(back); return; }
     go('#/live/' + x.id + (wasDraft ? '' : '/updated'));
   } catch (e) { console.error(e); F.busy = ''; render(); toast(w.err); }
 }
@@ -1332,7 +1414,7 @@ document.addEventListener('click', async e => {
     'p-font': () => { S.post.P.font = +el.dataset.v; render(); },
     'p-lang': () => { const P = S.post.P, x = S.listings.find(l => l.id === S.post.listingId); if (P.lang === el.dataset.v) return; P.lang = el.dataset.v; P.caption = postCaption(x, P.lang); render(); },
     'p-translate': () => postTranslate(), 'p-capedit': () => { S.post.capEdit = !S.post.capEdit; render(); },
-    'p-save': () => postAction('save'), 'p-share': () => postAction('share'), 'p-go': () => { const k = el.dataset.v; closeSheet(); postDeliver(k); },
+    'p-keep': () => postKeep(), 'p-out': () => postOut(), 'p-go': () => { const k = el.dataset.v; closeSheet(); postDeliver(k); }, 'p-editL': () => { S.backTo = location.hash; S.form = null; go('#/edit/' + id); },
     'p-del': () => sheet(`<p style="font-size:17px;line-height:1.5;color:var(--ink);padding:8px 4px 12px">${esc(t().p_delQ)}</p><button class="btn full" style="min-height:50px;background:var(--red);color:#fff" data-a="p-del-yes">${esc(t().p_delete)}</button><button class="btn soft full" style="min-height:48px" data-a="close-sheet">${esc(t().cancel)}</button>`),
     'p-del-yes': async () => { try { await db.removePost(S.post.postId); S.posts = S.posts.filter(p => p.id !== S.post.postId); S.post = null; closeSheet(); go('#/posts'); } catch (e) { toast(t().err); } }, menu: () => menu(id), 'm-edit': () => { closeSheet(); go('#/edit/' + id); }, 'm-status': () => setStatus(id), 'm-del': () => confirmDel(id), 'm-del-yes': () => delListing(id),
     view: () => openSite(S.listings.find(l => l.id === id)), copy: () => copy(listingUrl(S.listings.find(l => l.id === id))),
@@ -1366,8 +1448,20 @@ document.addEventListener('click', async e => {
     'v-del-yes': async () => { const v = S.videos.find(x => x.id === id); try { await db.removeVideo(id); S.videos = S.videos.filter(x => x.id !== id); const p = [v?.url, v?.poster_url].map(u => u && (u.split('/videos/')[1] || '')).filter(Boolean); db.unloadVideo(p).catch(() => {}); closeSheet(); S.vf = null; go('#/videos'); render(); } catch { toast(t().err); } },
     'v-ok': async () => { try { await db.review(id, true); S.queue = S.queue.filter(v => v.id !== id); S.videos = S.videos.map(v => v.id === id ? { ...v, home_status: 'approved' } : v); render(); } catch { toast(t().err); } },
     'v-no': async () => { try { await db.review(id, false); S.queue = S.queue.filter(v => v.id !== id); S.videos = S.videos.map(v => v.id === id ? { ...v, home_status: 'rejected' } : v); render(); } catch { toast(t().err); } },
-    'vf-kind': () => { const D = S.vf; D.kind = el.dataset.v; if (D.kind === 'listing') D.on_listing = true; if (D.auto) { const x = S.listings.find(l => l.id === D.listing_id); D.title = D.kind === 'about' ? t().v_hiMe((S.me?.name || '').split(' ')[0] || '') : x ? addrLine(x) : ''; } render(); },
-    'vf-save': () => vfSave()
+    'vf-kind': () => { const D = S.vf; D.kind = el.dataset.v; if (D.kind === 'listing' && D.show == null) D.show = true; if (D.auto) { const x = S.listings.find(l => l.id === D.listing_id); D.title = D.kind === 'about' ? t().v_hiMe((S.me?.name || '').split(' ')[0] || '') : x ? addrLine(x) : ''; } render(); },
+    'vf-save': () => vfSave(),
+    create: () => createSheet(), 'c-listing': () => { closeSheet(); S.form = null; go('#/add'); }, 'c-post': () => createPost(), 'c-video': () => { closeSheet(); S.vTarget = null; recOpen(); },
+    'pick-l': () => { const cb = S.pickCb; closeSheet(); S.pickCb = null; cb && cb(id); },
+    pm: () => { e.preventDefault(); postMenu(id); },
+    'pm-edit': () => { const p = S.posts.find(q => q.id === id); closeSheet(); go('#/post/' + p.listing_id + '/' + p.id); },
+    'pm-share': () => { const p = S.posts.find(q => q.id === id); closeSheet(); S.autoOut = true; go('#/post/' + p.listing_id + '/' + p.id); },
+    'pm-listing': () => { const p = S.posts.find(q => q.id === id); closeSheet(); S.backTo = '#/post/' + p.listing_id + '/' + p.id; S.form = null; go('#/edit/' + p.listing_id); },
+    'pm-del': () => sheet(`<p style="font-size:17px;line-height:1.5;color:var(--ink);padding:8px 4px 12px">${esc(t().p_delQ)}</p><button class="btn full" style="min-height:50px;background:var(--red);color:#fff" data-a="pm-del-yes" data-id="${id}">${esc(t().p_delete)}</button><button class="btn soft full" style="min-height:48px;margin-top:8px" data-a="close-sheet">${esc(t().cancel || 'Cancel')}</button>`),
+    'pm-del-yes': async () => { try { await db.removePost(id); S.posts = S.posts.filter(p => p.id !== id); closeSheet(); render(); } catch { toast(t().err); } },
+    'fv-rec': () => { S.vTarget = 'form'; recOpen('environment'); },
+    'fv-rm': async () => { const F = S.form; if (F.video) { F.video = null; render(); return; } const v = S.videos.find(q => q.id === id); if (!v) return; try { await db.removeVideo(id); S.videos = S.videos.filter(q => q.id !== id); render(); } catch { toast(t().err); } },
+    'vf-pick': () => pickListing(lid => { const D = S.vf; D.listing_id = lid; const x = S.listings.find(l => l.id === lid); if (x && (D.auto || !D.title.trim())) { D.title = addrLine(x); D.auto = true; } render(); }, S.vf?.listing_id),
+    'vf-show': () => { S.vf.show = el.dataset.v === '1'; render(); }
   }[a];
   if (!handled) return;
   if (el.tagName === 'A' && a !== 'post') e.preventDefault();
@@ -1384,6 +1478,7 @@ document.addEventListener('submit', async e => {
 });
 document.addEventListener('input', e => {
   if (e.target.dataset?.a === 'p-cap' && S.post) { S.post.P.caption = e.target.value; return; }
+  if (e.target.dataset?.a === 'pick-q') { const q = e.target.value.trim().toLowerCase(); document.querySelectorAll('.prow').forEach(r => r.hidden = q && !r.dataset.s.includes(q)); return; }
   if (e.target.dataset?.a === 'vf-title' && S.vf) { S.vf.title = e.target.value; S.vf.auto = false; return; }
   if (e.target.dataset?.a === 'm-q') { S.filter.q = e.target.value; clearTimeout(S.qT); S.qT = setTimeout(() => { const p = e.target.selectionStart; render(); const i = $('[data-a="m-q"]'); if (i) { i.focus(); i.setSelectionRange(p, p); } }, 250); return; }
   const el = e.target;
@@ -1400,6 +1495,7 @@ document.addEventListener('input', e => {
 });
 document.addEventListener('change', async e => {
   { const el = e.target, a = el.dataset?.a;
+    if (a === 'fv-file' && el.files[0]) { const f = el.files[0]; el.value = ''; S.vTarget = 'form'; return takeVideo(f, 0); }
     if (a === 'v-file' && el.files[0]) { const f = el.files[0]; el.value = ''; recClose(true); return takeVideo(f, 0); }
     if (a === 'vf-chk' && S.vf) { S.vf[el.dataset.k] = el.checked; return; }
     if (a === 'vf-listing' && S.vf) { S.vf.listing_id = el.value; el.classList.remove('bad'); const x = S.listings.find(l => l.id === el.value); if (S.vf.auto && x) { S.vf.title = addrLine(x); render(); } return; }
