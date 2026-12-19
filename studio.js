@@ -8,9 +8,13 @@ const CFG = {
   google: true,
   email: /[?&]email\b/.test(location.search), // email sign-in hidden (Supabase's built-in sender is limited); add ?email to the address to use it
   ai: '/.netlify/functions/read-listing',
-  maker: 'maker.html'
+  maker: 'maker.html',
+  contact: 'mailto:yossigorin@gmail.com?subject=Dira%20Studio%20license'
 };
 const FAKE = new URLSearchParams(location.search).has('fake');
+try { if (new URLSearchParams(location.search).get('from') === 'site') sessionStorage.setItem('ds-from', 'site'); } catch {}
+const fromSite = () => { try { return sessionStorage.getItem('ds-from') === 'site'; } catch { return false; } };
+const clearFrom = () => { try { sessionStorage.removeItem('ds-from'); } catch {} };
 
 /* ---------- words ---------- */
 const W = {
@@ -21,7 +25,7 @@ const W = {
     sent_h: 'Check your email', sent_p: 'We sent a sign-in link to {e}. Open it on this phone to continue.', codePh: '6-digit code', useCode: 'Got a code instead? Enter it here.', verify: 'Sign in', resend: 'Send again', otherEmail: 'Use a different email',
     det_h: 'Your details', det_p: 'These appear on your listings and your Dira Deals page.', prev: 'How buyers see you', prevsub: 'On every listing and on your page.',
     addPhoto: 'Add your photo', changePhoto: 'Change photo', name: 'Full name', phone: 'Phone', phoneHelp: 'Buyers call and WhatsApp this number.', cropH: 'Move and zoom your photo', done: 'Done',
-    office: 'Company', officeHelp: 'Your agency or business name.', needOffice: 'Add your company name.', optional: 'optional', required: 'Required', lic: 'License number', verified: 'Verified', licHelp: 'badge on your listings. We check the number first.', logo: 'Company logo', logoHelp: 'Shows on your posts next to your name. A PNG with a clear background looks best.', logoAdd: 'Add logo', logoChange: 'Change', remove: 'Remove',
+    office: 'Company', officeHelp: 'Your agency or business name.', needOffice: 'Add your company name.', optional: 'optional', required: 'Required', lic: 'Broker license number', verified: 'Verified', licHelp: "Needed to show your listings on Dira Deals. We check it with the Ministry of Justice list of licensed agents.", licReq: "Add your broker license number.", licBad: "License numbers are digits only.", licChecking: "Checking the government list…", licNotFound: "We couldn't find {n} in the Ministry of Justice list of licensed agents. Check the number on your license.", licErr: "We couldn't check the list right now. Try again in a minute.", licMistake: "Think this is a mistake? Contact Dira Deals", licOk: "Licensed agent. Found in the Ministry of Justice list as", licYouH: "Is this you?", licYouP: "License {n} is registered to:", licActive: "Active license", licYouNote: "Your license number and this name appear on your Dira Deals page, so buyers and other agents can see it.", licYes: "Yes, that's me", licNo: "No, fix the number", officePh: "e.g. Levine Realty", plH: "Link on your posts", plDD: "Dira Deals", plWeb: "My website", plNone: "None", plHelp: "Shown under your phone number on every post and story.", plWebPh: "yourwebsite.co.il", plWebBad: "Add your website address.", adminH: "Admin", adminRow: "Admin", adminP: "Things that need your attention. A red dot on your photo means something new came in.", adminNone: "Nothing needs your attention right now.", flagsH: "Flags", reportsH: "Reported listings", agentsH: "All agents", agentsP: "Search any agent to hide a listing or suspend them.", agentsQ: "Name, company or license number", fDup: "Used license {l}, which {o} already confirmed.", fDupDo: "Two accounts with one license. Contact both and check who is real. Suspend the one that isn't.", fName: "Name check unclear. License {l} is registered to:", fNameDo: "Check that this is the same person (a nickname or married name is fine). If not, suspend.", fFine: "Looks fine", dismiss: "Dismiss", suspend: "Suspend agent", unsuspend: "Undo suspension", suspended: "Suspended", suspP: "All their listings disappear from Dira Deals and they can't publish. You can undo it any time.", rReasons: {"sold": "Already sold or rented", "wrong": "Wrong price or details", "fake": "Looks fake or a scam", "inappropriate": "Inappropriate photos or text", "other": "Something else"}, rDo: "Check the listing. If the report is right, hide it and let the agent know.", hideL: "Hide listing", showL: "Show again", hiddenBy: "Hidden by you", openL: "Open", cWa: "WhatsApp", cCall: "Call", cMail: "Email", licensed: "Licensed", notLicensed: "No license yet", adNL: "{n} listings", hiddenNote: "Hidden by Dira Deals", suspNote: "Your account is suspended, so your listings don't show on Dira Deals. Contact Dira Deals.", fromSiteH: "List your property on Dira Deals", fromSiteP: "Sign in to Dira Studio, the free Dira Deals app where agents add listings and make posts.", backDD: "Back to Dira Deals", logo: 'Company logo', logoHelp: 'Shows on your posts next to your name. A PNG with a clear background looks best.', logoAdd: 'Add logo', logoChange: 'Change', remove: 'Remove',
     addr: 'Your Dira Deals username', addrHelp: 'Your full name works best, like yossi-gorin.', yourPage: 'Your page:', available: 'Available', taken: 'Taken. Try another.', badSlug: 'Use 3 to 30 letters, numbers or dashes.', create: 'Continue', save: 'Save',
     needName: 'Add your name.', needPhone: 'Add a phone number buyers can call.',
     c_h: 'Create', c_l: 'Listing', c_ls: 'A home for sale or rent, published on Dira Deals.', c_p: 'Post', c_ps: 'A branded image of one of your listings, for Instagram, Facebook or WhatsApp.', c_v: 'Video', c_vs: 'Up to 60 seconds about you or a home, for your page and social media.',
@@ -89,7 +93,7 @@ const W = {
     sent_h: 'בדקו את האימייל', sent_p: 'שלחנו קישור כניסה אל {e}. פתחו אותו בטלפון הזה כדי להמשיך.', codePh: 'קוד בן 6 ספרות', useCode: 'קיבלתם קוד? הזינו אותו כאן.', verify: 'כניסה', resend: 'שליחה שוב', otherEmail: 'אימייל אחר',
     det_h: 'הפרטים שלכם', det_p: 'אלה מופיעים בנכסים שלכם ובעמוד שלכם ב-Dira Deals.', prev: 'ככה קונים רואים אתכם', prevsub: 'בכל נכס ובעמוד שלכם.',
     addPhoto: 'הוספת תמונה', changePhoto: 'החלפת תמונה', name: 'שם מלא', phone: 'טלפון', phoneHelp: 'קונים מתקשרים ושולחים וואטסאפ למספר הזה.', cropH: 'הזיזו והגדילו את התמונה', done: 'סיום',
-    office: 'חברה', officeHelp: 'שם המשרד או העסק שלכם.', needOffice: 'הוסיפו את שם החברה.', optional: 'לא חובה', required: 'חובה', lic: 'מספר רישיון', verified: 'מאומת', licHelp: 'בנכסים שלכם. אנחנו בודקים את המספר קודם.', logo: 'לוגו החברה', logoHelp: 'מופיע בפוסטים ליד השם שלכם. PNG עם רקע שקוף נראה הכי טוב.', logoAdd: 'הוספת לוגו', logoChange: 'החלפה', remove: 'הסרה',
+    office: 'חברה', officeHelp: 'שם המשרד או העסק שלכם.', needOffice: 'הוסיפו את שם החברה.', optional: 'לא חובה', required: 'חובה', lic: 'מספר רישיון תיווך', verified: 'מאומת', licHelp: "נדרש כדי להציג את הנכסים שלכם ב-Dira Deals. אנחנו בודקים מול פנקס המתווכים של משרד המשפטים.", licReq: "הוסיפו את מספר רישיון התיווך שלכם.", licBad: "מספר רישיון מכיל ספרות בלבד.", licChecking: "בודקים מול הרשימה הממשלתית…", licNotFound: "לא מצאנו את {n} בפנקס המתווכים של משרד המשפטים. בדקו את המספר ברישיון שלכם.", licErr: "לא הצלחנו לבדוק כרגע. נסו שוב בעוד דקה.", licMistake: "חושבים שזו טעות? צרו קשר עם Dira Deals", licOk: "מתווך מורשה. נמצא בפנקס המתווכים של משרד המשפטים בשם", licYouH: "זה אתם?", licYouP: "רישיון {n} רשום על שם:", licActive: "רישיון בתוקף", licYouNote: "מספר הרישיון והשם הזה מופיעים בעמוד שלכם ב-Dira Deals, כך שקונים וסוכנים אחרים יכולים לראות אותם.", licYes: "כן, זה אני", licNo: "לא, לתקן את המספר", officePh: "לדוגמה: לוין נדל״ן", plH: "קישור בפוסטים", plDD: "Dira Deals", plWeb: "האתר שלי", plNone: "בלי", plHelp: "מופיע מתחת למספר הטלפון בכל פוסט וסטורי.", plWebPh: "yourwebsite.co.il", plWebBad: "הוסיפו את כתובת האתר שלכם.", adminH: "ניהול", adminRow: "ניהול", adminP: "דברים שדורשים את תשומת הלב שלכם. נקודה אדומה על התמונה שלכם אומרת שמשהו חדש נכנס.", adminNone: "אין כרגע שום דבר שדורש טיפול.", flagsH: "התראות", reportsH: "נכסים שדווחו", agentsH: "כל הסוכנים", agentsP: "חפשו סוכן כדי להסתיר נכס או להשעות אותו.", agentsQ: "שם, חברה או מספר רישיון", fDup: "השתמש ברישיון {l}, שכבר אושר על ידי {o}.", fDupDo: "שני חשבונות עם רישיון אחד. צרו קשר עם שניהם ובדקו מי האמיתי. השעו את השני.", fName: "בדיקת השם לא ברורה. רישיון {l} רשום על שם:", fNameDo: "בדקו שזה אותו אדם (כינוי או שם נישואין זה בסדר). אם לא, השעו.", fFine: "נראה תקין", dismiss: "התעלמות", suspend: "השעיית הסוכן", unsuspend: "ביטול ההשעיה", suspended: "מושעה", suspP: "כל הנכסים שלו נעלמים מ-Dira Deals והוא לא יכול לפרסם. אפשר לבטל בכל זמן.", rReasons: {"sold": "כבר נמכר או הושכר", "wrong": "מחיר או פרטים שגויים", "fake": "נראה מזויף או הונאה", "inappropriate": "תמונות או טקסט לא הולמים", "other": "משהו אחר"}, rDo: "בדקו את הנכס. אם הדיווח נכון, הסתירו אותו ועדכנו את הסוכן.", hideL: "הסתרת הנכס", showL: "הצגה מחדש", hiddenBy: "הוסתר על ידכם", openL: "פתיחה", cWa: "וואטסאפ", cCall: "שיחה", cMail: "מייל", licensed: "מורשה", notLicensed: "עדיין בלי רישיון", adNL: "{n} נכסים", hiddenNote: "הוסתר על ידי Dira Deals", suspNote: "החשבון שלכם מושעה, ולכן הנכסים לא מופיעים ב-Dira Deals. צרו קשר עם Dira Deals.", fromSiteH: "פרסמו נכס ב-Dira Deals", fromSiteP: "התחברו ל-Dira Studio, האפליקציה החינמית של Dira Deals שבה סוכנים מוסיפים נכסים ויוצרים פוסטים.", backDD: "חזרה ל-Dira Deals", logo: 'לוגו החברה', logoHelp: 'מופיע בפוסטים ליד השם שלכם. PNG עם רקע שקוף נראה הכי טוב.', logoAdd: 'הוספת לוגו', logoChange: 'החלפה', remove: 'הסרה',
     addr: 'שם המשתמש שלכם ב-Dira Deals', addrHelp: 'השם המלא עובד הכי טוב, כמו yossi-gorin.', yourPage: 'העמוד שלכם:', available: 'פנוי', taken: 'תפוס. נסו אחר.', badSlug: '3 עד 30 אותיות באנגלית, ספרות או מקפים.', create: 'המשך', save: 'שמירה',
     needName: 'הוסיפו את השם שלכם.', needPhone: 'הוסיפו טלפון שקונים יכולים להתקשר אליו.',
     c_h: 'יצירה', c_l: 'נכס', c_ls: 'נכס למכירה או להשכרה, מתפרסם ב-Dira Deals.', c_p: 'פוסט', c_ps: 'תמונה ממותגת של אחד הנכסים שלכם, לאינסטגרם, לפייסבוק או לוואטסאפ.', c_v: 'סרטון', c_vs: 'עד 60 שניות עליכם או על נכס, לעמוד שלכם ולרשתות.',
@@ -204,7 +208,7 @@ const real = {
   async verifyCode(email, token) { const { error } = await sb.auth.verifyOtp({ email, token, type: 'email' }); if (error) throw error; },
   async google() { const { error } = await sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.origin + location.pathname } }); if (error) throw error; },
   async signOut() { await sb.auth.signOut(); },
-  async me(uid) { const { data, error } = await sb.from('agents').select('id,slug,name,phone,whatsapp,office,license_no,headshot_url,logo_url,plan,plan_until,verified,bio_en,bio_he,languages').eq('id', uid).single(); if (error) throw error; return data; },
+  async me(uid) { const { data, error } = await sb.from('agents').select('id,slug,name,phone,whatsapp,office,license_no,license_name,license_city,suspended,post_link,website,headshot_url,logo_url,plan,plan_until,verified,bio_en,bio_he,languages').eq('id', uid).single(); if (error) throw error; return data; },
   async updateMe(uid, f) { const { error } = await sb.from('agents').update(f).eq('id', uid); if (error) throw error; },
   async slugAvailable(s) { const { data, error } = await sb.rpc('slug_available', { s }); if (error) throw error; return data; },
   async claimSlug(s) { const { data, error } = await sb.rpc('claim_slug', { s }); if (error) throw error; return data; },
@@ -229,7 +233,14 @@ const real = {
   async unloadVideo(paths) { if (paths.length) await sb.storage.from('videos').remove(paths); },
   async isAdmin(uid) { const { data } = await sb.from('admins').select('user_id').eq('user_id', uid).maybeSingle(); return !!data; },
   async reviewQueue() { const { data, error } = await sb.from('videos').select('*, agents(name, slug)').eq('home_status', 'review').order('created_at'); if (error) throw error; return data; },
-  async review(id, ok) { const { error } = await sb.rpc('review_video', { vid: id, ok }); if (error) throw error; }
+  async review(id, ok) { const { error } = await sb.rpc('review_video', { vid: id, ok }); if (error) throw error; },
+  async checkLicense(lic) { const { data, error } = await sb.rpc('check_license', { lic }); if (error) throw error; return data; },
+  async confirmLicense(lic) { const { data, error } = await sb.rpc('confirm_license', { lic }); if (error) throw error; return data; },
+  async flagName(verdict, typed) { await sb.rpc('flag_name_check', { verdict, typed }); },
+  async adminQueue() { const { data, error } = await sb.rpc('admin_queue'); if (error) throw error; return data; },
+  async adminAgents(q) { const { data, error } = await sb.rpc('admin_agents', { q }); if (error) throw error; return data; },
+  async adminAgent(aid) { const { data, error } = await sb.rpc('admin_agent', { aid }); if (error) throw error; return data; },
+  async adminSet(what, target, val) { const { error } = await sb.rpc('admin_set', { what, target, val }); if (error) throw error; }
 };
 
 // In-memory stand-in for tests and demos (?fake). Same shape as the real layer.
@@ -264,7 +275,13 @@ const fake = (() => {
     async removeVideo(id) { D.videos = D.videos.filter(v => v.id !== id); persist(); },
     async uploadVideo(_p, blob) { return URL.createObjectURL(blob); }, async unloadVideo() {},
     async isAdmin() { return !!window.__admin; }, async reviewQueue() { return (D.videos || []).filter(v => v.home_status === 'review').map(v => ({ ...v, agents: { name: D.agent?.name } })); },
-    async review(id, ok) { const v = D.videos.find(q => q.id === id); v.home_status = ok ? 'approved' : 'rejected'; persist(); }
+    async review(id, ok) { const v = D.videos.find(q => q.id === id); v.home_status = ok ? 'approved' : 'rejected'; persist(); },
+    async checkLicense(lic) { if (!/^\d{5,9}$/.test(lic)) return { found: false, bad: true }; if (lic.startsWith('9')) return { found: false }; if (lic === '8888888') return { found: false, error: true }; return lic === '3104582' ? { found: true, name: 'רבקה כהן', city: 'בית שמש' } : { found: true, name: 'ישראל ישראלי', city: 'ירושלים' }; },
+    async confirmLicense(lic) { const r = await this.checkLicense(lic); if (r.found) { Object.assign(D.agent, { license_no: lic, license_name: r.name, license_city: r.city, verified: true }); persist(); } return r; },
+    async flagName(verdict, typed) { (D.flags ||= []).push({ verdict, typed }); persist(); },
+    async adminQueue() { return D.aq || { flags: [], reports: [] }; },
+    async adminAgents() { return D.aa || []; }, async adminAgent() { return D.ag || null; },
+    async adminSet(what, target, val) { (D.adminLog ||= []).push([what, target, val]); persist(); }
   };
 })();
 const db = FAKE ? fake : real;
@@ -294,7 +311,7 @@ const listingUrl = x => `${CFG.site}/${S.lang}/listing/${x.slug}`;
 const pageUrl = () => `${CFG.site}/${S.me?.slug || ''}`;
 function toast(msg, ms = 2600, act) { document.querySelectorAll('.toast').forEach(x => x.remove()); const el = document.createElement('div'); el.className = 'toast'; el.setAttribute('role', 'status'); el.textContent = msg; if (act) { const b = document.createElement('button'); b.textContent = act.label; b.onclick = () => { el.remove(); act.fn(); }; el.appendChild(b); ms = Math.max(ms, 5000); } document.body.appendChild(el); setTimeout(() => el.remove(), ms); }
 async function copy(txt) { try { await navigator.clipboard.writeText(txt); } catch { const a = document.createElement('textarea'); a.value = txt; document.body.appendChild(a); a.select(); document.execCommand('copy'); a.remove(); } toast(t().copied); }
-const isDone = me => !!(me && me.name && me.phone && me.office);
+const isDone = me => !!(me && me.name && me.phone && me.office && (me.verified || S.admin));
 function go(h) { if (location.hash === h) render(); else location.hash = h; }
 
 async function resizePng(file, max = 600) {
@@ -346,7 +363,8 @@ const pathOf = url => { const m = /\/object\/public\/photos\/(.+)$/.exec(url || 
 const rid = () => Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
 
 /* ---------- shell ---------- */
-const header = () => `<header class="top"><div class="row"><a class="wm" href="#/listings" aria-label="Dira Studio">${LOGO}<span class="st">Dira Studio<span class="by">${t().by}</span></span></a><a class="ddl" href="${CFG.site}/${S.lang}" target="_blank" rel="noopener">${esc(t().ddLink)}${IC.out}</a><a class="ava${location.hash.startsWith('#/profile') ? ' on' : ''}" href="#/profile" aria-label="${esc(t().profile)}" ${location.hash.startsWith('#/profile') ? 'aria-current="page"' : ''}>${S.me?.headshot_url ? `<img src="${esc(S.me.headshot_url)}" alt="">` : IC.user}</a></div></header>`;
+const header = () => `<header class="top"><div class="row"><a class="wm" href="#/listings" aria-label="Dira Studio">${LOGO}<span class="st">Dira Studio<span class="by">${t().by}</span></span></a><a class="ddl" href="${CFG.site}/${S.lang}" target="_blank" rel="noopener">${esc(t().ddLink)}${IC.out}</a><a class="ava${location.hash.startsWith('#/profile') ? ' on' : ''}${adminCount() ? ' dot' : ''}" href="#/profile" aria-label="${esc(t().profile)}" ${location.hash.startsWith('#/profile') ? 'aria-current="page"' : ''}>${S.me?.headshot_url ? `<img src="${esc(S.me.headshot_url)}" alt="">` : IC.user}${adminCount() ? '<i class="adot" aria-hidden="true"></i>' : ''}</a></div></header>${S.me?.suspended ? `<div class="suspbar">${esc(t().suspNote)}</div>` : ''}`;
+const adminCount = () => S.admin && S.aq ? (S.aq.flags || []).length + (S.aq.reports || []).length : 0;
 const NAVB = /[?&]navb\b/.test(location.search);
 const backHeader = (title, to = '#/listings') => `<header class="top"><div class="row back"><a class="iconbtn" href="${to}" aria-label="Back">${IC.back}</a><h1>${esc(title)}</h1></div></header>`;
 function nav(i) { const w = t(), it = [['#/listings', IC.home], ['#/posts', IC.posts], ['#/videos', IC.vid]]; if (NAVB) return ''; return `<button class="fab" data-a="create" aria-label="${esc(w.c_h)}">${I('<path d="M12 5v14M5 12h14"/>', 28)}</button><nav class="nav"><div class="in">${it.map(([h, ic], k) => `<a href="${h}" ${k === i ? 'aria-current="page"' : ''}>${ic}${esc(w.tabs[k])}</a>`).join('')}</div></nav>`; }
@@ -360,10 +378,11 @@ function vSignup() {
   if (S.sent) return `<main style="padding:72px 24px 40px;gap:18px"><div class="ptitle center"><h1>${esc(w.sent_h)}</h1><p>${esc(w.sent_p.replace('{e}', S.sent))}</p></div>
   <form data-form="code" class="fld" style="margin-top:12px"><label class="help" for="code">${esc(w.useCode)}</label><input class="inp" id="code" name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="${esc(w.codePh)}" dir="ltr"><button class="btn pri big full" type="submit">${esc(w.verify)}</button></form>
   <div class="center" style="display:flex;justify-content:center;gap:12px"><button class="link" data-a="resend">${esc(w.resend)}</button><button class="link" data-a="other-email">${esc(w.otherEmail)}</button></div></main>`;
-  return `<main style="padding:28px 24px 28px;gap:0">
+  const fs = fromSite();
+  return `<main style="padding:28px 24px 28px;gap:0">${fs ? `<a href="${CFG.site}/${S.lang}" class="backdd">${S.lang === 'he' ? '→' : '←'} ${esc(w.backDD)}</a>` : ''}
   <div style="display:flex;justify-content:center"><span class="wm" style="flex:none;font-size:20px">${LOGO}<span class="st">Dira Studio<span class="by">${w.by}</span></span></span></div>
   <div class="empty-ill" aria-hidden="true" style="margin-top:36px;height:210px"><div class="ghostcard" style="top:24px;left:calc(50% - 155px);transform:rotate(-8deg);opacity:.7"><div class="p"></div><div class="l" style="width:40%"></div><div class="l" style="width:70%"></div></div><div class="ghostcard" style="top:24px;left:calc(50% + 5px);transform:rotate(8deg);opacity:.7"><div class="p"></div><div class="l" style="width:40%"></div><div class="l" style="width:70%"></div></div><div class="ghostcard" style="top:0;left:calc(50% - 75px);z-index:2"><div class="p" style="background:#DCE9F9"></div><div class="l" style="width:45%;background:#0A6CD6;opacity:.5"></div><div class="l" style="width:75%"></div><div class="l" style="width:55%"></div></div></div>
-  <div class="ptitle center" style="margin-top:24px;gap:10px"><h1>${esc(w.signup_h)}</h1><p style="font-size:17px">${esc(w.signup_p)}</p><span style="align-self:center;display:inline-flex;align-items:center;gap:6px;margin-top:4px;font-size:15px;font-weight:600;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:6px 12px">${esc(w.founding)}<span style="font-size:12px;font-weight:600;color:#fff;background:var(--blue);border-radius:999px;padding:2px 8px;letter-spacing:.04em">PRO</span></span></div>
+  <div class="ptitle center" style="margin-top:24px;gap:10px"><h1>${esc(fs ? w.fromSiteH : w.signup_h)}</h1><p style="font-size:17px">${esc(fs ? w.fromSiteP : w.signup_p)}</p><span style="align-self:center;display:inline-flex;align-items:center;gap:6px;margin-top:4px;font-size:15px;font-weight:600;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:6px 12px">${esc(w.founding)}<span style="font-size:12px;font-weight:600;color:#fff;background:var(--blue);border-radius:999px;padding:2px 8px;letter-spacing:.04em">PRO</span></span></div>
   <form data-form="email" style="display:flex;flex-direction:column;gap:12px;margin-top:auto;padding-top:28px">
   ${CFG.google ? `<button type="button" class="btn ghost big" data-a="google" style="border-color:#D6D2CC">${GOOGLE_G}${esc(w.google)}</button>` : ''}
   ${CFG.email || !CFG.google ? `<input class="inp" type="email" name="email" autocomplete="email" required placeholder="${esc(w.emailPh)}" dir="ltr" aria-label="${esc(w.emailPh)}">
@@ -382,9 +401,9 @@ function vDetails(edit) {
   <div style="display:flex;align-items:center;gap:14px"><span class="ava" style="width:72px;height:72px;border:1.5px dashed #A8A29E;background:#fff">${m.headshot_url ? `<img src="${esc(m.headshot_url)}" alt="">` : IC.cam}</span><label class="btn soft" style="min-height:44px">${esc(m.headshot_url ? w.changePhoto : w.addPhoto)}<input type="file" accept="image/*" data-a="headshot" hidden></label></div>
   <label class="fld"><span class="lbl">${esc(w.name)}${req}</span><input class="inp" name="name" value="${esc(v('name'))}" autocomplete="name" required></label>
   <label class="fld"><span class="lbl">${esc(w.phone)}${req}</span><input class="inp" name="phone" value="${esc(v('phone'))}" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" placeholder="052-123-4567" required><span class="help">${esc(w.phoneHelp)}</span></label>
-  <label class="fld"><span class="lbl">${esc(w.office)}${req}</span><input class="inp" name="office" value="${esc(v('office'))}" autocomplete="organization" required><span class="help">${esc(w.officeHelp)}</span></label>
+  <label class="fld"><span class="lbl">${esc(w.office)}${req}</span><input class="inp" name="office" value="${esc(v('office'))}" autocomplete="organization" placeholder="${esc(w.officePh)}" required><span class="help">${esc(w.officeHelp)}</span></label>
   <div class="fld"><span class="lbl">${esc(w.logo)} <span class="opt">(${esc(w.optional)})</span></span><div style="display:flex;align-items:center;gap:12px">${m.logo_url ? `<span class="logobox"><img src="${esc(m.logo_url)}" alt=""></span>` : ''}<label class="btn soft" style="min-height:44px">${esc(m.logo_url ? w.logoChange : w.logoAdd)}<input type="file" accept="image/*" data-a="logo" hidden></label>${m.logo_url ? `<button class="linkbtn" data-a="logo-del">${esc(w.remove)}</button>` : ''}</div><span class="help">${esc(w.logoHelp)}</span></div>
-  <label class="fld"><span class="lbl">${esc(w.lic)} <span class="opt">(${esc(w.optional)})</span></span><input class="inp" name="license_no" value="${esc(v('license_no'))}" inputmode="numeric" dir="ltr"><span class="help"><span class="vbadge">${IC.check}${esc(w.verified)}</span>${esc(w.licHelp)}</span></label>
+  ${licField(w, v, req)}
   <div class="fld"><label class="lbl" for="slug">${esc(w.addr)}${req}</label><div class="inp slug"><input id="slug" name="slug" value="${esc(slug)}" autocapitalize="off" autocomplete="off" spellcheck="false" dir="ltr"><span data-slug-state></span></div><span class="help" dir="auto">${esc(w.yourPage)} <b dir="ltr" data-slug-url style="color:var(--ink);font-weight:600">diradeals.com/${esc(slug)}</b></span><span class="help">${esc(w.addrHelp)}</span></div>
   ${edit ? `<div class="divider" style="margin:6px -16px"></div><div class="ptitle" style="padding:0"><h2 style="font-size:19px;font-weight:700;color:var(--ink)">${esc(w.myPageH)}</h2><p>${esc(w.myPageP)}</p></div>
   <label class="fld"><span class="lbl">${esc(w.aboutEn)} <span class="pro-t">${esc(w.proT)}</span></span><textarea class="inp" name="bio_en" rows="4" dir="ltr" maxlength="600" placeholder="${esc(S.lang === 'en' ? w.aboutPh : '')}">${esc(v('bio_en'))}</textarea></label>
@@ -394,6 +413,21 @@ function vDetails(edit) {
   <p class="err" data-err hidden></p>
   </form></main>
   <div class="bottombar"><div class="in"><button class="btn pri big full" data-a="save-details">${esc(edit ? w.save : w.create)}</button></div></div>`;
+}
+function licField(w, v, req) {
+  const m = S.me || {}, lic = String(v('license_no') || ''), ok = m.verified && m.license_no && lic === m.license_no && m.license_name, nf = S.licNF && S.licNF === lic;
+  return `<div class="fld"><label class="lbl" for="lic">${esc(w.lic)}${S.admin ? ` <span class="opt">(${esc(w.optional)})</span>` : req}</label><input class="inp${nf ? ' bad' : ''}${ok ? ' good' : ''}" id="lic" name="license_no" value="${esc(lic)}" inputmode="numeric" autocomplete="off" dir="ltr" placeholder="3104582">
+  ${ok ? `<span class="help licok">${IC.check}<span>${esc(w.licOk)} <bdi>${esc(m.license_name)}${m.license_city ? ', ' + esc(m.license_city) : ''}</bdi>.</span></span>` : nf ? `<span class="help licbad">${esc(w.licNotFound.replace('{n}', lic))}</span><a class="help licmistake" href="${CFG.contact}">${esc(w.licMistake)}</a>` : `<span class="help">${esc(w.licHelp)}</span>`}</div>`;
+}
+function licSheet(res, lic) {
+  const w = t();
+  return new Promise(done => {
+    S.licDone = done;
+    sheet(`<h2 style="font-size:21px;font-weight:700;margin:2px 2px 6px">${esc(w.licYouH)}</h2><p class="help" style="font-size:15px;margin:0 2px 12px">${esc(w.licYouP.replace('{n}', lic))}</p>
+    <div class="licme"><b dir="rtl">${esc(res.name || '')}</b><span>${esc([res.city, w.licActive].filter(Boolean).join(' · '))}</span></div>
+    <p class="help" style="margin:12px 2px 14px">${esc(w.licYouNote)}</p>
+    <div style="display:flex;flex-direction:column;gap:10px"><button class="btn pri big full" data-a="lic-yes">${esc(w.licYes)}</button><button class="btn ghost big full" data-a="lic-no">${esc(w.licNo)}</button></div>`);
+  });
 }
 function suggestSlug(m) { const s = (m.name || '').toLowerCase().normalize('NFKD').replace(/[^a-z0-9\s-]/g, '').trim().replace(/\s+/g, '-').slice(0, 30); return /^[a-z0-9]/.test(m.slug || '') && !/^[0-9a-f]{8}$/.test(m.slug || '') ? m.slug : s; }
 
@@ -609,6 +643,16 @@ function vLive(id, mode) {
 }
 function vPosts() { const w = t(); return header() + `<main>${topSwitch(1)}<div class="ptitle"><h1>${esc(w.posts_h)}</h1><p>${esc(w.posts_p)}</p></div>${S.posts.length ? vPostsGrid() : `<section class="card" style="padding:18px;display:flex;flex-direction:column;gap:12px;margin-top:4px"><h2 style="font-size:19px;font-weight:600;color:var(--ink)">${esc(w.ps_emH)}</h2><p style="font-size:15px;line-height:1.5;color:var(--t2)">${esc(w.posts_soon)}</p><button class="btn pri big full" data-a="c-post">${IC.plus}${esc(w.p_title)}</button></section>`}</main>` + nav(1); }
 
+function plSection(w, m) {
+  const k = S.pl?.k || m.post_link || 'dd', site = S.pl?.site ?? m.website ?? '';
+  const opt = (v, label, sub) => `<button class="plopt" role="radio" aria-checked="${k === v}" data-a="pl-set" data-v="${v}"><span class="rdo"></span><span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:1px;text-align:start"><b>${esc(label)}</b>${sub ? `<span dir="ltr" style="text-align:start">${esc(sub)}</span>` : ''}</span></button>`;
+  return `<section style="display:flex;flex-direction:column;gap:8px"><span class="sec-h">${esc(w.plH)}</span><div class="card" style="padding:6px 14px 12px;display:flex;flex-direction:column" role="radiogroup" aria-label="${esc(w.plH)}">
+  ${opt('dd', w.plDD, 'diradeals.com/' + (m.slug || ''))}
+  ${opt('web', w.plWeb, S.pl?.k === 'web' ? '' : (m.website || '').replace(/^https?:\/\//i, ''))}
+  ${S.pl?.k === 'web' ? `<div style="display:flex;gap:8px;padding:2px 0 8px 30px"><input class="inp" id="pl-site" data-a="pl-site" inputmode="url" autocomplete="url" dir="ltr" placeholder="${esc(w.plWebPh)}" value="${esc(site)}" style="flex:1;min-width:0"><button class="btn pri" data-a="pl-save">${esc(w.save)}</button></div>` : ''}
+  ${opt('none', w.plNone, '')}
+  <span class="help" style="margin-top:6px">${esc(w.plHelp)}</span></div></section>`;
+}
 function vProfile() {
   const w = t(), m = S.me || {};
   return header() + `<main><div class="ptitle"><h1>${esc(w.prof_h)}</h1></div>
@@ -619,10 +663,56 @@ function vProfile() {
   <button data-a="copy-page" style="display:flex;align-items:center;gap:8px;background:#F7F5F2;border:1px solid #E7E3DD;border-radius:10px;padding:12px;cursor:pointer;text-align:start"><span style="color:var(--blue);display:flex">${IC.link}</span><b dir="ltr" style="flex:1;font-size:17px;font-weight:600;color:var(--ink);text-align:start">diradeals.com/${esc(m.slug || '')}</b><span style="color:var(--t3);display:flex">${IC.copy}</span></button>
   <span class="help">${esc(w.username)}: <b dir="ltr" style="font-weight:600;color:var(--t2)">${esc(m.slug || '')}</b>. ${esc(w.pageP)}</span>
   <div class="grid2" style="gap:10px;margin-top:4px"><button class="btn ghost" data-a="view-page">${IC.eye}${esc(w.viewPage)}</button><button class="btn pri" data-a="share-page">${IC.share}${esc(w.share)}</button></div></div></section>
+  ${plSection(w, m)}
+  ${S.admin ? `<a class="card mi adminrow" href="#/admin" style="padding:14px"><span class="aico">${I('<path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/>')}</span><span style="flex:1;font-size:15px;font-weight:600">${esc(w.adminRow)}</span>${adminCount() ? `<span class="acount">${adminCount()}</span>` : ''}<span style="color:var(--t3);display:flex">${S.lang === 'he' ? '‹' : '›'}</span></a>` : ''}
   <section style="display:flex;flex-direction:column;gap:8px"><span class="sec-h">${esc(w.settingsH)}</span><div class="card" style="overflow:hidden">
   <div class="mi" style="padding:14px;cursor:default"><span style="width:40px;height:40px;border-radius:10px;background:#F5F5F4;display:flex;align-items:center;justify-content:center;flex:none">${I('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>')}</span><span style="flex:1;font-size:15px;font-weight:600">${esc(w.lang)}</span><div class="seg" style="grid-template-columns:1fr 1fr;width:150px"><button aria-pressed="${S.lang === 'en'}" data-a="lang" data-v="en">English</button><button aria-pressed="${S.lang === 'he'}" data-a="lang" data-v="he">עברית</button></div></div>
   <button class="mi" data-a="signout" style="padding:14px"><span style="width:40px;height:40px;border-radius:10px;background:#F5F5F4;display:flex;align-items:center;justify-content:center;color:var(--t2);flex:none">${I('<path d="M15 4h4v16h-4M10 17l-5-5 5-5M5 12h11"/>')}</span><span style="flex:1;font-size:15px;font-weight:600">${esc(w.signout)}</span></button></div></section></main>` + nav(-1);
 }
+
+/* ---------- admin (Yossi): flags, reported listings, all agents ---------- */
+const waLink = n => { const d = String(n || '').replace(/\D/g, '').replace(/^0/, '972'); return d ? 'https://wa.me/' + d : ''; };
+function contactRow(a) {
+  const w = t(), wa = waLink(a.whatsapp || a.phone);
+  return `<div class="crow">${wa ? `<a class="btn ghost sm" href="${wa}" target="_blank" rel="noopener">${esc(w.cWa)}</a>` : ''}${a.phone ? `<a class="btn ghost sm" href="tel:${esc(a.phone)}">${esc(w.cCall)}</a>` : ''}${a.email ? `<a class="btn ghost sm" href="mailto:${esc(a.email)}">${esc(w.cMail)}</a>` : ''}</div>`;
+}
+const miniAva = a => `<span class="ava" style="width:40px;height:40px;cursor:default">${a?.headshot_url ? `<img src="${esc(a.headshot_url)}" alt="">` : IC.user}</span>`;
+function vAdmin() {
+  const w = t(), q = S.aq || { flags: [], reports: [] }, F = q.flags || [], R = q.reports || [];
+  const flag = f => { const d = f.detail || {}, a = f.agent || {};
+    const what = f.kind === 'dup_license' ? `${esc(w.fDup.replace('{l}', d.license || '').replace('{o}', f.other?.name || '?'))}` : `${esc(w.fName.replace('{l}', d.license || ''))} <bdi dir="rtl"><b>${esc(d.registry_name || '')}</b></bdi>`;
+    return `<div class="card aitem"><div style="display:flex;gap:12px;align-items:center">${miniAva(a)}<div style="flex:1;min-width:0"><a href="#/admin-agent/${a.id}" style="font-weight:700;color:var(--ink);font-size:16px">${esc(a.name || '')}</a>${a.suspended ? ` <span class="pill bad">${esc(w.suspended)}</span>` : ''}<p style="margin:2px 0 0;font-size:14px;color:var(--t2)">${what}</p></div></div>
+    <p class="ado">${esc(f.kind === 'dup_license' ? w.fDupDo : w.fNameDo)}</p>${contactRow(a)}
+    <div class="grid2" style="gap:8px"><button class="btn ghost" data-a="ad-flag" data-id="${f.id}">${esc(f.kind === 'name_check' ? w.fFine : w.dismiss)}</button><button class="btn danger" data-a="ad-susp" data-id="${a.id}">${esc(w.suspend)}</button></div></div>`; };
+  const rep_ = r => { const a = r.agent || {}, reasons = Object.entries(r.reasons || {}).map(([k, n]) => `${esc(w.rReasons[k] || k)}${n > 1 ? ` ×${n}` : ''}`).join(' · ');
+    return `<div class="card aitem"><div style="display:flex;gap:12px;align-items:center">${r.photo ? `<img src="${esc(r.photo)}" alt="" style="width:56px;height:56px;border-radius:10px;object-fit:cover;flex:none">` : ''}<div style="flex:1;min-width:0"><b style="font-size:16px">${esc([r.street, r.house_no].filter(Boolean).join(' '))}</b><p style="margin:2px 0 0;font-size:14px;color:var(--t2)">${esc(a.name || '')}</p></div><a class="btn ghost sm" href="${CFG.site}/${S.lang}/listing/${esc(r.slug || '')}" target="_blank" rel="noopener">${esc(w.openL)}</a></div>
+    <p style="margin:0;font-size:15px;font-weight:600;color:var(--red, #B91C1C)">${reasons}</p>${(r.notes || []).map(n => `<p class="rnote">“${esc(n)}”</p>`).join('')}
+    <p class="ado">${esc(w.rDo)}</p>${contactRow(a)}
+    <div class="grid2" style="gap:8px"><button class="btn ghost" data-a="ad-rdis" data-id="${r.listing_id}">${esc(w.dismiss)}</button><button class="btn danger" data-a="ad-hide" data-id="${r.listing_id}" data-v="1">${esc(w.hideL)}</button></div></div>`; };
+  const ag = S.aAgents;
+  return header() + `<main><div class="ptitle"><a href="#/profile" class="back">${S.lang === 'he' ? '→' : '←'} ${esc(w.prof_h)}</a><h1>${esc(w.adminH)}</h1><p>${esc(w.adminP)}</p></div>
+  ${!F.length && !R.length ? `<div class="card" style="padding:18px;text-align:center;color:var(--t2)">${esc(w.adminNone)}</div>` : ''}
+  ${F.length ? `<section class="asec"><span class="sec-h">${esc(w.flagsH)} (${F.length})</span>${F.map(flag).join('')}</section>` : ''}
+  ${R.length ? `<section class="asec"><span class="sec-h">${esc(w.reportsH)} (${R.length})</span>${R.map(rep_).join('')}</section>` : ''}
+  <section class="asec"><span class="sec-h">${esc(w.agentsH)}</span><span class="help">${esc(w.agentsP)}</span><input class="inp" data-a="ad-q" placeholder="${esc(w.agentsQ)}" value="${esc(S.aQ || '')}">
+  <div class="card" style="overflow:hidden">${ag ? ag.map(a => `<a class="mi" href="#/admin-agent/${a.id}" style="padding:12px 14px;gap:12px">${miniAva(a)}<span style="flex:1;min-width:0;display:flex;flex-direction:column"><b style="font-size:15px">${esc(a.name || '—')}</b><span style="font-size:13px;color:var(--t3)">${esc([a.office, w.adNL.replace('{n}', a.listings)].filter(Boolean).join(' · '))}</span></span>${a.suspended ? `<span class="pill bad">${esc(w.suspended)}</span>` : a.verified ? `<span class="pill ok">${esc(w.licensed)}</span>` : `<span class="pill">${esc(w.notLicensed)}</span>`}</a>`).join('') : '<div style="padding:14px;color:var(--t3)">…</div>'}</div></section></main>` + nav(-1);
+}
+function vAdminAgent(id) {
+  const w = t(), d = S.aAgent?.agent?.id === id ? S.aAgent : null;
+  if (!d) { db.adminAgent(id).then(r => { S.aAgent = r; render(); }).catch(e => { console.error(e); toast(w.err); }); return header() + `<main><div class="ptitle"><a href="#/admin" class="back">${S.lang === 'he' ? '→' : '←'} ${esc(w.adminH)}</a></div></main>` + nav(-1); }
+  const a = d.agent;
+  return header() + `<main><div class="ptitle"><a href="#/admin" class="back">${S.lang === 'he' ? '→' : '←'} ${esc(w.adminH)}</a></div>
+  <section class="card aitem"><div style="display:flex;gap:12px;align-items:center">${miniAva(a)}<div style="flex:1;min-width:0"><b style="font-size:18px">${esc(a.name || '')}</b>${a.suspended ? ` <span class="pill bad">${esc(w.suspended)}</span>` : ''}<p style="margin:2px 0 0;font-size:14px;color:var(--t2)">${esc(a.office || '')}</p></div></div>
+  <p style="margin:0;font-size:14px;color:var(--t2)">${a.verified ? `${esc(w.licensed)} · <span dir="ltr">${esc(a.license_no || '')}</span> · <bdi dir="rtl">${esc(a.license_name || '')}</bdi>` : esc(w.notLicensed)}</p>${contactRow(a)}
+  ${a.suspended ? `<button class="btn ghost" data-a="ad-unsusp" data-id="${a.id}">${esc(w.unsuspend)}</button>` : `<button class="btn danger" data-a="ad-susp" data-id="${a.id}">${esc(w.suspend)}</button><span class="help">${esc(w.suspP)}</span>`}</section>
+  <section class="asec"><span class="sec-h">${S.lang === 'he' ? 'נכסים' : 'Listings'} (${d.listings.length})</span><div class="card" style="overflow:hidden">${d.listings.map(l => `<div class="mi" style="padding:10px 14px;gap:12px;cursor:default">${l.photo ? `<img src="${esc(l.photo)}" alt="" style="width:48px;height:48px;border-radius:8px;object-fit:cover;flex:none">` : '<span style="width:48px;height:48px;border-radius:8px;background:var(--soft);flex:none"></span>'}<span style="flex:1;min-width:0;display:flex;flex-direction:column"><b style="font-size:15px">${esc([l.street, l.house_no].filter(Boolean).join(' ') || '—')}</b>${l.hidden ? `<span style="font-size:13px;color:#B91C1C">${esc(w.hiddenBy)}</span>` : ''}</span><button class="btn ${l.hidden ? 'ghost' : 'danger'} sm" data-a="ad-hide" data-id="${l.id}" data-v="${l.hidden ? '0' : '1'}">${esc(l.hidden ? w.showL : w.hideL)}</button></div>`).join('')}</div></section></main>` + nav(-1);
+}
+function confirmSusp(id) { const w = t(); sheet(`<h2 style="font-size:20px;font-weight:700;margin:4px 2px 8px">${esc(w.suspend)}?</h2><p class="help" style="font-size:15px;margin:0 2px 16px">${esc(w.suspP)}</p><div style="display:flex;flex-direction:column;gap:10px"><button class="btn danger big full" data-a="ad-susp-yes" data-id="${id}">${esc(w.suspend)}</button><button class="btn ghost big full" data-a="close-sheet">${esc(w.cancel || 'Cancel')}</button></div>`); }
+async function adminDo(what, target, val) {
+  try { await db.adminSet(what, target, val); S.aq = await db.adminQueue(); if (S.aAgent) S.aAgent = await db.adminAgent(S.aAgent.agent.id); if (S.aAgents) S.aAgents = await db.adminAgents(S.aQ || ''); render(); toast(t().saved); }
+  catch (e) { console.error(e); toast(t().err); }
+}
+function loadAgents() { db.adminAgents(S.aQ || '').then(r => { S.aAgents = r; if (location.hash.startsWith('#/admin') && !location.hash.startsWith('#/admin-agent')) { const i = $('[data-a="ad-q"]'), p = i?.selectionStart, f = document.activeElement === i; render(); if (f) { const j = $('[data-a="ad-q"]'); j.focus(); j.setSelectionRange(p, p); } } }).catch(e => console.error(e)); }
 
 /* ---------- posts: make a post or story from a listing ---------- */
 const POST_BG = ['#FFFFFF', '#EFE8DC', '#D9C7A7', '#C9A24B', '#57534E', '#000000', '#0A6CD6', '#1D3FAE', '#0F2A44', '#1F4E46', '#6B1E2E'];
@@ -654,6 +744,12 @@ function postFacts(x, lang, story) {
   return f.join(' · ');
 }
 // Location line under the price (Yossi 17 Dec): street + neighborhood (or city), never the house number.
+function postLink(m) {
+  const k = m.post_link || 'dd';
+  if (k === 'none') return '';
+  if (k === 'web') return (m.website || '').replace(/^https?:\/\//i, '').replace(/^www\./i, '').replace(/\/$/, '');
+  return m.slug ? 'diradeals.com/' + m.slug : '';
+}
 function postWhere(x, lang) {
   const hood = S.hoods.find(h => h.id == x.neighborhood_id), city = S.cities.find(c => c.id == x.city_id);
   const area = pnL(hood, lang) || inLang(x.neighborhood_text, lang) || pnL(city, lang) || inLang(x.city_text, lang);
@@ -683,7 +779,10 @@ function postGrid(urls, gap, bg, rad, crops = {}) {
   return `<div style="position:absolute;inset:0;display:grid;grid-template-columns:${tpl[0]};grid-template-rows:${tpl[1]};gap:${gap}px;background:${bg};border-radius:${rad}px;overflow:hidden">${cells}</div>`;
 }
 // The card is laid out at 360 px wide; it is saved at 3x (1080 x 1350 post, 1080 x 1920 story).
-const STICKERS = ['exclusive', 'exclusive-black', 'exclusive-white', 'price-drop', 'price-drop-white', 'sold-box', 'great-investment', 'dream-home', 'dream-home-silver'];
+const STICKERS = ['exclusive', 'exclusive-black', 'exclusive-white', 'price-drop', 'price-drop-white', 'sold-box', 'great-investment', 'dream-home', 'dream-home-silver',
+  'band-sold', 'band-exclusive', 'band-listed', 'band-rented', 'btn-hotdeal', 'btn-mustsee', 'emb-newbuild', 'emb-sold', 'emb-listed'];
+const STICKER_EN_ONLY = ['btn-mustsee']; // shown in the card's language; these have no Hebrew version
+const stickersFor = lang => STICKERS.filter(k => lang === 'en' || !STICKER_EN_ONLY.includes(k));
 const ST_DEF = { post: { x: .5, y: .34, s: .33 }, story: { x: .5, y: .32, s: .33 } };
 function stCenter() {
   const card = $('.pprev .pcard'), cell = card?.querySelector('[data-pi]'); const s = .33;
@@ -714,7 +813,7 @@ function postCardBase(x, P) {
   const desc = story ? inLang((lang === 'he' ? x.description_he : x.description_en) || (x.lang === lang ? x.description : '') || '', lang) : '';
   const where = postWhere(x, lang);
   const brand = m.logo_url ? `<span style="flex:none;display:flex;align-items:center;justify-content:center;${light ? '' : 'background:#fff;border-radius:8px;padding:5px 8px;'}"><img src="${esc(m.logo_url)}" crossorigin="anonymous" alt="" style="max-height:${story ? 36 : 30}px;max-width:104px;object-fit:contain;display:block"></span>` : (m.office ? `<span style="font-size:13px;font-weight:600;color:${sub};max-width:130px;text-align:end;line-height:1.25">${esc(m.office)}</span>` : '');
-  const agent = `<span style="display:flex;align-items:center;gap:10px;margin-top:${story ? 6 : 2}px;padding-top:${story ? 10 : 8}px;border-top:1px solid ${line}">${m.headshot_url ? `<img src="${esc(m.headshot_url)}" crossorigin="anonymous" alt="" style="width:${story ? 44 : 36}px;height:${story ? 44 : 36}px;border-radius:50%;object-fit:cover;flex:none">` : ''}<span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:1px"><span style="font-size:${story ? 15 : 14}px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(m.name || '')}</span><span dir="ltr" style="font-size:${story ? 15 : 14}px;font-weight:600;text-align:${start}">${esc(m.phone || '')}</span>${story && m.slug ? `<span dir="ltr" style="font-size:12px;color:${sub};text-align:${start}">diradeals.com/${esc(m.slug)}</span>` : ''}</span>${brand}</span>`;
+  const agent = `<span style="display:flex;align-items:center;gap:10px;margin-top:${story ? 6 : 2}px;padding-top:${story ? 10 : 8}px;border-top:1px solid ${line}">${m.headshot_url ? `<img src="${esc(m.headshot_url)}" crossorigin="anonymous" alt="" style="width:${story ? 44 : 36}px;height:${story ? 44 : 36}px;border-radius:50%;object-fit:cover;flex:none">` : ''}<span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:1px"><span style="font-size:${story ? 15 : 14}px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(m.name || '')}</span><span dir="ltr" style="font-size:${story ? 15 : 14}px;font-weight:600;text-align:${start}">${esc(m.phone || '')}</span>${postLink(m) ? `<span dir="ltr" style="font-size:${story ? 13 : 12}px;color:${sub};text-align:${start};white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(postLink(m))}</span>` : ''}</span>${brand}</span>`;
   const info = `<div style="flex:none;display:flex;flex-direction:column;gap:${story ? 8 : 7}px;color:${fg}">
     ${head ? `<span style="font-size:${story ? 18 : 15}px;font-weight:${hf === ff ? 700 : 500};line-height:1.25;font-family:${hf}">${esc(head)}</span>` : ''}
     ${TAGMODE() === 'above' ? `<span style="display:flex">${tagIn}</span>` : ''}${TAGROW() ? `<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 10px">` : ''}<b dir="ltr" style="font-family:${hf};font-size:${story ? 40 : 32}px;font-weight:${hf === ff ? 800 : 400};line-height:1;text-align:${start};letter-spacing:-.01em">${esc(postPrice(x, lang))}</b>${TAGROW() ? `${tagIn}</div>` : ''}
@@ -1147,7 +1246,7 @@ async function render() {
   switch (r) {
     case 'details': html = vDetails(!!S.detEdit && isDone(S.me)); break;
     case 'post': html = vPost(id, extra); break;
-    case 'add': if (!S.form || !S.form.isNew) S.form = { ...emptyForm(), isNew: true }; html = vForm(); break;
+    case 'add': clearFrom(); if (!S.form || !S.form.isNew) S.form = { ...emptyForm(), isNew: true }; html = vForm(); break;
     case 'edit': { const x = S.listings.find(l => l.id === id); if (!x) { go('#/listings'); return; } if (!S.form || S.form.id !== id) S.form = formFrom(x); html = vForm(); break; }
     case 'live': html = vLive(id, extra); break;
     case 'drafts': html = vDrafts(); break;
@@ -1157,6 +1256,8 @@ async function render() {
     case 'videos': html = vVideos(); break;
     case 'vnew': html = vVidForm(); break;
     case 'vedit': html = vVidForm(id); break;
+    case 'admin': if (!S.admin) { go('#/listings'); return; } if (!S.aAgents) loadAgents(); html = vAdmin(); break;
+    case 'admin-agent': if (!S.admin) { go('#/listings'); return; } html = vAdminAgent(id); break;
     default: html = vListings();
   }
   const moved = S.lastH !== h; S.lastH = h; const y = window.scrollY;
@@ -1191,6 +1292,7 @@ async function loadAll() {
   try { S.posts = await db.posts(uid); } catch (e) { console.error(e); S.posts = []; }
   try { S.videos = await db.videos(uid); } catch (e) { console.error(e); S.videos = []; }
   try { S.admin = await db.isAdmin(uid); S.queue = S.admin ? await db.reviewQueue() : []; } catch { S.admin = false; S.queue = []; }
+  if (S.admin) { try { S.aq = await db.adminQueue(); } catch (e) { console.error(e); S.aq = null; } }
   const gm = S.session.user.user_metadata || {};
   if (!S.me.name && (gm.full_name || gm.name)) S.me.name = gm.full_name || gm.name; // prefill from Google; saved with Your details
   const pic = gm.avatar_url || gm.picture;
@@ -1204,7 +1306,7 @@ async function onSession(s) {
   if (had === s.user.id && S.loaded) return;
   S.loaded = false; render();
   try { await loadAll(); } catch (e) { console.error(e); toast(t().err); }
-  if (location.hash.includes('access_token') || location.search.includes('code=')) history.replaceState(null, '', location.pathname + (FAKE ? '?fake' : '') + '#/listings');
+  if (location.hash.includes('access_token') || location.search.includes('code=')) history.replaceState(null, '', location.pathname + (FAKE ? '?fake' : '') + (fromSite() && isDone(S.me) ? '#/add' : '#/listings'));
   render();
 }
 
@@ -1226,15 +1328,37 @@ async function saveDetails() {
   if (!name) return fail(w.needName);
   if (phone.replace(/\D/g, '').length < 9) return fail(w.needPhone);
   if (!office) return fail(w.needOffice);
+  const lic = v('license_no').replace(/\s|-/g, '');
+  if (!lic && !S.admin) return fail(w.licReq);
+  if (lic && !/^\d{5,9}$/.test(lic)) return fail(w.licBad);
+  const needLic = !!lic && !(S.me.verified && S.me.license_no === lic);
   btn.disabled = true;
+  let licRes = null;
+  if (needLic) {
+    btn.textContent = w.licChecking;
+    try { licRes = await db.checkLicense(lic); } catch (e) { console.error(e); licRes = { error: true }; }
+    btn.textContent = S.detEdit ? w.save : w.create;
+    if (licRes.error) { btn.disabled = false; return fail(w.licErr); }
+    if (!licRes.found) { btn.disabled = false; S.licNF = lic; (S.det ||= {}).license_no = lic; render(); $('#lic')?.scrollIntoView({ block: 'center' }); return; }
+    S.licNF = null;
+    const yes = await licSheet(licRes, lic); closeSheet();
+    if (!yes) { btn.disabled = false; const i = $('#lic'); i?.focus(); i?.select(); return; }
+    try { const r = await db.confirmLicense(lic); if (!r?.found) { btn.disabled = false; return fail(w.licErr); } Object.assign(S.me, { verified: true, license_no: lic, license_name: r.name, license_city: r.city }); }
+    catch (e) { console.error(e); btn.disabled = false; return fail(w.licErr); }
+    nameCheck(name, licRes.name);
+  }
   try {
     const extra = S.detEdit ? { bio_en: v('bio_en') || null, bio_he: v('bio_he') || null, whatsapp: v('whatsapp') || null, languages: ['en', 'he', 'fr', 'ru', 'es', 'am'].filter(k => f.elements['lang_' + k]?.checked) } : {};
-    await db.updateMe(S.me.id, { name, phone, office, license_no: v('license_no') || null, ...extra });
+    await db.updateMe(S.me.id, { name, phone, office, ...extra });
     if (slug && slug !== S.me.slug) { try { S.me.slug = await db.claimSlug(slug); } catch (e) { btn.disabled = false; return fail(/taken/.test(e.message) ? w.taken : w.badSlug); } }
-    Object.assign(S.me, { name, phone, office, license_no: v('license_no') || null, ...extra }); S.det = null;
+    Object.assign(S.me, { name, phone, office, ...extra }); S.det = null;
     const wasNew = !S.detEdit; S.detEdit = false;
-    S.form = null; go(wasNew ? '#/listings' : '#/profile'); if (!wasNew) toast(w.saved);
+    S.form = null; const fs = wasNew && fromSite(); if (fs) clearFrom(); go(wasNew ? (fs ? '#/add' : '#/listings') : '#/profile'); if (!wasNew) toast(w.saved);
   } catch (e) { console.error(e); btn.disabled = false; fail(w.err); }
+}
+async function nameCheck(typed, official) {
+  if (!typed || !official || (FAKE && !window.__aiFake)) return;
+  try { const r = await ai({ mode: 'namecheck', typed, official }); if (r && r.same && r.same !== 'yes') await db.flagName(r.same, typed); } catch (e) { console.error(e); }
 }
 function cropSheet(file) {
   const w = t(), url = URL.createObjectURL(file), C = { x: 0, y: 0, z: 1, base: 1, img: null };
@@ -1405,12 +1529,12 @@ document.addEventListener('click', async e => {
   const handled = {
     'close-sheet': () => closeSheet(), 'close-sheet-go': () => closeSheet(),
     'p-kind': () => { S.post.P.kind = el.dataset.v; render(); }, 'p-style': () => { S.post.P.style = el.dataset.v; render(); },
-    'p-stsheet': () => { const P = S.post.P, w = t(); sheet(`<h2 style="font-size:20px;font-weight:700;margin:4px 4px 14px">${esc(w.p_stickers)}</h2><div class="stgrid">${STICKERS.map(k => `<button class="sttile" aria-pressed="${P.sticker === k}" data-a="p-st" data-v="${k}"><img src="stickers/${k}-${P.lang}.svg" alt=""></button>`).join('')}</div>`); },
+    'p-stsheet': () => { const P = S.post.P, w = t(); sheet(`<h2 style="font-size:20px;font-weight:700;margin:4px 4px 14px">${esc(w.p_stickers)}</h2><div class="stgrid">${stickersFor(P.lang).map(k => `<button class="sttile" aria-pressed="${P.sticker === k}" data-a="p-st" data-v="${k}"><img src="stickers/${k}-${P.lang}.svg" alt=""></button>`).join('')}</div>`); },
     'p-st': () => { const P = S.post.P, v = el.dataset.v; closeSheet(); P.sticker = v; P.stPos ||= {}; P.stPos[P.kind] = stCenter(); render(); setTimeout(() => coach('st'), 60); },
     'p-photo': () => { const P = S.post.P, u = el.dataset.v, i = P.photos.indexOf(u); if (i >= 0) { if (P.photos.length > 1) P.photos.splice(i, 1); } else if (P.photos.length < 4) P.photos.push(u); else return toast(t().p_photosHelp); render(); },
     'p-bg': () => { S.post.P.bg = el.dataset.v; render(); }, 'p-tag': () => { S.post.P.tag = el.dataset.v; render(); },
     'p-font': () => { S.post.P.font = +el.dataset.v; render(); },
-    'p-lang': () => { const P = S.post.P, x = S.listings.find(l => l.id === S.post.listingId); if (P.lang === el.dataset.v) return; P.lang = el.dataset.v; P.caption = postCaption(x, P.lang); render(); },
+    'p-lang': () => { const P = S.post.P, x = S.listings.find(l => l.id === S.post.listingId); if (P.lang === el.dataset.v) return; P.lang = el.dataset.v; if (P.sticker && !stickersFor(P.lang).includes(P.sticker)) P.sticker = null; P.caption = postCaption(x, P.lang); render(); },
     'p-translate': () => postTranslate(), 'p-capedit': () => { S.post.capEdit = !S.post.capEdit; render(); },
     'p-keep': () => postKeep(), 'p-out': () => postOut(), 'p-go': () => { const k = el.dataset.v; closeSheet(); postDeliver(k); }, 'p-editL': () => { S.backTo = location.hash; S.form = null; go('#/edit/' + id); },
     'p-del': () => sheet(`<p style="font-size:17px;line-height:1.5;color:var(--ink);padding:8px 4px 12px">${esc(t().p_delQ)}</p><button class="btn full" style="min-height:50px;background:var(--red);color:#fff" data-a="p-del-yes">${esc(t().p_delete)}</button><button class="btn soft full" style="min-height:48px" data-a="close-sheet">${esc(t().cancel)}</button>`),
@@ -1459,7 +1583,15 @@ document.addEventListener('click', async e => {
     'fv-rec': () => { S.vTarget = 'form'; recOpen('environment'); },
     'fv-rm': async () => { const F = S.form; if (F.video) { F.video = null; render(); return; } const v = S.videos.find(q => q.id === id); if (!v) return; try { await db.removeVideo(id); S.videos = S.videos.filter(q => q.id !== id); render(); } catch { toast(t().err); } },
     'vf-pick': () => pickListing(lid => { const D = S.vf; D.listing_id = lid; const x = S.listings.find(l => l.id === lid); if (x && (D.auto || !D.title.trim())) { D.title = addrLine(x); D.auto = true; } render(); }, S.vf?.listing_id),
-    'vf-show': () => { S.vf.show = el.dataset.v === '1'; render(); }
+    'vf-show': () => { S.vf.show = el.dataset.v === '1'; render(); },
+    'lic-yes': () => { const d = S.licDone; S.licDone = null; d && d(true); },
+    'lic-no': () => { const d = S.licDone; S.licDone = null; d && d(false); },
+    'pl-set': async () => { const v = el.dataset.v; S.pl = { k: v, site: S.pl?.site ?? S.me.website ?? '' }; if (v === 'web') { render(); $('#pl-site')?.focus(); return; } try { await db.updateMe(S.me.id, { post_link: v }); S.me.post_link = v; S.pl = null; render(); toast(t().saved); } catch (e) { console.error(e); toast(t().err); } },
+    'pl-save': async () => { let u = ($('#pl-site')?.value || '').trim(); if (!/^[^\s.]+\.[^\s]{2,}$/.test(u.replace(/^https?:\/\//i, ''))) { $('#pl-site')?.classList.add('bad'); return toast(t().plWebBad); } if (!/^https?:\/\//i.test(u)) u = 'https://' + u; try { await db.updateMe(S.me.id, { post_link: 'web', website: u }); Object.assign(S.me, { post_link: 'web', website: u }); S.pl = null; render(); toast(t().saved); } catch (e) { console.error(e); toast(t().err); } },
+    'ad-flag': () => adminDo('flag', id, false), 'ad-rdis': () => adminDo('report', id, false),
+    'ad-hide': () => adminDo('hide_listing', id, el.dataset.v === '1'),
+    'ad-susp': () => { if (confirmSusp(id)) return; }, 'ad-unsusp': () => adminDo('suspend', id, false),
+    'ad-susp-yes': () => { closeSheet(); adminDo('suspend', id, true); }
   }[a];
   if (!handled) return;
   if (el.tagName === 'A' && a !== 'post') e.preventDefault();
@@ -1477,6 +1609,9 @@ document.addEventListener('submit', async e => {
 document.addEventListener('input', e => {
   if (e.target.dataset?.a === 'p-cap' && S.post) { S.post.P.caption = e.target.value; return; }
   if (e.target.dataset?.a === 'pick-q') { const q = e.target.value.trim().toLowerCase(); document.querySelectorAll('.prow').forEach(r => r.hidden = q && !r.dataset.s.includes(q)); return; }
+  if (e.target.dataset?.a === 'ad-q') { S.aQ = e.target.value; clearTimeout(S.aqT); S.aqT = setTimeout(loadAgents, 300); return; }
+  if (e.target.dataset?.a === 'pl-site') { (S.pl ||= { k: 'web' }).site = e.target.value; e.target.classList.remove('bad'); return; }
+  if (e.target.id === 'lic' && S.licNF) { S.licNF = null; e.target.classList.remove('bad'); }
   if (e.target.dataset?.a === 'vf-title' && S.vf) { S.vf.title = e.target.value; S.vf.auto = false; return; }
   if (e.target.dataset?.a === 'm-q') { S.filter.q = e.target.value; clearTimeout(S.qT); S.qT = setTimeout(() => { const p = e.target.selectionStart; render(); const i = $('[data-a="m-q"]'); if (i) { i.focus(); i.setSelectionRange(p, p); } }, 250); return; }
   const el = e.target;

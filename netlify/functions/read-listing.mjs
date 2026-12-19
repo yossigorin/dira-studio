@@ -193,6 +193,13 @@ async function chatJSON(system, user, schema, name) {
   }
   throw last;
 }
+// Is the name an agent typed the same person as the name in the government broker list (usually Hebrew)? Yossi 18 Dec.
+async function nameCheck(typed, official) {
+  typed = String(typed || '').slice(0, 120); official = String(official || '').slice(0, 120);
+  if (!typed || !official) return { same: 'unsure' };
+  return chatJSON('You compare two person names. The first was typed by a real estate agent (often in English). The second is from the Israeli government broker registry (usually Hebrew, family name first or last). Decide if they are very likely the same person: transliteration, Hebrew vs English forms (Rebecca = רבקה, Yaakov = Jacob = יעקב), nicknames, missing middle names and swapped order all count as the same. Answer "yes" if clearly the same, "no" if clearly different people, "unsure" otherwise.', `Typed: ${typed}\nRegistry: ${official}`,
+    { type: 'object', additionalProperties: false, properties: { same: { type: 'string', enum: ['yes', 'no', 'unsure'] } }, required: ['same'] }, 'namecheck');
+}
 const LANGS = { he: 'Hebrew', en: 'English', fr: 'French' };
 const NOFACTS = 'Use only the facts given. Never invent features, numbers or claims. No phone numbers, no agent or agency names, no links, no emojis except at most two in the Instagram caption.';
 
@@ -256,6 +263,7 @@ export default async (req) => {
     if (b.mode === 'caption') { if (!L) return err('empty'); return out(await writeCaption(L, b.lang)); }
     if (b.mode === 'suggest') { if (!L) return err('empty'); return out(await suggestLines(L, b.lang)); }
     if (b.mode === 'translate') return out(await translateFields(b.fields, b.to));
+    if (b.mode === 'namecheck') return out(await nameCheck(b.typed, b.official));
     const images = Array.isArray(b.images) ? b.images.filter(u => typeof u === 'string' && u.startsWith('data:image/')).slice(0, 5) : [];
     let text = (b.text || '').slice(0, 14000), imgs = null, source = (b.image || images.length) ? 'shot' : 'text';
     if (b.url) { const p = await readPage(b.url); text = p.text; imgs = p.imgs; source = 'link'; }
