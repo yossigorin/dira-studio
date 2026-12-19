@@ -430,3 +430,5 @@ main{padding-bottom:calc(170px + env(safe-area-inset-bottom))}
 .pill.bad{background:#FDECEC;color:var(--red)}
 .back{font-size:15px;font-weight:600;color:var(--blue);text-decoration:none}
 .suspbar{background:#FDECEC;color:var(--red);font-size:14px;font-weight:600;padding:10px 16px;text-align:center}
+.plinkrow{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:-6px;font-size:14px;color:var(--t3);flex-wrap:wrap;text-align:center}
+.plinkrow .link{min-height:32px;padding:4px 6px;font-size:14px}
