@@ -786,13 +786,17 @@ const STICKERS = ['exclusive', 'exclusive-black', 'exclusive-white', 'price-drop
 const STICKER_EN_ONLY = ['btn-mustsee']; // shown in the card's language; these have no Hebrew version
 const stickersFor = lang => STICKERS.filter(k => lang === 'en' || !STICKER_EN_ONLY.includes(k));
 const ST_DEF = { post: { x: .5, y: .34, s: .33 }, story: { x: .5, y: .32, s: .33 } };
-function stCenter() {
-  const card = $('.pprev .pcard'), cell = card?.querySelector('[data-pi]'); const s = .33;
+// Round badges fill their whole square, so they start smaller to look the same size as the wide stickers (Yossi 19 Dec 22:16).
+// How much of its square each sticker's artwork fills, so the sticker list shows them all with the same padding (Yossi 19 Dec 22:33).
+const ST_FILL = { 'band-exclusive': 1, 'band-listed': 1, 'band-rented': 1, 'band-sold': 1, 'btn-hotdeal': .955, 'btn-mustsee': .955, 'dream-home': .955, 'dream-home-silver': .955, 'emb-listed': .995, 'emb-newbuild': .995, 'emb-sold': .995, 'exclusive-black': .887, 'exclusive': .887, 'exclusive-white': .887, 'great-investment': 1, 'price-drop': .96, 'price-drop-white': .963, 'sold-box': .792 };
+const ST_ROUND = ['great-investment', 'band-sold', 'band-exclusive', 'band-listed', 'band-rented', 'btn-hotdeal', 'btn-mustsee', 'emb-newbuild', 'emb-sold', 'emb-listed'];
+function stCenter(k) {
+  const card = $('.pprev .pcard'), cell = card?.querySelector('[data-pi]'); const s = ST_ROUND.includes(k) ? .22 : .29;
   if (!card || !cell) return { x: .5, y: .4, s };
   const c = card.getBoundingClientRect(), g = cell.parentElement.getBoundingClientRect();
   return { x: (g.left + g.width / 2 - c.left) / c.width, y: (g.top + g.height / 2 - c.top) / c.height, s };
 }
-function stPos(P) { return { ...ST_DEF[P.kind], ...(P.stPos?.[P.kind] || {}) }; }
+function stPos(P) { return { ...ST_DEF[P.kind], ...{ s: ST_ROUND.includes(P.sticker) ? .22 : .29 }, ...(P.stPos?.[P.kind] || {}) }; }
 function postCard(x, P) {
   const html = postCardBase(x, P).replace(/(class="pcard" dir="\w+" style=")/, '$1position:relative;');
   if (!P.sticker || !STICKERS.includes(P.sticker)) return html;
@@ -1532,8 +1536,8 @@ document.addEventListener('click', async e => {
   const handled = {
     'close-sheet': () => closeSheet(), 'close-sheet-go': () => closeSheet(),
     'p-kind': () => { S.post.P.kind = el.dataset.v; render(); }, 'p-style': () => { S.post.P.style = el.dataset.v; render(); },
-    'p-stsheet': () => { const P = S.post.P, w = t(); sheet(`<h2 style="font-size:20px;font-weight:700;margin:4px 4px 14px">${esc(w.p_stickers)}</h2><div class="stgrid">${stickersFor(P.lang).map(k => `<button class="sttile" aria-pressed="${P.sticker === k}" data-a="p-st" data-v="${k}"><img src="stickers/${k}-${P.lang}.svg" alt=""></button>`).join('')}</div>`); },
-    'p-st': () => { const P = S.post.P, v = el.dataset.v; closeSheet(); P.sticker = v; P.stPos ||= {}; P.stPos[P.kind] = stCenter(); render(); setTimeout(() => coach('st'), 60); },
+    'p-stsheet': () => { const P = S.post.P, w = t(); sheet(`<h2 style="font-size:20px;font-weight:700;margin:4px 4px 14px">${esc(w.p_stickers)}</h2><div class="stgrid">${stickersFor(P.lang).map(k => `<button class="sttile" aria-pressed="${P.sticker === k}" data-a="p-st" data-v="${k}"><img src="stickers/${k}-${P.lang}.svg" alt="" style="width:${(72 / (ST_FILL[k] || 1)).toFixed(1)}%"></button>`).join('')}</div>`); },
+    'p-st': () => { const P = S.post.P, v = el.dataset.v; closeSheet(); P.sticker = v; P.stPos ||= {}; P.stPos[P.kind] = stCenter(v); render(); setTimeout(() => coach('st'), 60); },
     'p-photo': () => { const P = S.post.P, u = el.dataset.v, i = P.photos.indexOf(u); if (i >= 0) { if (P.photos.length > 1) P.photos.splice(i, 1); } else if (P.photos.length < 4) P.photos.push(u); else return toast(t().p_photosHelp); render(); },
     'p-bg': () => { S.post.P.bg = el.dataset.v; render(); }, 'p-tag': () => { S.post.P.tag = el.dataset.v; render(); },
     'p-font': () => { S.post.P.font = +el.dataset.v; render(); },
