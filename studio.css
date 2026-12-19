@@ -433,3 +433,6 @@ main{padding-bottom:calc(170px + env(safe-area-inset-bottom))}
 .plinkrow{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:-6px;font-size:14px;color:var(--t3);flex-wrap:wrap;text-align:center}
 .plinkrow .link{min-height:32px;padding:4px 6px;font-size:14px}
 
+.onddrow{display:flex;align-items:center;justify-content:center;gap:6px;font-size:14px;font-weight:600;color:var(--t3);margin:4px 0 -6px}
+.onddrow>span:first-child{display:inline-flex;align-items:center;gap:5px}
+.onddrow .link{min-height:32px;padding:4px 2px;font-size:14px}
