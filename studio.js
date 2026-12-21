@@ -210,7 +210,7 @@ const real = {
   async verifyCode(email, token) { const { error } = await sb.auth.verifyOtp({ email, token, type: 'email' }); if (error) throw error; },
   async google() { const { error } = await sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.origin + location.pathname } }); if (error) throw error; },
   async signOut() { await sb.auth.signOut(); },
-  async me(uid) { const { data, error } = await sb.from('agents').select('id,slug,name,phone,whatsapp,office,license_no,license_name,license_city,suspended,post_link,website,headshot_url,logo_url,plan,plan_until,verified,bio_en,bio_he,languages').eq('id', uid).single(); if (error) throw error; return data; },
+  async me(uid) { const { data, error } = await sb.from('agents').select('id,slug,name,phone,whatsapp,office,license_no,license_name,license_city,suspended,post_link,website,headshot_url,logo_url,plan,plan_until,verified,bio_en,bio_he,languages,hidden').eq('id', uid).single(); if (error) throw error; return data; },
   async updateMe(uid, f) { const { error } = await sb.from('agents').update(f).eq('id', uid); if (error) throw error; },
   async slugAvailable(s) { const { data, error } = await sb.rpc('slug_available', { s }); if (error) throw error; return data; },
   async claimSlug(s) { const { data, error } = await sb.rpc('claim_slug', { s }); if (error) throw error; return data; },
@@ -1549,7 +1549,8 @@ async function publish() {
   if (!F.dupOk && (F.dup = findDup(F))) { render(); return; }
   const wasDraft = F.is_draft; F.busy = 'pub'; render();
   try {
-    const row = { ...r, is_draft: false, publish: true };
+    const was = F.id ? S.listings.find(l => l.id === F.id) : null;
+    const row = { ...r, is_draft: false, publish: was && !was.is_draft && was.publish === false ? false : true }; // a hidden listing stays hidden when edited
     const x = F.id ? await db.update(F.id, row) : await db.insert({ ...row, agent_id: S.me.id });
     replaceListing(x);
     if (F.video) {
