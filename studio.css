@@ -540,3 +540,5 @@ img.fade.ld{opacity:1}
 .mdplus{width:34px;height:34px;border-radius:50%;background:#EEF4FC;color:var(--blue);display:flex;align-items:center;justify-content:center;flex:none}
 .fcard.mdclosed{flex-direction:row;align-items:center}
 .mdgrid .fld,.mdgrid .inp{min-width:0;width:100%;box-sizing:border-box}
+.mdmore{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;background:none;border:0;padding:4px 0;font:inherit;font-size:15px;font-weight:500;color:var(--blue);cursor:pointer}
+.mdbox{display:flex;flex-direction:column;gap:18px;border-top:1px solid var(--line2);padding-top:18px}
