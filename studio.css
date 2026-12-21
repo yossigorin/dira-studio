@@ -597,9 +597,7 @@ img.fade.ld{opacity:1}
   /* Videos: five across */
   html.dsb[data-r=videos] .vgrid{grid-template-columns:repeat(5,minmax(0,1fr))}
   /* Profile: two columns of cards */
-  html.dsb[data-r=profile] main{display:block;columns:2;column-gap:20px}
-  html.dsb[data-r=profile] main>*{break-inside:avoid;margin-bottom:20px}
-  html.dsb[data-r=profile] main>.ptitle{column-span:all}
+  html.dsb[data-r=profile] .app{max-width:640px}
   /* Post maker: preview on one side, settings on the other */
   html.dsb[data-r=post] .app{max-width:1060px;background:none;box-shadow:none}
   html.dsb[data-r=post] main{display:grid;grid-template-columns:420px minmax(0,1fr);column-gap:40px;align-items:start;padding:28px 32px 120px}
@@ -618,3 +616,6 @@ img.fade.ld{opacity:1}
 @media (min-width:1100px){html.dsb .app>.top{background:#fff;box-shadow:0 0 0 100vmax #fff;clip-path:inset(0 -100vmax -1px -100vmax)}}
 @media (min-width:1100px){html.dsb .sheet{left:50%;right:auto;bottom:auto;top:50%;transform:translate(-50%,-50%);width:480px;max-width:480px;border-radius:18px;padding-bottom:20px;animation:none}
 html[dir=rtl].dsb .sheet{left:auto;right:50%;transform:translate(50%,-50%)}}
+/* Post thumbnails: show the whole story instead of cropping its top (MOCK) */
+.pthumb .im.story img{object-fit:contain;object-position:center;background:#EEF4FC}
+.pthumb .im.story .kind{bottom:auto;top:6px}
