@@ -484,3 +484,31 @@ img.fade.ld{opacity:1}
 .peditL{align-self:center;min-height:44px;padding:0 12px;margin:-4px 0 -12px}
 /* The dim layer reaches past the screen, so the page never shows through when the keyboard moves things */
 .sheet-bg{inset:-60vh 0}
+/* videos page: intro pinned + home videos */
+.vtop{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:2px}
+.vupl{position:relative;display:inline-flex;align-items:center;gap:6px;font-size:15px;font-weight:500;color:var(--blue);cursor:pointer;padding:6px 8px}
+.vupl input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.vsec{display:flex;flex-direction:column;gap:12px;margin-top:10px}
+.vsh{display:flex;align-items:center;gap:10px}
+.vsh h2{font-size:18px;font-weight:600;color:var(--ink);flex:1}
+.vsi{width:32px;height:32px;border-radius:9px;background:#EEF4FC;color:var(--blue);display:flex;align-items:center;justify-content:center;flex:none}
+.vsi svg{width:18px;height:18px}
+.vpin{display:inline-flex;align-items:center;gap:4px;font-size:13px;color:var(--t3)}
+.vcount{font-size:14px;color:var(--t3)}
+.vintro{display:flex;gap:14px;align-items:stretch;background:#fff;border:0;border-radius:16px;padding:12px;text-align:start;font:inherit;color:inherit;cursor:pointer;box-shadow:0 1px 2px rgba(28,25,23,.06),0 6px 18px rgba(28,25,23,.06)}
+.vintro .vth{width:88px;flex:none}
+.vintro .vth .pl{width:36px;height:36px}
+.vib{display:flex;flex-direction:column;gap:6px;justify-content:center;min-width:0;flex:1}
+.vib b{font-size:16px;font-weight:600;color:var(--ink);line-height:1.3}
+.vib p{font-size:14px;line-height:1.45;color:var(--t2);margin:0}
+.vibb{display:flex;gap:8px;margin-top:4px;flex-wrap:wrap}
+.vintro.none{cursor:default;background:#FBFAF8;box-shadow:none;border:1.5px dashed #D6D3D1}
+.vslot{width:88px;aspect-ratio:9/16;flex:none;border-radius:12px;background:#EEF4FC;color:var(--blue);display:flex;align-items:center;justify-content:center}
+.vlt{font-size:14px;font-weight:600;color:var(--ink);line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.vlm{font-size:13px;color:var(--t3);margin-top:-4px}
+.vnone{font-size:15px;line-height:1.5;color:var(--t3);margin:0;padding:4px 2px}
+.pintro{display:flex;align-items:center;gap:12px;width:100%;text-align:start}
+.pith{position:relative;width:40px;height:56px;border-radius:8px;overflow:hidden;background:#1C1917;flex:none;display:flex;align-items:center;justify-content:center;color:#fff}
+.pith img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pith>span{position:relative;display:flex}.pith>span svg{width:16px;height:16px}
+.pith.none{background:#EEF4FC;color:var(--blue)}
