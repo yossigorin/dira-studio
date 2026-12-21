@@ -468,3 +468,6 @@ img.fade.ld{opacity:1}
 @keyframes okpop{from{transform:scale(.3);opacity:0}}
 .sheet{animation-duration:.3s}
 @media (prefers-reduced-motion:reduce){.rise,.pcard.blend,.toast.out,.okpop{animation:none}}
+/* Add a listing: the AI helper looks like a helper, not a form section (mock 20 Dec) */
+.fcard.aicard{background:#F2F7FE;border-color:#D4E5FA;box-shadow:none}
+.fcard.aicard .aibox textarea,.fcard.aicard .aibox{background:#fff}
