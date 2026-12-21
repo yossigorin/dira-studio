@@ -65,8 +65,8 @@ const W = {
     pasteMany: 'Paste several listings at once', pasteManyP: 'Coming in the next update.',
     added: d => 'Added ' + d, listed: d => 'Listed ' + d, onRequest: 'Price on request', undo: 'Undo', today: 'today', yesterday: 'yesterday', daysAgo: n => n + ' days ago', weeksAgo: n => n === 1 ? '1 week ago' : n + ' weeks ago', monthsAgo: n => n === 1 ? '1 month ago' : n + ' months ago',
     rooms: 'rooms', room1: 'room', sqm: 'm²', floor: 'Floor', ground: 'Entrance level', groundShort: 'entrance', month: '/ month',
-    add_h: 'Add a listing', edit_h: 'Edit listing', ai_h: 'Fill in the form for me', optTag: 'Optional', detailsH: 'Details', textH: 'Title and description', aiPh: 'Beautiful 4-room garden apartment in RBS A, Nachal Dolev 21…',
-    aiHelp: 'Paste your listing or a link, or record yourself. We fill in the details below.', nudgeH: 'Add your photo', nudgeP: 'Buyers call agents they can see. Your photo shows on every listing.', nudgeB: 'Add photo', send: 'Fill in the details',
+    add_h: 'Add a listing', edit_h: 'Edit listing', ai_h: 'Property description', moreCue: 'Photos and details below', optTag: 'Optional', detailsH: 'Details', textH: 'Title and description', aiPh: 'Beautiful 4-room garden apartment in RBS A, Nachal Dolev 21…',
+    aiHelp: 'Describe the property, paste a listing or link, or record yourself. We\'ll fill in the form.', nudgeH: 'Add your photo', nudgeP: 'Buyers call agents they can see. Your photo shows on every listing.', nudgeB: 'Add photo', send: 'Fill in the details',
     record: 'Record', stop: 'Done', listening: 'Listening… describe the home', cancelRec: 'Cancel', shot: 'Screenshot', fill: 'Fill in the form', reading: 'Reading your listing…', orForm: 'Or fill in the form yourself below.',
     filled: 'Done. Check the details below.', filledPh: 'Done. Now add photos, then check the details.', aiFail: 'Couldn\'t read it. Try again.', aiNoneImg: 'Couldn\'t find listing details in this image. Try a screenshot of the listing itself.', aiNoneTxt: 'Couldn\'t find listing details in that text. Try pasting the full listing.', aiBlocked: 'That site blocks reading links. Paste the text or add a screenshot.',
     dup: (a, r, p, d) => 'Is this the same home as ' + a + ', ' + r + ', ' + p + ', added ' + d + '?', openThat: 'Open that one', different: 'No, it\'s different',
@@ -133,8 +133,8 @@ const W = {
     pasteMany: 'הדבקת כמה נכסים בבת אחת', pasteManyP: 'מגיע בעדכון הבא.',
     added: d => 'נוסף ' + d, listed: d => 'פורסם ' + d, onRequest: 'מחיר לפי בקשה', undo: 'ביטול', today: 'היום', yesterday: 'אתמול', daysAgo: n => 'לפני ' + n + ' ימים', weeksAgo: n => n === 1 ? 'לפני שבוע' : n === 2 ? 'לפני שבועיים' : 'לפני ' + n + ' שבועות', monthsAgo: n => n === 1 ? 'לפני חודש' : 'לפני ' + n + ' חודשים',
     rooms: 'חדרים', room1: 'חדר', sqm: 'מ״ר', floor: 'קומה', ground: 'קומת כניסה', groundShort: 'כניסה', month: 'לחודש',
-    add_h: 'הוספת נכס', edit_h: 'עריכת הנכס', ai_h: 'מלאו לי את הטופס', optTag: 'לא חובה', detailsH: 'פרטים', textH: 'כותרת ותיאור', aiPh: 'דירת גן מהממת 4 חדרים ברמב״ש א׳, נחל דולב 21…',
-    aiHelp: 'הדביקו את המודעה או קישור, או הקליטו את עצמכם. אנחנו נמלא את הפרטים למטה.', nudgeH: 'הוסיפו תמונה שלכם', nudgeP: 'קונים מתקשרים לסוכנים שהם רואים. התמונה שלכם מופיעה בכל נכס.', nudgeB: 'הוספת תמונה', send: 'מילוי הפרטים',
+    add_h: 'הוספת נכס', edit_h: 'עריכת הנכס', ai_h: 'תיאור הנכס', moreCue: 'תמונות ופרטים למטה', optTag: 'לא חובה', detailsH: 'פרטים', textH: 'כותרת ותיאור', aiPh: 'דירת גן מהממת 4 חדרים ברמב״ש א׳, נחל דולב 21…',
+    aiHelp: 'תארו את הנכס, הדביקו מודעה או קישור, או הקליטו את עצמכם. אנחנו נמלא את הטופס.', nudgeH: 'הוסיפו תמונה שלכם', nudgeP: 'קונים מתקשרים לסוכנים שהם רואים. התמונה שלכם מופיעה בכל נכס.', nudgeB: 'הוספת תמונה', send: 'מילוי הפרטים',
     record: 'הקלטה', stop: 'סיום', listening: 'מקשיבים… תארו את הנכס', cancelRec: 'ביטול', shot: 'צילום מסך', fill: 'מילוי הטופס', reading: 'קוראים את המודעה…', orForm: 'או מלאו את הטופס בעצמכם למטה.',
     filled: 'מוכן. בדקו את הפרטים למטה.', filledPh: 'מוכן. עכשיו הוסיפו תמונות, ואז בדקו את הפרטים.', aiFail: 'לא הצלחנו לקרוא. נסו שוב.', aiNoneImg: 'לא מצאנו פרטי נכס בתמונה הזו. נסו צילום מסך של המודעה עצמה.', aiNoneTxt: 'לא מצאנו פרטי נכס בטקסט. נסו להדביק את כל המודעה.', aiBlocked: 'האתר הזה חוסם קריאת קישורים. הדביקו את הטקסט או הוסיפו צילום מסך.',
     dup: (a, r, p, d) => 'האם זה אותו נכס כמו ' + a + ', ' + r + ', ' + p + ', שנוסף ' + d + '?', openThat: 'לפתיחת הנכס', different: 'לא, זה נכס אחר',
@@ -188,6 +188,7 @@ const IC = {
   sticker: I('<path d="M20.5 12.5V7a3.5 3.5 0 0 0-3.5-3.5H7A3.5 3.5 0 0 0 3.5 7v10A3.5 3.5 0 0 0 7 20.5h5.5z"/><path d="M20.5 12.5h-4.5a3.5 3.5 0 0 0-3.5 3.5v4.5"/><path d="M8.5 9.5h.01M14.5 9.5h.01" stroke-width="2.6"/><path d="M8.5 13.5c.8 1 2 1.5 3.3 1.4"/>', 22),
   plus: I('<path d="M12 5v14M5 12h14"/>', 20, 'stroke-width="2.4"'), back: I('<path d="M15 18l-6-6 6-6"/>', 22, 'class="flip"'), dots: `<svg width="20" height="20" viewBox="0 0 24 24" fill="#57534E" aria-hidden="true"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg>`,
   post: I('<rect x="3.5" y="3.5" width="17" height="17" rx="3.5"/><circle cx="9" cy="9" r="1.7"/><path d="m20.5 15.5-4.5-4.5-9.5 9.5"/>', 16), home: I('<path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/>', 22), posts: I('<rect x="3.5" y="3.5" width="17" height="17" rx="3.5"/><circle cx="9" cy="9" r="1.7"/><path d="m20.5 15.5-4.5-4.5-9.5 9.5"/>', 22),
+  ai: '<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10 4c.9 5.2 2.8 7.1 8 8-5.2.9-7.1 2.8-8 8-.9-5.2-2.8-7.1-8-8 5.2-.9 7.1-2.8 8-8z"/><path d="M18.5 1.5c.45 2.6 1.4 3.55 4 4-2.6.45-3.55 1.4-4 4-.45-2.6-1.4-3.55-4-4 2.6-.45 3.55-1.4 4-4z"/><path d="M19 16c.3 1.75.95 2.4 2.7 2.7-1.75.3-2.4.95-2.7 2.7-.3-1.75-.95-2.4-2.7-2.7 1.75-.3 2.4-.95 2.7-2.7z"/></svg>',
   user: I('<circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.6 3.1-6 7-6s7 2.4 7 6"/>', 22), spark: I('<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/>', 18),
   mic: I('<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>', 17), img: I('<rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="m21 16-5-5-9 9"/>', 17),
   check: I('<path d="m5 12 5 5 9-10"/>', 16), edit: I('<path d="M4 20h4L19 9l-4-4L4 16z"/>'), eye: I('<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>', 18),
@@ -592,7 +593,7 @@ function vForm() {
   const feats = FEAT_KEYS.filter(k => !COL_FEATS.includes(k) && !HIDDEN_FEATS.includes(k) && (!RENT_ONLY.includes(k) || F.deal === 'rent')).sort((a, b) => w.feats[a].localeCompare(w.feats[b], S.lang));
   const isOn = k => COL_FEATS.includes(k) ? !!F[k] : F.features.includes(k);
   const ai = editing ? '' : `
-    <h2 style="display:flex;align-items:center;gap:8px"><span style="color:var(--blue);display:flex">${IC.spark}</span><span>${esc(w.ai_h)}${opt}</span></h2>
+    <h2 style="display:flex;align-items:center;gap:8px"><span style="color:var(--blue);display:flex">${IC.ai}</span><span>${esc(w.ai_h)}${opt}</span></h2>
     ${recording ? `<div class="recbar"><span class="dot"></span><span style="flex:none;display:flex;flex-direction:column;gap:2px"><span class="recl">${esc(w.listening)}</span><span class="tm" data-rectime>0:00</span></span><canvas data-wave width="300" height="68"></canvas></div>
     <div class="grid2" style="gap:8px"><button class="btn soft" data-a="rec-cancel">${esc(w.cancelRec)}</button><button class="btn rec" data-a="rec-stop">${IC.check}${esc(w.stop)}</button></div>` : `
     <p class="help" style="margin-top:-6px">${esc(w.aiHelp)}</p>
@@ -631,7 +632,7 @@ function vForm() {
   <label class="fld"><span class="lbl">${esc(w.desc)}${opt}</span><textarea class="inp" data-f="description" rows="4" dir="auto">${esc(F.description)}</textarea><span class="help">${esc(w.descHelp)}</span></label></section>
   <section class="fcard"><h2>${esc(w.moreH)}${opt}</h2><div class="feat">${feats.map(k => `<button class="chip" aria-pressed="${isOn(k)}" data-a="feat" data-v="${k}">${esc(w.feats[k])}</button>`).join('')}</div></section>
   ${F.missing ? `<p class="err" data-sum style="display:flex;align-items:center;gap:8px">${IC.warn}${esc(w.need)}</p>` : ''}
-  </main><div class="bottombar"><div class="in"><button class="btn pri big full" data-a="publish" ${F.busy === 'pub' ? 'disabled' : ''}>${esc(editing ? w.saveChanges : w.publish)}</button>${editing ? '' : `<p class="help center" style="font-size:15px">${esc(w.publishHelp)}</p>`}</div></div>`.replace('</main>', `${!F.id && !F.forPost ? `<a class="csvrow" href="#/import"><span style="color:#16A34A;display:flex">${IC.sheet}</span><span style="flex:1;display:flex;flex-direction:column"><b>${esc(w.csv_row)}</b><small>${esc(w.csv_rowS)}</small></span><span class="go">${esc(w.csv_go)}</span></a>` : ''}</main>`);
+  </main><div class="bottombar">${editing ? '' : `<div class="morecue"><button data-a="more-below">${esc(w.moreCue)}${I('<path d="M12 5v14M6 13l6 6 6-6"/>', 18)}</button></div>`}<div class="in"><button class="btn pri big full" data-a="publish" ${F.busy === 'pub' ? 'disabled' : ''}>${esc(editing ? w.saveChanges : w.publish)}</button>${editing ? '' : `<p class="help center" style="font-size:15px">${esc(w.publishHelp)}</p>`}</div></div>`.replace('</main>', `${!F.id && !F.forPost ? `<a class="csvrow" href="#/import"><span style="color:#16A34A;display:flex">${IC.sheet}</span><span style="flex:1;display:flex;flex-direction:column"><b>${esc(w.csv_row)}</b><small>${esc(w.csv_rowS)}</small></span><span class="go">${esc(w.csv_go)}</span></a>` : ''}</main>`);
 }
 function vLive(id, mode) {
   const w = t(), x = S.listings.find(l => l.id === id); if (!x) { setTimeout(() => go('#/listings')); return ''; }
@@ -1255,6 +1256,8 @@ function setLang(l) { S.lang = l; document.documentElement.lang = l; document.do
 const DEPTH = { '': 0, listings: 0, posts: 0, videos: 0, 'admin-agent': 2 };
 // List photos fade in as they load instead of popping in.
 function fadeImgs() { app().querySelectorAll('img.ph, .pthumb img, .lcard > img').forEach(i => { if (i.complete || i.dataset.f) return; i.dataset.f = 1; i.classList.add('fade'); i.addEventListener('load', () => i.classList.add('ld'), { once: true }); i.addEventListener('error', () => i.classList.add('ld'), { once: true }); }); }
+// Add a listing: the 'below' cue shows only at the top of the page.
+addEventListener('scroll', () => document.documentElement.classList.toggle('scrolled', window.scrollY > 40), { passive: true });
 async function render() {
   closeSheet(); setLang(S.lang);
   const h = location.hash || '#/listings', [, r, id, extra] = h.split('/');
@@ -1585,6 +1588,7 @@ document.addEventListener('click', async e => {
     'rec-cancel': () => stopRec(true),
     'ph-del': () => { const [u] = F.photos.splice(+el.dataset.i, 1); render(); F.is_draft ? scheduleSave() : (F.dirty = true); if (F.is_draft && pathOf(u)) db.unload([pathOf(u)]).catch(() => {}); },
     'ph-main': () => { const [u] = F.photos.splice(+el.dataset.i, 1); F.photos.unshift(u); render(); F.is_draft ? scheduleSave() : (F.dirty = true); },
+    'more-below': () => { const c = document.querySelector('.photos')?.closest('section'); if (c) window.scrollTo({ top: c.getBoundingClientRect().top + window.scrollY - 76, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); },
     fill: () => fillAI(), rec: () => startRec(), 'rec-stop': () => stopRec(), 'dup-ok': () => { F.dupOk = true; render(); }, publish: () => publish(),
     'logo-del': async () => { try { await db.updateMe(S.me.id, { logo_url: null }); S.me.logo_url = null; render(); } catch { toast(t().err); } },
     'crop-done': async () => { const b = await S.crop(); uploadHeadshot(b); },

@@ -145,7 +145,7 @@ html[dir=rtl] .tag .tp{transform:scaleX(-1)}
 .topsw a{display:flex;align-items:center;justify-content:center;min-height:40px;border-radius:8px;font-weight:600;font-size:15px;color:var(--t3)}
 .topsw a[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(28,25,23,.16)}
 .fcard{background:#fff;border-radius:14px;border:1px solid var(--line2);box-shadow:var(--sh);padding:16px 14px;display:flex;flex-direction:column;gap:14px}
-.fcard>h2{font-size:17px;font-weight:700;color:var(--ink)}
+.fcard>h2{font-size:17px;font-weight:600;color:var(--ink)}
 .aibox{position:relative;border:1px solid #BDB8B2;border-radius:12px;background:#fff}
 .aibox:focus-within{border-color:var(--blue);box-shadow:0 0 0 3px rgba(10,108,214,.15)}
 .aibox textarea{display:block;width:100%;border:0;outline:0;resize:none;font:inherit;font-size:17px;line-height:1.5;color:var(--ink);padding:12px 14px 4px;min-height:96px;background:none;border-radius:12px}
@@ -476,3 +476,9 @@ img.fade.ld{opacity:1}
 .nudge b{display:block;font-size:16px;font-weight:600;color:var(--ink)}
 .nudge p{margin:2px 0 0;font-size:14px;color:var(--t2);line-height:1.4}
 .nudge .btn.sm{min-height:40px;padding:0 14px;font-size:15px}
+/* Add a listing: cue that the form continues below the fold (21 Dec) */
+.morecue{position:absolute;left:0;right:0;bottom:100%;height:92px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:14px;background:linear-gradient(rgba(255,255,255,0),#fff 85%);pointer-events:none;transition:opacity .2s,visibility .2s}
+.morecue button{pointer-events:auto;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:999px;background:#fff;box-shadow:0 4px 16px rgba(28,25,23,.16);color:var(--ink);font-size:15px;font-weight:600;cursor:pointer}
+.morecue svg{color:var(--blue);animation:cue 1.6s ease-in-out infinite}@keyframes cue{50%{transform:translateY(3px)}}
+.scrolled .morecue,.app:has(textarea:focus,input:focus,select:focus) .morecue{opacity:0;visibility:hidden}
+@media (prefers-reduced-motion:reduce){.morecue svg{animation:none}}
