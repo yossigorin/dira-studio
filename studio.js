@@ -71,7 +71,7 @@ const W = {
     filled: 'Done. Check the details below.', filledPh: 'Done. Now add photos, then check the details.', aiFail: 'Couldn\'t read it. Try again.', aiNoneImg: 'Couldn\'t find listing details in this image. Try a screenshot of the listing itself.', aiNoneTxt: 'Couldn\'t find listing details in that text. Try pasting the full listing.', aiBlocked: 'That site blocks reading links. Paste the text or add a screenshot.',
     dup: (a, r, p, d) => 'Is this the same home as ' + a + ', ' + r + ', ' + p + ', added ' + d + '?', openThat: 'Open that one', different: 'No, it\'s different',
     photos: 'Photos', photosHelp: 'Hold and drag to reorder.', main: 'Main', shotHelp: 'Screenshots are only read by the AI. Photos go on the listing.', uploading: 'Uploading…', addPhotos: 'Add photos',
-    type: 'Type', price: 'Price', roomsL: 'Rooms', roomsHelp: 'The living room counts as a room.', floorHelp: 'Floor 0 is the entrance level.', size: 'Size (m²)', floorL: 'Floor', area: 'Neighborhood', city: 'City', street: 'Street', houseNo: 'Number', houseNoHelp: 'Leave the number empty to hide it.', sHome: 'The home', sLoc: 'Location', headline: 'Title', moreH: 'Property features', moreP: 'Like a safe room or storage, plus a description.', headlineHelp: 'One short line buyers see first. Up to 60 characters.', headlinePh: 'Nachal Dolev garden apartment with parking', descHelp: 'More about the home. Shows on the listing page and in your post caption.', priceHide: 'Hide price', priceHideHelp: 'Buyers see "Price on request".', parkingL: 'Parking', none: 'None',
+    type: 'Type', price: 'Price', roomsL: 'Rooms', roomsHelp: 'The living room counts as a room.', floorHelp: 'Floor 0 is the entrance level.', size: 'Size (m²)', floorL: 'Floor', area: 'Neighborhood', city: 'City', street: 'Street', houseNo: 'Number', houseNoHelp: 'Leave the number empty to hide it.', sHome: 'The home', sLoc: 'Location', headline: 'Title', md_h: 'More details', md_sub: 'Entry date, condition, balcony, arnona and more', md_p: 'Filled-in details show on your Dira Deals listing. Leave out what you don\'t know.', md_entry: 'Entry', md_cond: 'Condition', md_conds: { new: 'New from the developer', renovated: 'Renovated', good: 'Well kept', needs_work: 'Needs work' }, md_balc: 'Balcony (m²)', md_gard: 'Garden (m²)', md_air: 'Air directions', md_dirs: { n: 'North', e: 'East', s: 'South', w: 'West' }, md_ptype: 'Parking type', md_ptypes: { private: 'Private', underground: 'Underground', street: 'Street', shared: 'Shared' }, md_arn: 'Arnona (2 months)', md_vaad: "Va'ad bayit (month)", moreH: 'Property features', moreP: 'Like a safe room or storage, plus a description.', headlineHelp: 'One short line buyers see first. Up to 60 characters.', headlinePh: 'Nachal Dolev garden apartment with parking', descHelp: 'More about the home. Shows on the listing page and in your post caption.', priceHide: 'Hide price', priceHideHelp: 'Buyers see "Price on request".', parkingL: 'Parking', none: 'None',
     features: 'Features', desc: 'Description', publish: 'Publish to Dira Deals', saveChanges: 'Save changes', publishHelp: 'Next, turn it into a social media post.', exclL: 'Mark as exclusive', exclHelp: 'You are the only agent selling this home. Buyers see an Exclusive tag.',
     savedDraft: 'Saved as a draft', saving: 'Saving…', saved: 'Saved', need: 'Fill in the fields marked in red.', e_price: 'Add the price', e_rooms: 'Add the rooms', e_size: 'Add the size', e_floor: 'Add the floor', e_city: 'Choose the city', e_hood: 'Choose the neighborhood', e_street: 'Add the street', e_photos: 'Add at least one photo',
     choose: 'Choose', ptypes: { flat: 'Apartment', garden: 'Garden apartment', penthouse: 'Penthouse', duplex: 'Duplex', cottage: 'Cottage', semi: 'Semi-detached', house: 'House' },
@@ -139,7 +139,7 @@ const W = {
     filled: 'מוכן. בדקו את הפרטים למטה.', filledPh: 'מוכן. עכשיו הוסיפו תמונות, ואז בדקו את הפרטים.', aiFail: 'לא הצלחנו לקרוא. נסו שוב.', aiNoneImg: 'לא מצאנו פרטי נכס בתמונה הזו. נסו צילום מסך של המודעה עצמה.', aiNoneTxt: 'לא מצאנו פרטי נכס בטקסט. נסו להדביק את כל המודעה.', aiBlocked: 'האתר הזה חוסם קריאת קישורים. הדביקו את הטקסט או הוסיפו צילום מסך.',
     dup: (a, r, p, d) => 'האם זה אותו נכס כמו ' + a + ', ' + r + ', ' + p + ', שנוסף ' + d + '?', openThat: 'לפתיחת הנכס', different: 'לא, זה נכס אחר',
     photos: 'תמונות', photosHelp: 'לחצו ארוכה וגררו כדי לשנות סדר.', main: 'ראשית', shotHelp: 'צילומי מסך נקראים רק על ידי ה-AI. התמונות עולות לנכס.', uploading: 'מעלים…', addPhotos: 'הוספת תמונות',
-    type: 'סוג', price: 'מחיר', floorHelp: 'קומה 0 היא קומת הכניסה.', roomsL: 'חדרים', size: 'שטח (מ״ר)', floorL: 'קומה', area: 'שכונה', city: 'עיר', street: 'רחוב', houseNo: 'מספר', houseNoHelp: 'השאירו ריק כדי להסתיר את המספר.', sHome: 'הנכס', sLoc: 'מיקום', headline: 'כותרת', moreH: 'מאפייני הנכס', moreP: 'כמו ממ״ד או מחסן, ותיאור.', headlineHelp: 'שורה קצרה שקונים רואים קודם. עד 60 תווים.', headlinePh: 'דירת גן בנחל דולב עם חניה', descHelp: 'עוד על הנכס. מופיע בעמוד הנכס ובטקסט של הפוסט.', priceHide: 'הסתרת המחיר', priceHideHelp: 'קונים רואים "מחיר לפי בקשה".', parkingL: 'חניה', none: 'אין',
+    type: 'סוג', price: 'מחיר', floorHelp: 'קומה 0 היא קומת הכניסה.', roomsL: 'חדרים', size: 'שטח (מ״ר)', floorL: 'קומה', area: 'שכונה', city: 'עיר', street: 'רחוב', houseNo: 'מספר', houseNoHelp: 'השאירו ריק כדי להסתיר את המספר.', sHome: 'הנכס', sLoc: 'מיקום', headline: 'כותרת', md_h: 'פרטים נוספים', md_sub: 'תאריך כניסה, מצב, מרפסת, ארנונה ועוד', md_p: 'פרטים שתמלאו יופיעו בנכס ב-Dira Deals. מה שלא ידוע, אפשר לדלג.', md_entry: 'כניסה', md_cond: 'מצב', md_conds: { new: 'חדש מקבלן', renovated: 'משופץ', good: 'שמור', needs_work: 'דורש שיפוץ' }, md_balc: 'מרפסת (מ״ר)', md_gard: 'גינה (מ״ר)', md_air: 'כיווני אוויר', md_dirs: { n: 'צפון', e: 'מזרח', s: 'דרום', w: 'מערב' }, md_ptype: 'סוג חניה', md_ptypes: { private: 'פרטית', underground: 'תת-קרקעית', street: 'ברחוב', shared: 'משותפת' }, md_arn: 'ארנונה לחודשיים', md_vaad: 'ועד בית לחודש', moreH: 'מאפייני הנכס', moreP: 'כמו ממ״ד או מחסן, ותיאור.', headlineHelp: 'שורה קצרה שקונים רואים קודם. עד 60 תווים.', headlinePh: 'דירת גן בנחל דולב עם חניה', descHelp: 'עוד על הנכס. מופיע בעמוד הנכס ובטקסט של הפוסט.', priceHide: 'הסתרת המחיר', priceHideHelp: 'קונים רואים "מחיר לפי בקשה".', parkingL: 'חניה', none: 'אין',
     features: 'מאפיינים', desc: 'תיאור', publish: 'פרסום ב-Dira Deals', saveChanges: 'שמירת השינויים', publishHelp: 'בשלב הבא: הפיכה לפוסט לרשתות החברתיות.', exclL: 'סימון כנכס בבלעדיות', exclHelp: 'רק אתם משווקים את הנכס הזה. קונים יראו תגית בלעדיות.',
     savedDraft: 'נשמר כטיוטה', saving: 'שומרים…', saved: 'נשמר', need: 'מלאו את השדות שמסומנים באדום.', e_price: 'הוסיפו מחיר', e_rooms: 'הוסיפו מספר חדרים', e_size: 'הוסיפו שטח', e_floor: 'הוסיפו קומה', e_city: 'בחרו עיר', e_hood: 'בחרו שכונה', e_street: 'הוסיפו רחוב', e_photos: 'הוסיפו לפחות תמונה אחת',
     choose: 'בחירה', ptypes: { flat: 'דירה', garden: 'דירת גן', penthouse: 'פנטהאוז', duplex: 'דופלקס', cottage: 'קוטג׳', semi: 'דו־משפחתי', house: 'בית' },
@@ -580,8 +580,8 @@ async function importCreate() {
 }
 
 /* form */
-const emptyForm = () => ({ id: null, deal: 'sale', property_type: 'flat', price: '', price_hidden: false, rooms: '', size_sqm: '', floor: '', city_id: '', neighborhood_id: '', street: '', house_no: '', features: [], exclusive: false, ready_now: false, parking: 0, headline: '', description: '', photos: [], is_draft: true, status: 'active', aiText: '', filled: false, aiMsg: '', dup: null, dupOk: false, missing: null, busy: '', uploading: 0 });
-function formFrom(x) { return { ...emptyForm(), id: x.id, deal: x.deal, property_type: x.property_type || 'flat', price: x.price ?? '', price_hidden: !!x.price_hidden, rooms: x.rooms ?? '', size_sqm: x.size_sqm ?? '', floor: x.floor ?? '', city_id: x.city_id ?? '', neighborhood_id: x.neighborhood_id ?? '', street: x.street || '', house_no: x.house_no || '', features: (x.features || []).slice(), exclusive: !!x.exclusive, ready_now: !!x.ready_now, parking: x.parking || 0, headline: (S.lang === 'he' ? x.title_he : x.title_en) || x.headline || '', description: (S.lang === 'he' ? x.description_he : x.description_en) || x.description || '', photos: (x.photos || []).slice(), is_draft: x.is_draft, status: x.status, dupOk: true, slug: x.slug }; }
+const emptyForm = () => ({ id: null, deal: 'sale', property_type: 'flat', price: '', price_hidden: false, rooms: '', size_sqm: '', floor: '', city_id: '', neighborhood_id: '', street: '', house_no: '', features: [], exclusive: false, ready_now: false, parking: 0, headline: '', description: '', photos: [], is_draft: true, status: 'active', entry_date: '', condition: '', balcony_sqm: '', garden_sqm: '', air_dirs: [], parking_type: '', arnona: '', vaad: '', mdOpen: false, aiText: '', filled: false, aiMsg: '', dup: null, dupOk: false, missing: null, busy: '', uploading: 0 });
+function formFrom(x) { return { ...emptyForm(), id: x.id, deal: x.deal, property_type: x.property_type || 'flat', price: x.price ?? '', price_hidden: !!x.price_hidden, rooms: x.rooms ?? '', size_sqm: x.size_sqm ?? '', floor: x.floor ?? '', city_id: x.city_id ?? '', neighborhood_id: x.neighborhood_id ?? '', street: x.street || '', house_no: x.house_no || '', features: (x.features || []).slice(), exclusive: !!x.exclusive, ready_now: !!x.ready_now, parking: x.parking || 0, headline: (S.lang === 'he' ? x.title_he : x.title_en) || x.headline || '', description: (S.lang === 'he' ? x.description_he : x.description_en) || x.description || '', photos: (x.photos || []).slice(), is_draft: x.is_draft, status: x.status, dupOk: true, slug: x.slug, entry_date: x.entry_date ? String(x.entry_date).slice(0, 7) : '', condition: x.condition || '', balcony_sqm: x.balcony_sqm ?? '', garden_sqm: x.garden_sqm ?? '', air_dirs: (x.air_dirs || []).slice(), parking_type: x.parking_type || '', arnona: x.arnona ?? '', vaad: x.vaad ?? '' }; }
 const fmtNum = v => v === '' || v == null ? '' : Number(String(v).replace(/[^\d]/g, '') || 0).toLocaleString('en-US');
 function vForm() {
   const w = t(), F = S.form, editing = F.id && !F.is_draft;
@@ -633,9 +633,23 @@ function vForm() {
 </section>
   <section class="fcard"><h2>${esc(w.textH)}</h2><label class="fld"><span class="lbl" style="display:flex;align-items:baseline"><span style="flex:1">${esc(w.headline)}</span><span class="cnt" data-hlcount>${F.headline.length}/60</span></span><input class="inp" data-f="headline" maxlength="60" value="${esc(F.headline)}" placeholder="${esc(w.headlinePh)}" dir="auto"></label>
   <label class="fld"><span class="lbl">${esc(w.desc)}${opt}</span><textarea class="inp" data-f="description" rows="4" dir="auto">${esc(F.description)}</textarea><span class="help">${esc(w.descHelp)}</span></label></section>
-  <section class="fcard"><h2>${esc(w.moreH)}${opt}</h2><div class="feat">${feats.map(k => `<button class="chip" aria-pressed="${isOn(k)}" data-a="feat" data-v="${k}">${esc(w.feats[k])}</button>`).join('')}</div></section>
+  <section class="fcard"><h2>${esc(w.moreH)}${opt}</h2><div class="feat">${feats.map(k => `<button class="chip ichip" aria-pressed="${isOn(k)}" data-a="feat" data-v="${k}">${FICON[k] ? `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${FICON[k]}</svg>` : ''}${esc(w.feats[k])}</button>`).join('')}</div></section>
+  ${mdSection(F, w, opt)}
   ${F.missing ? `<p class="err" data-sum style="display:flex;align-items:center;gap:8px">${IC.warn}${esc(w.need)}</p>` : ''}
   </main><div class="bottombar">${editing ? '' : `<div class="morecue"><button data-a="more-below">${esc(w.moreCue)}${I('<path d="M12 5v14M6 13l6 6 6-6"/>', 18)}</button></div>`}<div class="in"><button class="btn pri big full" data-a="publish" ${F.busy === 'pub' ? 'disabled' : ''}>${esc(editing ? w.saveChanges : w.publish)}</button>${editing ? '' : `<p class="help center" style="font-size:15px">${esc(w.publishHelp)}</p>`}</div></div>`.replace('</main>', `${!F.id && !F.forPost ? `<a class="csvrow" href="#/import"><span style="color:#16A34A;display:flex">${IC.sheet}</span><span style="flex:1;display:flex;flex-direction:column"><b>${esc(w.csv_row)}</b><small>${esc(w.csv_rowS)}</small></span><span class="go">${esc(w.csv_go)}</span></a>` : ''}</main>`);
+}
+function mdSection(F, w, opt) {
+  const filled = !!(F.entry_date || F.condition || F.balcony_sqm !== '' || F.garden_sqm !== '' || (F.air_dirs || []).length || F.parking_type || F.arnona !== '' || F.vaad !== '');
+  const open = F.mdOpen || filled;
+  if (!open) return `<button class="fcard mdclosed" data-a="md-open"><span style="flex:1;text-align:start"><b>${esc(w.md_h)}${opt}</b><small>${esc(w.md_sub)}</small></span><span class="mdplus">${I('<path d="M12 5v14M5 12h14"/>', 18)}</span></button>`;
+  const num = (k, label, pfx) => `<label class="fld"><span class="lbl">${esc(label)}</span>${pfx ? `<span class="inp pfx"><span>₪</span><input data-f="${k}" inputmode="numeric" maxlength="6" dir="ltr" value="${esc(F[k] ?? '')}"></span>` : `<input class="inp" data-f="${k}" inputmode="numeric" maxlength="5" dir="ltr" value="${esc(F[k] ?? '')}">`}</label>`;
+  const chipRow = (a, map, on) => `<div class="feat">${Object.entries(map).map(([k, l]) => `<button class="chip" aria-pressed="${on(k)}" data-a="${a}" data-v="${k}">${esc(l)}</button>`).join('')}</div>`;
+  return `<section class="fcard"><h2>${esc(w.md_h)}${opt}</h2><p class="help" style="margin:-4px 0 4px">${esc(w.md_p)}</p>
+  <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:end" class="mdgrid"><label class="fld"><span class="lbl">${esc(w.md_entry)}</span><input class="inp" type="month" data-f="entry_date" value="${esc(F.entry_date || '')}" dir="ltr"></label>
+  <label class="fld"><span class="lbl">${esc(w.md_ptype)}</span><select class="inp" data-f="parking_type"><option value="">${esc(w.choose)}</option>${Object.entries(w.md_ptypes).map(([k, l]) => `<option value="${k}" ${F.parking_type === k ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select></label>
+  ${num('balcony_sqm', w.md_balc)}${num('garden_sqm', w.md_gard)}${num('arnona', w.md_arn, true)}${num('vaad', w.md_vaad, true)}</div>
+  <div class="fld"><span class="lbl">${esc(w.md_cond)}</span>${chipRow('md-cond', w.md_conds, k => F.condition === k)}</div>
+  <div class="fld"><span class="lbl">${esc(w.md_air)}</span>${chipRow('md-air', w.md_dirs, k => (F.air_dirs || []).includes(k))}</div></section>`;
 }
 function vLive(id, mode) {
   const w = t(), x = S.listings.find(l => l.id === id); if (!x) { setTimeout(() => go('#/listings')); return ''; }
@@ -1370,6 +1384,8 @@ async function copyGooglePhoto(url) {
   catch { try { await db.updateMe(S.me.id, { headshot_url: url }); S.me.headshot_url = url; } catch {} }
   render();
 }
+// Lets diradeals.com show "Edit in Dira Studio" on this agent's own listings. Not a sign-in: editing still needs the Studio login.
+function ownerCookie(id) { try { if (!/diradeals\.com$/.test(location.hostname)) return; document.cookie = `dd_agent=${id || ''}; domain=.diradeals.com; path=/; max-age=${id ? 31536000 : 0}; secure; samesite=lax`; } catch {} }
 async function loadAll(as) {
   const self = S.session.user.id, uid = as || self; S.actAs = as || null;
   const [me, pl, ls] = await Promise.all([db.me(uid), S.cities.length ? null : db.places(), db.listings(uid)]);
@@ -1384,11 +1400,12 @@ async function loadAll(as) {
   const pic = gm.avatar_url || gm.picture;
   if (!S.me.headshot_url && pic && !FAKE) copyGooglePhoto(pic.replace(/=s\d+-c$/, '=s600-c'));
   S.events = await db.events(ls.filter(x => !x.is_draft).map(x => x.id));
+  if (!as) ownerCookie(self);
   S.loaded = true;
 }
 async function onSession(s) {
   const had = S.session?.user?.id; S.session = s;
-  if (!s) { S.loaded = false; S.me = null; S.listings = []; render(); return; }
+  if (!s) { ownerCookie(null); S.loaded = false; S.me = null; S.listings = []; render(); return; }
   if (had === s.user.id && S.loaded) return;
   S.loaded = false; render();
   try { await loadAll(); } catch (e) { console.error(e); toast(t().err); }
@@ -1478,7 +1495,9 @@ function rowFromForm(F) {
     floor: noFloor ? null : garden ? 0 : F.floor === '' ? null : Math.round(Number(F.floor)) || 0,
     city_id: F.city_id ? +F.city_id : (S.hoods.find(h => h.id == F.neighborhood_id)?.city_id ?? null), neighborhood_id: F.neighborhood_id ? +F.neighborhood_id : null, street: F.street.trim() || null, house_no: F.house_no.trim() || null,
     features: F.features.filter(k => FEAT_KEYS.includes(k) && !COL_FEATS.includes(k) && (!RENT_ONLY.includes(k) || F.deal === 'rent')), exclusive: !!F.exclusive, ready_now: !!F.ready_now, parking: F.parking || null,
-    photos: F.photos, main_photo_url: F.photos[0] || null, lang: S.lang, headline: F.headline.trim() || null, description: F.description.trim() || null
+    photos: F.photos, main_photo_url: F.photos[0] || null, lang: S.lang, headline: F.headline.trim() || null, description: F.description.trim() || null,
+    entry_date: /^\d{4}-\d{2}$/.test(F.entry_date || '') ? F.entry_date + '-01' : null, condition: F.condition || null, balcony_sqm: num(F.balcony_sqm) == null ? null : Math.round(num(F.balcony_sqm)), garden_sqm: num(F.garden_sqm) == null ? null : Math.round(num(F.garden_sqm)),
+    air_dirs: (F.air_dirs || []).length ? F.air_dirs : null, parking_type: F.parking_type || null, arnona: num(F.arnona) == null ? null : Math.round(num(F.arnona)), vaad: num(F.vaad) == null ? null : Math.round(num(F.vaad))
   };
   r['title_' + S.lang] = r.headline; r['description_' + S.lang] = r.description;
   return r;
@@ -1637,6 +1656,9 @@ document.addEventListener('click', async e => {
     'add-menu': () => { const w = t(); sheet(`<h2 style="font-size:20px;font-weight:700;margin:4px 4px 12px">${esc(w.i_addH)}</h2><div style="display:flex;flex-direction:column;gap:10px"><a class="card opt" href="#/add">${IC.plus}<span><b>${esc(w.add_one)}</b><small>${esc(w.add_oneP)}</small></span></a><a class="card opt" href="#/import">${I('<rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M4 9h16M4 15h16M10 3v18"/>', 22)}<span><b>${esc(w.add_sheet)}</b><small>${esc(w.add_sheetP)}</small></span></a></div>`); },
     'f-deal': () => { S.filter.deal = el.dataset.v; render(); },
     deal: () => { F.deal = el.dataset.v; render(); F.is_draft ? scheduleSave() : (F.dirty = true); },
+    'md-open': () => { F.mdOpen = true; render(); },
+    'md-cond': () => { F.condition = F.condition === el.dataset.v ? '' : el.dataset.v; render(); F.is_draft ? scheduleSave() : (F.dirty = true); },
+    'md-air': () => { const k = el.dataset.v, A = F.air_dirs || []; F.air_dirs = A.includes(k) ? A.filter(x => x !== k) : [...A, k]; render(); F.is_draft ? scheduleSave() : (F.dirty = true); },
     feat: () => { const k = el.dataset.v; if (COL_FEATS.includes(k)) F[k] = el.type === 'checkbox' ? el.checked : !F[k]; else F.features = F.features.includes(k) ? F.features.filter(x => x !== k) : [...F.features, k]; if (el.type !== 'checkbox') el.setAttribute('aria-pressed', String(COL_FEATS.includes(k) ? F[k] : F.features.includes(k))); F.is_draft ? scheduleSave() : (F.dirty = true); },
     more: () => { F.more = true; render(); },
     parking: () => { F.parking = +el.dataset.v; render(); F.is_draft ? scheduleSave() : (F.dirty = true); },

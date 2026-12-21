@@ -531,3 +531,12 @@ img.fade.ld{opacity:1}
 .vaddt{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;aspect-ratio:9/16;border:1.5px dashed #A9C6EC;background:#F5F9FE;border-radius:12px;color:#0A6CD6;font:inherit;font-size:14px;font-weight:500;cursor:pointer;padding:10px;text-align:center}
 .vgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
 .vaddt{align-self:start;width:100%}
+/* More details (optional) and feature chips with icons */
+.ichip{display:inline-flex;align-items:center;gap:6px}
+.ichip svg{flex:none;opacity:.8}
+.mdclosed{display:flex;align-items:center;gap:12px;width:100%;border:0;cursor:pointer;font:inherit;color:inherit;text-align:start}
+.mdclosed b{display:block;font-size:17px;font-weight:600;color:var(--ink)}
+.mdclosed small{display:block;font-size:14px;color:var(--t3);margin-top:2px}
+.mdplus{width:34px;height:34px;border-radius:50%;background:#EEF4FC;color:var(--blue);display:flex;align-items:center;justify-content:center;flex:none}
+.fcard.mdclosed{flex-direction:row;align-items:center}
+.mdgrid .fld,.mdgrid .inp{min-width:0;width:100%;box-sizing:border-box}
