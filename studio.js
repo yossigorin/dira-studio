@@ -811,6 +811,34 @@ function stCenter(k) {
   return { x: (g.left + g.width / 2 - c.left) / c.width, y: (g.top + g.height / 2 - c.top) / c.height, s };
 }
 function stPos(P) { return { ...ST_DEF[P.kind], ...{ s: ST_ROUND.includes(P.sticker) ? .22 : .29 }, ...(P.stPos?.[P.kind] || {}) }; }
+// Feature icons, the same line set as the Dira Deals listing page
+const FICON = {
+  type: '<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/>',
+  rooms: '<path d="M5 21V4.5A1.5 1.5 0 0 1 6.5 3h11A1.5 1.5 0 0 1 19 4.5V21"/><path d="M3 21h18"/><circle cx="15" cy="12.5" r="1"/>',
+  size: '<rect x="3.5" y="3.5" width="17" height="17" rx="2"/><path d="M8 3.5v3M12 3.5v4M16 3.5v3M3.5 8h3M3.5 12h4M3.5 16h3"/>',
+  floor: '<path d="M3 20h5v-4h4v-4h4V8h5"/>',
+  parking: '<path d="M5 16.5V12l2-5h10l2 5v4.5z"/><path d="M5 16.5V19M19 16.5V19M5 12h14"/><circle cx="8.5" cy="14.3" r=".9"/><circle cx="15.5" cy="14.3" r=".9"/>',
+  ppm: '<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8" r="1.4"/>',
+  entry: '<rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
+  cond: '<path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/>',
+  air: '<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/>',
+  arnona: '<path d="M3 21h18M5 21V10M19 21V10M9 21v-7M15 21v-7"/><path d="M2.5 10 12 4l9.5 6z"/>',
+  vaad: '<rect x="5" y="3" width="14" height="18" rx="1.5"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M9 15h2M13 15h2M11 21v-3h2v3"/>',
+  exclusive: '<path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/>',
+  ready_now: '<circle cx="7.5" cy="15.5" r="3.5"/><path d="m10 13 9.5-9.5M16 7l2.5 2.5M13.5 9.5l2 2"/>',
+  renovated: '<rect x="3" y="3.5" width="14" height="6" rx="1.5"/><path d="M17 6.5h2.5v5H11v3"/><rect x="9.8" y="14.5" width="2.4" height="6.5" rx="1"/>',
+  sukkah_balcony: '<path d="M2.5 9h19M4.5 9 7 4.5h10L19.5 9"/><path d="M5 9v11.5M19 9v11.5M3 20.5h18"/><path d="M9 9v3M12 9v4M15 9v3"/>',
+  safe_room: '<path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="m9 12 2 2 4-4"/>',
+  storage: '<path d="M3.5 7.5 12 3.5l8.5 4v9L12 20.5l-8.5-4z"/><path d="M3.5 7.5 12 11.5l8.5-4M12 11.5v9"/>',
+  elevator: '<rect x="4.5" y="3" width="15" height="18" rx="2"/><path d="M12 3v18"/><path d="m7 10.5 1.5-2 1.5 2M14 9l1.5 2 1.5-2"/>',
+  shabbat_elevator: '<rect x="4.5" y="3" width="15" height="18" rx="2"/><path d="M12 3v18"/><path d="M8.2 13.5v4M15.8 13.5v4"/><path d="M8.2 11.5c.9-.7.9-1.6 0-2.4-.9.8-.9 1.7 0 2.4zM15.8 11.5c.9-.7.9-1.6 0-2.4-.9.8-.9 1.7 0 2.4z"/>',
+  garden: '<path d="M12 21v-8"/><path d="M12 13c0-4.2 3-6.5 7.5-6.5 0 4.2-3 6.5-7.5 6.5zM12 15.5c0-3.3-2.5-5.5-6.5-5.5 0 3.3 2.5 5.5 6.5 5.5z"/><path d="M7 21h10"/>',
+  balcony: '<path d="M7 12.5V4h10v8.5"/><path d="M3 12.5h18M3 21h18M5 12.5V21M9 12.5V21M15 12.5V21M19 12.5V21"/>',
+  view: '<path d="m2.5 20 6.5-10.5 4 6 3-4 5.5 8.5z"/><circle cx="17" cy="5.5" r="2"/>',
+  ac: '<path d="M12 2.5v19M3.8 7.2l16.4 9.6M20.2 7.2 3.8 16.8"/><path d="m9.5 4 2.5 2 2.5-2M9.5 20l2.5-2 2.5 2"/>',
+  accessible: '<circle cx="12.5" cy="4.5" r="1.6"/><path d="M10.5 8.5h3.5l.8 5.5h4.2l1.5 5"/><path d="M10 11.5a5 5 0 1 0 6 6.5"/>',
+  furnished: '<path d="M5 11V8.5A2.5 2.5 0 0 1 7.5 6h9A2.5 2.5 0 0 1 19 8.5V11"/><path d="M3 12.5a2 2 0 0 1 4 0V15h10v-2.5a2 2 0 0 1 4 0V19H3z"/><path d="M5 19v2M19 19v2"/>',
+};
 function postCard(x, P) {
   const html = postCardBase(x, P).replace(/(class="pcard" dir="\w+" style=")/, '$1position:relative;');
   if (!P.sticker || !STICKERS.includes(P.sticker)) return html;
@@ -825,9 +853,10 @@ function postCardBase(x, P) {
   const bg = P.bg, light = isLight(bg), fg = light ? '#1C1917' : '#FFFFFF', sub = light ? '#57534E' : 'rgba(255,255,255,.85)', line = light ? 'rgba(28,25,23,.14)' : 'rgba(255,255,255,.22)';
   const chipbg = light ? 'rgba(28,25,23,.07)' : 'rgba(255,255,255,.16)', tagfg = isLight(P.tag) ? '#1C1917' : '#FFFFFF';
   const FO = POST_FONTS[Math.min(P.font || 0, POST_FONTS.length - 1)], ff = FO[lang], hf = (lang === 'he' ? FO.headHe : FO.headEn) || ff, m = S.me || {}, head = inLang(P.headline ?? postHeadline(x, P), lang);
-  const feats = [...(x.exclusive ? ['exclusive'] : []), ...(x.ready_now ? ['ready_now'] : []), ...(x.features || [])].slice(0, story ? 4 : 0);
+  const allF = [...(x.exclusive ? ['exclusive'] : []), ...(x.ready_now ? ['ready_now'] : []), ...(x.features || [])], feats = allF.slice(0, story ? 4 : 0), moreF = story ? allF.length - feats.length : 0;
   const FW = W[lang].feats, start = lang === 'he' ? 'right' : 'left';
-  const chips = feats.map(k => `<span style="font-size:12.5px;font-weight:600;padding:4px 10px;border-radius:999px;background:${chipbg};color:${fg};white-space:nowrap">${esc(FW[k] || k)}</span>`).join('');
+  const chipI = k => FICON[k] ? `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none">${FICON[k]}</svg>` : '';
+  const chips = feats.map(k => `<span style="display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:600;padding:4px 10px 4px 8px;border-radius:999px;background:${chipbg};color:${fg};white-space:nowrap">${chipI(k)}${esc(FW[k] || k)}</span>`).join('') + (moreF > 0 ? `<span style="font-size:12.5px;font-weight:600;padding:4px 10px;border-radius:999px;border:1px solid ${line};color:${sub};white-space:nowrap">${esc(lang === 'he' ? (moreF === 1 ? '+1 נוסף' : '+' + moreF + ' נוספים') : '+' + moreF + ' more')}</span>` : '');
   const tagEl = TAGMODE() !== 'photo' ? '' : `<span style="position:absolute;top:12px;${start}:12px;background:${P.tag};color:${tagfg};font-size:13px;font-weight:700;letter-spacing:.06em;border-radius:6px;padding:5px 10px;font-family:${ff};box-shadow:0 2px 6px rgba(0,0,0,.18)">${esc(postTagText(x, lang))}</span>`;
   const tagIn = `<span style="flex:none;background:${P.tag};color:${tagfg};font-size:13px;font-weight:700;letter-spacing:${lang === 'he' ? 0 : '.06em'};border-radius:6px;padding:6px 10px;font-family:${ff};line-height:1">${esc(postTagText(x, lang))}</span>`;
   const desc = story ? inLang((lang === 'he' ? x.description_he : x.description_en) || (x.lang === lang ? x.description : '') || '', lang) : '';
