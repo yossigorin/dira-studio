@@ -376,8 +376,6 @@ main{padding-bottom:calc(170px + env(safe-area-inset-bottom))}
 .prow b{font-size:16px;font-weight:600;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.prow small{font-size:13px;color:var(--t3)}
 .prow[hidden]{display:none}
 /* post editor: details come from the listing */
-.fromL{padding:14px 16px;display:flex;flex-direction:column;gap:8px}
-.fromL>span{font-size:14px;color:var(--t2)}.fromL small{font-size:13px;color:var(--t3);text-align:center}
 /* notes */
 .npnote{display:flex;gap:10px;align-items:flex-start;background:#F0FDF4;color:#14532D;border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.45}
 .npnote svg{flex:none;color:#16A34A}
@@ -482,3 +480,5 @@ img.fade.ld{opacity:1}
 .morecue svg{color:var(--blue);animation:cue 1.6s ease-in-out infinite}@keyframes cue{50%{transform:translateY(3px)}}
 .scrolled .morecue,.app:has(textarea:focus,input:focus,select:focus) .morecue{opacity:0;visibility:hidden}
 @media (prefers-reduced-motion:reduce){.morecue svg{animation:none}}
+/* Create a post: edit listing details is a plain link under the preview (21 Dec) */
+.peditL{align-self:center;min-height:44px;padding:0 12px;margin:-4px 0 -12px}

@@ -36,7 +36,7 @@ const W = {
     i_again: 'Upload your full list anytime. We add the new ones and update the ones you already have. Nothing is added twice.', i_new: 'New', i_same: 'No changes', i_updP: (a, b) => `Price updated: ${a} → ${b}`, i_upd: 'Details updated',
     i_go: (n, u) => ([n ? `Add ${n}` : '', u ? `update ${u}` : ''].filter(Boolean).join(' and ').replace(/^./, c => c.toUpperCase())) || 'Nothing to add', i_updDone: n => n === 1 ? '1 listing updated' : n + ' listings updated',
     p_keep: 'Save', p_out: 'Share or download', p_kept: 'Saved to My posts', p_view: 'View', p_o1: 'Share to Instagram, WhatsApp or Facebook', p_o1s: 'The caption is copied, ready to paste.', p_o2: 'Save to my phone', p_o2s: 'Adds the image to your photos.', p_o2d: 'Download the image', p_o2ds: 'Saves it to your computer.', p_either: 'Either way, it is also saved in My posts.',
-    p_fromL: 'Price, rooms and address come from the listing.', p_editL: 'Edit listing details', p_editLs: 'Changes show on this post and on Dira Deals.',
+    p_editL: 'Edit listing details', 
     pm_edit: 'Edit post', pm_share: 'Share or download', pm_listing: 'Edit listing details', pm_del: 'Delete post',
     v_pickH: 'Choose a listing', v_show: 'Show on Dira Deals', v_onL: 'On the listing page', v_onLs: 'Buyers see it with the photos.', v_app: 'Only in my app', v_apps: 'Not on Dira Deals.', v_shareAll: 'You can share any video to WhatsApp, Instagram or Facebook, whichever you pick.',
     v_intro: 'This becomes your intro video on your Dira Deals page. It replaces your current one.', v_save: 'Save video', v_stApp: 'Only in your app', v_stIntroR: 'Your page · home page in review', v_noL: 'Add a listing first, then you can add a video to it.',
@@ -104,7 +104,7 @@ const W = {
     i_again: 'אפשר להעלות את הרשימה המלאה בכל פעם. אנחנו מוסיפים את החדשים ומעדכנים את מה שכבר קיים. שום דבר לא נוסף פעמיים.', i_new: 'חדש', i_same: 'ללא שינוי', i_updP: (a, b) => `המחיר עודכן: ${a} ← ${b}`, i_upd: 'הפרטים עודכנו',
     i_go: (n, u) => [n ? `הוספת ${n}` : '', u ? `עדכון ${u}` : ''].filter(Boolean).join(' ו') || 'אין מה להוסיף', i_updDone: n => n === 1 ? 'נכס אחד עודכן' : n + ' נכסים עודכנו',
     p_keep: 'שמירה', p_out: 'שיתוף או הורדה', p_kept: 'נשמר בפוסטים שלי', p_view: 'לצפייה', p_o1: 'שיתוף לאינסטגרם, וואטסאפ או פייסבוק', p_o1s: 'הכיתוב מועתק ומוכן להדבקה.', p_o2: 'שמירה בטלפון', p_o2s: 'התמונה נוספת לתמונות שלכם.', p_o2d: 'הורדת התמונה', p_o2ds: 'נשמרת במחשב שלכם.', p_either: 'בכל מקרה, הפוסט נשמר גם בפוסטים שלי.',
-    p_fromL: 'המחיר, החדרים והכתובת מגיעים מהנכס.', p_editL: 'עריכת פרטי הנכס', p_editLs: 'השינויים יופיעו בפוסט וגם ב-Dira Deals.',
+    p_editL: 'עריכת פרטי הנכס', 
     pm_edit: 'עריכת הפוסט', pm_share: 'שיתוף או הורדה', pm_listing: 'עריכת פרטי הנכס', pm_del: 'מחיקת הפוסט',
     v_pickH: 'בחירת נכס', v_show: 'הצגה ב-Dira Deals', v_onL: 'בעמוד הנכס', v_onLs: 'קונים רואים אותו יחד עם התמונות.', v_app: 'רק באפליקציה שלי', v_apps: 'לא מופיע ב-Dira Deals.', v_shareAll: 'כל סרטון אפשר לשתף בוואטסאפ, באינסטגרם או בפייסבוק, איפה שתבחרו.',
     v_intro: 'זה יהיה סרטון ההיכרות שלכם בעמוד שלכם ב-Dira Deals. הוא מחליף את הנוכחי.', v_save: 'שמירת הסרטון', v_stApp: 'רק באפליקציה שלכם', v_stIntroR: 'העמוד שלכם · דף הבית בבדיקה', v_noL: 'קודם הוסיפו נכס, ואז אפשר להוסיף לו סרטון.',
@@ -872,8 +872,8 @@ function vPost(listingId, postId) {
   return backHeader(w.p_title, postId ? '#/posts' : '#/listings').replace('</h1>', `</h1>${postId ? `<button class="iconbtn" data-a="p-del" aria-label="${esc(w.p_delete)}" style="margin-inline-start:auto">${IC.trash}</button>` : ''}`) + `<main style="gap:14px;padding-bottom:120px">
   <div class="ptop"><div class="seg" style="grid-template-columns:1fr 1fr;flex:1"><button aria-pressed="${!story}" data-a="p-kind" data-v="post">${esc(w.p_post)}</button><button aria-pressed="${story}" data-a="p-kind" data-v="story">${esc(w.p_story)}</button></div><button class="stbtn" data-a="p-stsheet" aria-label="${esc(w.p_sticker)}" title="${esc(w.p_sticker)}">${IC.sticker}</button></div>
   <div class="pprev" style="width:${pw}px;height:${ph}px;direction:ltr"><div style="transform:scale(${sc});transform-origin:top left;width:360px">${postCard(x, P)}</div></div>
+  <button class="linkbtn peditL" data-a="p-editL" data-id="${x.id}">${esc(w.p_editL)}</button>
   <div class="plinkrow"><span>${esc(w.plRow)}: ${postLink(S.me) ? `<bdi dir="ltr">${esc(postLink(S.me))}</bdi>` : esc(w.plNo)}</span><button class="link" data-a="pl-sheet">${esc(w.plChange)}</button></div>
-  <div class="card fromL"><span>${esc(w.p_fromL)}</span><button class="btn ghost full" data-a="p-editL" data-id="${x.id}">${IC.edit}${esc(w.p_editL)}</button><small>${esc(w.p_editLs)}</small></div>
   <div class="card ppanel">
   ${sec(w.p_style, `<div class="sgrid">${tile('framed', w.p_framed, fr)}${tile('full', w.p_full, fp)}${tile('fade', w.p_fade, fd)}</div>`)}
   ${sec(w.photos, `<div class="pstrip-w"><div class="pstrip">${strip}<label class="ptile add">${I('<path d="M12 5v14M5 12h14"/>', 22)}<span>${esc(w.p_addPhoto)}</span><input type="file" accept="image/*" multiple data-a="p-upload" hidden></label></div></div><p class="help">${esc(w.p_photosHelp)}</p><label class="switch"><input type="checkbox" data-a="p-addlisting" ${P.addToListing ? 'checked' : ''}><span>${esc(w.p_alsoListing)}</span></label>`)}
