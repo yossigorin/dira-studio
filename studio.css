@@ -619,3 +619,10 @@ html[dir=rtl].dsb .sheet{left:auto;right:50%;transform:translate(50%,-50%)}}
 /* Post thumbnails: show the whole story instead of cropping its top (MOCK) */
 .pthumb .im.story img{object-fit:contain;object-position:center;background:#EEF4FC}
 .pthumb .im.story .kind{bottom:auto;top:6px}
+@media (min-width:1100px){
+  html.dsb .sheet .grab{display:none}
+  html.dsb .sheet{animation:dpop .18s ease-out}
+  html.dsb .sheet.closing{animation:fadeout .15s ease-in forwards}
+}
+@keyframes dpop{from{opacity:0;scale:.97}to{opacity:1;scale:1}}
+@media (prefers-reduced-motion:reduce){html.dsb .sheet{animation:none}}
