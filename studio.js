@@ -789,13 +789,14 @@ function postGrid(urls, gap, bg, rad, crops = {}) {
 }
 // The card is laid out at 360 px wide; it is saved at 3x (1080 x 1350 post, 1080 x 1920 story).
 const STICKERS = ['exclusive', 'exclusive-black', 'exclusive-white', 'price-drop', 'price-drop-white', 'sold-box', 'great-investment', 'dream-home', 'dream-home-silver',
-  'band-sold', 'band-exclusive', 'band-listed', 'band-rented', 'btn-hotdeal', 'btn-mustsee', 'emb-newbuild', 'emb-sold', 'emb-listed'];
+  'band-sold', 'band-exclusive', 'band-listed', 'band-rented', 'btn-hotdeal', 'btn-mustsee', 'emb-newbuild', 'emb-sold', 'emb-listed',
+  'plate-sold-usa', 'plate-exclusive-usa', 'plate-sold-blue', 'plate-exclusive-blue', 'plate-sold-gold', 'plate-exclusive-gold', 'plate-sold-il', 'plate-exclusive-il'];
 const STICKER_EN_ONLY = ['btn-mustsee']; // shown in the card's language; these have no Hebrew version
 const stickersFor = lang => STICKERS.filter(k => lang === 'en' || !STICKER_EN_ONLY.includes(k));
 const ST_DEF = { post: { x: .5, y: .34, s: .33 }, story: { x: .5, y: .32, s: .33 } };
 // Round badges fill their whole square, so they start smaller to look the same size as the wide stickers (Yossi 19 Dec 22:16).
 // How much of its square each sticker's artwork fills, so the sticker list shows them all with the same padding (Yossi 19 Dec 22:33).
-const ST_FILL = { 'band-exclusive': 1, 'band-listed': 1, 'band-rented': 1, 'band-sold': 1, 'btn-hotdeal': .955, 'btn-mustsee': .955, 'dream-home': .955, 'dream-home-silver': .955, 'emb-listed': .995, 'emb-newbuild': .995, 'emb-sold': .995, 'exclusive-black': .887, 'exclusive': .887, 'exclusive-white': .887, 'great-investment': 1, 'price-drop': .96, 'price-drop-white': .963, 'sold-box': .792 };
+const ST_FILL = { 'band-exclusive': 1, 'band-listed': 1, 'band-rented': 1, 'band-sold': 1, 'btn-hotdeal': .955, 'btn-mustsee': .955, 'dream-home': .955, 'dream-home-silver': .955, 'emb-listed': .995, 'emb-newbuild': .995, 'emb-sold': .995, 'exclusive-black': .887, 'exclusive': .887, 'exclusive-white': .887, 'great-investment': 1, 'price-drop': .96, 'price-drop-white': .963, 'sold-box': .792, 'plate-sold-usa': .96, 'plate-exclusive-usa': .96, 'plate-sold-blue': .96, 'plate-exclusive-blue': .96, 'plate-sold-gold': .96, 'plate-exclusive-gold': .96, 'plate-sold-il': .96, 'plate-exclusive-il': .96 };
 const ST_ROUND = ['great-investment', 'band-sold', 'band-exclusive', 'band-listed', 'band-rented', 'btn-hotdeal', 'btn-mustsee', 'emb-newbuild', 'emb-sold', 'emb-listed'];
 function stCenter(k) {
   const card = $('.pprev .pcard'), cell = card?.querySelector('[data-pi]'); const s = ST_ROUND.includes(k) ? .22 : .29;
