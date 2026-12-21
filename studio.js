@@ -309,7 +309,7 @@ function ago(iso) {
 }
 const listingUrl = x => `${CFG.site}/${S.lang}/listing/${x.slug}`;
 const pageUrl = () => `${CFG.site}/${S.me?.slug || ''}`;
-function toast(msg, ms = 2600, act) { document.querySelectorAll('.toast').forEach(x => x.remove()); const el = document.createElement('div'); el.className = 'toast'; el.setAttribute('role', 'status'); el.textContent = msg; if (act) { const b = document.createElement('button'); b.textContent = act.label; b.onclick = () => { el.remove(); act.fn(); }; el.appendChild(b); ms = Math.max(ms, 5000); } document.body.appendChild(el); setTimeout(() => el.remove(), ms); }
+function toast(msg, ms = 2600, act) { document.querySelectorAll('.toast').forEach(x => x.remove()); const el = document.createElement('div'); el.className = 'toast'; el.setAttribute('role', 'status'); el.textContent = msg; if (act) { const b = document.createElement('button'); b.textContent = act.label; b.onclick = () => { el.remove(); act.fn(); }; el.appendChild(b); ms = Math.max(ms, 5000); } document.body.appendChild(el); setTimeout(() => { el.classList.add('out'); setTimeout(() => el.remove(), 180); }, ms); }
 async function copy(txt) { try { await navigator.clipboard.writeText(txt); } catch { const a = document.createElement('textarea'); a.value = txt; document.body.appendChild(a); a.select(); document.execCommand('copy'); a.remove(); } toast(t().copied); }
 const isDone = me => !!(me && me.name && me.phone && me.office && (me.verified || S.admin));
 function go(h) { if (location.hash === h) render(); else location.hash = h; }
@@ -634,7 +634,7 @@ function vLive(id, mode) {
   const facts = [x.rooms != null ? `<b style="font-weight:600;color:var(--ink)">${x.rooms}</b> ${esc(w.rooms)}` : '', x.size_sqm ? `<b style="font-weight:600;color:var(--ink)">${x.size_sqm}</b> ${esc(w.sqm)}` : '', x.floor != null && x.floor !== '' && !NO_FLOOR.includes(x.property_type) ? esc(+x.floor === 0 ? w.ground : w.floor + ' ' + x.floor) : ''].filter(Boolean).join(' · ');
   const upd = mode === 'updated';
   const where = [streetLine(x), hoodName(x), cityName(x)].filter(Boolean).join(', ');
-  return `<header class="top"><div class="row back"><a class="iconbtn" href="#/listings" aria-label="${esc(w.back)}">${IC.x}</a><h1 style="font-size:17px;font-weight:600;color:var(--t2)">${esc(w.back)}</h1></div></header><main style="padding:24px 20px 48px;gap:14px"><div style="display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center"><span class="celeb" data-celeb><span style="width:60px;height:60px;border-radius:50%;background:#DCFCE7;display:flex;align-items:center;justify-content:center;color:var(--green)">${IC.big}</span></span><h1 style="font-size:28px;font-weight:700;color:var(--ink)">${esc(upd ? w.updated_h : w.live_h)}</h1><p style="font-size:15px;color:var(--t3)">${esc(upd ? w.updated_p : w.live_p)}</p></div>
+  return `<header class="top"><div class="row back"><a class="iconbtn" href="#/listings" aria-label="${esc(w.back)}">${IC.x}</a><h1 style="font-size:17px;font-weight:600;color:var(--t2)">${esc(w.back)}</h1></div></header><main style="padding:24px 20px 48px;gap:14px"><div style="display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center"><span class="celeb" data-celeb><span class="okpop" style="width:60px;height:60px;border-radius:50%;background:#DCFCE7;display:flex;align-items:center;justify-content:center;color:var(--green)">${IC.big}</span></span><h1 style="font-size:28px;font-weight:700;color:var(--ink)">${esc(upd ? w.updated_h : w.live_h)}</h1><p style="font-size:15px;color:var(--t3)">${esc(upd ? w.updated_p : w.live_p)}</p></div>
   <div class="onddrow"><span>${esc(w.onDD)}</span><span aria-hidden="true">·</span><button class="link" data-a="view" data-id="${x.id}">${esc(w.onDDView)}</button></div>
   <div class="card lcard">${x.photos?.[0] ? `<img src="${esc(x.photos[0])}" alt="">` : ''}<div class="bd"><span class="lab ${x.deal === 'rent' ? 'rent' : ''}">${esc(x.deal === 'rent' ? w.forRent : w.forSale)}<span> · ${esc(w.listed(ago(x.published_at)))}</span></span><b class="price" style="font-size:28px">${esc(fmtPrice(x))}</b>${x.headline ? `<span class="hl">${esc(x.headline)}</span>` : ''}<span style="font-size:17px;color:var(--t2)">${facts}</span><span style="font-size:17px;color:var(--t3)">${esc(where)}</span></div></div>
   <h2 style="font-size:20px;font-weight:700;color:var(--ink);text-align:center;margin-top:14px;line-height:1.35">${esc(w.postQ)}</h2>
@@ -1281,7 +1281,15 @@ async function render() {
     // Motion (Yossi 21 Dec): going deeper slides in from the side, going back slides the other way, switching tabs fades.
     const d = DEPTH[r] ?? (r ? 1 : 0), pd = S.lastDepth ?? d; S.lastDepth = d;
     window.scrollTo(0, 0); const m = app().querySelector('main'); if (m) m.classList.add(d > pd ? 'enter-fwd' : d < pd ? 'enter-back' : 'enter-tab');
-  } else window.scrollTo(0, y);
+    // List rows and post tiles arrive one after another (first 8 only, so it stays quick).
+    app().querySelectorAll('.lrow, .pthumb, .vrow, .mi').forEach((el, i) => { if (i < 8) { el.style.animationDelay = (60 + i * 35) + 'ms'; el.classList.add('rise'); } });
+    S.prevCard = null;
+  } else {
+    window.scrollTo(0, y);
+    // Post maker: the preview blends when style, color, sticker or photos change.
+    const pc = app().querySelector('.pprev .pcard');
+    if (pc) { const k = pc.innerHTML.length + ':' + pc.className + ':' + pc.getAttribute('style'); if (S.prevCard && S.prevCard !== k) { pc.classList.add('blend'); pc.addEventListener('animationend', () => pc.classList.remove('blend'), { once: true }); } S.prevCard = k; }
+  }
   fadeImgs();
   if (r === 'details') checkSlug();
   if (r === 'post') { bindPreview(); prerender(); coach(); }

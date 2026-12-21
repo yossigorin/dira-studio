@@ -438,13 +438,14 @@ main{padding-bottom:calc(170px + env(safe-area-inset-bottom))}
 .onddrow .link{min-height:32px;padding:4px 2px;font-size:14px}
 
 /* Motion (21 Dec): quick, never blocks input, off when the phone asks for less motion */
-main.enter-fwd{animation:inFwd .24s cubic-bezier(.2,.8,.2,1)}
-main.enter-back{animation:inBack .24s cubic-bezier(.2,.8,.2,1)}
-main.enter-tab{animation:fadein .16s ease-out}
+main.enter-fwd{animation:inFwd .3s cubic-bezier(.2,.8,.2,1)}
+main.enter-back{animation:inBack .3s cubic-bezier(.2,.8,.2,1)}
+main.enter-tab{animation:tabIn .22s ease-out}
+@keyframes tabIn{from{opacity:0;transform:translateY(6px)}}
 :root[dir=rtl] main.enter-fwd{animation-name:inBack}
 :root[dir=rtl] main.enter-back{animation-name:inFwd}
-@keyframes inFwd{from{opacity:0;transform:translateX(28px)}}
-@keyframes inBack{from{opacity:0;transform:translateX(-28px)}}
+@keyframes inFwd{from{opacity:0;transform:translateX(44px)}}
+@keyframes inBack{from{opacity:0;transform:translateX(-44px)}}
 .sheet.closing{animation:sheetdown .17s cubic-bezier(.4,0,1,1) forwards;pointer-events:none}
 .sheet-bg.closing{animation:fadeout .17s ease-in forwards;pointer-events:none}
 @keyframes sheetdown{to{transform:translateY(100%)}}
@@ -455,3 +456,15 @@ main.enter-tab{animation:fadein .16s ease-out}
 img.fade{opacity:0;transition:opacity .3s ease}
 img.fade.ld{opacity:1}
 @media (prefers-reduced-motion:reduce){main.enter-fwd,main.enter-back,main.enter-tab,.sheet.closing,.sheet-bg.closing{animation:none}.btn,.iconbtn,.chip,.sttile,.plopt,.lrow,.pthumb,.ptile,.mi,.navtab,.fab{transition:none}img.fade{opacity:1;transition:none}}
+
+/* Motion round 2 (21 Dec) */
+.rise{animation:rise .32s cubic-bezier(.2,.8,.2,1) backwards}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}}
+.pcard.blend{animation:blend .22s ease-out}
+@keyframes blend{from{opacity:.55;transform:scale(.985)}}
+.toast.out{animation:toastout .18s ease-in forwards}
+@keyframes toastout{to{opacity:0;transform:translate(-50%,8px)}}
+.okpop{animation:okpop .5s cubic-bezier(.3,1.6,.5,1) .1s both}
+@keyframes okpop{from{transform:scale(.3);opacity:0}}
+.sheet{animation-duration:.3s}
+@media (prefers-reduced-motion:reduce){.rise,.pcard.blend,.toast.out,.okpop{animation:none}}
