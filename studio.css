@@ -584,3 +584,37 @@ img.fade.ld{opacity:1}
   html.dsb.dform .bottombar{display:none}
   html.dsb.dform main{padding-bottom:60px}
 }
+/* ---------- Computer layout, part 2 (MOCK, not approved) ---------- */
+@media (min-width:1100px){
+  html.dsb:is([data-r=listings],[data-r=posts],[data-r=videos],[data-r=profile],[data-r=admin],[data-r=admin-agent],[data-r=drafts]) .app{max-width:1000px;background:none;box-shadow:none}
+  html.dsb:is([data-r=listings],[data-r=posts],[data-r=videos],[data-r=profile],[data-r=admin],[data-r=admin-agent]) main{padding:36px 32px 80px;gap:20px}
+  /* My listings: two cards per row */
+  html.dsb .lrows{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))}
+  html.dsb .crows{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px}
+  html.dsb[data-r=listings] .stats{max-width:560px}
+  /* Posts: five across */
+  html.dsb .pgrid{grid-template-columns:repeat(5,minmax(0,1fr));gap:18px}
+  /* Videos: five across */
+  html.dsb[data-r=videos] .vgrid{grid-template-columns:repeat(5,minmax(0,1fr))}
+  /* Profile: two columns of cards */
+  html.dsb[data-r=profile] main{display:block;columns:2;column-gap:20px}
+  html.dsb[data-r=profile] main>*{break-inside:avoid;margin-bottom:20px}
+  html.dsb[data-r=profile] main>.ptitle{column-span:all}
+  /* Post maker: preview on one side, settings on the other */
+  html.dsb[data-r=post] .app{max-width:1060px;background:none;box-shadow:none}
+  html.dsb[data-r=post] main{display:grid;grid-template-columns:420px minmax(0,1fr);column-gap:40px;align-items:start;padding:28px 32px 120px}
+  html.dsb[data-r=post] main>*{grid-column:1}
+  html.dsb[data-r=post] main>.ppanel{grid-column:2;grid-row:1 / span 6}
+  html.dsb[data-r=post] main>.pprev{position:sticky;top:96px;justify-self:center}
+  /* Video details: video on one side, details on the other */
+  html.dsb:is([data-r=vnew],[data-r=vedit]) .app{max-width:960px;background:none;box-shadow:none}
+  html.dsb:is([data-r=vnew],[data-r=vedit]) main{display:grid;grid-template-columns:300px minmax(0,1fr);column-gap:40px;align-items:start;padding:28px 32px 120px}
+  html.dsb:is([data-r=vnew],[data-r=vedit]) main>*{grid-column:2}
+  html.dsb:is([data-r=vnew],[data-r=vedit]) main>:first-child{grid-column:1;grid-row:1 / span 6;position:sticky;top:96px}
+  html.dsb:is([data-r=vnew],[data-r=vedit]) .vprev{width:300px}
+  /* Your details: a centered card */
+  html.dsb[data-r=details] .app{max-width:640px}
+}
+@media (min-width:1100px){html.dsb .app>.top{background:#fff;box-shadow:0 0 0 100vmax #fff;clip-path:inset(0 -100vmax -1px -100vmax)}}
+@media (min-width:1100px){html.dsb .sheet{left:50%;right:auto;bottom:auto;top:50%;transform:translate(-50%,-50%);width:480px;max-width:480px;border-radius:18px;padding-bottom:20px;animation:none}
+html[dir=rtl].dsb .sheet{left:auto;right:50%;transform:translate(50%,-50%)}}

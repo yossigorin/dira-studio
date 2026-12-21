@@ -469,7 +469,7 @@ function vListings() {
   ${live.length >= 6 ? `<label class="inp msearch">${IC.search}<input type="search" data-a="m-q" value="${esc(f.q || '')}" placeholder="${esc(w.m_search)}" aria-label="${esc(w.m_search)}"></label>` : ''}
   <div class="chips scroll">${chip('all', w.all + ' ' + live.length)}${n('sale') ? chip('sale', w.forSale + ' ' + n('sale')) : ''}${n('rent') ? chip('rent', w.forRent + ' ' + n('rent')) : ''}${n('attn') ? chip('attn', w.m_attn + ' ' + n('attn')) : ''}${n('sold') ? chip('sold', w.sold + ' ' + n('sold')) : ''}</div></div>` : ''}
   ${!L.length && live.length ? `<p class="help" style="text-align:center;padding:16px 0">${esc(w.m_none)}</p>` : ''}
-  ${many ? `<div style="display:flex;flex-direction:column">${L.map(x => crow(x)).join('')}</div>` : `<div style="display:flex;flex-direction:column;gap:10px">${L.map(x => rowCard(x, st.per[x.id])).join('')}</div>`}</main>` + nav(0);
+  ${many ? `<div class="crows" style="display:flex;flex-direction:column">${L.map(x => crow(x)).join('')}</div>` : `<div class="lrows" style="display:flex;flex-direction:column;gap:10px">${L.map(x => rowCard(x, st.per[x.id])).join('')}</div>`}</main>` + nav(0);
 }
 // What needs the agent's attention on an active listing: no photos, or no post for two weeks.
 function attnOf(x) {
@@ -1370,7 +1370,7 @@ async function render() {
     default: html = vListings();
   }
   const moved = S.lastH !== h; S.lastH = h; const y = window.scrollY;
-  document.documentElement.classList.toggle('dform', r === 'add' || r === 'edit');
+  document.documentElement.classList.toggle('dform', r === 'add' || r === 'edit'); document.documentElement.dataset.r = r || 'listings';
   dSide(r);
   app().innerHTML = html;
   if (moved) {
