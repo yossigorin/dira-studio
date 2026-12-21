@@ -1220,7 +1220,11 @@ function postMenu(pid) {
 
 /* ---------- sheets ---------- */
 function sheet(html) { closeSheet(); document.querySelectorAll('.toast').forEach(x => x.remove()); const bg = document.createElement('div'); bg.className = 'sheet-bg'; bg.dataset.a = 'close-sheet'; const sh = document.createElement('div'); sh.className = 'sheet'; sh.setAttribute('role', 'dialog'); sh.setAttribute('aria-modal', 'true'); sh.innerHTML = '<span class="grab"></span>' + html; document.body.append(bg, sh); sh.querySelector('button')?.focus(); }
-function closeSheet() { document.querySelectorAll('.sheet,.sheet-bg').forEach(e => e.remove()); }
+function closeSheet(anim) {
+  const els = document.querySelectorAll('.sheet,.sheet-bg');
+  if (!anim || matchMedia('(prefers-reduced-motion: reduce)').matches) { els.forEach(e => e.remove()); return; }
+  els.forEach(e => { e.classList.add('closing'); setTimeout(() => e.remove(), 170); });
+}
 // swipe a sheet down to close it
 let shDrag = null, noClickUntil = 0;
 document.addEventListener('pointerdown', e => { const sh = e.target.closest('.sheet'); if (!sh || e.target.closest('input,[data-crop]') || sh.scrollTop > 0) return; shDrag = { sh, y: e.clientY, dy: 0, id: e.pointerId }; });
@@ -1244,6 +1248,9 @@ function confirmDel(id) { const w = t(); sheet(`<p style="font-size:17px;line-he
 /* ---------- render + routing ---------- */
 const app = () => $('#app');
 function setLang(l) { S.lang = l; document.documentElement.lang = l; document.documentElement.dir = l === 'he' ? 'rtl' : 'ltr'; try { localStorage.setItem('ds-lang', l); } catch {} }
+const DEPTH = { '': 0, listings: 0, posts: 0, videos: 0, 'admin-agent': 2 };
+// List photos fade in as they load instead of popping in.
+function fadeImgs() { app().querySelectorAll('img.ph, .pthumb img, .lcard > img').forEach(i => { if (i.complete || i.dataset.f) return; i.dataset.f = 1; i.classList.add('fade'); i.addEventListener('load', () => i.classList.add('ld'), { once: true }); i.addEventListener('error', () => i.classList.add('ld'), { once: true }); }); }
 async function render() {
   closeSheet(); setLang(S.lang);
   const h = location.hash || '#/listings', [, r, id, extra] = h.split('/');
@@ -1269,7 +1276,13 @@ async function render() {
     default: html = vListings();
   }
   const moved = S.lastH !== h; S.lastH = h; const y = window.scrollY;
-  app().innerHTML = html; if (moved) { window.scrollTo(0, 0); const m = app().querySelector('main'); if (m) { m.classList.add('enter'); } } else window.scrollTo(0, y);
+  app().innerHTML = html;
+  if (moved) {
+    // Motion (Yossi 21 Dec): going deeper slides in from the side, going back slides the other way, switching tabs fades.
+    const d = DEPTH[r] ?? (r ? 1 : 0), pd = S.lastDepth ?? d; S.lastDepth = d;
+    window.scrollTo(0, 0); const m = app().querySelector('main'); if (m) m.classList.add(d > pd ? 'enter-fwd' : d < pd ? 'enter-back' : 'enter-tab');
+  } else window.scrollTo(0, y);
+  fadeImgs();
   if (r === 'details') checkSlug();
   if (r === 'post') { bindPreview(); prerender(); coach(); }
   if (r === 'live') celebrate(extra !== 'updated' && S.listings.filter(l => !l.is_draft).length === 1);
@@ -1535,7 +1548,7 @@ document.addEventListener('click', async e => {
   const el = e.target.closest('[data-a]'); if (!el) return;
   const a = el.dataset.a, id = el.dataset.id, F = S.form;
   const handled = {
-    'close-sheet': () => closeSheet(), 'close-sheet-go': () => closeSheet(),
+    'close-sheet': () => closeSheet(true), 'close-sheet-go': () => closeSheet(),
     'p-kind': () => { S.post.P.kind = el.dataset.v; render(); }, 'p-style': () => { S.post.P.style = el.dataset.v; render(); },
     'p-stsheet': () => { const P = S.post.P, w = t(); sheet(`<h2 style="font-size:20px;font-weight:700;margin:4px 4px 14px">${esc(w.p_stickers)}</h2><div class="stgrid">${stickersFor(P.lang).map(k => `<button class="sttile" aria-pressed="${P.sticker === k}" data-a="p-st" data-v="${k}"><img src="stickers/${k}-${P.lang}.svg" alt="" style="width:${(72 / (ST_FILL[k] || 1)).toFixed(1)}%"></button>`).join('')}</div>`); },
     'p-st': () => { const P = S.post.P, v = el.dataset.v; closeSheet(); P.sticker = v; P.stPos ||= {}; P.stPos[P.kind] = stCenter(v); render(); setTimeout(() => coach('st'), 60); },

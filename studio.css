@@ -436,3 +436,22 @@ main{padding-bottom:calc(170px + env(safe-area-inset-bottom))}
 .onddrow{display:flex;align-items:center;justify-content:center;gap:6px;font-size:14px;font-weight:600;color:var(--t3);margin:4px 0 -6px}
 .onddrow>span:first-child{display:inline-flex;align-items:center;gap:5px}
 .onddrow .link{min-height:32px;padding:4px 2px;font-size:14px}
+
+/* Motion (21 Dec): quick, never blocks input, off when the phone asks for less motion */
+main.enter-fwd{animation:inFwd .24s cubic-bezier(.2,.8,.2,1)}
+main.enter-back{animation:inBack .24s cubic-bezier(.2,.8,.2,1)}
+main.enter-tab{animation:fadein .16s ease-out}
+:root[dir=rtl] main.enter-fwd{animation-name:inBack}
+:root[dir=rtl] main.enter-back{animation-name:inFwd}
+@keyframes inFwd{from{opacity:0;transform:translateX(28px)}}
+@keyframes inBack{from{opacity:0;transform:translateX(-28px)}}
+.sheet.closing{animation:sheetdown .17s cubic-bezier(.4,0,1,1) forwards;pointer-events:none}
+.sheet-bg.closing{animation:fadeout .17s ease-in forwards;pointer-events:none}
+@keyframes sheetdown{to{transform:translateY(100%)}}
+@keyframes fadeout{to{opacity:0}}
+.btn,.iconbtn,.chip,.sttile,.plopt,.lrow,.pthumb,.ptile,.mi,.navtab,.fab{transition:transform .12s ease,background-color .15s ease,box-shadow .15s ease}
+.btn:active,.iconbtn:active,.chip:active,.sttile:active,.ptile:active,.fab:active{transform:scale(.96)}
+.lrow:active,.pthumb:active,.mi:active,.plopt:active{transform:scale(.985)}
+img.fade{opacity:0;transition:opacity .3s ease}
+img.fade.ld{opacity:1}
+@media (prefers-reduced-motion:reduce){main.enter-fwd,main.enter-back,main.enter-tab,.sheet.closing,.sheet-bg.closing{animation:none}.btn,.iconbtn,.chip,.sttile,.plopt,.lrow,.pthumb,.ptile,.mi,.navtab,.fab{transition:none}img.fade{opacity:1;transition:none}}
