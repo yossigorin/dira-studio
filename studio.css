@@ -546,3 +546,41 @@ img.fade.ld{opacity:1}
 .hmst.on{color:#B45309}
 .mdmore{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;background:none;border:0;padding:4px 0;font:inherit;font-size:15px;font-weight:500;color:var(--blue);cursor:pointer}
 .mdbox{display:flex;flex-direction:column;gap:18px;border-top:1px solid var(--line2);padding-top:18px}
+/* ---------- Computer layout (from 1100px). Phone layout is unchanged. ---------- */
+#dside,.dact,.dlive,.dprev{display:none}
+@media (min-width:1100px){
+  html.dsb body{padding-inline-start:240px;background:#F7F8FA}
+  html.dsb .app{background:#fff;min-height:100dvh;box-shadow:0 0 0 1px var(--line)}
+  #dside{display:flex;flex-direction:column;gap:6px;position:fixed;top:0;bottom:0;inset-inline-start:0;width:240px;z-index:30;background:#fff;border-inline-end:1px solid var(--line);padding:22px 16px;box-sizing:border-box}
+  #dside .dbrand{display:flex;align-items:center;gap:9px;padding:0 8px 18px;text-decoration:none}
+  #dside .dbrand b{display:block;font-size:18px;font-weight:600;color:var(--ink);line-height:1.1}
+  #dside .dbrand small{display:block;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--t4);margin-top:3px}
+  #dside .dnew{min-height:44px;margin-bottom:10px}
+  #dside nav{display:flex;flex-direction:column;gap:2px}
+  #dside nav a,#dside .dlink{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:10px;font-size:15px;font-weight:500;color:var(--t2);text-decoration:none}
+  #dside nav a:hover,#dside .dlink:hover{background:#F5F5F4}
+  #dside nav a[aria-current=page]{background:#EEF4FC;color:var(--blue)}
+  #dside .dme{display:flex;align-items:center;gap:10px;padding:12px 8px 0;border-top:1px solid var(--line);margin-top:6px;text-decoration:none}
+  #dside .dme img,#dside .dini{width:34px;height:34px;border-radius:50%;object-fit:cover;flex:none}
+  #dside .dini{display:flex;align-items:center;justify-content:center;background:#EEF4FC;color:var(--blue);font-weight:600}
+  #dside .dme b{display:block;font-size:14px;font-weight:600;color:var(--ink)}
+  #dside .dme small{display:block;font-size:12.5px;color:var(--t3)}
+  html.dsb .nav,html.dsb .fab{display:none}
+  html.dsb .top:not(:has(.row.back)){display:none}
+  html.dsb .bottombar,html.dsb .vbar{inset-inline-start:240px}
+  html.dsb main{padding-bottom:110px}
+  html.dsb .toast{margin-inline-start:120px}
+  /* Add / edit a listing: form on one side, live preview on the other */
+  html.dsb.dform .app{max-width:1060px;display:grid;grid-template-columns:minmax(0,640px) 360px;column-gap:32px;justify-content:center;align-content:start;background:none;box-shadow:none}
+  html.dsb.dform .app>*{grid-column:1}
+  html.dsb.dform .app>.top{grid-column:1/-1;background:#fff;box-shadow:0 0 0 100vmax #fff;clip-path:inset(0 -100vmax -1px -100vmax);border-bottom:1px solid var(--line)}
+  html.dsb.dform .top .row.back{max-width:1060px;margin:0 auto;height:72px}
+  html.dsb.dform .dact{display:inline-flex;min-height:42px;padding:0 16px;font-size:15px}
+  html.dsb.dform .dlive{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:500;color:#15803D;background:#E7F6EC;border-radius:999px;padding:4px 10px;margin-inline-end:auto}
+  html.dsb.dform .dlive::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+  html.dsb.dform .dprev{display:flex;flex-direction:column;gap:12px;grid-column:2;grid-row:2 / span 20;position:sticky;top:96px;align-self:start;padding-top:22px}
+  html.dsb.dform .dprev .dph{display:flex;align-items:center;gap:7px;font-size:14px;font-weight:600;color:var(--t3)}
+  html.dsb.dform .dprev .bd b{font-weight:600;color:var(--ink)}
+  html.dsb.dform .bottombar{display:none}
+  html.dsb.dform main{padding-bottom:60px}
+}

@@ -71,7 +71,7 @@ const W = {
     filled: 'Done. Check the details below.', filledPh: 'Done. Now add photos, then check the details.', aiFail: 'Couldn\'t read it. Try again.', aiNoneImg: 'Couldn\'t find listing details in this image. Try a screenshot of the listing itself.', aiNoneTxt: 'Couldn\'t find listing details in that text. Try pasting the full listing.', aiBlocked: 'That site blocks reading links. Paste the text or add a screenshot.',
     dup: (a, r, p, d) => 'Is this the same home as ' + a + ', ' + r + ', ' + p + ', added ' + d + '?', openThat: 'Open that one', different: 'No, it\'s different',
     photos: 'Photos', photosHelp: 'Hold and drag to reorder.', main: 'Main', shotHelp: 'Screenshots are only read by the AI. Photos go on the listing.', uploading: 'Uploading…', addPhotos: 'Add photos',
-    type: 'Type', price: 'Price', roomsL: 'Rooms', roomsHelp: 'The living room counts as a room.', floorHelp: 'Floor 0 is the entrance level.', size: 'Size (m²)', floorL: 'Floor', area: 'Neighborhood', city: 'City', street: 'Street', houseNo: 'Number', houseNoHelp: 'Leave the number empty to hide it.', sHome: 'The home', sLoc: 'Location', headline: 'Title', md_more: 'Show more details', md_less: 'Show less', md_h: 'More details', md_sub: 'Entry date, condition, balcony, arnona and more', md_p: 'Filled-in details show on your Dira Deals listing. Leave out what you don\'t know.', md_entry: 'Entry', md_cond: 'Condition', md_conds: { new: 'New from the developer', renovated: 'Renovated', good: 'Well kept', needs_work: 'Needs work' }, md_balc: 'Balcony (m²)', md_gard: 'Garden (m²)', md_air: 'Air directions', md_dirs: { n: 'North', e: 'East', s: 'South', w: 'West' }, md_ptype: 'Parking type', md_ptypes: { private: 'Private', underground: 'Underground', street: 'Street', shared: 'Shared' }, md_arn: 'Arnona (2 months)', md_vaad: "Va'ad bayit (month)", moreH: 'Property features', moreP: 'Like a safe room or storage, plus a description.', headlineHelp: 'One short line buyers see first. Up to 60 characters.', headlinePh: 'Nachal Dolev garden apartment with parking', descHelp: 'More about the home. Shows on the listing page and in your post caption.', priceHide: 'Hide price', priceHideHelp: 'Buyers see "Price on request".', parkingL: 'Parking', none: 'None',
+    type: 'Type', price: 'Price', roomsL: 'Rooms', roomsHelp: 'The living room counts as a room.', floorHelp: 'Floor 0 is the entrance level.', size: 'Size (m²)', floorL: 'Floor', area: 'Neighborhood', city: 'City', street: 'Street', houseNo: 'Number', houseNoHelp: 'Leave the number empty to hide it.', sHome: 'The home', sLoc: 'Location', headline: 'Title', md_more: 'Show more details', md_less: 'Show less', md_h: 'More details', md_sub: 'Entry date, condition, balcony, arnona and more', md_p: 'Filled-in details show on your Dira Deals listing. Leave out what you don\'t know.', md_entry: 'Entry', md_cond: 'Condition', md_conds: { new: 'New from the developer', renovated: 'Renovated', good: 'Well kept', needs_work: 'Needs work' }, md_balc: 'Balcony (m²)', md_gard: 'Garden (m²)', md_air: 'Air directions', md_dirs: { n: 'North', e: 'East', s: 'South', w: 'West' }, md_ptype: 'Parking type', md_ptypes: { private: 'Private', underground: 'Underground', street: 'Street', shared: 'Shared' }, md_arn: 'Arnona (2 months)', md_vaad: "Va'ad bayit (month)", v_lang: 'Spoken in', v_langs: ['English', 'Hebrew', 'Both'], v_langP: 'Shown as a small label on the video on Dira Deals.', d_prev: 'Preview on Dira Deals', d_note: 'Changes show on Dira Deals as soon as you save. Posts you already shared don\'t change.', d_live: 'Live on Dira Deals', d_create: 'Create', moreH: 'Property features', moreP: 'Like a safe room or storage, plus a description.', headlineHelp: 'One short line buyers see first. Up to 60 characters.', headlinePh: 'Nachal Dolev garden apartment with parking', descHelp: 'More about the home. Shows on the listing page and in your post caption.', priceHide: 'Hide price', priceHideHelp: 'Buyers see "Price on request".', parkingL: 'Parking', none: 'None',
     features: 'Features', desc: 'Description', publish: 'Publish to Dira Deals', saveChanges: 'Save changes', publishHelp: 'Next, turn it into a social media post.', exclL: 'Mark as exclusive', exclHelp: 'You are the only agent selling this home. Buyers see an Exclusive tag.',
     savedDraft: 'Saved as a draft', saving: 'Saving…', saved: 'Saved', need: 'Fill in the fields marked in red.', e_price: 'Add the price', e_rooms: 'Add the rooms', e_size: 'Add the size', e_floor: 'Add the floor', e_city: 'Choose the city', e_hood: 'Choose the neighborhood', e_street: 'Add the street', e_photos: 'Add at least one photo',
     choose: 'Choose', ptypes: { flat: 'Apartment', garden: 'Garden apartment', penthouse: 'Penthouse', duplex: 'Duplex', cottage: 'Cottage', semi: 'Semi-detached', house: 'House' },
@@ -139,7 +139,7 @@ const W = {
     filled: 'מוכן. בדקו את הפרטים למטה.', filledPh: 'מוכן. עכשיו הוסיפו תמונות, ואז בדקו את הפרטים.', aiFail: 'לא הצלחנו לקרוא. נסו שוב.', aiNoneImg: 'לא מצאנו פרטי נכס בתמונה הזו. נסו צילום מסך של המודעה עצמה.', aiNoneTxt: 'לא מצאנו פרטי נכס בטקסט. נסו להדביק את כל המודעה.', aiBlocked: 'האתר הזה חוסם קריאת קישורים. הדביקו את הטקסט או הוסיפו צילום מסך.',
     dup: (a, r, p, d) => 'האם זה אותו נכס כמו ' + a + ', ' + r + ', ' + p + ', שנוסף ' + d + '?', openThat: 'לפתיחת הנכס', different: 'לא, זה נכס אחר',
     photos: 'תמונות', photosHelp: 'לחצו ארוכה וגררו כדי לשנות סדר.', main: 'ראשית', shotHelp: 'צילומי מסך נקראים רק על ידי ה-AI. התמונות עולות לנכס.', uploading: 'מעלים…', addPhotos: 'הוספת תמונות',
-    type: 'סוג', price: 'מחיר', floorHelp: 'קומה 0 היא קומת הכניסה.', roomsL: 'חדרים', size: 'שטח (מ״ר)', floorL: 'קומה', area: 'שכונה', city: 'עיר', street: 'רחוב', houseNo: 'מספר', houseNoHelp: 'השאירו ריק כדי להסתיר את המספר.', sHome: 'הנכס', sLoc: 'מיקום', headline: 'כותרת', md_more: 'הצגת פרטים נוספים', md_less: 'הצגת פחות', md_h: 'פרטים נוספים', md_sub: 'תאריך כניסה, מצב, מרפסת, ארנונה ועוד', md_p: 'פרטים שתמלאו יופיעו בנכס ב-Dira Deals. מה שלא ידוע, אפשר לדלג.', md_entry: 'כניסה', md_cond: 'מצב', md_conds: { new: 'חדש מקבלן', renovated: 'משופץ', good: 'שמור', needs_work: 'דורש שיפוץ' }, md_balc: 'מרפסת (מ״ר)', md_gard: 'גינה (מ״ר)', md_air: 'כיווני אוויר', md_dirs: { n: 'צפון', e: 'מזרח', s: 'דרום', w: 'מערב' }, md_ptype: 'סוג חניה', md_ptypes: { private: 'פרטית', underground: 'תת-קרקעית', street: 'ברחוב', shared: 'משותפת' }, md_arn: 'ארנונה לחודשיים', md_vaad: 'ועד בית לחודש', moreH: 'מאפייני הנכס', moreP: 'כמו ממ״ד או מחסן, ותיאור.', headlineHelp: 'שורה קצרה שקונים רואים קודם. עד 60 תווים.', headlinePh: 'דירת גן בנחל דולב עם חניה', descHelp: 'עוד על הנכס. מופיע בעמוד הנכס ובטקסט של הפוסט.', priceHide: 'הסתרת המחיר', priceHideHelp: 'קונים רואים "מחיר לפי בקשה".', parkingL: 'חניה', none: 'אין',
+    type: 'סוג', price: 'מחיר', floorHelp: 'קומה 0 היא קומת הכניסה.', roomsL: 'חדרים', size: 'שטח (מ״ר)', floorL: 'קומה', area: 'שכונה', city: 'עיר', street: 'רחוב', houseNo: 'מספר', houseNoHelp: 'השאירו ריק כדי להסתיר את המספר.', sHome: 'הנכס', sLoc: 'מיקום', headline: 'כותרת', md_more: 'הצגת פרטים נוספים', md_less: 'הצגת פחות', md_h: 'פרטים נוספים', md_sub: 'תאריך כניסה, מצב, מרפסת, ארנונה ועוד', md_p: 'פרטים שתמלאו יופיעו בנכס ב-Dira Deals. מה שלא ידוע, אפשר לדלג.', md_entry: 'כניסה', md_cond: 'מצב', md_conds: { new: 'חדש מקבלן', renovated: 'משופץ', good: 'שמור', needs_work: 'דורש שיפוץ' }, md_balc: 'מרפסת (מ״ר)', md_gard: 'גינה (מ״ר)', md_air: 'כיווני אוויר', md_dirs: { n: 'צפון', e: 'מזרח', s: 'דרום', w: 'מערב' }, md_ptype: 'סוג חניה', md_ptypes: { private: 'פרטית', underground: 'תת-קרקעית', street: 'ברחוב', shared: 'משותפת' }, md_arn: 'ארנונה לחודשיים', md_vaad: 'ועד בית לחודש', v_lang: 'שפת הסרטון', v_langs: ['אנגלית', 'עברית', 'שתיהן'], v_langP: 'מופיע כתווית קטנה על הסרטון ב-Dira Deals.', d_prev: 'תצוגה ב-Dira Deals', d_note: 'השינויים מופיעים ב-Dira Deals מיד כששומרים. פוסטים ששיתפתם כבר לא משתנים.', d_live: 'באוויר ב-Dira Deals', d_create: 'יצירה', moreH: 'מאפייני הנכס', moreP: 'כמו ממ״ד או מחסן, ותיאור.', headlineHelp: 'שורה קצרה שקונים רואים קודם. עד 60 תווים.', headlinePh: 'דירת גן בנחל דולב עם חניה', descHelp: 'עוד על הנכס. מופיע בעמוד הנכס ובטקסט של הפוסט.', priceHide: 'הסתרת המחיר', priceHideHelp: 'קונים רואים "מחיר לפי בקשה".', parkingL: 'חניה', none: 'אין',
     features: 'מאפיינים', desc: 'תיאור', publish: 'פרסום ב-Dira Deals', saveChanges: 'שמירת השינויים', publishHelp: 'בשלב הבא: הפיכה לפוסט לרשתות החברתיות.', exclL: 'סימון כנכס בבלעדיות', exclHelp: 'רק אתם משווקים את הנכס הזה. קונים יראו תגית בלעדיות.',
     savedDraft: 'נשמר כטיוטה', saving: 'שומרים…', saved: 'נשמר', need: 'מלאו את השדות שמסומנים באדום.', e_price: 'הוסיפו מחיר', e_rooms: 'הוסיפו מספר חדרים', e_size: 'הוסיפו שטח', e_floor: 'הוסיפו קומה', e_city: 'בחרו עיר', e_hood: 'בחרו שכונה', e_street: 'הוסיפו רחוב', e_photos: 'הוסיפו לפחות תמונה אחת',
     choose: 'בחירה', ptypes: { flat: 'דירה', garden: 'דירת גן', penthouse: 'פנטהאוז', duplex: 'דופלקס', cottage: 'קוטג׳', semi: 'דו־משפחתי', house: 'בית' },
@@ -607,7 +607,7 @@ function vForm() {
   const photos = `<h2>${esc(w.photos)}${req}</h2>${F.photos.length > 1 ? `<p class="help" style="margin-top:-8px">${esc(w.photosHelp)}</p>` : ''}<div class="photos">${F.photos.map((u, i) => `<div class="pt ${i === 0 ? 'main' : ''}" data-ph="${i}"><img src="${esc(u)}" alt="" draggable="false"><button class="x" aria-label="Remove" data-a="ph-del" data-i="${i}">${IC.x}</button>${i === 0 ? `<span class="mk">${esc(w.main)}</span>` : ''}</div>`).join('')}${Array.from({ length: F.uploading }, () => `<div class="pt"><span class="up">${esc(w.uploading)}</span></div>`).join('')}<label class="pt add" ${M.photos ? 'style="border-color:var(--red)"' : ''}><span aria-label="${esc(w.addPhotos)}" style="display:flex">${I('<path d="M12 5v14M5 12h14"/>', 28)}</span><input type="file" accept="image/*" multiple data-a="photos" hidden></label></div>${ferr('photos')}`;
   const lv = F.id ? S.videos.find(v => v.listing_id === F.id && v.kind === 'listing') : null;
   const vsec = `<section class="fcard"><h2>${esc(w.fv_h)}${opt}</h2>${F.video || lv ? `<div style="display:flex;gap:12px;align-items:center"><span class="vth" style="width:72px;flex:none">${(F.video ? F.video.poster : lv.poster_url) ? `<img src="${esc(F.video ? F.video.poster : lv.poster_url)}" alt="">` : ''}<span class="tm" dir="ltr">${fmtDur(F.video ? F.video.dur : lv.duration_s)}</span></span><span style="flex:1;display:flex;flex-direction:column;gap:6px"><b style="font-size:15px;color:var(--ink)">${esc(F.video ? w.fv_att : w.fv_saved)}</b><span style="display:flex;gap:14px"><label class="linkbtn" style="position:relative">${esc(w.fv_chg)}<input type="file" accept="video/*" data-a="fv-file" style="position:absolute;inset:0;opacity:0"></label><button class="linkbtn" style="color:var(--red)" data-a="fv-rm" data-id="${lv ? lv.id : ''}">${esc(w.fv_rm)}</button></span></span></div>` : `<p class="help" style="margin-top:-6px">${esc(w.fv_p)}</p><div class="grid2" style="gap:8px"><button class="btn ghost" style="min-height:46px" data-a="fv-rec">${IC.vid}${esc(w.fv_rec)}</button><label class="btn ghost" style="min-height:46px;position:relative">${IC.img}${esc(w.fv_up)}<input type="file" accept="video/*" data-a="fv-file" style="position:absolute;inset:0;opacity:0;cursor:pointer"></label></div>`}</section>`;
-  return backHeader(F.forPost ? w.np_h : editing ? w.edit_h : w.add_h, S.backTo || '#/listings').replace('</h1>', '</h1><span class="savest" data-savestate aria-live="polite"></span>') + `<main style="gap:16px;padding-bottom:170px">
+  return backHeader(F.forPost ? w.np_h : editing ? w.edit_h : w.add_h, S.backTo || '#/listings').replace('</h1>', `</h1><span class="savest" data-savestate aria-live="polite"></span>${editing ? `<span class="dlive">${esc(w.d_live)}</span><button class="btn ghost dact" data-a="view" data-id="${F.id}">${IC.out}${esc(w.view)}</button>` : ''}<button class="btn pri dact" data-a="dpublish" ${F.busy === 'pub' ? 'disabled' : ''}>${esc(editing ? w.saveChanges : w.publish)}</button>`) + `<aside class="dprev">${dPrev(F)}</aside><main style="gap:16px;padding-bottom:170px">
   ${F.forPost ? `<div class="npnote">${I('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>', 20)}<span>${esc(w.np_note)}</span></div>` : ''}
   ${editing ? '' : `<section class="fcard aicard">${ai.replace(/<div class="divider"><\/div>\s*$/, '')}</section>`}
   <section class="fcard">${photos}</section>
@@ -637,6 +637,15 @@ function vForm() {
   ${F.missing ? `<p class="err" data-sum style="display:flex;align-items:center;gap:8px">${IC.warn}${esc(w.need)}</p>` : ''}
   </main><div class="bottombar">${editing ? '' : `<div class="morecue"><button data-a="more-below">${esc(w.moreCue)}${I('<path d="M12 5v14M6 13l6 6 6-6"/>', 18)}</button></div>`}<div class="in"><button class="btn pri big full" data-a="publish" ${F.busy === 'pub' ? 'disabled' : ''}>${esc(editing ? w.saveChanges : w.publish)}</button>${editing ? '' : `<p class="help center" style="font-size:15px">${esc(w.publishHelp)}</p>`}</div></div>`.replace('</main>', `${!F.id && !F.forPost ? `<a class="csvrow" href="#/import"><span style="color:#16A34A;display:flex">${IC.sheet}</span><span style="flex:1;display:flex;flex-direction:column"><b>${esc(w.csv_row)}</b><small>${esc(w.csv_rowS)}</small></span><span class="go">${esc(w.csv_go)}</span></a>` : ''}</main>`);
 }
+// Computer layout (Yossi 21 Dec): live preview of the website listing next to the form.
+function dPrev(F) {
+  const w = t(); let x; try { x = { ...rowFromForm(F), photos: F.photos || [] }; } catch { return ''; }
+  const facts = [x.rooms != null ? `<b>${x.rooms}</b> ${esc(w.rooms)}` : '', x.size_sqm ? `<b>${x.size_sqm}</b> ${esc(w.sqm)}` : '', x.floor != null && !NO_FLOOR.includes(x.property_type) ? esc(+x.floor === 0 ? w.ground : w.floor + ' ' + x.floor) : ''].filter(Boolean).join(' · ');
+  const where = [streetLine(x), hoodName(x), cityName(x)].filter(Boolean).join(', ');
+  return `<span class="dph">${IC.eye}${esc(w.d_prev)}</span><div class="card lcard">${x.photos[0] ? `<img src="${esc(x.photos[0])}" alt="">` : ''}<div class="bd"><span class="lab ${x.deal === 'rent' ? 'rent' : ''}">${esc(x.deal === 'rent' ? w.forRent : w.forSale)}</span><b class="price" style="font-size:24px">${x.price ? esc(fmtPrice(x)) : '₪'}</b><span style="font-size:15px;color:var(--t2)">${facts}</span><span style="font-size:15px;color:var(--t3)">${esc(where)}</span></div></div>
+  ${F.id && !F.is_draft ? `<a class="btn ghost full" href="#/post/${F.id}" style="min-height:46px">${IC.post}${esc(w.makePost)}</a>` : ''}<p class="help" style="margin:0">${esc(w.d_note)}</p>`;
+}
+function updPrev() { const p = $('.dprev'); if (p && S.form && innerWidth >= 1100) p.innerHTML = dPrev(S.form); }
 function mdSection(F, w) {
   const filled = !!(F.entry_date || F.condition || F.balcony_sqm !== '' || F.garden_sqm !== '' || (F.air_dirs || []).length || F.parking_type || F.arnona !== '' || F.vaad !== '');
   const open = F.mdOpen ?? filled;
@@ -1138,7 +1147,7 @@ function vVidForm(id) {
   const w = t(), ed = id ? S.videos.find(v => v.id === id) : null;
   if (id && !ed) { setTimeout(() => go('#/videos')); return ''; }
   if (!id && !S.vd) { setTimeout(() => go('#/videos')); return ''; }
-  const D = S.vf ||= ed ? { id, kind: ed.kind, listing_id: ed.listing_id || '', title: ed.title || '', show: ed.kind === 'about' || ed.on_listing || ed.on_page } : { kind: S.vKind || (S.videos.some(v => v.kind === 'about') ? 'listing' : 'about'), listing_id: '', title: w.v_hiMe((S.me?.name || '').split(' ')[0] || ''), show: true, auto: true };
+  const D = S.vf ||= ed ? { id, kind: ed.kind, listing_id: ed.listing_id || '', title: ed.title || '', lang: ed.lang || S.lang, show: ed.kind === 'about' || ed.on_listing || ed.on_page } : { lang: S.lang, kind: S.vKind || (S.videos.some(v => v.kind === 'about') ? 'listing' : 'about'), listing_id: '', title: w.v_hiMe((S.me?.name || '').split(' ')[0] || ''), show: true, auto: true };
   const src = ed ? ed.url : S.vd.url, poster = ed ? ed.poster_url : S.vd.poster, x = S.listings.find(l => l.id === D.listing_id);
   const radio = (on, v, ic, h, sub) => `<button class="vradio" aria-pressed="${on}" data-a="vf-show" data-v="${v}"><span class="rd"></span><span style="display:flex;flex-direction:column;gap:2px;text-align:start"><b>${ic}${esc(h)}</b><small>${esc(sub)}</small></span></button>`;
   const pickRow = x ? `<button class="prow sel" data-a="vf-pick">${x.main_photo_url || x.photos?.[0] ? `<img src="${esc(x.main_photo_url || x.photos[0])}" alt="">` : `<span class="noph">${IC.img}</span>`}<span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;text-align:start"><b>${esc(addrLine(x))}</b><small>${esc(metaLine(x))}</small></span><span style="color:var(--t3)">▾</span></button>` : `<button class="btn ghost full" style="min-height:52px" data-a="vf-pick">${IC.home}${esc(w.v_pick)}</button>`;
@@ -1147,7 +1156,8 @@ function vVidForm(id) {
   <section class="card" style="padding:16px;display:flex;flex-direction:column;gap:12px"><span class="lbl" style="font-size:15px">${esc(w.v_abt)}</span>
   <div class="seg" style="grid-template-columns:1fr 1fr">${[['about', w.v_me], ['listing', w.v_lst]].map(([k, l]) => `<button aria-pressed="${D.kind === k}" data-a="vf-kind" data-v="${k}">${esc(l)}</button>`).join('')}</div>
   ${D.kind === 'listing' ? pickRow : `<p class="help" style="margin:0">${esc(w.v_intro)}</p>`}
-  <label class="fld"><span class="lbl">${esc(w.v_title)}</span><input class="inp" data-a="vf-title" maxlength="70" value="${esc(D.title)}"></label></section>
+  <label class="fld"><span class="lbl">${esc(w.v_title)}</span><input class="inp" data-a="vf-title" maxlength="70" value="${esc(D.title)}"></label>
+  <div class="fld"><span class="lbl">${esc(w.v_lang)}</span><div class="seg" style="grid-template-columns:1fr 1fr 1fr">${[['en', w.v_langs[0]], ['he', w.v_langs[1]], ['both', w.v_langs[2]]].map(([k, l]) => `<button aria-pressed="${D.lang === k}" data-a="vf-lang" data-v="${k}">${esc(l)}</button>`).join('')}</div><p class="help" style="margin:0">${esc(w.v_langP)}</p></div></section>
   ${D.kind === 'listing' ? `<section class="card" style="padding:16px;display:flex;flex-direction:column;gap:10px"><span class="lbl" style="font-size:15px">${esc(w.v_show)}</span>${radio(D.show, '1', IC.globe, w.v_onL, w.v_onLs)}${radio(!D.show, '0', IC.lock, w.v_app, w.v_apps)}</section>` : ''}
   <p class="help center" style="margin:0">${esc(w.v_shareAll)}</p>
   ${ed ? `<button class="btn soft full" style="min-height:48px;color:var(--red)" data-a="v-del" data-id="${ed.id}">${IC.trash}${esc(w.v_del)}</button>` : ''}
@@ -1218,8 +1228,8 @@ async function vfSave() {
   if (D.kind === 'listing' && !D.listing_id) { return toast(w.v_pick); }
   const btn = $('[data-a="vf-save"]'); if (btn) { btn.disabled = true; btn.textContent = w.v_upping; }
   const ed = D.id ? S.videos.find(v => v.id === D.id) : null, about = D.kind === 'about';
-  const f = about ? { kind: 'about', listing_id: null, title: D.title.trim() || null, on_page: true, on_listing: false, home_status: ed && ed.kind === 'about' && ['approved', 'review'].includes(ed.home_status) ? ed.home_status : 'review' }
-    : { kind: 'listing', listing_id: D.listing_id, title: D.title.trim() || null, on_page: !!D.show, on_listing: !!D.show, home_status: 'none' };
+  const f = about ? { kind: 'about', lang: D.lang || S.lang, listing_id: null, title: D.title.trim() || null, on_page: true, on_listing: false, home_status: ed && ed.kind === 'about' && ['approved', 'review'].includes(ed.home_status) ? ed.home_status : 'review' }
+    : { kind: 'listing', lang: D.lang || S.lang, listing_id: D.listing_id, title: D.title.trim() || null, on_page: !!D.show, on_listing: !!D.show, home_status: 'none' };
   const retire = async keep => { for (const o of S.videos.filter(v => v.kind === 'about' && v.id !== keep && (v.on_page || v.home_status !== 'none'))) { try { const n = await db.updateVideo(o.id, { on_page: false, home_status: 'none' }); S.videos = S.videos.map(q => q.id === n.id ? n : q); } catch (e) { console.error(e); } } };
   try {
     if (ed) { const v = await db.updateVideo(ed.id, f); S.videos = S.videos.map(x => x.id === v.id ? v : x); if (about) await retire(v.id); S.vf = null; go('#/videos'); return toast(w.saved); }
@@ -1320,6 +1330,21 @@ const DEPTH = { '': 0, listings: 0, posts: 0, videos: 0, 'admin-agent': 2 };
 function fadeImgs() { app().querySelectorAll('img.ph, .pthumb img, .lcard > img').forEach(i => { if (i.complete || i.dataset.f) return; i.dataset.f = 1; i.classList.add('fade'); i.addEventListener('load', () => i.classList.add('ld'), { once: true }); i.addEventListener('error', () => i.classList.add('ld'), { once: true }); }); }
 // Add a listing: the 'below' cue shows only at the top of the page.
 addEventListener('scroll', () => document.documentElement.classList.toggle('scrolled', window.scrollY > 40), { passive: true });
+// Computer layout: sidebar on wide screens (CSS shows it from 1100px). Phone layout is unchanged.
+function dSide(r) {
+  let el = document.getElementById('dside');
+  if (!S.session || !S.loaded || !S.me) { if (el) el.remove(); document.documentElement.classList.remove('dsb'); return; }
+  if (!el) { el = document.createElement('aside'); el.id = 'dside'; document.body.prepend(el); }
+  document.documentElement.classList.add('dsb');
+  const w = t(), cur = { listings: 0, '': 0, add: 0, edit: 0, live: 0, drafts: 0, import: 0, posts: 1, post: 1, videos: 2, vnew: 2, vedit: 2, profile: 3, details: 3, admin: 3, 'admin-agent': 3 }[r || ''] ?? 0;
+  const it = [['#/listings', IC.home, w.tabs[0]], ['#/posts', IC.posts, w.tabs[1]], ['#/videos', IC.vid, w.tabs[2]], ['#/profile', IC.user, w.prof_h]];
+  const m = S.me, ph = m.headshot_url;
+  el.innerHTML = `<a class="dbrand" href="#/listings">${LOGO}<span><b>Dira Studio</b><small>${esc(t().by)}</small></span></a>
+  <button class="btn pri full dnew" data-a="dcreate">${IC.plus}${esc(w.d_create)}</button>
+  <nav>${it.map(([h, ic, l], k) => `<a href="${h}" ${k === cur ? 'aria-current="page"' : ''}>${ic}<span>${esc(l)}</span></a>`).join('')}</nav>
+  <span style="flex:1"></span><a class="dlink" href="${CFG.site}/${S.lang}" target="_blank" rel="noopener">${IC.out}<span>Dira Deals</span></a>
+  <a class="dme" href="#/profile">${ph ? `<img src="${esc(ph)}" alt="">` : `<span class="dini">${esc((m.name || '?').trim().charAt(0))}</span>`}<span><b>${esc(m.name || '')}</b><small>${esc(m.office || '')}</small></span></a>`;
+}
 async function render() {
   closeSheet(); setLang(S.lang);
   const h = location.hash || '#/listings', [, r, id, extra] = h.split('/');
@@ -1345,6 +1370,8 @@ async function render() {
     default: html = vListings();
   }
   const moved = S.lastH !== h; S.lastH = h; const y = window.scrollY;
+  document.documentElement.classList.toggle('dform', r === 'add' || r === 'edit');
+  dSide(r);
   app().innerHTML = html;
   if (moved) {
     // Motion (Yossi 21 Dec): going deeper slides in from the side, going back slides the other way, switching tabs fades.
@@ -1604,7 +1631,7 @@ async function publish() {
       try {
         const old = S.videos.filter(v => v.listing_id === x.id && v.kind === 'listing'), key = rid(), ext = F.video.blob.type.includes('mp4') ? 'mp4' : F.video.blob.type.includes('quicktime') ? 'mov' : 'webm';
         const url = await db.uploadVideo(`${S.me.id}/${key}.${ext}`, F.video.blob), poster = F.video.posterBlob ? await db.uploadVideo(`${S.me.id}/${key}.jpg`, F.video.posterBlob).catch(() => null) : null;
-        const v = await db.insertVideo({ agent_id: S.me.id, kind: 'listing', listing_id: x.id, url, poster_url: poster, duration_s: Math.round(F.video.dur || 0), title: addrLine(x), on_page: true, on_listing: true, home_status: 'none' });
+        const v = await db.insertVideo({ agent_id: S.me.id, kind: 'listing', lang: S.lang, listing_id: x.id, url, poster_url: poster, duration_s: Math.round(F.video.dur || 0), title: addrLine(x), on_page: true, on_listing: true, home_status: 'none' });
         for (const o of old) await db.removeVideo(o.id).catch(() => {});
         S.videos = [v, ...S.videos.filter(q => !old.includes(q))];
       } catch (e) { console.error(e); toast(w.err); }
@@ -1667,7 +1694,7 @@ document.addEventListener('click', async e => {
     'ph-del': () => { const [u] = F.photos.splice(+el.dataset.i, 1); render(); F.is_draft ? scheduleSave() : (F.dirty = true); if (F.is_draft && pathOf(u)) db.unload([pathOf(u)]).catch(() => {}); },
     'ph-main': () => { const [u] = F.photos.splice(+el.dataset.i, 1); F.photos.unshift(u); render(); F.is_draft ? scheduleSave() : (F.dirty = true); },
     'more-below': () => { const c = document.querySelector('.photos')?.closest('section'); if (c) window.scrollTo({ top: c.getBoundingClientRect().top + window.scrollY - 76, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); },
-    fill: () => fillAI(), rec: () => startRec(), 'rec-stop': () => stopRec(), 'dup-ok': () => { F.dupOk = true; render(); }, publish: () => publish(),
+    fill: () => fillAI(), rec: () => startRec(), 'rec-stop': () => stopRec(), 'dup-ok': () => { F.dupOk = true; render(); }, publish: () => publish(), dpublish: () => publish(),
     'logo-del': async () => { try { await db.updateMe(S.me.id, { logo_url: null }); S.me.logo_url = null; render(); } catch { toast(t().err); } },
     'crop-done': async () => { const b = await S.crop(); uploadHeadshot(b); },
     'save-details': () => saveDetails(), 'edit-details': () => { S.detEdit = true; go('#/details'); }, 'view-page': () => window.open(`${CFG.site}/${S.lang}/agent/${S.me.slug}`, '_blank', 'noopener'),
@@ -1687,7 +1714,8 @@ document.addEventListener('click', async e => {
     'v-no': async () => { try { await db.review(id, false); S.queue = S.queue.filter(v => v.id !== id); S.videos = S.videos.map(v => v.id === id ? { ...v, home_status: 'rejected' } : v); render(); } catch { toast(t().err); } },
     'vf-kind': () => { const D = S.vf; D.kind = el.dataset.v; if (D.kind === 'listing' && D.show == null) D.show = true; if (D.auto) { const x = S.listings.find(l => l.id === D.listing_id); D.title = D.kind === 'about' ? t().v_hiMe((S.me?.name || '').split(' ')[0] || '') : x ? addrLine(x) : ''; } render(); },
     'vf-save': () => vfSave(),
-    create: () => createSheet(), 'c-listing': () => { closeSheet(); S.form = null; go('#/add'); }, 'c-post': () => createPost(), 'c-video': () => { closeSheet(); S.vTarget = null; recOpen(); },
+    'vf-lang': () => { S.vf.lang = el.dataset.v; render(); },
+    create: () => createSheet(), dcreate: () => createSheet(), 'c-listing': () => { closeSheet(); S.form = null; go('#/add'); }, 'c-post': () => createPost(), 'c-video': () => { closeSheet(); S.vTarget = null; recOpen(); },
     'pick-l': () => { const cb = S.pickCb; closeSheet(); S.pickCb = null; cb && cb(id); },
     pm: () => { e.preventDefault(); postMenu(id); },
     'pm-edit': () => { const p = S.posts.find(q => q.id === id); closeSheet(); go('#/post/' + p.listing_id + '/' + p.id); },
@@ -1742,6 +1770,7 @@ document.addEventListener('input', e => {
   if (k === 'headline') { const c = $('[data-hlcount]'); if (c) c.textContent = el.value.length + '/60'; }
   if (k === 'aiText') { if (F.aiMsg) F.aiMsg = ''; return; }
   if (F.missing) { el.classList.remove('bad'); el.closest('.pfx')?.classList.remove('bad'); }
+  updPrev();
   F.is_draft ? scheduleSave() : (F.dirty = true);
 });
 document.addEventListener('change', async e => {
@@ -1771,6 +1800,7 @@ document.addEventListener('change', async e => {
   if (k === 'city_id') { if (F.neighborhood_id && S.hoods.find(h => h.id == F.neighborhood_id)?.city_id != el.value) F.neighborhood_id = ''; render(); }
   if (k === 'neighborhood_id' && el.value) { F.city_id = S.hoods.find(h => h.id == el.value)?.city_id || F.city_id; render(); }
   if (k === 'street' || k === 'price' || k === 'rooms') { const d = findDup(F); if (d && !F.dupOk && d !== F.dup) { F.dup = d; render(); } }
+  updPrev();
   F.is_draft ? scheduleSave() : (F.dirty = true);
 });
 window.addEventListener('beforeunload', e => { if (S.form && !S.form.is_draft && S.form.dirty) { e.preventDefault(); e.returnValue = ''; } });
