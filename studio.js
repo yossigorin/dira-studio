@@ -1,0 +1,1694 @@
+// Dira Studio by Dira Deals: listing-first app (accounts + listings saved in Supabase).
+import { createClient } from './vendor/supabase.min.js';
+
+const CFG = {
+  url: 'https://onvjkrdalprfjamoezsd.supabase.co',
+  key: 'sb_publishable__wihyTVOKR6ceg9bxLrj_w_88I8kUB0', // publishable key: safe in the browser, the database rules protect the data
+  site: 'https://diradeals.com',
+  google: true,
+  email: /[?&]email\b/.test(location.search), // email sign-in hidden (Supabase's built-in sender is limited); add ?email to the address to use it
+  ai: '/.netlify/functions/read-listing',
+  maker: 'maker.html',
+  contact: 'mailto:yossigorin@gmail.com?subject=Dira%20Studio%20license'
+};
+const FAKE = new URLSearchParams(location.search).has('fake');
+try { if (new URLSearchParams(location.search).get('from') === 'site') sessionStorage.setItem('ds-from', 'site'); } catch {}
+const fromSite = () => { try { return sessionStorage.getItem('ds-from') === 'site'; } catch { return false; } };
+const clearFrom = () => { try { sessionStorage.removeItem('ds-from'); } catch {} };
+
+/* ---------- words ---------- */
+const W = {
+  en: {
+    by: 'by DIRA DEALS', signup_h: 'Put your listings where local buyers look.', signup_p: 'Free for agents. Buyers contact you directly, and every listing becomes a post in your brand.',
+    founding: 'Founding agents get Pro free', google: 'Continue with Google', email: 'Continue with email', emailPh: 'Your email', sendLink: 'Send sign-in link',
+    nopw: 'No password needed. We send you a sign-in link.', gnote: 'No password needed. Use the Google account on your phone.', tooMany: 'Too many tries. Wait a few minutes, then try again.', badCode: 'That code didn\'t work. Check it or send a new one.', terms: 'By continuing you agree to the Terms and Privacy policy.',
+    sent_h: 'Check your email', sent_p: 'We sent a sign-in link to {e}. Open it on this phone to continue.', codePh: '6-digit code', useCode: 'Got a code instead? Enter it here.', verify: 'Sign in', resend: 'Send again', otherEmail: 'Use a different email',
+    det_h: 'Your details', det_p: 'These appear on your listings and your Dira Deals page.', prev: 'How buyers see you', prevsub: 'On every listing and on your page.',
+    addPhoto: 'Add your photo', changePhoto: 'Change photo', name: 'Full name', phone: 'Phone', phoneHelp: 'Buyers call and WhatsApp this number.', cropH: 'Move and zoom your photo', done: 'Done',
+    office: 'Company', officeHelp: 'Your agency or business name.', needOffice: 'Add your company name.', optional: 'optional', required: 'Required', lic: 'Broker license number', verified: 'Verified', licHelp: "Needed to show your listings on Dira Deals. We check it with the Ministry of Justice list of licensed agents.", licReq: "Add your broker license number.", licBad: "License numbers are digits only.", licChecking: "Checking the government list…", licNotFound: "We couldn't find {n} in the Ministry of Justice list of licensed agents. Check the number on your license.", licErr: "We couldn't check the list right now. Try again in a minute.", licMistake: "Think this is a mistake? Contact Dira Deals", licOk: "Licensed agent. Found in the Ministry of Justice list as", licYouH: "Is this you?", licYouP: "License {n} is registered to:", licActive: "Active license", licYouNote: "Your license number and this name appear on your Dira Deals page, so buyers and other agents can see it.", licYes: "Yes, that's me", licNo: "No, fix the number", officePh: "e.g. Levine Realty", plH: "Link on your posts", plRow: "Link on post", plNo: "No link", plChange: "Change", plDD: "My Dira Deals page", plWeb: "My website", plNone: "None", plHelp: "Shown under your phone number on every post and story.", plWebPh: "yourwebsite.co.il", plWebBad: "Add your website address.", adminH: "Admin", adminRow: "Admin", adminP: "Things that need your attention. A red dot on your photo means something new came in.", adminNone: "Nothing needs your attention right now.", flagsH: "Flags", reportsH: "Reported listings", agentsH: "All agents", agentsP: "Search any agent to hide a listing or suspend them.", agentsQ: "Name, company or license number", fDup: "Used license {l}, which {o} already confirmed.", fDupDo: "Two accounts with one license. Contact both and check who is real. Suspend the one that isn't.", fName: "Name check unclear. License {l} is registered to:", fNameDo: "Check that this is the same person (a nickname or married name is fine). If not, suspend.", fFine: "Looks fine", dismiss: "Dismiss", suspend: "Suspend agent", unsuspend: "Undo suspension", suspended: "Suspended", suspP: "All their listings disappear from Dira Deals and they can't publish. You can undo it any time.", rReasons: {"sold": "Already sold or rented", "wrong": "Wrong price or details", "fake": "Looks fake or a scam", "inappropriate": "Inappropriate photos or text", "other": "Something else"}, rDo: "Check the listing. If the report is right, hide it and let the agent know.", hideL: "Hide listing", showL: "Show again", hiddenBy: "Hidden by you", openL: "Open", cWa: "WhatsApp", cCall: "Call", cMail: "Email", licensed: "Licensed", notLicensed: "No license yet", adNL: "{n} listings", hiddenNote: "Hidden by Dira Deals", suspNote: "Your account is suspended, so your listings don't show on Dira Deals. Contact Dira Deals.", fromSiteH: "List your property on Dira Deals", fromSiteP: "Sign in to Dira Studio, the free Dira Deals app where agents add listings and make posts.", backDD: "Back to Dira Deals", logo: 'Company logo', logoHelp: 'Shows on your posts next to your name. A PNG with a clear background looks best.', logoAdd: 'Add logo', logoChange: 'Change', remove: 'Remove',
+    addr: 'Your Dira Deals username', addrHelp: 'Your full name works best, like yossi-gorin.', yourPage: 'Your page:', available: 'Available', taken: 'Taken. Try another.', badSlug: 'Use 3 to 30 letters, numbers or dashes.', create: 'Continue', save: 'Save',
+    needName: 'Add your name.', needPhone: 'Add a phone number buyers can call.',
+    c_h: 'Create', c_l: 'Listing', c_ls: 'A home for sale or rent, published on Dira Deals.', c_p: 'Post', c_ps: 'A branded image of one of your listings, for Instagram, Facebook or WhatsApp.', c_v: 'Video', c_vs: 'Up to 60 seconds about you or a home, for your page and social media.',
+    em_h: 'Add your first listing', em_p: 'Paste the text from your ad or record it. We fill in the form.', csv: 'Upload a spreadsheet', csv_s: 'Have many listings? Add them all at once.',
+    np_h: 'New post', np_note: 'First, the property details. We fill them in from your text. Then you design the post. The home also goes on Dira Deals, free.',
+    fv_h: 'Video', fv_p: 'A short walkthrough, up to 60 seconds. It shows on the listing page.', fv_rec: 'Record', fv_up: 'Upload', fv_att: 'Video added', fv_chg: 'Change', fv_rm: 'Remove', fv_saved: 'On the listing page',
+    csv_row: 'Have a lot of listings?', csv_rowS: 'Upload a spreadsheet instead.', csv_go: 'Upload',
+    i_again: 'Upload your full list anytime. We add the new ones and update the ones you already have. Nothing is added twice.', i_new: 'New', i_same: 'No changes', i_updP: (a, b) => `Price updated: ${a} → ${b}`, i_upd: 'Details updated',
+    i_go: (n, u) => ([n ? `Add ${n}` : '', u ? `update ${u}` : ''].filter(Boolean).join(' and ').replace(/^./, c => c.toUpperCase())) || 'Nothing to add', i_updDone: n => n === 1 ? '1 listing updated' : n + ' listings updated',
+    p_keep: 'Save', p_out: 'Share or download', p_kept: 'Saved to My posts', p_view: 'View', p_o1: 'Share to Instagram, WhatsApp or Facebook', p_o1s: 'The caption is copied, ready to paste.', p_o2: 'Save to my phone', p_o2s: 'Adds the image to your photos.', p_o2d: 'Download the image', p_o2ds: 'Saves it to your computer.', p_either: 'Either way, it is also saved in My posts.',
+    p_fromL: 'Price, rooms and address come from the listing.', p_editL: 'Edit listing details', p_editLs: 'Changes show on this post and on Dira Deals.',
+    pm_edit: 'Edit post', pm_share: 'Share or download', pm_listing: 'Edit listing details', pm_del: 'Delete post',
+    v_pickH: 'Choose a listing', v_show: 'Show on Dira Deals', v_onL: 'On the listing page', v_onLs: 'Buyers see it with the photos.', v_app: 'Only in my app', v_apps: 'Not on Dira Deals.', v_shareAll: 'You can share any video to WhatsApp, Instagram or Facebook, whichever you pick.',
+    v_intro: 'This becomes your intro video on your Dira Deals page. It replaces your current one.', v_save: 'Save video', v_stApp: 'Only in your app', v_stIntroR: 'Your page · home page in review', v_noL: 'Add a listing first, then you can add a video to it.',
+    tabs: ['Listings', 'Posts', 'Videos'], profile: 'Profile', ddLink: 'Dira Deals',
+    v_h: 'My videos', v_p: 'Short clips about you or a home, for your page and social media.', v_rec: 'Record a video', v_upl: 'Upload from phone',
+    v_emH: 'Record your first video', v_none: 'Start with a short intro: your name, the neighborhoods you work in, and who you help.',
+    v_tip: 'Intro idea: your name, the neighborhoods you work in, and who you help.', v_cam: 'Allow the camera and microphone to record. You can also upload a video from your phone.',
+    v_abt: 'What is it about?', v_me: 'About me', v_lst: 'A listing', v_pick: 'Choose a listing', v_title: 'Title', v_where: 'Where it goes',
+    v_w1: 'My page', v_w2: 'The home page', v_w2h: 'We check it first, usually within a day.', v_w3: 'The listing page', v_pub: 'Publish video', v_pubH: 'You can share it to WhatsApp status or Instagram next.',
+    v_new: 'New video', v_edit: 'Edit video', v_saveCh: 'Save changes', v_stA: 'Your page and the home page', v_stB: 'Home page: in review', v_stC: 'Your page', v_stR: 'Your page. Not approved for the home page', v_stL: 'The listing page', v_stOff: 'Hidden',
+    v_views: n => n === 1 ? '1 view' : n + ' views', v_long: 'Videos can be up to 60 seconds. Trim it on your phone first.', v_big: 'This video is too large. Try a shorter one.',
+    v_prep: 'Preparing your video…', v_upping: 'Uploading…', v_live: 'Your video is live', v_liveP: 'It is on your Dira Deals page now.', v_liveH: 'It is on your page now. The home page shows it after a quick check.',
+    v_share: 'Share video', v_watch: 'Watch', v_editD: 'Edit details', v_del: 'Delete video', v_delQ: 'Delete this video? It comes off Dira Deals too.', v_hiMe: n => `Hi, I'm ${n}`,
+    v_rev: 'Waiting for your review', v_revP: 'Home page requests from agents.', v_ok: 'Approve', v_no: 'Not now', v_flip: 'Flip camera', v_stop: 'Stop', v_start: 'Start recording', v_retake: 'Retake',
+    m_search: 'Search address or neighborhood', m_attn: 'Needs attention', m_noPh: 'No photos yet', m_noPost: d => `No post in ${d} days`, m_noPostEver: 'No post yet', m_none: 'Nothing matches. Try another search.',
+    my_h: 'My listings', my_p: 'Your homes on Dira Deals. Buyers find them and contact you directly.', addShort: 'Add', last7: 'Last 7 days', add: 'Add a listing', week: 'Your stats · last 7 days', views: 'Views', calls: 'Calls', wa: 'WhatsApp',
+    nListings: n => n === 1 ? '1 listing' : n + ' listings', allAreas: 'All areas', newest: 'Newest first', oldest: 'Oldest first', priceHi: 'Highest price', priceLo: 'Lowest price',
+    all: 'All', forSale: 'For sale', forRent: 'For rent', sold: 'Sold', rented: 'Rented', published: 'Published', draft: 'Draft',
+    makePost: 'Create a post', makeSold: 'Create a Sold post', more: 'More options', vc: (v, c) => (v === 1 ? '1 view' : v + ' views') + ' · ' + (c === 1 ? '1 call' : c + ' calls'),
+    i_title: 'Add from a spreadsheet', i_h: 'Upload your list', i_p: 'Excel or CSV. On Google Sheets: File, Download, Excel.', i_note: 'Each property becomes a draft. You check it, add photos and publish. Owner details and private notes are left out, and the file isn\'t saved.', i_pick: 'Choose a file', i_reading: 'Reading your list…',
+    i_found: n => n === 1 ? '1 listing found' : n + ' listings found', i_left: (n, why) => (n === 1 ? '1 property was skipped: ' : n + ' properties were skipped: ') + why + '.', i_why: { sold: 'sold or under contract', empty: 'not enough details' }, i_create: n => n === 1 ? 'Create 1 draft' : 'Create ' + n + ' drafts', i_other: 'Choose another file',
+    i_done: n => n === 1 ? '1 draft created. Add photos and publish.' : n + ' drafts created. Add photos and publish.', i_bad: 'Couldn\'t read this file. Try an Excel or CSV file.', i_none: 'No listings found in this file.',
+    i_fromSheet: 'From your spreadsheet', i_dup: 'Already in your listings. Tick it to add it again.', i_need: 'Missing', savedAgo: a => 'Saved ' + a, finish: 'Review and publish', i_tip: 'Next: open each draft, add what\'s missing, then publish. Untick any you don\'t want.', i_needs: { photos: 'photos', price: 'price', rooms: 'rooms', size: 'size', floor: 'floor', city: 'city', hood: 'neighborhood', street: 'street' },
+    i_addH: 'Add listings', add_one: 'Single', add_oneP: 'Paste the text or a link, record, or fill in the form.', add_sheet: 'Bulk', add_sheetP: 'Upload an Excel or CSV file. Each property becomes a draft for you to approve.', haveList: 'Have a list? Upload a spreadsheet',
+    drafts: n => n === 1 ? '1 draft waiting' : n + ' drafts waiting', cont: 'Continue', draftsH: 'Drafts', none_h: 'No listings yet', none_p: 'Add your first listing to Dira Deals.',
+    pasteMany: 'Paste several listings at once', pasteManyP: 'Coming in the next update.',
+    added: d => 'Added ' + d, listed: d => 'Listed ' + d, onRequest: 'Price on request', undo: 'Undo', today: 'today', yesterday: 'yesterday', daysAgo: n => n + ' days ago', weeksAgo: n => n === 1 ? '1 week ago' : n + ' weeks ago', monthsAgo: n => n === 1 ? '1 month ago' : n + ' months ago',
+    rooms: 'rooms', room1: 'room', sqm: 'm²', floor: 'Floor', ground: 'Entrance level', groundShort: 'entrance', month: '/ month',
+    add_h: 'Add a listing', edit_h: 'Edit listing', ai_h: 'Your listing', aiPh: 'Beautiful 4-room garden apartment in RBS A, Nachal Dolev 21…',
+    aiHelp: 'Paste the text or a link, or record yourself. Tap the arrow and we fill in the details below.', send: 'Fill in the details',
+    record: 'Record', stop: 'Done', listening: 'Listening… describe the home', cancelRec: 'Cancel', shot: 'Screenshot', fill: 'Fill in the form', reading: 'Reading your listing…', orForm: 'Or fill in the form yourself below.',
+    filled: 'Done. Check the details below.', filledPh: 'Done. Now add photos, then check the details.', aiFail: 'Couldn\'t read it. Try again.', aiNoneImg: 'Couldn\'t find listing details in this image. Try a screenshot of the listing itself.', aiNoneTxt: 'Couldn\'t find listing details in that text. Try pasting the full listing.', aiBlocked: 'That site blocks reading links. Paste the text or add a screenshot.',
+    dup: (a, r, p, d) => 'Is this the same home as ' + a + ', ' + r + ', ' + p + ', added ' + d + '?', openThat: 'Open that one', different: 'No, it\'s different',
+    photos: 'Photos', photosHelp: 'Hold and drag to reorder.', main: 'Main', shotHelp: 'Screenshots are only read by the AI. Photos go on the listing.', uploading: 'Uploading…', addPhotos: 'Add photos',
+    type: 'Type', price: 'Price', roomsL: 'Rooms', roomsHelp: 'The living room counts as a room.', floorHelp: 'Floor 0 is the entrance level.', size: 'Size (m²)', floorL: 'Floor', area: 'Neighborhood', city: 'City', street: 'Street', houseNo: 'Number', houseNoHelp: 'Leave the number empty to hide it.', sHome: 'The home', sLoc: 'Location', headline: 'Title', moreH: 'Property features', moreP: 'Like a safe room or storage, plus a description.', headlineHelp: 'One short line buyers see first. Up to 60 characters.', headlinePh: 'Nachal Dolev garden apartment with parking', descHelp: 'More about the home. Shows on the listing page and in your post caption.', priceHide: 'Hide price', priceHideHelp: 'Buyers see "Price on request".', parkingL: 'Parking', none: 'None',
+    features: 'Features', desc: 'Description', publish: 'Publish to Dira Deals', saveChanges: 'Save changes', publishHelp: 'Create a post from it next.', exclL: 'Mark as exclusive', exclHelp: 'You are the only agent selling this home. Buyers see an Exclusive tag.',
+    savedDraft: 'Saved as a draft', saving: 'Saving…', saved: 'Saved', need: 'Fill in the fields marked in red.', e_price: 'Add the price', e_rooms: 'Add the rooms', e_size: 'Add the size', e_floor: 'Add the floor', e_city: 'Choose the city', e_hood: 'Choose the neighborhood', e_street: 'Add the street', e_photos: 'Add at least one photo',
+    choose: 'Choose', ptypes: { flat: 'Apartment', garden: 'Garden apartment', penthouse: 'Penthouse', duplex: 'Duplex', cottage: 'Cottage', semi: 'Semi-detached', house: 'House' },
+    feats: { exclusive: 'Exclusive', ready_now: 'Immediate entry', renovated: 'Renovated', sukkah_balcony: 'Sukkah balcony', safe_room: 'Safe room', storage: 'Storage room', shabbat_elevator: 'Shabbat elevator', elevator: 'Elevator', garden: 'Garden', balcony: 'Balcony', view: 'View', ac: 'Air conditioning', accessible: 'Accessible', furnished: 'Furnished' },
+    live_h: 'Your listing is live', live_p: 'Buyers can see your listing on Dira Deals and contact you directly.', updated_h: 'Changes saved', updated_p: 'Your listing on Dira Deals is up to date.',
+    view: 'View on Dira Deals', copy: 'Copy link', copied: 'Link copied', postQ: 'Want a post for Instagram, Facebook or WhatsApp?', another: 'Add another listing', back: 'Back to my listings',
+    soonSite: 'This listing is not on the Dira Deals website yet. Publish it to show it there.',
+    m_edit: 'Edit listing', m_post: 'Create a post', m_postSub: 'For Instagram, Facebook or WhatsApp', onDD: 'Now on Dira Deals', onDDView: 'View', m_view: 'View on Dira Deals', m_copy: 'Copy link', m_sold: 'Mark as \'Sold\'', m_rented: 'Mark as \'Rented\'', m_activeSale: 'Mark as \'For Sale\' again', m_activeRent: 'Mark as \'For Rent\' again', m_activeSub: 'Removes the Sold tag', m_activeSubRent: 'Removes the Rented tag', m_del: 'Delete listing', cancel: 'Cancel',
+    delQ: 'Delete this listing? It comes off Dira Deals and can\'t be undone.', del: 'Delete', deleted: 'Listing deleted', markedSold: 'Marked as sold', markedRented: 'Marked as rented', markedActive: 'For sale again', markedActiveRent: 'For rent again',
+    p_hintPhoto: 'Hold to move, pinch to zoom', p_hintSt: 'Drag to move, pinch to resize', p_title: 'Create a post', p_post: 'Post', p_story: 'Story', p_style: 'Style', p_framed: 'Framed', p_full: 'Full photo', p_fade: 'Fade', p_addPhoto: 'Add photo', p_photosHelp: 'Choose up to 4 photos.', p_alsoListing: 'Add the extra photos to the listing', p_moveHint: 'Hold a photo to move it. Pinch to zoom.', p_moveHintSt: 'Drag the sticker to move it, pinch to resize. Drop it on the bin to remove it.', p_sticker: 'Sticker', p_stickers: 'Stickers', p_none: 'None', p_bg: 'Background', p_tag: 'Tag color', p_font: 'Font', p_fonts: ['Modern', 'Round', 'Strong', 'Classic'], p_translate: 'Translate the headline', p_caption: 'Caption', p_saveImg: 'Save image', p_working: 'One moment…', p_needPhoto: 'Choose at least one photo.', p_capCopied: 'Caption copied. To keep the image, tap "Save Image".', p_savedCap: 'Image saved. Caption copied.', p_saved: 'Image saved', p_shareSave: 'Share', p_download: 'Download image', p_tapSave: 'Tap "Save Image" to add it to your photos.', p_ready: 'Your image is ready.', p_delete: 'Delete post', p_custom: 'Custom color', p_delQ: 'Delete this post? The listing stays.',
+    posts_h: 'My posts', posts_p: 'Your saved posts and stories, ready to share anywhere or download.', ps_emH: 'Make your first post', posts_soon: 'Pick a listing and we turn it into a post and story for social media.', untitled: 'New listing', openMaker: 'Open the card maker',
+    prof_h: 'Profile', pageH: 'Your Dira Deals page', pageP: 'Add this link to your Instagram, Facebook and WhatsApp profiles.', username: 'Username', youH: 'You', edit: 'Edit', settingsH: 'Settings', viewPage: 'Open page', share: 'Share', editDetails: 'Edit your details', proT: 'PRO', myPageH: 'Your page', myPageP: 'What buyers see on your Dira Deals page.', aboutEn: 'About you in English', aboutHe: 'About you in Hebrew', aboutPh: 'Where you work, who you help, how long you have been doing it.', aboutHelp: 'Shown on your page with Pro.', langsL: 'Languages you speak', waL: 'WhatsApp number', waHelp: 'Only if it is different from your phone.', langNames: { en: 'English', he: 'Hebrew', fr: 'French', ru: 'Russian', es: 'Spanish', am: 'Amharic' }, lang: 'Language', signout: 'Sign out', pageSoon: 'Your page goes live with the Dira Deals website.',
+    err: 'Something went wrong. Try again.', offline: 'No connection. Your changes will be saved when you\'re back online.', micNo: 'Microphone not available on this browser.'
+  },
+  he: {
+    by: 'by DIRA DEALS', signup_h: 'הנכסים שלכם, איפה שקונים מקומיים מחפשים.', signup_p: 'בחינם לסוכנים. קונים פונים אליכם ישירות, וכל נכס הופך לפוסט במיתוג שלכם.',
+    founding: 'סוכנים מייסדים מקבלים Pro בחינם', google: 'המשך עם Google', email: 'המשך עם אימייל', emailPh: 'האימייל שלכם', sendLink: 'שליחת קישור כניסה',
+    nopw: 'אין צורך בסיסמה. נשלח לכם קישור כניסה.', gnote: 'אין צורך בסיסמה. היכנסו עם חשבון Google שבטלפון.', tooMany: 'יותר מדי ניסיונות. חכו כמה דקות ונסו שוב.', badCode: 'הקוד לא עבד. בדקו אותו או שלחו קוד חדש.', terms: 'בהמשך אתם מסכימים לתנאי השימוש ולמדיניות הפרטיות.',
+    sent_h: 'בדקו את האימייל', sent_p: 'שלחנו קישור כניסה אל {e}. פתחו אותו בטלפון הזה כדי להמשיך.', codePh: 'קוד בן 6 ספרות', useCode: 'קיבלתם קוד? הזינו אותו כאן.', verify: 'כניסה', resend: 'שליחה שוב', otherEmail: 'אימייל אחר',
+    det_h: 'הפרטים שלכם', det_p: 'אלה מופיעים בנכסים שלכם ובעמוד שלכם ב-Dira Deals.', prev: 'ככה קונים רואים אתכם', prevsub: 'בכל נכס ובעמוד שלכם.',
+    addPhoto: 'הוספת תמונה', changePhoto: 'החלפת תמונה', name: 'שם מלא', phone: 'טלפון', phoneHelp: 'קונים מתקשרים ושולחים וואטסאפ למספר הזה.', cropH: 'הזיזו והגדילו את התמונה', done: 'סיום',
+    office: 'חברה', officeHelp: 'שם המשרד או העסק שלכם.', needOffice: 'הוסיפו את שם החברה.', optional: 'לא חובה', required: 'חובה', lic: 'מספר רישיון תיווך', verified: 'מאומת', licHelp: "נדרש כדי להציג את הנכסים שלכם ב-Dira Deals. אנחנו בודקים מול פנקס המתווכים של משרד המשפטים.", licReq: "הוסיפו את מספר רישיון התיווך שלכם.", licBad: "מספר רישיון מכיל ספרות בלבד.", licChecking: "בודקים מול הרשימה הממשלתית…", licNotFound: "לא מצאנו את {n} בפנקס המתווכים של משרד המשפטים. בדקו את המספר ברישיון שלכם.", licErr: "לא הצלחנו לבדוק כרגע. נסו שוב בעוד דקה.", licMistake: "חושבים שזו טעות? צרו קשר עם Dira Deals", licOk: "מתווך מורשה. נמצא בפנקס המתווכים של משרד המשפטים בשם", licYouH: "זה אתם?", licYouP: "רישיון {n} רשום על שם:", licActive: "רישיון בתוקף", licYouNote: "מספר הרישיון והשם הזה מופיעים בעמוד שלכם ב-Dira Deals, כך שקונים וסוכנים אחרים יכולים לראות אותם.", licYes: "כן, זה אני", licNo: "לא, לתקן את המספר", officePh: "לדוגמה: לוין נדל״ן", plH: "קישור בפוסטים", plRow: "קישור בפוסט", plNo: "בלי קישור", plChange: "שינוי", plDD: "עמוד ה-Dira Deals שלי", plWeb: "האתר שלי", plNone: "בלי", plHelp: "מופיע מתחת למספר הטלפון בכל פוסט וסטורי.", plWebPh: "yourwebsite.co.il", plWebBad: "הוסיפו את כתובת האתר שלכם.", adminH: "ניהול", adminRow: "ניהול", adminP: "דברים שדורשים את תשומת הלב שלכם. נקודה אדומה על התמונה שלכם אומרת שמשהו חדש נכנס.", adminNone: "אין כרגע שום דבר שדורש טיפול.", flagsH: "התראות", reportsH: "נכסים שדווחו", agentsH: "כל הסוכנים", agentsP: "חפשו סוכן כדי להסתיר נכס או להשעות אותו.", agentsQ: "שם, חברה או מספר רישיון", fDup: "השתמש ברישיון {l}, שכבר אושר על ידי {o}.", fDupDo: "שני חשבונות עם רישיון אחד. צרו קשר עם שניהם ובדקו מי האמיתי. השעו את השני.", fName: "בדיקת השם לא ברורה. רישיון {l} רשום על שם:", fNameDo: "בדקו שזה אותו אדם (כינוי או שם נישואין זה בסדר). אם לא, השעו.", fFine: "נראה תקין", dismiss: "התעלמות", suspend: "השעיית הסוכן", unsuspend: "ביטול ההשעיה", suspended: "מושעה", suspP: "כל הנכסים שלו נעלמים מ-Dira Deals והוא לא יכול לפרסם. אפשר לבטל בכל זמן.", rReasons: {"sold": "כבר נמכר או הושכר", "wrong": "מחיר או פרטים שגויים", "fake": "נראה מזויף או הונאה", "inappropriate": "תמונות או טקסט לא הולמים", "other": "משהו אחר"}, rDo: "בדקו את הנכס. אם הדיווח נכון, הסתירו אותו ועדכנו את הסוכן.", hideL: "הסתרת הנכס", showL: "הצגה מחדש", hiddenBy: "הוסתר על ידכם", openL: "פתיחה", cWa: "וואטסאפ", cCall: "שיחה", cMail: "מייל", licensed: "מורשה", notLicensed: "עדיין בלי רישיון", adNL: "{n} נכסים", hiddenNote: "הוסתר על ידי Dira Deals", suspNote: "החשבון שלכם מושעה, ולכן הנכסים לא מופיעים ב-Dira Deals. צרו קשר עם Dira Deals.", fromSiteH: "פרסמו נכס ב-Dira Deals", fromSiteP: "התחברו ל-Dira Studio, האפליקציה החינמית של Dira Deals שבה סוכנים מוסיפים נכסים ויוצרים פוסטים.", backDD: "חזרה ל-Dira Deals", logo: 'לוגו החברה', logoHelp: 'מופיע בפוסטים ליד השם שלכם. PNG עם רקע שקוף נראה הכי טוב.', logoAdd: 'הוספת לוגו', logoChange: 'החלפה', remove: 'הסרה',
+    addr: 'שם המשתמש שלכם ב-Dira Deals', addrHelp: 'השם המלא עובד הכי טוב, כמו yossi-gorin.', yourPage: 'העמוד שלכם:', available: 'פנוי', taken: 'תפוס. נסו אחר.', badSlug: '3 עד 30 אותיות באנגלית, ספרות או מקפים.', create: 'המשך', save: 'שמירה',
+    needName: 'הוסיפו את השם שלכם.', needPhone: 'הוסיפו טלפון שקונים יכולים להתקשר אליו.',
+    c_h: 'יצירה', c_l: 'נכס', c_ls: 'נכס למכירה או להשכרה, מתפרסם ב-Dira Deals.', c_p: 'פוסט', c_ps: 'תמונה ממותגת של אחד הנכסים שלכם, לאינסטגרם, לפייסבוק או לוואטסאפ.', c_v: 'סרטון', c_vs: 'עד 60 שניות עליכם או על נכס, לעמוד שלכם ולרשתות.',
+    em_h: 'הוסיפו את הנכס הראשון', em_p: 'הדביקו את הטקסט מהמודעה או הקליטו אותו. אנחנו ממלאים את הטופס.', csv: 'העלאת גיליון', csv_s: 'יש לכם הרבה נכסים? הוסיפו את כולם בבת אחת.',
+    np_h: 'פוסט חדש', np_note: 'קודם פרטי הנכס. אנחנו ממלאים אותם מהטקסט שלכם. אחר כך מעצבים את הפוסט. הנכס מופיע גם ב-Dira Deals, בחינם.',
+    fv_h: 'סרטון', fv_p: 'סיור קצר, עד 60 שניות. מופיע בעמוד הנכס.', fv_rec: 'צילום', fv_up: 'העלאה', fv_att: 'הסרטון נוסף', fv_chg: 'החלפה', fv_rm: 'הסרה', fv_saved: 'בעמוד הנכס',
+    csv_row: 'יש לכם הרבה נכסים?', csv_rowS: 'העלו גיליון במקום.', csv_go: 'העלאה',
+    i_again: 'אפשר להעלות את הרשימה המלאה בכל פעם. אנחנו מוסיפים את החדשים ומעדכנים את מה שכבר קיים. שום דבר לא נוסף פעמיים.', i_new: 'חדש', i_same: 'ללא שינוי', i_updP: (a, b) => `המחיר עודכן: ${a} ← ${b}`, i_upd: 'הפרטים עודכנו',
+    i_go: (n, u) => [n ? `הוספת ${n}` : '', u ? `עדכון ${u}` : ''].filter(Boolean).join(' ו') || 'אין מה להוסיף', i_updDone: n => n === 1 ? 'נכס אחד עודכן' : n + ' נכסים עודכנו',
+    p_keep: 'שמירה', p_out: 'שיתוף או הורדה', p_kept: 'נשמר בפוסטים שלי', p_view: 'לצפייה', p_o1: 'שיתוף לאינסטגרם, וואטסאפ או פייסבוק', p_o1s: 'הכיתוב מועתק ומוכן להדבקה.', p_o2: 'שמירה בטלפון', p_o2s: 'התמונה נוספת לתמונות שלכם.', p_o2d: 'הורדת התמונה', p_o2ds: 'נשמרת במחשב שלכם.', p_either: 'בכל מקרה, הפוסט נשמר גם בפוסטים שלי.',
+    p_fromL: 'המחיר, החדרים והכתובת מגיעים מהנכס.', p_editL: 'עריכת פרטי הנכס', p_editLs: 'השינויים יופיעו בפוסט וגם ב-Dira Deals.',
+    pm_edit: 'עריכת הפוסט', pm_share: 'שיתוף או הורדה', pm_listing: 'עריכת פרטי הנכס', pm_del: 'מחיקת הפוסט',
+    v_pickH: 'בחירת נכס', v_show: 'הצגה ב-Dira Deals', v_onL: 'בעמוד הנכס', v_onLs: 'קונים רואים אותו יחד עם התמונות.', v_app: 'רק באפליקציה שלי', v_apps: 'לא מופיע ב-Dira Deals.', v_shareAll: 'כל סרטון אפשר לשתף בוואטסאפ, באינסטגרם או בפייסבוק, איפה שתבחרו.',
+    v_intro: 'זה יהיה סרטון ההיכרות שלכם בעמוד שלכם ב-Dira Deals. הוא מחליף את הנוכחי.', v_save: 'שמירת הסרטון', v_stApp: 'רק באפליקציה שלכם', v_stIntroR: 'העמוד שלכם · דף הבית בבדיקה', v_noL: 'קודם הוסיפו נכס, ואז אפשר להוסיף לו סרטון.',
+    tabs: ['נכסים', 'פוסטים', 'סרטונים'], profile: 'פרופיל', ddLink: 'Dira Deals',
+    v_h: 'הסרטונים שלי', v_p: 'סרטונים קצרים עליכם או על נכס, לעמוד שלכם ולרשתות.', v_rec: 'צילום סרטון', v_upl: 'העלאה מהטלפון',
+    v_emH: 'צלמו את הסרטון הראשון', v_none: 'התחילו בהיכרות קצרה: השם שלכם, השכונות שאתם עובדים בהן, ובמי אתם עוזרים.',
+    v_tip: 'רעיון להיכרות: השם שלכם, השכונות שאתם עובדים בהן, ובמי אתם עוזרים.', v_cam: 'אשרו גישה למצלמה ולמיקרופון כדי לצלם. אפשר גם להעלות סרטון מהטלפון.',
+    v_abt: 'על מה הסרטון?', v_me: 'עליי', v_lst: 'נכס', v_pick: 'בחרו נכס', v_title: 'כותרת', v_where: 'איפה הוא יופיע',
+    v_w1: 'העמוד שלי', v_w2: 'דף הבית', v_w2h: 'אנחנו בודקים אותו קודם, בדרך כלל תוך יום.', v_w3: 'עמוד הנכס', v_pub: 'פרסום הסרטון', v_pubH: 'בשלב הבא אפשר לשתף אותו בסטטוס בוואטסאפ או באינסטגרם.',
+    v_new: 'סרטון חדש', v_edit: 'עריכת סרטון', v_saveCh: 'שמירת השינויים', v_stA: 'העמוד שלכם ודף הבית', v_stB: 'דף הבית: בבדיקה', v_stC: 'העמוד שלכם', v_stR: 'העמוד שלכם. לא אושר לדף הבית', v_stL: 'עמוד הנכס', v_stOff: 'מוסתר',
+    v_views: n => n === 1 ? 'צפייה אחת' : n + ' צפיות', v_long: 'סרטון יכול להיות עד 60 שניות. קצרו אותו בטלפון קודם.', v_big: 'הסרטון גדול מדי. נסו סרטון קצר יותר.',
+    v_prep: 'מכינים את הסרטון…', v_upping: 'מעלים…', v_live: 'הסרטון באוויר', v_liveP: 'הוא כבר בעמוד שלכם ב-Dira Deals.', v_liveH: 'הוא כבר בעמוד שלכם. דף הבית יציג אותו אחרי בדיקה קצרה.',
+    v_share: 'שיתוף הסרטון', v_watch: 'צפייה', v_editD: 'עריכת פרטים', v_del: 'מחיקת הסרטון', v_delQ: 'למחוק את הסרטון? הוא יוסר גם מ-Dira Deals.', v_hiMe: n => `היי, אני ${n}`,
+    v_rev: 'ממתינים לבדיקה שלך', v_revP: 'בקשות של מתווכים להופיע בדף הבית.', v_ok: 'אישור', v_no: 'לא עכשיו', v_flip: 'החלפת מצלמה', v_stop: 'עצירה', v_start: 'התחלת צילום', v_retake: 'צילום מחדש',
+    m_search: 'חיפוש כתובת או שכונה', m_attn: 'דורשים טיפול', m_noPh: 'עדיין אין תמונות', m_noPost: d => `אין פוסט כבר ${d} יום`, m_noPostEver: 'עדיין אין פוסט', m_none: 'לא נמצא. נסו חיפוש אחר.',
+    my_h: 'הנכסים שלי', my_p: 'הנכסים שלכם ב-Dira Deals. קונים מוצאים אותם ופונים אליכם ישירות.', addShort: 'הוספה', last7: '7 ימים אחרונים', add: 'הוספת נכס', week: 'הנתונים שלכם · 7 הימים האחרונים', views: 'צפיות', calls: 'שיחות', wa: 'וואטסאפ',
+    nListings: n => n === 1 ? 'נכס אחד' : n + ' נכסים', allAreas: 'כל האזורים', newest: 'החדשים קודם', oldest: 'הישנים קודם', priceHi: 'המחיר הגבוה', priceLo: 'המחיר הנמוך',
+    all: 'הכל', forSale: 'למכירה', forRent: 'להשכרה', sold: 'נמכר', rented: 'הושכר', published: 'פורסם', draft: 'טיוטה',
+    makePost: 'יצירת פוסט', makeSold: 'יצירת פוסט "נמכר"', more: 'אפשרויות נוספות', vc: (v, c) => (v === 1 ? 'צפייה אחת' : v + ' צפיות') + ' · ' + (c === 1 ? 'שיחה אחת' : c + ' שיחות'),
+    i_title: 'הוספה מגיליון', i_h: 'העלו את הרשימה שלכם', i_p: 'Excel או CSV. ב-Google Sheets: קובץ, הורדה, Excel.', i_note: 'כל נכס הופך לטיוטה. אתם בודקים, מוסיפים תמונות ומפרסמים. פרטי בעלים והערות פרטיות לא נכללים, והקובץ לא נשמר.', i_pick: 'בחירת קובץ', i_reading: 'קוראים את הרשימה…',
+    i_found: n => n === 1 ? 'נמצא נכס אחד' : 'נמצאו ' + n + ' נכסים', i_left: (n, why) => (n === 1 ? 'נכס אחד לא נכלל: ' : n + ' נכסים לא נכללו: ') + why + '.', i_why: { sold: 'נמכרו או בתהליך חתימה', empty: 'אין מספיק פרטים' }, i_create: n => n === 1 ? 'יצירת טיוטה אחת' : 'יצירת ' + n + ' טיוטות', i_other: 'בחירת קובץ אחר',
+    i_done: n => n === 1 ? 'נוצרה טיוטה אחת. הוסיפו תמונות ופרסמו.' : 'נוצרו ' + n + ' טיוטות. הוסיפו תמונות ופרסמו.', i_bad: 'לא הצלחנו לקרוא את הקובץ. נסו קובץ Excel או CSV.', i_none: 'לא נמצאו נכסים בקובץ.',
+    i_fromSheet: 'מהגיליון שלכם', i_dup: 'כבר קיים בנכסים שלכם. סמנו כדי להוסיף שוב.', i_need: 'חסר', savedAgo: a => 'נשמר ' + a, finish: 'בדיקה ופרסום', i_tip: 'השלב הבא: פותחים כל טיוטה, משלימים את מה שחסר ומפרסמים. הורידו את הסימון מנכס שלא תרצו להוסיף.', i_needs: { photos: 'תמונות', price: 'מחיר', rooms: 'חדרים', size: 'גודל', floor: 'קומה', city: 'עיר', hood: 'שכונה', street: 'רחוב' },
+    i_addH: 'הוספת נכסים', add_one: 'נכס בודד', add_oneP: 'הדביקו טקסט או קישור, הקליטו, או מלאו את הטופס.', add_sheet: 'העלאה מרובה', add_sheetP: 'העלו קובץ Excel או CSV. כל נכס הופך לטיוטה שתאשרו.', haveList: 'יש לכם רשימה? העלו גיליון',
+    drafts: n => n === 1 ? 'טיוטה אחת מחכה' : n + ' טיוטות מחכות', cont: 'המשך', draftsH: 'טיוטות', none_h: 'עדיין אין נכסים', none_p: 'הוסיפו את הנכס הראשון שלכם ל-Dira Deals.',
+    pasteMany: 'הדבקת כמה נכסים בבת אחת', pasteManyP: 'מגיע בעדכון הבא.',
+    added: d => 'נוסף ' + d, listed: d => 'פורסם ' + d, onRequest: 'מחיר לפי בקשה', undo: 'ביטול', today: 'היום', yesterday: 'אתמול', daysAgo: n => 'לפני ' + n + ' ימים', weeksAgo: n => n === 1 ? 'לפני שבוע' : n === 2 ? 'לפני שבועיים' : 'לפני ' + n + ' שבועות', monthsAgo: n => n === 1 ? 'לפני חודש' : 'לפני ' + n + ' חודשים',
+    rooms: 'חדרים', room1: 'חדר', sqm: 'מ״ר', floor: 'קומה', ground: 'קומת כניסה', groundShort: 'כניסה', month: 'לחודש',
+    add_h: 'הוספת נכס', edit_h: 'עריכת הנכס', ai_h: 'הנכס שלכם', aiPh: 'דירת גן מהממת 4 חדרים ברמב״ש א׳, נחל דולב 21…',
+    aiHelp: 'הדביקו את הטקסט או קישור, או הקליטו את עצמכם. לחצו על החץ ואנחנו נמלא את הפרטים למטה.', send: 'מילוי הפרטים',
+    record: 'הקלטה', stop: 'סיום', listening: 'מקשיבים… תארו את הנכס', cancelRec: 'ביטול', shot: 'צילום מסך', fill: 'מילוי הטופס', reading: 'קוראים את המודעה…', orForm: 'או מלאו את הטופס בעצמכם למטה.',
+    filled: 'מוכן. בדקו את הפרטים למטה.', filledPh: 'מוכן. עכשיו הוסיפו תמונות, ואז בדקו את הפרטים.', aiFail: 'לא הצלחנו לקרוא. נסו שוב.', aiNoneImg: 'לא מצאנו פרטי נכס בתמונה הזו. נסו צילום מסך של המודעה עצמה.', aiNoneTxt: 'לא מצאנו פרטי נכס בטקסט. נסו להדביק את כל המודעה.', aiBlocked: 'האתר הזה חוסם קריאת קישורים. הדביקו את הטקסט או הוסיפו צילום מסך.',
+    dup: (a, r, p, d) => 'האם זה אותו נכס כמו ' + a + ', ' + r + ', ' + p + ', שנוסף ' + d + '?', openThat: 'לפתיחת הנכס', different: 'לא, זה נכס אחר',
+    photos: 'תמונות', photosHelp: 'לחצו ארוכה וגררו כדי לשנות סדר.', main: 'ראשית', shotHelp: 'צילומי מסך נקראים רק על ידי ה-AI. התמונות עולות לנכס.', uploading: 'מעלים…', addPhotos: 'הוספת תמונות',
+    type: 'סוג', price: 'מחיר', floorHelp: 'קומה 0 היא קומת הכניסה.', roomsL: 'חדרים', size: 'שטח (מ״ר)', floorL: 'קומה', area: 'שכונה', city: 'עיר', street: 'רחוב', houseNo: 'מספר', houseNoHelp: 'השאירו ריק כדי להסתיר את המספר.', sHome: 'הנכס', sLoc: 'מיקום', headline: 'כותרת', moreH: 'מאפייני הנכס', moreP: 'כמו ממ״ד או מחסן, ותיאור.', headlineHelp: 'שורה קצרה שקונים רואים קודם. עד 60 תווים.', headlinePh: 'דירת גן בנחל דולב עם חניה', descHelp: 'עוד על הנכס. מופיע בעמוד הנכס ובטקסט של הפוסט.', priceHide: 'הסתרת המחיר', priceHideHelp: 'קונים רואים "מחיר לפי בקשה".', parkingL: 'חניה', none: 'אין',
+    features: 'מאפיינים', desc: 'תיאור', publish: 'פרסום ב-Dira Deals', saveChanges: 'שמירת השינויים', publishHelp: 'בשלב הבא: יצירת פוסט מהנכס.', exclL: 'סימון כנכס בבלעדיות', exclHelp: 'רק אתם משווקים את הנכס הזה. קונים יראו תגית בלעדיות.',
+    savedDraft: 'נשמר כטיוטה', saving: 'שומרים…', saved: 'נשמר', need: 'מלאו את השדות שמסומנים באדום.', e_price: 'הוסיפו מחיר', e_rooms: 'הוסיפו מספר חדרים', e_size: 'הוסיפו שטח', e_floor: 'הוסיפו קומה', e_city: 'בחרו עיר', e_hood: 'בחרו שכונה', e_street: 'הוסיפו רחוב', e_photos: 'הוסיפו לפחות תמונה אחת',
+    choose: 'בחירה', ptypes: { flat: 'דירה', garden: 'דירת גן', penthouse: 'פנטהאוז', duplex: 'דופלקס', cottage: 'קוטג׳', semi: 'דו־משפחתי', house: 'בית' },
+    feats: { exclusive: 'בלעדיות', ready_now: 'כניסה מיידית', renovated: 'משופצת', sukkah_balcony: 'מרפסת סוכה', safe_room: 'ממ״ד', storage: 'מחסן', shabbat_elevator: 'מעלית שבת', elevator: 'מעלית', garden: 'גינה', balcony: 'מרפסת', view: 'נוף', ac: 'מיזוג', accessible: 'נגישה', furnished: 'מרוהטת' },
+    live_h: 'הנכס שלכם באוויר', live_p: 'קונים יכולים לראות את הנכס ב-Dira Deals ולפנות אליכם ישירות.', updated_h: 'השינויים נשמרו', updated_p: 'הנכס שלכם ב-Dira Deals מעודכן.',
+    view: 'צפייה ב-Dira Deals', copy: 'העתקת קישור', copied: 'הקישור הועתק', postQ: 'רוצים פוסט לאינסטגרם, לפייסבוק או לוואטסאפ?', another: 'הוספת נכס נוסף', back: 'חזרה לנכסים שלי',
+    soonSite: 'אתר Dira Deals נפתח בקרוב. הנכס שמור ויופיע שם.',
+    m_edit: 'עריכת הנכס', m_post: 'יצירת פוסט', m_postSub: 'לאינסטגרם, לפייסבוק או לוואטסאפ', onDD: 'עכשיו ב-Dira Deals', onDDView: 'צפייה', m_view: 'צפייה ב-Dira Deals', m_copy: 'העתקת קישור', m_sold: 'סימון כ"נמכר"', m_rented: 'סימון כ"הושכר"', m_activeSale: 'סימון כ"למכירה"', m_activeRent: 'סימון כ"להשכרה"', m_activeSub: 'מסיר את תג הנמכר', m_activeSubRent: 'מסיר את תג ההושכר', m_del: 'מחיקת הנכס', cancel: 'ביטול',
+    delQ: 'למחוק את הנכס? הוא יורד מ-Dira Deals ואי אפשר לבטל.', del: 'מחיקה', deleted: 'הנכס נמחק', markedSold: 'סומן כנמכר', markedRented: 'סומן כהושכר', markedActive: 'שוב למכירה', markedActiveRent: 'שוב להשכרה',
+    p_hintPhoto: 'החזיקו להזזה, צבטו להגדלה', p_hintSt: 'גררו להזזה, צבטו לשינוי גודל', p_title: 'יצירת פוסט', p_post: 'פוסט', p_story: 'סטורי', p_style: 'סגנון', p_framed: 'ממוסגר', p_full: 'תמונה מלאה', p_fade: 'גרדיאנט', p_addPhoto: 'הוספת תמונה', p_photosHelp: 'בחרו עד 4 תמונות.', p_alsoListing: 'להוסיף את התמונות הנוספות לנכס', p_moveHint: 'החזיקו תמונה כדי להזיז אותה. צבטו כדי להגדיל.', p_moveHintSt: 'גררו את המדבקה כדי להזיז אותה, צבטו לשינוי גודל. גררו לפח כדי להסיר.', p_sticker: 'מדבקה', p_stickers: 'מדבקות', p_none: 'בלי', p_bg: 'רקע', p_tag: 'צבע תגית', p_font: 'גופן', p_fonts: ['מודרני', 'עגול', 'חזק', 'קלאסי'], p_translate: 'תרגום הכותרת', p_caption: 'כיתוב', p_saveImg: 'שמירת תמונה', p_working: 'רגע…', p_needPhoto: 'בחרו לפחות תמונה אחת.', p_capCopied: 'הכיתוב הועתק. לשמירת התמונה בחרו "שמור תמונה".', p_savedCap: 'התמונה נשמרה. הכיתוב הועתק.', p_saved: 'התמונה נשמרה', p_shareSave: 'שיתוף', p_download: 'הורדת תמונה', p_tapSave: 'בחרו "שמור תמונה" כדי לשמור אותה בתמונות.', p_ready: 'התמונה מוכנה.', p_delete: 'מחיקת הפוסט', p_custom: 'צבע אחר', p_delQ: 'למחוק את הפוסט? הנכס נשאר.',
+    posts_h: 'הפוסטים שלי', posts_p: 'הפוסטים והסטוריז ששמרתם, מוכנים לשיתוף בכל מקום או להורדה.', ps_emH: 'צרו את הפוסט הראשון', posts_soon: 'בחרו נכס ואנחנו נהפוך אותו לפוסט וסטורי לרשתות.', untitled: 'נכס חדש', openMaker: 'פתיחת עורך הכרטיסים',
+    prof_h: 'פרופיל', pageH: 'העמוד שלכם ב-Dira Deals', pageP: 'הוסיפו את הקישור לפרופילים שלכם באינסטגרם, בפייסבוק ובוואטסאפ.', username: 'שם משתמש', youH: 'אתם', edit: 'עריכה', settingsH: 'הגדרות', viewPage: 'פתיחת העמוד', share: 'שיתוף', editDetails: 'עריכת הפרטים', proT: 'פרו', myPageH: 'העמוד שלכם', myPageP: 'מה שקונים רואים בעמוד שלכם ב-Dira Deals.', aboutEn: 'עליכם באנגלית', aboutHe: 'עליכם בעברית', aboutPh: 'איפה אתם עובדים, למי אתם עוזרים וכמה זמן אתם בתחום.', aboutHelp: 'מוצג בעמוד שלכם עם Pro.', langsL: 'שפות שאתם מדברים', waL: 'מספר וואטסאפ', waHelp: 'רק אם הוא שונה מהטלפון.', langNames: { en: 'אנגלית', he: 'עברית', fr: 'צרפתית', ru: 'רוסית', es: 'ספרדית', am: 'אמהרית' }, lang: 'שפה', signout: 'יציאה', pageSoon: 'העמוד שלכם עולה יחד עם אתר Dira Deals.',
+    err: 'משהו השתבש. נסו שוב.', offline: 'אין חיבור. השינויים יישמרו כשתחזרו לרשת.', micNo: 'המיקרופון לא זמין בדפדפן הזה.'
+  }
+};
+const FEAT_KEYS = ['exclusive', 'ready_now', 'renovated', 'sukkah_balcony', 'safe_room', 'storage', 'shabbat_elevator', 'elevator', 'garden', 'balcony', 'view', 'ac', 'accessible', 'furnished'];
+const COL_FEATS = ['exclusive', 'ready_now']; // own columns, not in features
+const RENT_ONLY = ['furnished'];
+const ROOM_OPTS = ['1', '1.5', '2', '2.5', '3', '3.5', '4', '4.5', '5', '5.5', '6', '6.5', '7', '8', '9', '10'];
+const FLOOR_OPTS = Array.from({ length: 43 }, (_, i) => String(i - 2)); // -2 to 40
+const withVal = (opts, v) => (v === '' || v == null || opts.includes(String(v)) ? opts : [...opts, String(v)].sort((a, b) => a - b));
+const HIDDEN_FEATS = ['renovated', 'accessible']; // not offered in the form (Yossi 16 Dec); kept so older listings still read
+const NO_FLOOR = ['cottage', 'semi', 'house'];
+const FLOOR_REQ = ['flat', 'penthouse', 'duplex'];
+const PTYPE_KEYS = ['flat', 'garden', 'penthouse', 'duplex', 'cottage', 'semi', 'house'];
+
+/* ---------- state ---------- */
+const S = {
+  lang: (() => { try { const v = localStorage.getItem('ds-lang'); if (v === 'en' || v === 'he') return v; } catch {} return (navigator.language || '').toLowerCase().startsWith('he') ? 'he' : 'en'; })(),
+  session: null, me: null, cities: [], hoods: [], listings: [], events: [], posts: [], videos: [], queue: [], admin: false, vd: null, post: null, loaded: false,
+  filter: { deal: 'all', area: 'all', sort: 'new', q: '' }, form: null, sent: null
+};
+const t = () => W[S.lang];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const $ = (s, r = document) => r.querySelector(s);
+
+/* ---------- icons ---------- */
+const I = (p, w = 20, extra = '') => `<svg width="${w}" height="${w}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ${extra}>${p}</svg>`;
+const IC = {
+  globe: I('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>', 18), lock: I('<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>', 18),
+  sheet: I('<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 9h16M4 15h16M10 3v18"/>', 20), bookmark: I('<path d="M6 3h12v18l-6-4-6 4z"/>', 18), dl: I('<path d="M12 3v12M7 10l5 5 5-5M5 21h14"/>', 22),
+  vid: I('<rect x="3" y="6" width="13" height="12" rx="2.5"/><path d="m16 10.5 5-3v9l-5-3z"/>', 22), out: I('<path d="M7 17 17 7M9 7h8v8"/>', 15),
+  vcam: I('<rect x="3" y="6" width="13" height="12" rx="2.5"/><path d="m16 10.5 5-3v9l-5-3z"/>', 20), play: '<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="#fff"/></svg>',
+  flipcam: I('<path d="M4 9a8 8 0 0 1 14-3l2 2M20 15a8 8 0 0 1-14 3l-2-2"/><path d="M20 4v4h-4M4 20v-4h4"/>', 22), close: I('<path d="M6 6l12 12M18 6 6 18"/>', 22),
+  search: I('<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>', 18),
+  sticker: I('<path d="M20.5 12.5V7a3.5 3.5 0 0 0-3.5-3.5H7A3.5 3.5 0 0 0 3.5 7v10A3.5 3.5 0 0 0 7 20.5h5.5z"/><path d="M20.5 12.5h-4.5a3.5 3.5 0 0 0-3.5 3.5v4.5"/><path d="M8.5 9.5h.01M14.5 9.5h.01" stroke-width="2.6"/><path d="M8.5 13.5c.8 1 2 1.5 3.3 1.4"/>', 22),
+  plus: I('<path d="M12 5v14M5 12h14"/>', 20, 'stroke-width="2.4"'), back: I('<path d="M15 18l-6-6 6-6"/>', 22, 'class="flip"'), dots: `<svg width="20" height="20" viewBox="0 0 24 24" fill="#57534E" aria-hidden="true"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg>`,
+  post: I('<rect x="3.5" y="3.5" width="17" height="17" rx="3.5"/><circle cx="9" cy="9" r="1.7"/><path d="m20.5 15.5-4.5-4.5-9.5 9.5"/>', 16), home: I('<path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/>', 22), posts: I('<rect x="3.5" y="3.5" width="17" height="17" rx="3.5"/><circle cx="9" cy="9" r="1.7"/><path d="m20.5 15.5-4.5-4.5-9.5 9.5"/>', 22),
+  user: I('<circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.6 3.1-6 7-6s7 2.4 7 6"/>', 22), spark: I('<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/>', 18),
+  mic: I('<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>', 17), img: I('<rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="m21 16-5-5-9 9"/>', 17),
+  check: I('<path d="m5 12 5 5 9-10"/>', 16), edit: I('<path d="M4 20h4L19 9l-4-4L4 16z"/>'), eye: I('<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>', 18),
+  link: I('<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>', 18), trash: I('<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>'),
+  x: I('<path d="M6 6l12 12M18 6 6 18"/>', 14, 'stroke-width="2.6"'), mail: I('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>'), cam: I('<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>', 24),
+  share: I('<path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M16 6l-4-4-4 4M12 2v13"/>', 18), copy: I('<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a1 1 0 0 1 1-1h10"/>', 18), undo: I('<path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/>', 20), chev: I('<path d="m6 9 6 6 6-6"/>', 14, 'stroke-width="2.4"'), big: I('<path d="m5 12 5 5 9-10"/>', 30, 'stroke-width="2.6"'), warn: I('<path d="M12 3.5 2.5 20h19z"/><path d="M12 10v4.5M12 17.5v.01"/>', 18)
+};
+const LOGO = `<svg width="22" height="27" viewBox="18 10 90 110" aria-hidden="true" style="display:block;flex:none"><path fill-rule="evenodd" fill="#0A6CD6" d="M20 12H60A46 46 0 0 1 60 104H38L20 118ZM40 34H58A24 24 0 0 1 58 82H40Z"/></svg>`;
+const GOOGLE_G = `<svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.611 20.083H42V20H24v8h11.303c-1.649 4.657-6.08 8-11.303 8-6.627 0-12-5.373-12-12s5.373-12 12-12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4 12.955 4 4 12.955 4 24s8.955 20 20 20 20-8.955 20-20c0-1.341-.138-2.65-.389-3.917z"/><path fill="#FF3D00" d="m6.306 14.691 6.571 4.819C14.655 15.108 18.961 12 24 12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4 16.318 4 9.656 8.337 6.306 14.691z"/><path fill="#4CAF50" d="M24 44c5.166 0 9.86-1.977 13.409-5.192l-6.19-5.238A11.91 11.91 0 0 1 24 36c-5.202 0-9.619-3.317-11.283-7.946l-6.522 5.025C9.505 39.556 16.227 44 24 44z"/><path fill="#1976D2" d="M43.611 20.083H42V20H24v8h11.303a12.04 12.04 0 0 1-4.087 5.571l.003-.002 6.19 5.238C36.971 39.205 44 34 44 24c0-1.341-.138-2.65-.389-3.917z"/></svg>`;
+
+/* ---------- data layer ---------- */
+const sb = FAKE ? null : createClient(CFG.url, CFG.key, { auth: { persistSession: true, detectSessionInUrl: true, flowType: 'pkce' } });
+
+const real = {
+  async session() { const { data } = await sb.auth.getSession(); return data.session; },
+  onAuth(cb) { sb.auth.onAuthStateChange((_e, s) => cb(s)); },
+  async sendLink(email) { const { error } = await sb.auth.signInWithOtp({ email, options: { emailRedirectTo: location.origin + location.pathname } }); if (error) throw error; },
+  async verifyCode(email, token) { const { error } = await sb.auth.verifyOtp({ email, token, type: 'email' }); if (error) throw error; },
+  async google() { const { error } = await sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.origin + location.pathname } }); if (error) throw error; },
+  async signOut() { await sb.auth.signOut(); },
+  async me(uid) { const { data, error } = await sb.from('agents').select('id,slug,name,phone,whatsapp,office,license_no,license_name,license_city,suspended,post_link,website,headshot_url,logo_url,plan,plan_until,verified,bio_en,bio_he,languages').eq('id', uid).single(); if (error) throw error; return data; },
+  async updateMe(uid, f) { const { error } = await sb.from('agents').update(f).eq('id', uid); if (error) throw error; },
+  async slugAvailable(s) { const { data, error } = await sb.rpc('slug_available', { s }); if (error) throw error; return data; },
+  async claimSlug(s) { const { data, error } = await sb.rpc('claim_slug', { s }); if (error) throw error; return data; },
+  async places() { const [c, n] = await Promise.all([sb.from('cities').select('id,slug,name_en,name_he,sort').order('sort'), sb.from('neighborhoods').select('id,city_id,slug,name_en,name_he,sort').order('sort')]); if (c.error || n.error) throw c.error || n.error; return { cities: c.data, hoods: n.data }; },
+  async listings(uid) { const { data, error } = await sb.from('listings').select('*').eq('agent_id', uid).order('updated_at', { ascending: false }); if (error) throw error; return data; },
+  async events(ids) { if (!ids.length) return []; const { data, error } = await sb.from('listing_events').select('listing_id,kind,created_at').in('listing_id', ids).limit(20000); if (error) return []; return data; },
+  async insert(row) { const { data, error } = await sb.from('listings').insert(row).select('*').single(); if (error) throw error; return data; },
+  async update(id, f) { const { data, error } = await sb.from('listings').update(f).eq('id', id).select('*').single(); if (error) throw error; return data; },
+  async remove(id) { const { error } = await sb.from('listings').delete().eq('id', id); if (error) throw error; },
+  async upload(path, blob) { const { error } = await sb.storage.from('photos').upload(path, blob, { contentType: blob.type || 'image/jpeg', upsert: false }); if (error) throw error; return sb.storage.from('photos').getPublicUrl(path).data.publicUrl; },
+  async unload(paths) { if (paths.length) await sb.storage.from('photos').remove(paths); },
+  async token() { const s = await this.session(); return s?.access_token || ''; },
+  async posts(uid) { const { data, error } = await sb.from('posts').select('*').eq('agent_id', uid).order('updated_at', { ascending: false }); if (error) throw error; return data; },
+  async insertPost(row) { const { data, error } = await sb.from('posts').insert(row).select('*').single(); if (error) throw error; return data; },
+  async updatePost(id, f) { const { data, error } = await sb.from('posts').update(f).eq('id', id).select('*').single(); if (error) throw error; return data; },
+  async removePost(id) { const { error } = await sb.from('posts').delete().eq('id', id); if (error) throw error; },
+  async videos(uid) { const { data, error } = await sb.from('videos').select('*').eq('agent_id', uid).order('created_at', { ascending: false }); if (error) throw error; return data; },
+  async insertVideo(row) { const { data, error } = await sb.from('videos').insert(row).select('*').single(); if (error) throw error; return data; },
+  async updateVideo(id, f) { const { data, error } = await sb.from('videos').update(f).eq('id', id).select('*').single(); if (error) throw error; return data; },
+  async removeVideo(id) { const { error } = await sb.from('videos').delete().eq('id', id); if (error) throw error; },
+  async uploadVideo(path, blob) { const { error } = await sb.storage.from('videos').upload(path, blob, { contentType: blob.type || 'video/mp4', upsert: false }); if (error) throw error; return sb.storage.from('videos').getPublicUrl(path).data.publicUrl; },
+  async unloadVideo(paths) { if (paths.length) await sb.storage.from('videos').remove(paths); },
+  async isAdmin(uid) { const { data } = await sb.from('admins').select('user_id').eq('user_id', uid).maybeSingle(); return !!data; },
+  async reviewQueue() { const { data, error } = await sb.from('videos').select('*, agents(name, slug)').eq('home_status', 'review').order('created_at'); if (error) throw error; return data; },
+  async review(id, ok) { const { error } = await sb.rpc('review_video', { vid: id, ok }); if (error) throw error; },
+  async checkLicense(lic) { const { data, error } = await sb.rpc('check_license', { lic }); if (error) throw error; return data; },
+  async confirmLicense(lic) { const { data, error } = await sb.rpc('confirm_license', { lic }); if (error) throw error; return data; },
+  async flagName(verdict, typed) { await sb.rpc('flag_name_check', { verdict, typed }); },
+  async adminQueue() { const { data, error } = await sb.rpc('admin_queue'); if (error) throw error; return data; },
+  async adminAgents(q) { const { data, error } = await sb.rpc('admin_agents', { q }); if (error) throw error; return data; },
+  async adminAgent(aid) { const { data, error } = await sb.rpc('admin_agent', { aid }); if (error) throw error; return data; },
+  async adminSet(what, target, val) { const { error } = await sb.rpc('admin_set', { what, target, val }); if (error) throw error; }
+};
+
+// In-memory stand-in for tests and demos (?fake). Same shape as the real layer.
+const fake = (() => {
+  const K = 'ds-fake'; let D; try { D = JSON.parse(localStorage.getItem(K)); } catch {}
+  D = D || { user: null, agent: null, listings: [], slugs: ['taken-name'] };
+  const persist = () => { try { localStorage.setItem(K, JSON.stringify(D)); } catch {} };
+  const subs = []; const sess = () => D.user ? { user: D.user, access_token: 'fake' } : null;
+  const uid = () => Array.from({ length: 8 }, () => '0123456789abcdef'[Math.random() * 16 | 0]).join('');
+  return {
+    async session() { return sess(); }, onAuth(cb) { subs.push(cb); },
+    async sendLink(email) { D.pending = email; persist(); },
+    async verifyCode(email, token) { if (token !== '123456') throw new Error('bad code'); D.user = { id: 'u-' + uid(), email }; D.agent = { id: D.user.id, slug: uid(), name: null, phone: null, office: null, license_no: null, headshot_url: null, plan: 'free', verified: false }; persist(); subs.forEach(f => f(sess())); },
+    async google() { throw new Error('off'); }, async signOut() { D.user = null; persist(); subs.forEach(f => f(null)); },
+    async me() { return { ...D.agent }; }, async updateMe(_u, f) { Object.assign(D.agent, f); persist(); },
+    async slugAvailable(s) { return /^[a-z0-9]([a-z0-9-]{1,28})[a-z0-9]$/.test(s) && !D.slugs.includes(s); }, async claimSlug(s) { if (!(await this.slugAvailable(s))) throw new Error('taken'); D.agent.slug = s; persist(); return s; },
+    async places() { return { cities: [{ id: 1, slug: 'beit-shemesh', name_en: 'Beit Shemesh', name_he: 'בית שמש', sort: 1 }, { id: 2, slug: 'jerusalem', name_en: 'Jerusalem', name_he: 'ירושלים', sort: 2 }], hoods: [{ id: 1, city_id: 1, slug: 'rbs-a', name_en: 'RBS A', name_he: 'רמב״ש א׳', sort: 1 }, { id: 2, city_id: 1, slug: 'rbs-b', name_en: 'RBS B', name_he: 'רמב״ש ב׳', sort: 2 }, { id: 3, city_id: 2, slug: 'baka', name_en: 'Baka', name_he: 'בקעה', sort: 1 }] }; },
+    async listings() { return D.listings.map(x => ({ ...x })).sort((a, b) => b.updated_at.localeCompare(a.updated_at)); },
+    async events(ids) { return ids.flatMap((id, i) => Array.from({ length: (i + 1) * 3 }, (_, k) => ({ listing_id: id, kind: k % 3 ? 'view' : 'phone_tap', created_at: new Date(Date.now() - k * 36e5).toISOString() }))); },
+    async insert(row) { const now = new Date().toISOString(); const x = { id: 'l-' + uid(), slug: uid(), status: 'active', publish: true, photos: [], features: [], created_at: now, updated_at: now, published_at: row.is_draft ? null : now, ...row }; D.listings.push(x); persist(); return { ...x }; },
+    async update(id, f) { const x = D.listings.find(l => l.id === id); if (x.is_draft && f.is_draft === false) x.published_at = new Date().toISOString(); Object.assign(x, f, { updated_at: new Date().toISOString() }); persist(); return { ...x }; },
+    async remove(id) { D.listings = D.listings.filter(l => l.id !== id); persist(); },
+    async upload(_p, blob) { return await new Promise(r => { const fr = new FileReader(); fr.onload = () => r(fr.result); fr.readAsDataURL(blob); }); }, async unload() {},
+    async token() { return 'fake'; },
+    async posts() { return (D.posts || []).map(p => ({ ...p })); },
+    async insertPost(row) { const now = new Date().toISOString(); const p = { id: 'p-' + uid(), created_at: now, updated_at: now, ...row }; (D.posts ||= []).unshift(p); persist(); return { ...p }; },
+    async updatePost(id, f) { const p = D.posts.find(q => q.id === id); Object.assign(p, f, { updated_at: new Date().toISOString() }); persist(); return { ...p }; },
+    async removePost(id) { D.posts = D.posts.filter(p => p.id !== id); persist(); },
+    async videos() { return (D.videos || []).map(v => ({ ...v })); },
+    async insertVideo(row) { const now = new Date().toISOString(); const v = { id: 'v-' + uid(), views: 0, created_at: now, updated_at: now, ...row }; if (!['none', 'review'].includes(v.home_status)) v.home_status = 'review'; (D.videos ||= []).unshift(v); persist(); return { ...v }; },
+    async updateVideo(id, f) { const v = D.videos.find(q => q.id === id); Object.assign(v, f, { updated_at: new Date().toISOString() }); persist(); return { ...v }; },
+    async removeVideo(id) { D.videos = D.videos.filter(v => v.id !== id); persist(); },
+    async uploadVideo(_p, blob) { return URL.createObjectURL(blob); }, async unloadVideo() {},
+    async isAdmin() { return !!window.__admin; }, async reviewQueue() { return (D.videos || []).filter(v => v.home_status === 'review').map(v => ({ ...v, agents: { name: D.agent?.name } })); },
+    async review(id, ok) { const v = D.videos.find(q => q.id === id); v.home_status = ok ? 'approved' : 'rejected'; persist(); },
+    async checkLicense(lic) { if (!/^\d{5,9}$/.test(lic)) return { found: false, bad: true }; if (lic.startsWith('9')) return { found: false }; if (lic === '8888888') return { found: false, error: true }; return lic === '3104582' ? { found: true, name: 'רבקה כהן', city: 'בית שמש' } : { found: true, name: 'ישראל ישראלי', city: 'ירושלים' }; },
+    async confirmLicense(lic) { const r = await this.checkLicense(lic); if (r.found) { Object.assign(D.agent, { license_no: lic, license_name: r.name, license_city: r.city, verified: true }); persist(); } return r; },
+    async flagName(verdict, typed) { (D.flags ||= []).push({ verdict, typed }); persist(); },
+    async adminQueue() { return D.aq || { flags: [], reports: [] }; },
+    async adminAgents() { return D.aa || []; }, async adminAgent() { return D.ag || null; },
+    async adminSet(what, target, val) { (D.adminLog ||= []).push([what, target, val]); persist(); }
+  };
+})();
+const db = FAKE ? fake : real;
+
+async function ai(body) {
+  if (FAKE && window.__aiFake) return window.__aiFake(body);
+  const r = await fetch(CFG.ai, { method: 'POST', headers: { 'content-type': 'application/json', authorization: 'Bearer ' + (await db.token()) }, body: JSON.stringify({ ...body, lang: S.lang }) });
+  const j = await r.json().catch(() => ({ error: 'fail' }));
+  if (!r.ok || j.error) throw Object.assign(new Error(j.error || 'fail'), { code: j.error });
+  return j;
+}
+
+/* ---------- helpers ---------- */
+const fmtPrice = (x) => { if (x.price_hidden) return t().onRequest; if (x.price == null) return ''; const n = '₪' + Number(x.price).toLocaleString('en-US'); return x.deal === 'rent' ? n + ' ' + t().month : n; };
+const hoodOf = x => S.hoods.find(h => h.id === x.neighborhood_id); const cityOf = x => S.cities.find(c => c.id === x.city_id) || S.cities.find(c => c.id === hoodOf(x)?.city_id);
+const pn = p => p ? (S.lang === 'he' && p.name_he) || p.name_en : '';
+const hoodName = x => pn(hoodOf(x)) || x.neighborhood_text || ''; const cityName = x => pn(cityOf(x)) || x.city_text || '';
+const streetLine = x => [x.street, x.house_no].filter(Boolean).join(' ');
+const addrLine = x => streetLine(x) || [hoodName(x), cityName(x)].filter(Boolean).join(', ') || '—';
+const roomsTxt = r => r == null ? '' : (r === 1 ? '1 ' + t().room1 : r + ' ' + t().rooms);
+const metaLine = x => [roomsTxt(x.rooms), x.size_sqm ? x.size_sqm + ' ' + t().sqm : '', x.street ? hoodName(x) : ''].filter(Boolean).join(' · ');
+function ago(iso) {
+  if (!iso) return ''; const d = Math.floor((Date.now() - new Date(iso).getTime()) / 864e5), w = t();
+  if (d <= 0) return w.today; if (d === 1) return w.yesterday; if (d < 7) return w.daysAgo(d); if (d < 30) return w.weeksAgo(Math.floor(d / 7)); return w.monthsAgo(Math.floor(d / 30));
+}
+const listingUrl = x => `${CFG.site}/${S.lang}/listing/${x.slug}`;
+const pageUrl = () => `${CFG.site}/${S.me?.slug || ''}`;
+function toast(msg, ms = 2600, act) { document.querySelectorAll('.toast').forEach(x => x.remove()); const el = document.createElement('div'); el.className = 'toast'; el.setAttribute('role', 'status'); el.textContent = msg; if (act) { const b = document.createElement('button'); b.textContent = act.label; b.onclick = () => { el.remove(); act.fn(); }; el.appendChild(b); ms = Math.max(ms, 5000); } document.body.appendChild(el); setTimeout(() => { el.classList.add('out'); setTimeout(() => el.remove(), 180); }, ms); }
+async function copy(txt) { try { await navigator.clipboard.writeText(txt); } catch { const a = document.createElement('textarea'); a.value = txt; document.body.appendChild(a); a.select(); document.execCommand('copy'); a.remove(); } toast(t().copied); }
+const isDone = me => !!(me && me.name && me.phone && me.office && (me.verified || S.admin));
+function go(h) { if (location.hash === h) render(); else location.hash = h; }
+
+async function resizePng(file, max = 600) {
+  const url = URL.createObjectURL(file);
+  try {
+    const img = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = url; });
+    const k = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight)), c = document.createElement('canvas');
+    c.width = Math.round(img.naturalWidth * k); c.height = Math.round(img.naturalHeight * k);
+    c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+    return await new Promise(r => c.toBlob(r, 'image/png'));
+  } finally { URL.revokeObjectURL(url); }
+}
+async function uploadLogo(file) {
+  try { const b = await resizePng(file, 600); const url = await db.upload(`${S.me.id}/profile/logo-${rid()}.png`, b); await db.updateMe(S.me.id, { logo_url: url }); S.me.logo_url = url; render(); } catch (e) { console.error(e); toast(t().err); }
+}
+async function resize(file, max = 1600) {
+  const url = URL.createObjectURL(file);
+  try {
+    const img = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = url; });
+    const s = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight));
+    const c = document.createElement('canvas'); c.width = Math.round(img.naturalWidth * s); c.height = Math.round(img.naturalHeight * s);
+    c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+    return await new Promise(r => c.toBlob(r, 'image/jpeg', 0.85));
+  } finally { URL.revokeObjectURL(url); }
+}
+// hold and drag a photo to reorder (pointer events; works with touch and mouse)
+let phDrag = null;
+document.addEventListener('pointerdown', e => {
+  const tile = e.target.closest('[data-ph]'); if (!tile || e.target.closest('button') || !S.form) return;
+  const d = phDrag = { tile, from: +tile.dataset.ph, x: e.clientX, y: e.clientY, on: false, id: e.pointerId };
+  d.t = setTimeout(() => { if (phDrag !== d) return; d.on = true; tile.classList.add('dragging'); try { tile.setPointerCapture(d.id); } catch {} try { navigator.vibrate?.(12); } catch {} }, e.pointerType === 'mouse' ? 120 : 300);
+});
+document.addEventListener('pointermove', e => {
+  const d = phDrag; if (!d || e.pointerId !== d.id) return;
+  if (!d.on) { if (Math.hypot(e.clientX - d.x, e.clientY - d.y) > 8) { clearTimeout(d.t); phDrag = null; } return; }
+  e.preventDefault(); d.tile.style.transform = `translate(${e.clientX - d.x}px, ${e.clientY - d.y}px) scale(1.05)`;
+  const over = document.elementsFromPoint(e.clientX, e.clientY).find(el => el.matches?.('[data-ph]') && el !== d.tile);
+  document.querySelectorAll('[data-ph].over').forEach(el => el.classList.remove('over')); if (over) over.classList.add('over'); d.to = over ? +over.dataset.ph : null;
+}, { passive: false });
+const phEnd = e => {
+  const d = phDrag; if (!d) return; clearTimeout(d.t); phDrag = null; if (!d.on) return;
+  const F = S.form; if (F && d.to != null && d.to !== d.from) { const [u] = F.photos.splice(d.from, 1); F.photos.splice(d.to, 0, u); F.is_draft ? scheduleSave() : (F.dirty = true); }
+  render();
+};
+document.addEventListener('pointerup', phEnd); document.addEventListener('pointercancel', phEnd);
+document.addEventListener('touchmove', e => { if (phDrag?.on) e.preventDefault(); }, { passive: false });
+const toDataUrl = blob => new Promise(r => { const fr = new FileReader(); fr.onload = () => r(fr.result); fr.readAsDataURL(blob); });
+const pathOf = url => { const m = /\/object\/public\/photos\/(.+)$/.exec(url || ''); return m ? decodeURIComponent(m[1]) : null; };
+const rid = () => Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
+
+/* ---------- shell ---------- */
+const header = () => `<header class="top"><div class="row"><a class="wm" href="#/listings" aria-label="Dira Studio">${LOGO}<span class="st">Dira Studio<span class="by">${t().by}</span></span></a><a class="ddl" href="${CFG.site}/${S.lang}" target="_blank" rel="noopener">${esc(t().ddLink)}${IC.out}</a><a class="ava${location.hash.startsWith('#/profile') ? ' on' : ''}${adminCount() ? ' dot' : ''}" href="#/profile" aria-label="${esc(t().profile)}" ${location.hash.startsWith('#/profile') ? 'aria-current="page"' : ''}>${S.me?.headshot_url ? `<img src="${esc(S.me.headshot_url)}" alt="">` : IC.user}${adminCount() ? '<i class="adot" aria-hidden="true"></i>' : ''}</a></div></header>${S.me?.suspended ? `<div class="suspbar">${esc(t().suspNote)}</div>` : ''}`;
+const adminCount = () => S.admin && S.aq ? (S.aq.flags || []).length + (S.aq.reports || []).length : 0;
+const NAVB = /[?&]navb\b/.test(location.search);
+const backHeader = (title, to = '#/listings') => `<header class="top"><div class="row back"><a class="iconbtn" href="${to}" aria-label="Back">${IC.back}</a><h1>${esc(title)}</h1></div></header>`;
+function nav(i) { const w = t(), it = [['#/listings', IC.home], ['#/posts', IC.posts], ['#/videos', IC.vid]]; if (NAVB) return ''; return `<button class="fab" data-a="create" aria-label="${esc(w.c_h)}">${I('<path d="M12 5v14M5 12h14"/>', 28)}</button><nav class="nav"><div class="in">${it.map(([h, ic], k) => `<a href="${h}" ${k === i ? 'aria-current="page"' : ''}>${ic}${esc(w.tabs[k])}</a>`).join('')}</div></nav>`; }
+function topSwitch(i) { if (!NAVB || i < 0) return ''; const w = t(); return `<div class="seg topsw" style="grid-template-columns:1fr 1fr">${[['#/listings', w.tabs[0]], ['#/posts', w.tabs[1]]].map(([h, l], k) => `<a href="${h}" aria-pressed="${k === i}">${esc(l)}</a>`).join('')}</div>`; }
+const TAGP = '<svg class="tp" viewBox="0 0 12 22" aria-hidden="true"><path d="M12.5 0H10a3 3 0 0 0-2.2 1L1 9.6a2.2 2.2 0 0 0 0 2.8L7.8 21a3 3 0 0 0 2.2 1h2.5z" fill="var(--tb)"/></svg>';
+const tag = (cls, txt) => `<span class="tag ${cls}"><span class="tb">${esc(txt)}</span></span>`;
+
+/* ---------- screens ---------- */
+function vSignup() {
+  const w = t();
+  if (S.sent) return `<main style="padding:72px 24px 40px;gap:18px"><div class="ptitle center"><h1>${esc(w.sent_h)}</h1><p>${esc(w.sent_p.replace('{e}', S.sent))}</p></div>
+  <form data-form="code" class="fld" style="margin-top:12px"><label class="help" for="code">${esc(w.useCode)}</label><input class="inp" id="code" name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="${esc(w.codePh)}" dir="ltr"><button class="btn pri big full" type="submit">${esc(w.verify)}</button></form>
+  <div class="center" style="display:flex;justify-content:center;gap:12px"><button class="link" data-a="resend">${esc(w.resend)}</button><button class="link" data-a="other-email">${esc(w.otherEmail)}</button></div></main>`;
+  const fs = fromSite();
+  return `<main style="padding:28px 24px 28px;gap:0">${fs ? `<a href="${CFG.site}/${S.lang}" class="backdd">${S.lang === 'he' ? '→' : '←'} ${esc(w.backDD)}</a>` : ''}
+  <div style="display:flex;justify-content:center"><span class="wm" style="flex:none;font-size:20px">${LOGO}<span class="st">Dira Studio<span class="by">${w.by}</span></span></span></div>
+  <div class="empty-ill" aria-hidden="true" style="margin-top:36px;height:210px"><div class="ghostcard" style="top:24px;left:calc(50% - 155px);transform:rotate(-8deg);opacity:.7"><div class="p"></div><div class="l" style="width:40%"></div><div class="l" style="width:70%"></div></div><div class="ghostcard" style="top:24px;left:calc(50% + 5px);transform:rotate(8deg);opacity:.7"><div class="p"></div><div class="l" style="width:40%"></div><div class="l" style="width:70%"></div></div><div class="ghostcard" style="top:0;left:calc(50% - 75px);z-index:2"><div class="p" style="background:#DCE9F9"></div><div class="l" style="width:45%;background:#0A6CD6;opacity:.5"></div><div class="l" style="width:75%"></div><div class="l" style="width:55%"></div></div></div>
+  <div class="ptitle center" style="margin-top:24px;gap:10px"><h1>${esc(fs ? w.fromSiteH : w.signup_h)}</h1><p style="font-size:17px">${esc(fs ? w.fromSiteP : w.signup_p)}</p><span style="align-self:center;display:inline-flex;align-items:center;gap:6px;margin-top:4px;font-size:15px;font-weight:600;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:6px 12px">${esc(w.founding)}<span style="font-size:12px;font-weight:600;color:#fff;background:var(--blue);border-radius:999px;padding:2px 8px;letter-spacing:.04em">PRO</span></span></div>
+  <form data-form="email" style="display:flex;flex-direction:column;gap:12px;margin-top:auto;padding-top:28px">
+  ${CFG.google ? `<button type="button" class="btn ghost big" data-a="google" style="border-color:#D6D2CC">${GOOGLE_G}${esc(w.google)}</button>` : ''}
+  ${CFG.email || !CFG.google ? `<input class="inp" type="email" name="email" autocomplete="email" required placeholder="${esc(w.emailPh)}" dir="ltr" aria-label="${esc(w.emailPh)}">
+  <button class="btn ${CFG.google ? 'soft' : 'pri'} big" type="submit">${IC.mail}${esc(w.sendLink)}</button>` : ''}
+  <p class="help center">${esc(CFG.email || !CFG.google ? w.nopw : w.gnote)}</p><p class="small center" style="line-height:1.45">${esc(w.terms).replace(/(Terms|לתנאי השימוש)/, '<a href="terms.html" target="_blank" style="color:inherit;display:inline-block;padding:14px 2px;margin:-14px -2px">$1</a>').replace(/(Privacy policy|למדיניות הפרטיות)/, '<a href="privacy.html" target="_blank" style="color:inherit;display:inline-block;padding:14px 2px;margin:-14px -2px">$1</a>')}</p></form></main>`;
+}
+
+function vDetails(edit) {
+  const w = t(), m = S.me || {}, D = S.det ||= {};
+  const v = k => D[k] ?? m[k] ?? '';
+  const slug = D.slug ?? suggestSlug({ ...m, name: v('name') });
+  const req = `<span class="req">${esc(w.required)}</span>`;
+  return `${edit ? backHeader(w.editDetails, '#/profile') : `<header class="top"><div class="row"><span class="wm" style="flex:1">${LOGO}<span class="st">Dira Studio<span class="by">${w.by}</span></span></span></div></header>`}
+  <main style="gap:14px">${edit ? '' : `<div class="ptitle"><h1>${esc(w.det_h)}</h1><p>${esc(w.det_p)}</p></div>`}
+  <form data-form="details" style="display:flex;flex-direction:column;gap:14px" novalidate>
+  <div style="display:flex;align-items:center;gap:14px"><span class="ava" style="width:72px;height:72px;border:1.5px dashed #A8A29E;background:#fff">${m.headshot_url ? `<img src="${esc(m.headshot_url)}" alt="">` : IC.cam}</span><label class="btn soft" style="min-height:44px">${esc(m.headshot_url ? w.changePhoto : w.addPhoto)}<input type="file" accept="image/*" data-a="headshot" hidden></label></div>
+  <label class="fld"><span class="lbl">${esc(w.name)}${req}</span><input class="inp" name="name" value="${esc(v('name'))}" autocomplete="name" required></label>
+  <label class="fld"><span class="lbl">${esc(w.phone)}${req}</span><input class="inp" name="phone" value="${esc(v('phone'))}" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" placeholder="052-123-4567" required><span class="help">${esc(w.phoneHelp)}</span></label>
+  <label class="fld"><span class="lbl">${esc(w.office)}${req}</span><input class="inp" name="office" value="${esc(v('office'))}" autocomplete="organization" placeholder="${esc(w.officePh)}" required><span class="help">${esc(w.officeHelp)}</span></label>
+  <div class="fld"><span class="lbl">${esc(w.logo)} <span class="opt">(${esc(w.optional)})</span></span><div style="display:flex;align-items:center;gap:12px">${m.logo_url ? `<span class="logobox"><img src="${esc(m.logo_url)}" alt=""></span>` : ''}<label class="btn soft" style="min-height:44px">${esc(m.logo_url ? w.logoChange : w.logoAdd)}<input type="file" accept="image/*" data-a="logo" hidden></label>${m.logo_url ? `<button class="linkbtn" data-a="logo-del">${esc(w.remove)}</button>` : ''}</div><span class="help">${esc(w.logoHelp)}</span></div>
+  ${licField(w, v, req)}
+  <div class="fld"><label class="lbl" for="slug">${esc(w.addr)}${req}</label><div class="inp slug"><input id="slug" name="slug" value="${esc(slug)}" autocapitalize="off" autocomplete="off" spellcheck="false" dir="ltr"><span data-slug-state></span></div><span class="help" dir="auto">${esc(w.yourPage)} <b dir="ltr" data-slug-url style="color:var(--ink);font-weight:600">diradeals.com/${esc(slug)}</b></span><span class="help">${esc(w.addrHelp)}</span></div>
+  ${edit ? `<div class="divider" style="margin:6px -16px"></div><div class="ptitle" style="padding:0"><h2 style="font-size:19px;font-weight:700;color:var(--ink)">${esc(w.myPageH)}</h2><p>${esc(w.myPageP)}</p></div>
+  <label class="fld"><span class="lbl">${esc(w.aboutEn)} <span class="pro-t">${esc(w.proT)}</span></span><textarea class="inp" name="bio_en" rows="4" dir="ltr" maxlength="600" placeholder="${esc(S.lang === 'en' ? w.aboutPh : '')}">${esc(v('bio_en'))}</textarea></label>
+  <label class="fld"><span class="lbl">${esc(w.aboutHe)} <span class="pro-t">${esc(w.proT)}</span></span><textarea class="inp" name="bio_he" rows="4" dir="rtl" maxlength="600" placeholder="${esc(S.lang === 'he' ? w.aboutPh : '')}">${esc(v('bio_he'))}</textarea><span class="help">${esc(w.aboutHelp)}</span></label>
+  <div class="fld"><span class="lbl">${esc(w.langsL)}</span><div class="langchips">${Object.entries(w.langNames).map(([k, n]) => `<label class="lchip"><input type="checkbox" name="lang_${k}" ${(D.languages ?? m.languages ?? []).includes(k) ? 'checked' : ''}><span>${esc(n)}</span></label>`).join('')}</div></div>
+  <label class="fld"><span class="lbl">${esc(w.waL)} <span class="opt">(${esc(w.optional)})</span></span><input class="inp" name="whatsapp" value="${esc(v('whatsapp'))}" type="tel" inputmode="tel" dir="ltr" placeholder="052-123-4567"><span class="help">${esc(w.waHelp)}</span></label>` : ''}
+  <p class="err" data-err hidden></p>
+  </form></main>
+  <div class="bottombar"><div class="in"><button class="btn pri big full" data-a="save-details">${esc(edit ? w.save : w.create)}</button></div></div>`;
+}
+function licField(w, v, req) {
+  const m = S.me || {}, lic = String(v('license_no') || ''), ok = m.verified && m.license_no && lic === m.license_no && m.license_name, nf = S.licNF && S.licNF === lic;
+  return `<div class="fld"><label class="lbl" for="lic">${esc(w.lic)}${S.admin ? ` <span class="opt">(${esc(w.optional)})</span>` : req}</label><input class="inp${nf ? ' bad' : ''}${ok ? ' good' : ''}" id="lic" name="license_no" value="${esc(lic)}" inputmode="numeric" autocomplete="off" dir="ltr" placeholder="3104582">
+  ${ok ? `<span class="help licok">${IC.check}<span>${esc(w.licOk)} <bdi>${esc(m.license_name)}${m.license_city ? ', ' + esc(m.license_city) : ''}</bdi>.</span></span>` : nf ? `<span class="help licbad">${esc(w.licNotFound.replace('{n}', lic))}</span><a class="help licmistake" href="${CFG.contact}">${esc(w.licMistake)}</a>` : `<span class="help">${esc(w.licHelp)}</span>`}</div>`;
+}
+function licSheet(res, lic) {
+  const w = t();
+  return new Promise(done => {
+    S.licDone = done;
+    sheet(`<h2 style="font-size:21px;font-weight:700;margin:2px 2px 6px">${esc(w.licYouH)}</h2><p class="help" style="font-size:15px;margin:0 2px 12px">${esc(w.licYouP.replace('{n}', lic))}</p>
+    <div class="licme"><b dir="rtl">${esc(res.name || '')}</b><span>${esc([res.city, w.licActive].filter(Boolean).join(' · '))}</span></div>
+    <p class="help" style="margin:12px 2px 14px">${esc(w.licYouNote)}</p>
+    <div style="display:flex;flex-direction:column;gap:10px"><button class="btn pri big full" data-a="lic-yes">${esc(w.licYes)}</button><button class="btn ghost big full" data-a="lic-no">${esc(w.licNo)}</button></div>`);
+  });
+}
+function suggestSlug(m) { const s = (m.name || '').toLowerCase().normalize('NFKD').replace(/[^a-z0-9\s-]/g, '').trim().replace(/\s+/g, '-').slice(0, 30); return /^[a-z0-9]/.test(m.slug || '') && !/^[0-9a-f]{8}$/.test(m.slug || '') ? m.slug : s; }
+
+function counts() {
+  const wk = Date.now() - 7 * 864e5, s = { v: 0, c: 0, w: 0, per: {} };
+  for (const e of S.events) {
+    const p = s.per[e.listing_id] ||= { v: 0, c: 0 };
+    if (e.kind === 'view') p.v++; if (e.kind === 'phone_tap') p.c++;
+    if (new Date(e.created_at).getTime() > wk) { if (e.kind === 'view') s.v++; else if (e.kind === 'phone_tap') s.c++; else if (e.kind === 'whatsapp_tap') s.w++; }
+  }
+  return s;
+}
+function vListings() {
+  const w = t(), live = S.listings.filter(x => !x.is_draft), drafts = S.listings.filter(x => x.is_draft), f = S.filter, st = counts();
+  if (!S.listings.length) return header() + `<main>${topSwitch(0)}<div class="ptitle"><h1>${esc(w.my_h)}</h1><p>${esc(w.my_p)}</p></div>
+  <section class="card" style="padding:18px;display:flex;flex-direction:column;gap:12px;margin-top:4px"><h2 style="font-size:19px;font-weight:600;color:var(--ink)">${esc(w.em_h)}</h2><p style="font-size:15px;line-height:1.5;color:var(--t2)">${esc(w.em_p)}</p><a class="btn pri big full" href="#/add">${IC.plus}${esc(w.add_h)}</a><a class="btn ghost full" style="min-height:50px" href="#/import"><span style="color:#16A34A;display:flex">${IC.sheet}</span>${esc(w.csv)}</a><p class="help center" style="margin:0">${esc(w.csv_s)}</p></section></main>` + nav(0);
+  const areas = [...new Set(live.map(x => x.neighborhood_id ? 'h' + x.neighborhood_id : x.city_id ? 'c' + x.city_id : null).filter(Boolean))];
+  let L = live.filter(x => f.deal === 'all' ? true : f.deal === 'attn' ? !!attnOf(x) : f.deal === 'sold' ? x.status !== 'active' : x.status === 'active' && x.deal === f.deal);
+  const qq = (f.q || '').trim().toLowerCase(); if (qq) L = L.filter(x => [addrLine(x), hoodName(x), cityName(x), x.title_en, x.title_he, x.headline, x.street].join(' ').toLowerCase().includes(qq));
+  if (f.area !== 'all') L = L.filter(x => (x.neighborhood_id ? 'h' + x.neighborhood_id : 'c' + x.city_id) === f.area);
+  const ts = x => new Date(x.published_at || x.created_at).getTime();
+  L.sort({ new: (a, b) => ts(b) - ts(a), old: (a, b) => ts(a) - ts(b), hi: (a, b) => (b.price || 0) - (a.price || 0), lo: (a, b) => (a.price || 0) - (b.price || 0) }[f.sort]);
+  const n = k => live.filter(x => k === 'attn' ? !!attnOf(x) : k === 'sold' ? x.status !== 'active' : x.status === 'active' && x.deal === k).length, many = live.length > 10;
+  const chip = (k, label) => `<button class="chip" aria-pressed="${f.deal === k}" data-a="f-deal" data-v="${k}">${esc(label)}</button>`;
+  const areaName = k => k[0] === 'h' ? pn(S.hoods.find(h => 'h' + h.id === k)) : pn(S.cities.find(c => 'c' + c.id === k));
+  return header() + `<main>${topSwitch(0)}<div class="ptitle"><h1>${esc(w.my_h)}</h1><p>${esc(w.my_p)}</p></div>
+  ${drafts.length ? `<button class="banner" data-a="drafts"><span class="dpill">${esc(w.draft)}</span><span style="flex:1;font-size:15px;font-weight:600;color:var(--ink)">${esc(w.drafts(drafts.length))}</span><span style="color:var(--blue);font-weight:600;font-size:15px">${esc(w.cont)}</span></button>` : ''}
+  <section style="display:flex;flex-direction:column;gap:8px"><h2 class="sec-h">${esc(w.last7)}</h2><div class="card stats"><div><b>${st.v}</b><span>${esc(w.views)}</span></div><div><b>${st.c}</b><span>${esc(w.calls)}</span></div><div><b>${st.w}</b><span>${esc(w.wa)}</span></div></div></section>
+  ${live.length ? `<div style="display:flex;flex-direction:column;gap:10px;margin-top:6px"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><h2 style="font-size:15px;font-weight:600;color:var(--ink)">${esc(w.nListings(L.length))}</h2><span style="display:flex;gap:4px">
+  ${areas.length > 1 ? `<label class="btn sm" style="position:relative;padding:0 6px;border:0">${esc(f.area === 'all' ? w.allAreas : areaName(f.area))}${IC.chev}<select data-a="f-area" aria-label="${esc(w.allAreas)}" style="position:absolute;inset:0;opacity:0"><option value="all">${esc(w.allAreas)}</option>${areas.map(k => `<option value="${k}" ${f.area === k ? 'selected' : ''}>${esc(areaName(k))}</option>`).join('')}</select></label>` : ''}
+  <label class="btn sm" style="position:relative;padding:0 6px;border:0">${esc({ new: w.newest, old: w.oldest, hi: w.priceHi, lo: w.priceLo }[f.sort])}${IC.chev}<select data-a="f-sort" aria-label="${esc(w.newest)}" style="position:absolute;inset:0;opacity:0">${[['new', w.newest], ['old', w.oldest], ['hi', w.priceHi], ['lo', w.priceLo]].map(([k, v]) => `<option value="${k}" ${f.sort === k ? 'selected' : ''}>${esc(v)}</option>`).join('')}</select></label></span></div>
+  ${live.length >= 6 ? `<label class="inp msearch">${IC.search}<input type="search" data-a="m-q" value="${esc(f.q || '')}" placeholder="${esc(w.m_search)}" aria-label="${esc(w.m_search)}"></label>` : ''}
+  <div class="chips scroll">${chip('all', w.all + ' ' + live.length)}${n('sale') ? chip('sale', w.forSale + ' ' + n('sale')) : ''}${n('rent') ? chip('rent', w.forRent + ' ' + n('rent')) : ''}${n('attn') ? chip('attn', w.m_attn + ' ' + n('attn')) : ''}${n('sold') ? chip('sold', w.sold + ' ' + n('sold')) : ''}</div></div>` : ''}
+  ${!L.length && live.length ? `<p class="help" style="text-align:center;padding:16px 0">${esc(w.m_none)}</p>` : ''}
+  ${many ? `<div style="display:flex;flex-direction:column">${L.map(x => crow(x)).join('')}</div>` : `<div style="display:flex;flex-direction:column;gap:10px">${L.map(x => rowCard(x, st.per[x.id])).join('')}</div>`}</main>` + nav(0);
+}
+// What needs the agent's attention on an active listing: no photos, or no post for two weeks.
+function attnOf(x) {
+  const w = t(); if (x.status !== 'active') return '';
+  if (!(x.photos || []).length) return w.m_noPh;
+  const ps = (S.posts || []).filter(p => p.listing_id === x.id).map(p => new Date(p.updated_at || p.created_at).getTime());
+  const last = ps.length ? Math.max(...ps) : new Date(x.published_at || x.created_at).getTime(), d = Math.floor((Date.now() - last) / 864e5);
+  return d >= 14 ? w.m_noPost(d) : '';
+}
+function crow(x) {
+  const w = t(), sold = x.status !== 'active', warn = attnOf(x), ph = x.main_photo_url || x.photos?.[0];
+  const [sl, bg, fg] = sold ? [x.status === 'rented' ? w.rented : w.sold, '#FEE2E2', '#991B1B'] : [x.deal === 'rent' ? w.forRent : w.forSale, '#DCFCE7', '#166534'];
+  return `<button class="crow" data-a="menu" data-id="${x.id}">${ph ? `<img src="${esc(ph)}" alt="" loading="lazy">` : `<span class="noph">${IC.img}</span>`}<span class="bd"><span class="a1"><b>${esc(addrLine(x))}</b><span class="spill" style="background:${bg};color:${fg}">${esc(sl)}</span></span><span class="pr price">${esc(fmtPrice(x))}</span><span class="mt">${esc(metaLine(x))}</span>${warn ? `<span class="cwarn">${esc(warn)}</span>` : ''}</span></button>`;
+}
+function rowCard(x, p) {
+  const w = t(), sold = x.status !== 'active';
+  return `<article class="card lrow" data-a="menu" data-id="${x.id}"><span class="phw">${x.main_photo_url || x.photos?.[0] ? `<img class="ph" src="${esc(x.main_photo_url || x.photos[0])}" alt="" loading="lazy">` : `<span class="ph" style="display:flex;align-items:center;justify-content:center;color:#A8A29E">${IC.img}</span>`}<span class="phtag">${sold ? tag('sold', x.status === 'rented' ? w.rented : w.sold) : tag('live', x.deal === 'rent' ? w.forRent : w.forSale)}</span></span>
+  <div class="bd"><div style="display:flex;align-items:flex-start;gap:4px"><b class="price" style="flex:1;padding-top:2px">${esc(fmtPrice(x))}</b><button class="iconbtn" style="width:36px;height:36px;margin:-4px -2px -8px" aria-label="${esc(w.more)}" data-a="menu" data-id="${x.id}">${IC.dots}</button></div>
+  <span class="addr">${esc(addrLine(x))}</span><span class="meta">${esc(metaLine(x))}</span>
+  <span class="meta" style="color:var(--t4);margin-top:2px">${esc([w.vc(p?.v || 0, p?.c || 0), sold ? (x.sold_at ? ago(x.sold_at) : '') : w.listed(ago(x.published_at || x.created_at))].filter(Boolean).join(' · '))}</span>
+  <a class="btn ghost sm" style="align-self:flex-start;margin-top:4px" href="#/post/${x.id}">${IC.post}${esc(sold ? w.makeSold : w.makePost)}</a></div></article>`;
+}
+function vDrafts() {
+  const w = t(), D = S.listings.filter(x => x.is_draft);
+  if (!D.length) { setTimeout(() => go('#/listings')); return ''; }
+  return backHeader(w.draftsH) + `<main><div style="display:flex;flex-direction:column;gap:10px">${D.map(x => `<a class="card lrow" href="#/edit/${x.id}" style="color:inherit"><span class="phw">${x.photos?.[0] ? `<img class="ph" src="${esc(x.photos[0])}" alt="">` : `<span class="ph" style="display:flex;align-items:center;justify-content:center;color:#A8A29E">${IC.img}</span>`}</span><div class="bd">${fmtPrice(x) ? `<b class="price">${esc(fmtPrice(x))}</b>` : ''}<span class="addr">${esc(x.headline || (addrLine(x) !== '—' ? addrLine(x) : w.untitled))}</span><span class="meta">${esc(metaLine(x))}</span>${(() => { const need = Object.keys(missingOf(formFrom(x))).map(k => w.i_needs[k]).filter(Boolean); return need.length ? `<span class="need">${IC.warn}${esc(w.i_need + ': ' + need.join(', '))}</span>` : ''; })()}<span class="small" style="margin-top:2px">${esc(w.savedAgo(ago(x.updated_at)))}</span><span class="btn soft sm" style="align-self:flex-start;margin-top:6px">${esc(w.finish)}</span></div></a>`).join('')}</div></main>`;
+}
+
+/* import from a spreadsheet: read in the browser, no AI, nothing stored but the drafts */
+let xlsxP; const loadXlsx = () => xlsxP ||= new Promise((ok, no) => { const sc = document.createElement('script'); sc.src = 'vendor/xlsx.min.js'; sc.onload = () => ok(window.XLSX); sc.onerror = no; document.head.appendChild(sc); });
+const COLS = [['status', /status|סטטוס|מצב/i], ['deal', /deal|עסקה|sale.?rent|מכירה|השכרה/i], ['type', /type|סוג/i], ['street', /address|street|כתובת|רחוב/i], ['hood', /neigh|area|שכונה|אזור/i], ['city', /city|town|עיר|יישוב/i],
+  ['rooms', /room|חדר/i], ['sqm', /sqm|size|m2|m²|מ"ר|מ״ר|שטח|גודל/i], ['floor', /floor|קומה/i], ['price', /price|asking|מחיר/i], ['excl', /exclusiv|בלעדי/i], ['notes', /note|desc|detail|הערות|תיאור|פרטים/i]];
+function mapCols(head) { const m = {}; head.forEach((h, i) => { const t = String(h || '').trim(); if (!t || /owner|phone|commission|בעלים|טלפון|עמלה/i.test(t)) return; const c = COLS.find(([k, re]) => m[k] == null && re.test(t)); if (c) m[c[0]] = i; }); return m; }
+function parsePrice(v) { const t = String(v ?? '').toLowerCase().replace(/[₪,\s]|ש"ח|ש״ח|nis/g, ''); if (!t) return null; const m = /^(\d+(?:\.\d+)?)(m|mil|million|מיליון)?/.exec(t); if (!m) return null; const n = parseFloat(m[1]) * (m[2] ? 1e6 : 1); return n > 0 ? Math.round(n) : null; }
+const PTYPES = [[/garden|דירת גן/i, 'garden'], [/penthouse|פנטהאוז|פנטהאוס/i, 'penthouse'], [/duplex|דופלקס/i, 'duplex'], [/semi|דו.?משפחתי/i, 'semi'], [/cottage|קוטג/i, 'cottage'], [/house|villa|בית|וילה/i, 'house'], [/apart|flat|דירה/i, 'flat']];
+const FEAT_WORDS = [[/sukkah|סוכה/i, 'sukkah_balcony'], [/mamad|safe.?room|ממ"ד|ממ״ד|ממד/i, 'safe_room'], [/storage|מחסן/i, 'storage'], [/shabbat elevator|elevator incl shabbat|מעלית שבת/i, 'shabbat_elevator'], [/elevator|מעלית/i, 'elevator'], [/garden|גינה/i, 'garden'], [/balcon|porch|מרפסת|rooftop|גג/i, 'balcony'], [/view|נוף/i, 'view'], [/a\/c|air.?con|מיזוג/i, 'ac'], [/accessib|נגיש/i, 'accessible'], [/furnished|מרוהט/i, 'furnished'], [/renovat|upgraded|משופץ|משודרג/i, 'renovated']];
+const alias = s => String(s || '').replace(/ramat\s*beit\s*shemesh/i, 'RBS').replace(/\baleph\b/i, 'A').replace(/\bbet\b/i, 'B').replace(/\bgimm?el\b/i, 'Gimel').replace(/\bdal[ea]t\b|\bdaled\b/i, 'Daled');
+function rowToForm(r, m) {
+  const g = k => m[k] == null ? '' : String(r[m[k]] ?? '').trim(), notes = g('notes'), all = [g('type'), notes].join(' ');
+  const F = { ...emptyForm(), aiText: '' };
+  F.deal = /rent|השכר|שכירות/i.test(g('deal') + ' ' + g('price')) ? 'rent' : 'sale';
+  F.property_type = (PTYPES.find(([re]) => re.test(g('type'))) || [, 'flat'])[1];
+  const pr = parsePrice(g('price')); F.price = pr ?? ''; if (pr == null && /on request|לפי בקשה|בפנייה/i.test(notes)) F.price_hidden = true;
+  const rm = parseFloat(g('rooms').replace(/[^\d.]/g, '')); F.rooms = isNaN(rm) ? '' : rm;
+  const sq = parseFloat(g('sqm').replace(/[^\d.]/g, '')); F.size_sqm = isNaN(sq) ? '' : Math.round(sq);
+  const fl = g('floor'); F.floor = /^(0|ground|entrance|קרקע|כניסה)/i.test(fl) ? 0 : /^\d+/.test(fl) ? parseInt(fl, 10) : F.property_type === 'garden' ? 0 : '';
+  const city = matchPlace(g('city'), S.cities), hood = matchPlace(alias(g('hood')), S.hoods.filter(h => !city || h.city_id === city.id)) || matchPlace(g('hood'), S.hoods);
+  if (hood) { F.neighborhood_id = hood.id; F.city_id = hood.city_id; } else if (city) F.city_id = city.id;
+  const ad = g('street').replace(/\s*(apt|apartment|דירה)\s*\d+.*$/i, '').replace(/\/\d+.*$/, '').trim(), am = /^(.*?[^\d\s])\s+(\d+[A-Za-zא-ת]?)$/.exec(ad);
+  if (am) { F.street = am[1]; F.house_no = am[2]; } else F.street = ad;
+  FEAT_WORDS.forEach(([re, k]) => { if (re.test(all) && !F.features.includes(k) && !(k === 'elevator' && F.features.includes('shabbat_elevator')) && !(k === 'furnished' && F.deal !== 'rent')) F.features.push(k); });
+  const pk = /(\d)\s*(parkings?|parking spots?|cars|חניות)|parking\s*(\d)/i.exec(all); F.parking = pk ? Math.min(3, +(pk[1] || pk[3])) : /parking|חניה/i.test(all) ? 1 : 0;
+  F.ready_now = /immediate|available now|כניסה מיידית/i.test(all); F.exclusive = !!g('excl') && !/^(no|לא)$/i.test(g('excl'));
+  const he = HEB.test(notes + g('street')); F.lang = he ? 'he' : 'en';
+  F.description = /^sold\b|^נמכר/i.test(notes) ? '' : notes;
+  const tn = { en: { flat: 'Apartment', garden: 'Garden apartment', penthouse: 'Penthouse', duplex: 'Duplex', cottage: 'Cottage', semi: 'Semi-detached house', house: 'House' }, he: { flat: 'דירה', garden: 'דירת גן', penthouse: 'פנטהאוז', duplex: 'דופלקס', cottage: 'קוטג׳', semi: 'דו-משפחתי', house: 'בית' } }[he ? 'he' : 'en'][F.property_type];
+  const place = hood ? (he ? hood.name_he : hood.name_en) : (g('hood') || (city ? (he ? city.name_he : city.name_en) : ''));
+  F.headline = (place ? (he ? `${tn} ב${place}` : `${tn} in ${place}`) : tn).slice(0, 60);
+  const skip = /sold|pending|contract|נמכר|בחתימה|בתהליך/i.test(g('status')) ? 'sold' : (!g('street') && pr == null && isNaN(rm)) ? 'empty' : null;
+  return { F, skip, on: true };
+}
+async function importFile(file) {
+  const w = t(); S.imp = { step: 'reading', name: file.name }; render();
+  try {
+    const X = await loadXlsx(), wb = X.read(await file.arrayBuffer(), { type: 'array' }), rows = X.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { header: 1, raw: false, defval: '' }).filter(r => r.some(c => String(c).trim()));
+    const hi = rows.findIndex(r => Object.keys(mapCols(r)).length >= 3); if (hi < 0) throw new Error('no header');
+    const m = mapCols(rows[hi]), items = rows.slice(hi + 1).map(r => rowToForm(r, m));
+    const nrm = v => (v || '').toLowerCase().replace(/[^a-z0-9֐-׿]/g, ''), key = (st, no) => nrm(st) && (nrm(st) + '|' + String(no || '').trim()); const have = new Set(S.listings.map(l => key(l.street, l.house_no)).filter(Boolean));
+    const byKey = new Map(S.listings.map(l => [key(l.street, l.house_no), l]).filter(([k]) => k));
+    items.forEach(x => {
+      if (x.skip) return; const old = byKey.get(key(x.F.street, x.F.house_no)); if (!old) { x.isNew = true; return; }
+      const r = rowFromForm(x.F), ch = {};
+      for (const f of ['price', 'rooms', 'size_sqm', 'floor', 'deal', 'property_type']) if (r[f] != null && r[f] !== '' && String(r[f]) !== String(old[f] ?? '')) ch[f] = r[f];
+      if (Object.keys(ch).length) { x.upd = { id: old.id, ch, oldPrice: old.price }; x.on = true; } else { x.same = true; x.on = false; }
+    });
+    S.imp = { step: 'review', name: file.name, items: items.filter(x => !x.skip), left: items.filter(x => x.skip) };
+    if (!S.imp.items.length) { S.imp.step = 'pick'; toast(w.i_none); }
+  } catch (e) { console.error(e); S.imp = { step: 'pick' }; toast(w.i_bad); }
+  render();
+}
+function vImport() {
+  const w = t(), Im = S.imp || (S.imp = { step: 'pick' });
+  const pick = (label, cls) => `<label class="btn ${cls}">${label}<input type="file" accept=".xlsx,.xls,.csv,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel" data-a="imp-file" hidden></label>`;
+  if (Im.step !== 'review') return backHeader(w.i_title) + `<main><section class="card" style="padding:22px 18px;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center">
+    <span class="imp-ic">${I('<rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M4 9h16M4 15h16M10 3v18"/>', 30)}</span>
+    <h2 style="font-size:20px;font-weight:600;color:var(--ink)">${esc(w.i_h)}</h2><p style="font-size:15px;color:var(--t2);line-height:1.5">${esc(w.i_p)}</p>
+    ${Im.step === 'reading' ? `<span class="btn pri big full" aria-busy="true"><span class="spin sm"></span>${esc(w.i_reading)}</span>` : pick(IC.plus + esc(w.i_pick), 'pri big full')}
+    <p class="help" style="line-height:1.5">${esc(w.i_note)}</p></section></main>`;
+  const on = Im.items.filter(x => x.on).length;
+  const card = (x, i) => { const r = rowFromForm(x.F), M = missingOf(x.F), need = Object.keys(M).map(k => w.i_needs[k]).filter(Boolean);
+    return `<label class="card irow"><input type="checkbox" ${x.on ? 'checked' : ''} data-a="imp-on" data-i="${i}"><div class="bd"><b class="price">${esc(fmtPrice(r) || '—')}</b><span class="addr">${esc(x.F.headline)}</span><span class="meta">${esc([addrLine(r) !== '—' ? addrLine(r) : '', metaLine(r)].filter(Boolean).join(' · '))}</span>${x.upd ? `<span class="spill upd">${esc(x.upd.ch.price != null ? w.i_updP(fmtPrice({ ...rowFromForm(x.F), price: x.upd.oldPrice }), fmtPrice(rowFromForm(x.F))) : w.i_upd)}</span>` : x.same ? `<span class="spill same">${esc(w.i_same)}</span>` : x.isNew ? `<span class="spill new">${esc(w.i_new)}</span>` : ''}${x.same || x.upd ? '' : need.length ? `<span class="need">${IC.warn}${esc(w.i_need + ': ' + need.join(', '))}</span>` : ''}</div></label>`; };
+  const nNew = Im.items.filter(x => x.on && !x.upd).length, nUpd = Im.items.filter(x => x.on && x.upd).length;
+  return backHeader(w.i_title) + `<main><div class="npnote blue">${I('<path d="M4 12a8 8 0 0 1 14-5l2 2M20 12a8 8 0 0 1-14 5l-2-2"/><path d="M20 4v5h-5M4 20v-5h5"/>', 20)}<span>${esc(w.i_again)}</span></div><div class="ptitle"><h1>${esc(w.i_found(Im.items.length))}</h1><p>${esc(w.i_tip)}</p></div>
+  ${Im.left.length ? `<div class="card" style="padding:12px 14px;font-size:15px;color:var(--t2)">${esc(w.i_left(Im.left.length, [...new Set(Im.left.map(x => w.i_why[x.skip]))].join(', ')))}</div>` : ''}
+  <div style="display:flex;flex-direction:column;gap:10px">${Im.items.map(card).join('')}</div>
+  <div style="display:flex;justify-content:center;margin-top:4px">${pick(esc(w.i_other), 'linkbtn')}</div></main>
+  <div class="bottombar"><div class="in"><button class="btn pri full" data-a="imp-create" ${on && !Im.busy ? '' : 'disabled'}>${Im.busy ? '<span class="spin sm"></span>' : ''}${esc(nUpd ? w.i_go(nNew, nUpd) : w.i_create(on))}</button></div></div>`;
+}
+async function importCreate() {
+  const w = t(), Im = S.imp, go1 = Im.items.filter(x => x.on); Im.busy = true; render();
+  try {
+    const ups = go1.filter(x => x.upd); for (const x of ups) replaceListing(await db.update(x.upd.id, x.upd.ch));
+    const news = go1.filter(x => !x.upd);
+    for (const x of news) { const r = rowFromForm(x.F), L = x.F.lang === 'he' ? 'he' : 'en'; const row = { ...r, agent_id: S.me.id, is_draft: true, source: 'sheet' }; row['title_' + L] = x.F.headline; row['description_' + L] = x.F.description || null; S.listings.unshift(await db.insert(row)); }
+    S.imp = null; go(news.length ? '#/drafts' : '#/listings'); setTimeout(() => toast([news.length ? w.i_done(news.length) : '', ups.length ? w.i_updDone(ups.length) : ''].filter(Boolean).join(' · '), 4000), 50);
+  } catch (e) { console.error(e); Im.busy = false; render(); toast(w.err); }
+}
+
+/* form */
+const emptyForm = () => ({ id: null, deal: 'sale', property_type: 'flat', price: '', price_hidden: false, rooms: '', size_sqm: '', floor: '', city_id: '', neighborhood_id: '', street: '', house_no: '', features: [], exclusive: false, ready_now: false, parking: 0, headline: '', description: '', photos: [], is_draft: true, status: 'active', aiText: '', filled: false, aiMsg: '', dup: null, dupOk: false, missing: null, busy: '', uploading: 0 });
+function formFrom(x) { return { ...emptyForm(), id: x.id, deal: x.deal, property_type: x.property_type || 'flat', price: x.price ?? '', price_hidden: !!x.price_hidden, rooms: x.rooms ?? '', size_sqm: x.size_sqm ?? '', floor: x.floor ?? '', city_id: x.city_id ?? '', neighborhood_id: x.neighborhood_id ?? '', street: x.street || '', house_no: x.house_no || '', features: (x.features || []).slice(), exclusive: !!x.exclusive, ready_now: !!x.ready_now, parking: x.parking || 0, headline: (S.lang === 'he' ? x.title_he : x.title_en) || x.headline || '', description: (S.lang === 'he' ? x.description_he : x.description_en) || x.description || '', photos: (x.photos || []).slice(), is_draft: x.is_draft, status: x.status, dupOk: true, slug: x.slug }; }
+const fmtNum = v => v === '' || v == null ? '' : Number(String(v).replace(/[^\d]/g, '') || 0).toLocaleString('en-US');
+function vForm() {
+  const w = t(), F = S.form, editing = F.id && !F.is_draft;
+  if (F.missing) { const now = missingOf(F); for (const k in F.missing) if (!now[k]) delete F.missing[k]; if (!Object.keys(F.missing).length) F.missing = null; }
+  const M = F.missing || {};
+  const hoods = S.hoods.filter(h => !F.city_id || h.city_id == F.city_id);
+  const req = `<span class="req">${esc(w.required)}</span>`;
+  const bad = k => M[k] ? ' bad' : '', ferr = k => M[k] ? `<span class="ferr">${esc(w['e_' + k])}</span>` : '';
+  const fsel = (name, opts, val, k) => `<select class="inp${bad(k)}" name="${name}" data-f="${name}"><option value="">${esc(w.choose)}</option>${opts.map(([v, l]) => `<option value="${v}" ${String(val) === String(v) ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select>`;
+  const recording = F.busy === 'rec', reading = F.busy === 'ai';
+  const showFloor = !NO_FLOOR.includes(F.property_type) && F.property_type !== 'garden';
+  const feats = FEAT_KEYS.filter(k => !COL_FEATS.includes(k) && !HIDDEN_FEATS.includes(k) && (!RENT_ONLY.includes(k) || F.deal === 'rent')).sort((a, b) => w.feats[a].localeCompare(w.feats[b], S.lang));
+  const isOn = k => COL_FEATS.includes(k) ? !!F[k] : F.features.includes(k);
+  const ai = editing ? '' : `
+    <h2 style="display:flex;align-items:center;gap:8px"><span style="color:var(--blue);display:flex">${IC.spark}</span>${esc(w.ai_h)}</h2>
+    ${recording ? `<div class="recbar"><span class="dot"></span><span style="flex:none;display:flex;flex-direction:column;gap:2px"><span class="recl">${esc(w.listening)}</span><span class="tm" data-rectime>0:00</span></span><canvas data-wave width="300" height="68"></canvas></div>
+    <div class="grid2" style="gap:8px"><button class="btn soft" data-a="rec-cancel">${esc(w.cancelRec)}</button><button class="btn rec" data-a="rec-stop">${IC.check}${esc(w.stop)}</button></div>` : `
+    <p class="help" style="margin-top:-6px">${esc(w.aiHelp)}</p>
+    <div class="aibox"><textarea data-f="aiText" rows="4" placeholder="${esc(w.aiPh)}" aria-label="${esc(w.ai_h)}">${esc(F.aiText)}</textarea>
+    <div class="aitools"><button class="aitool" data-a="rec" aria-label="${esc(w.record)}" title="${esc(w.record)}">${IC.mic}</button><button class="aisend" data-a="fill" aria-label="${esc(w.send)}" title="${esc(w.send)}" ${F.busy ? 'disabled' : ''}>${reading ? '<span class="spin" style="width:18px;height:18px;border-color:rgba(255,255,255,.4);border-top-color:#fff"></span>' : I('<path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/>', 20)}</button></div></div>
+    ${F.filled ? `<p class="okline">${IC.check}${esc(F.photos.length ? w.filled : w.filledPh)}</p>` : ''}${F.aiMsg ? `<p class="err" role="alert">${esc(F.aiMsg)}</p>` : ''}`}
+    ${editing ? '' : '<div class="divider"></div>'}`;
+  const photos = `<h2>${esc(w.photos)}${req}</h2>${F.photos.length > 1 ? `<p class="help" style="margin-top:-8px">${esc(w.photosHelp)}</p>` : ''}<div class="photos">${F.photos.map((u, i) => `<div class="pt ${i === 0 ? 'main' : ''}" data-ph="${i}"><img src="${esc(u)}" alt="" draggable="false"><button class="x" aria-label="Remove" data-a="ph-del" data-i="${i}">${IC.x}</button>${i === 0 ? `<span class="mk">${esc(w.main)}</span>` : ''}</div>`).join('')}${Array.from({ length: F.uploading }, () => `<div class="pt"><span class="up">${esc(w.uploading)}</span></div>`).join('')}<label class="pt add" ${M.photos ? 'style="border-color:var(--red)"' : ''}><span aria-label="${esc(w.addPhotos)}" style="display:flex">${I('<path d="M12 5v14M5 12h14"/>', 28)}</span><input type="file" accept="image/*" multiple data-a="photos" hidden></label></div>${ferr('photos')}`;
+  const lv = F.id ? S.videos.find(v => v.listing_id === F.id && v.kind === 'listing') : null;
+  const vsec = `<section class="fcard"><h2 style="display:flex;align-items:baseline;gap:8px">${esc(w.fv_h)}<span class="opt" style="font-size:14px;font-weight:400">(${esc(w.optional)})</span></h2>${F.video || lv ? `<div style="display:flex;gap:12px;align-items:center"><span class="vth" style="width:72px;flex:none">${(F.video ? F.video.poster : lv.poster_url) ? `<img src="${esc(F.video ? F.video.poster : lv.poster_url)}" alt="">` : ''}<span class="tm" dir="ltr">${fmtDur(F.video ? F.video.dur : lv.duration_s)}</span></span><span style="flex:1;display:flex;flex-direction:column;gap:6px"><b style="font-size:15px;color:var(--ink)">${esc(F.video ? w.fv_att : w.fv_saved)}</b><span style="display:flex;gap:14px"><label class="linkbtn" style="position:relative">${esc(w.fv_chg)}<input type="file" accept="video/*" data-a="fv-file" style="position:absolute;inset:0;opacity:0"></label><button class="linkbtn" style="color:var(--red)" data-a="fv-rm" data-id="${lv ? lv.id : ''}">${esc(w.fv_rm)}</button></span></span></div>` : `<p class="help" style="margin-top:-6px">${esc(w.fv_p)}</p><div class="grid2" style="gap:8px"><button class="btn ghost" style="min-height:46px" data-a="fv-rec">${IC.vid}${esc(w.fv_rec)}</button><label class="btn ghost" style="min-height:46px;position:relative">${IC.img}${esc(w.fv_up)}<input type="file" accept="video/*" data-a="fv-file" style="position:absolute;inset:0;opacity:0;cursor:pointer"></label></div>`}</section>`;
+  return backHeader(F.forPost ? w.np_h : editing ? w.edit_h : w.add_h, S.backTo || '#/listings').replace('</h1>', '</h1><span class="savest" data-savestate aria-live="polite"></span>') + `<main style="gap:16px;padding-bottom:170px">
+  ${F.forPost ? `<div class="npnote">${I('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>', 20)}<span>${esc(w.np_note)}</span></div>` : ''}
+  ${editing ? '' : `<section class="fcard">${ai.replace(/<div class="divider"><\/div>\s*$/, '')}</section>`}
+  <section class="fcard">${photos}</section>
+  ${vsec}
+  ${F.dup && !F.dupOk ? `<section class="warn"><p>${esc(w.dup(addrLine(F.dup), roomsTxt(F.dup.rooms), fmtPrice(F.dup), ago(F.dup.created_at)))}</p><div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn ghost sm" href="#/edit/${F.dup.id}">${esc(w.openThat)}</a><button class="btn ghost sm" data-a="dup-ok">${esc(w.different)}</button></div></section>` : ''}
+  <section class="fcard">
+  <div class="seg" style="grid-template-columns:1fr 1fr"><button aria-pressed="${F.deal === 'sale'}" data-a="deal" data-v="sale">${esc(w.forSale)}</button><button aria-pressed="${F.deal === 'rent'}" data-a="deal" data-v="rent">${esc(w.forRent)}</button></div>
+  <div class="fld" style="gap:2px"><label class="switch"><input type="checkbox" data-a="feat" data-v="exclusive" ${F.exclusive ? 'checked' : ''}><span>${esc(w.exclL)}</span></label></div>
+  <label class="fld"><span class="lbl">${esc(w.type)}${req}</span>${fsel('property_type', PTYPE_KEYS.map(k => [k, w.ptypes[k]]), F.property_type, 'type')}</label>
+  <div class="fld"><label class="lbl" for="f-price">${esc(w.price)}${req}</label><div class="inp pfx${bad('price')}"><span>₪</span><input id="f-price" data-f="price" inputmode="numeric" dir="ltr" value="${esc(fmtNum(F.price))}"></div>${ferr('price')}
+  <label class="switch"><input type="checkbox" data-a="price-hide" ${F.price_hidden ? 'checked' : ''}><span>${esc(w.priceHide)}</span></label>${F.price_hidden ? `<span class="help">${esc(w.priceHideHelp)}</span>` : ''}</div>
+  <div class="grid2" style="grid-template-columns:repeat(${showFloor ? 3 : 2},minmax(0,1fr));align-items:start">
+  <label class="fld"><span class="lbl" style="white-space:nowrap">${esc(w.roomsL)}</span>${fsel('rooms', withVal(ROOM_OPTS, F.rooms).map(v => [v, v]), F.rooms, 'rooms').replace('<select ', '<select dir="ltr" ')}${ferr('rooms')}</label>
+  <label class="fld"><span class="lbl" style="white-space:nowrap">${esc(w.size)}</span><input class="inp${bad('size')}" data-f="size_sqm" inputmode="numeric" dir="ltr" value="${esc(F.size_sqm)}">${ferr('size')}</label>
+  ${showFloor ? `<label class="fld"><span class="lbl" style="white-space:nowrap">${esc(w.floorL)}</span>${fsel('floor', withVal(FLOOR_OPTS, F.floor).map(v => [v, +v === 0 ? '0 (' + w.groundShort + ')' : v]), F.floor, 'floor').replace('<select ', '<select dir="ltr" ')}${ferr('floor')}</label>` : ''}</div>${(() => { const h = [S.lang === 'en' ? w.roomsHelp : '', showFloor ? w.floorHelp : ''].filter(Boolean); return h.length ? `<span class="help" style="margin-top:-6px">${h.map(esc).join('<br>')}</span>` : ''; })()}
+  <div class="fld"><span class="lbl">${esc(w.parkingL)}</span><div class="seg" style="grid-template-columns:repeat(4,1fr)">${[[0, w.none], [1, '1'], [2, '2'], [3, '3+']].map(([v, l]) => `<button aria-pressed="${(F.parking || 0) === v || (v === 3 && F.parking > 3)}" data-a="parking" data-v="${v}">${esc(l)}</button>`).join('')}</div></div></section>
+  <section class="fcard"><h2>${esc(w.sLoc)}</h2>
+  <label class="fld"><span class="lbl">${esc(w.city)}${req}</span>${fsel('city_id', S.cities.map(c => [c.id, pn(c)]), F.city_id, 'city')}${ferr('city')}</label>
+  ${hoods.length && F.city_id ? `<label class="fld"><span class="lbl">${esc(w.area)}${req}</span>${fsel('neighborhood_id', hoods.map(h => [h.id, pn(h)]), F.neighborhood_id, 'hood')}${ferr('hood')}</label>` : ''}
+  <div style="display:grid;grid-template-columns:minmax(0,1fr) 92px;gap:12px">
+  <label class="fld"><span class="lbl">${esc(w.street)}${req}</span><input class="inp${bad('street')}" data-f="street" value="${esc(F.street)}" autocomplete="off" dir="auto">${ferr('street')}</label>
+  <label class="fld"><span class="lbl">${esc(w.houseNo)}</span><input class="inp" data-f="house_no" value="${esc(F.house_no)}" inputmode="text" maxlength="12" dir="ltr" autocomplete="off"></label></div>
+</section>
+  <section class="fcard"><label class="fld"><span class="lbl" style="display:flex;align-items:baseline"><span style="flex:1">${esc(w.headline)}</span><span class="cnt" data-hlcount>${F.headline.length}/60</span></span><input class="inp" data-f="headline" maxlength="60" value="${esc(F.headline)}" placeholder="${esc(w.headlinePh)}" dir="auto"></label>
+  <label class="fld"><span class="lbl">${esc(w.desc)} <span class="opt">(${esc(w.optional)})</span></span><textarea class="inp" data-f="description" rows="4" dir="auto">${esc(F.description)}</textarea><span class="help">${esc(w.descHelp)}</span></label></section>
+  <section class="fcard"><h2>${esc(w.moreH)}</h2><div class="feat">${feats.map(k => `<button class="chip" aria-pressed="${isOn(k)}" data-a="feat" data-v="${k}">${esc(w.feats[k])}</button>`).join('')}</div></section>
+  ${F.missing ? `<p class="err" data-sum style="display:flex;align-items:center;gap:8px">${IC.warn}${esc(w.need)}</p>` : ''}
+  </main><div class="bottombar"><div class="in"><button class="btn pri big full" data-a="publish" ${F.busy === 'pub' ? 'disabled' : ''}>${esc(editing ? w.saveChanges : w.publish)}</button>${editing ? '' : `<p class="help center" style="font-size:15px">${esc(w.publishHelp)}</p>`}</div></div>`.replace('</main>', `${!F.id && !F.forPost ? `<a class="csvrow" href="#/import"><span style="color:#16A34A;display:flex">${IC.sheet}</span><span style="flex:1;display:flex;flex-direction:column"><b>${esc(w.csv_row)}</b><small>${esc(w.csv_rowS)}</small></span><span class="go">${esc(w.csv_go)}</span></a>` : ''}</main>`);
+}
+function vLive(id, mode) {
+  const w = t(), x = S.listings.find(l => l.id === id); if (!x) { setTimeout(() => go('#/listings')); return ''; }
+  const facts = [x.rooms != null ? `<b style="font-weight:600;color:var(--ink)">${x.rooms}</b> ${esc(w.rooms)}` : '', x.size_sqm ? `<b style="font-weight:600;color:var(--ink)">${x.size_sqm}</b> ${esc(w.sqm)}` : '', x.floor != null && x.floor !== '' && !NO_FLOOR.includes(x.property_type) ? esc(+x.floor === 0 ? w.ground : w.floor + ' ' + x.floor) : ''].filter(Boolean).join(' · ');
+  const upd = mode === 'updated';
+  const where = [streetLine(x), hoodName(x), cityName(x)].filter(Boolean).join(', ');
+  return `<header class="top"><div class="row back"><a class="iconbtn" href="#/listings" aria-label="${esc(w.back)}">${IC.x}</a><h1 style="font-size:17px;font-weight:600;color:var(--t2)">${esc(w.back)}</h1></div></header><main style="padding:24px 20px 48px;gap:14px"><div style="display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center"><span class="celeb" data-celeb><span class="okpop" style="width:60px;height:60px;border-radius:50%;background:#DCFCE7;display:flex;align-items:center;justify-content:center;color:var(--green)">${IC.big}</span></span><h1 style="font-size:28px;font-weight:700;color:var(--ink)">${esc(upd ? w.updated_h : w.live_h)}</h1><p style="font-size:15px;color:var(--t3)">${esc(upd ? w.updated_p : w.live_p)}</p></div>
+  <div class="onddrow"><span>${esc(w.onDD)}</span><span aria-hidden="true">·</span><button class="link" data-a="view" data-id="${x.id}">${esc(w.onDDView)}</button></div>
+  <div class="card lcard">${x.photos?.[0] ? `<img src="${esc(x.photos[0])}" alt="">` : ''}<div class="bd"><span class="lab ${x.deal === 'rent' ? 'rent' : ''}">${esc(x.deal === 'rent' ? w.forRent : w.forSale)}<span> · ${esc(w.listed(ago(x.published_at)))}</span></span><b class="price" style="font-size:28px">${esc(fmtPrice(x))}</b>${x.headline ? `<span class="hl">${esc(x.headline)}</span>` : ''}<span style="font-size:17px;color:var(--t2)">${facts}</span><span style="font-size:17px;color:var(--t3)">${esc(where)}</span></div></div>
+  <h2 style="font-size:20px;font-weight:700;color:var(--ink);text-align:center;margin-top:14px;line-height:1.35">${esc(w.postQ)}</h2>
+  <a class="btn pri big full" href="#/post/${x.id}">${IC.post}${esc(w.makePost)}</a>
+  <a class="btn ghost full" href="#/add" style="min-height:48px">${IC.plus}${esc(w.another)}</a>
+  <div class="livelinks" style="margin-top:4px"><button data-a="view" data-id="${x.id}">${IC.eye}${esc(w.view)}</button><span aria-hidden="true">·</span><button data-a="copy" data-id="${x.id}">${IC.link}${esc(w.copy)}</button></div></main>`;
+}
+function vPosts() { const w = t(); return header() + `<main>${topSwitch(1)}<div class="ptitle"><h1>${esc(w.posts_h)}</h1><p>${esc(w.posts_p)}</p></div>${S.posts.length ? vPostsGrid() : `<section class="card" style="padding:18px;display:flex;flex-direction:column;gap:12px;margin-top:4px"><h2 style="font-size:19px;font-weight:600;color:var(--ink)">${esc(w.ps_emH)}</h2><p style="font-size:15px;line-height:1.5;color:var(--t2)">${esc(w.posts_soon)}</p><button class="btn pri big full" data-a="c-post">${IC.plus}${esc(w.p_title)}</button></section>`}</main>` + nav(1); }
+
+function plSection(w, m, inSheet) {
+  const k = S.pl?.k || m.post_link || 'dd', site = S.pl?.site ?? m.website ?? '';
+  const opt = (v, label, sub) => `<button class="plopt" role="radio" aria-checked="${k === v}" data-a="pl-set" data-v="${v}"><span class="rdo"></span><span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:1px;text-align:start"><b>${esc(label)}</b>${sub ? `<span dir="ltr" style="text-align:start">${esc(sub)}</span>` : ''}</span></button>`;
+  const inner = `${opt('dd', w.plDD, 'diradeals.com/' + (m.slug || ''))}
+  ${opt('web', w.plWeb, S.pl?.k === 'web' ? '' : (m.website || '').replace(/^https?:\/\//i, ''))}
+  ${S.pl?.k === 'web' ? `<div style="display:flex;gap:8px;padding:2px 0 8px 30px"><input class="inp" id="pl-site" data-a="pl-site" inputmode="url" autocomplete="url" dir="ltr" placeholder="${esc(w.plWebPh)}" value="${esc(site)}" style="flex:1;min-width:0"><button class="btn pri" data-a="pl-save">${esc(w.save)}</button></div>` : ''}
+  ${opt('none', w.plNone, '')}
+  <span class="help" style="margin-top:6px">${esc(w.plHelp)}</span>`;
+  if (inSheet) return `<div style="display:flex;flex-direction:column" role="radiogroup" aria-label="${esc(w.plH)}">${inner}</div>`;
+  return `<section style="display:flex;flex-direction:column;gap:8px"><span class="sec-h">${esc(w.plH)}</span><div class="card" style="padding:6px 14px 12px;display:flex;flex-direction:column" role="radiogroup" aria-label="${esc(w.plH)}">${inner}</div></section>`;
+}
+function plSheet() { const w = t(); sheet(`<h2 style="font-size:20px;font-weight:700;margin:4px 2px 4px">${esc(w.plH)}</h2>${plSection(w, S.me, true)}`); }
+function vProfile() {
+  const w = t(), m = S.me || {};
+  return header() + `<main><div class="ptitle"><h1>${esc(w.prof_h)}</h1></div>
+  <section class="card" style="padding:16px;display:flex;flex-direction:column;gap:14px">
+  <div style="display:flex;align-items:center;gap:12px"><span class="ava" style="width:56px;height:56px">${m.headshot_url ? `<img src="${esc(m.headshot_url)}" alt="">` : IC.user}</span><div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px"><b style="font-size:17px;font-weight:600;color:var(--ink)">${esc(m.name || '')}</b><span style="font-size:15px;color:var(--t3)">${esc(m.office || '')}</span><span dir="ltr" style="font-size:15px;color:var(--t3);text-align:start">${esc(m.phone || '')}</span></div><button class="btn ghost sm" data-a="edit-details">${IC.edit}${esc(w.edit)}</button></div>
+  <div class="divider" style="margin:0 -16px"></div>
+  <div style="display:flex;flex-direction:column;gap:8px"><span class="lbl">${esc(w.pageH)}</span>
+  <button data-a="copy-page" style="display:flex;align-items:center;gap:8px;background:#F7F5F2;border:1px solid #E7E3DD;border-radius:10px;padding:12px;cursor:pointer;text-align:start"><span style="color:var(--blue);display:flex">${IC.link}</span><b dir="ltr" style="flex:1;font-size:17px;font-weight:600;color:var(--ink);text-align:start">diradeals.com/${esc(m.slug || '')}</b><span style="color:var(--t3);display:flex">${IC.copy}</span></button>
+  <span class="help">${esc(w.username)}: <b dir="ltr" style="font-weight:600;color:var(--t2)">${esc(m.slug || '')}</b>. ${esc(w.pageP)}</span>
+  <div class="grid2" style="gap:10px;margin-top:4px"><button class="btn ghost" data-a="view-page">${IC.eye}${esc(w.viewPage)}</button><button class="btn pri" data-a="share-page">${IC.share}${esc(w.share)}</button></div></div></section>
+  ${plSection(w, m)}
+  ${S.admin ? `<a class="card mi adminrow" href="#/admin" style="padding:14px"><span class="aico">${I('<path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/>')}</span><span style="flex:1;font-size:15px;font-weight:600">${esc(w.adminRow)}</span>${adminCount() ? `<span class="acount">${adminCount()}</span>` : ''}<span style="color:var(--t3);display:flex">${S.lang === 'he' ? '‹' : '›'}</span></a>` : ''}
+  <section style="display:flex;flex-direction:column;gap:8px"><span class="sec-h">${esc(w.settingsH)}</span><div class="card" style="overflow:hidden">
+  <div class="mi" style="padding:14px;cursor:default"><span style="width:40px;height:40px;border-radius:10px;background:#F5F5F4;display:flex;align-items:center;justify-content:center;flex:none">${I('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>')}</span><span style="flex:1;font-size:15px;font-weight:600">${esc(w.lang)}</span><div class="seg" style="grid-template-columns:1fr 1fr;width:150px"><button aria-pressed="${S.lang === 'en'}" data-a="lang" data-v="en">English</button><button aria-pressed="${S.lang === 'he'}" data-a="lang" data-v="he">עברית</button></div></div>
+  <button class="mi" data-a="signout" style="padding:14px"><span style="width:40px;height:40px;border-radius:10px;background:#F5F5F4;display:flex;align-items:center;justify-content:center;color:var(--t2);flex:none">${I('<path d="M15 4h4v16h-4M10 17l-5-5 5-5M5 12h11"/>')}</span><span style="flex:1;font-size:15px;font-weight:600">${esc(w.signout)}</span></button></div></section></main>` + nav(-1);
+}
+
+/* ---------- admin (Yossi): flags, reported listings, all agents ---------- */
+const waLink = n => { const d = String(n || '').replace(/\D/g, '').replace(/^0/, '972'); return d ? 'https://wa.me/' + d : ''; };
+function contactRow(a) {
+  const w = t(), wa = waLink(a.whatsapp || a.phone);
+  return `<div class="crow">${wa ? `<a class="btn ghost sm" href="${wa}" target="_blank" rel="noopener">${esc(w.cWa)}</a>` : ''}${a.phone ? `<a class="btn ghost sm" href="tel:${esc(a.phone)}">${esc(w.cCall)}</a>` : ''}${a.email ? `<a class="btn ghost sm" href="mailto:${esc(a.email)}">${esc(w.cMail)}</a>` : ''}</div>`;
+}
+const miniAva = a => `<span class="ava" style="width:40px;height:40px;cursor:default">${a?.headshot_url ? `<img src="${esc(a.headshot_url)}" alt="">` : IC.user}</span>`;
+function vAdmin() {
+  const w = t(), q = S.aq || { flags: [], reports: [] }, F = q.flags || [], R = q.reports || [];
+  const flag = f => { const d = f.detail || {}, a = f.agent || {};
+    const what = f.kind === 'dup_license' ? `${esc(w.fDup.replace('{l}', d.license || '').replace('{o}', f.other?.name || '?'))}` : `${esc(w.fName.replace('{l}', d.license || ''))} <bdi dir="rtl"><b>${esc(d.registry_name || '')}</b></bdi>`;
+    return `<div class="card aitem"><div style="display:flex;gap:12px;align-items:center">${miniAva(a)}<div style="flex:1;min-width:0"><a href="#/admin-agent/${a.id}" style="font-weight:700;color:var(--ink);font-size:16px">${esc(a.name || '')}</a>${a.suspended ? ` <span class="pill bad">${esc(w.suspended)}</span>` : ''}<p style="margin:2px 0 0;font-size:14px;color:var(--t2)">${what}</p></div></div>
+    <p class="ado">${esc(f.kind === 'dup_license' ? w.fDupDo : w.fNameDo)}</p>${contactRow(a)}
+    <div class="grid2" style="gap:8px"><button class="btn ghost" data-a="ad-flag" data-id="${f.id}">${esc(f.kind === 'name_check' ? w.fFine : w.dismiss)}</button><button class="btn danger" data-a="ad-susp" data-id="${a.id}">${esc(w.suspend)}</button></div></div>`; };
+  const rep_ = r => { const a = r.agent || {}, reasons = Object.entries(r.reasons || {}).map(([k, n]) => `${esc(w.rReasons[k] || k)}${n > 1 ? ` ×${n}` : ''}`).join(' · ');
+    return `<div class="card aitem"><div style="display:flex;gap:12px;align-items:center">${r.photo ? `<img src="${esc(r.photo)}" alt="" style="width:56px;height:56px;border-radius:10px;object-fit:cover;flex:none">` : ''}<div style="flex:1;min-width:0"><b style="font-size:16px">${esc([r.street, r.house_no].filter(Boolean).join(' '))}</b><p style="margin:2px 0 0;font-size:14px;color:var(--t2)">${esc(a.name || '')}</p></div><a class="btn ghost sm" href="${CFG.site}/${S.lang}/listing/${esc(r.slug || '')}" target="_blank" rel="noopener">${esc(w.openL)}</a></div>
+    <p style="margin:0;font-size:15px;font-weight:600;color:var(--red, #B91C1C)">${reasons}</p>${(r.notes || []).map(n => `<p class="rnote">“${esc(n)}”</p>`).join('')}
+    <p class="ado">${esc(w.rDo)}</p>${contactRow(a)}
+    <div class="grid2" style="gap:8px"><button class="btn ghost" data-a="ad-rdis" data-id="${r.listing_id}">${esc(w.dismiss)}</button><button class="btn danger" data-a="ad-hide" data-id="${r.listing_id}" data-v="1">${esc(w.hideL)}</button></div></div>`; };
+  const ag = S.aAgents;
+  return header() + `<main><div class="ptitle"><a href="#/profile" class="back">${S.lang === 'he' ? '→' : '←'} ${esc(w.prof_h)}</a><h1>${esc(w.adminH)}</h1><p>${esc(w.adminP)}</p></div>
+  ${!F.length && !R.length ? `<div class="card" style="padding:18px;text-align:center;color:var(--t2)">${esc(w.adminNone)}</div>` : ''}
+  ${F.length ? `<section class="asec"><span class="sec-h">${esc(w.flagsH)} (${F.length})</span>${F.map(flag).join('')}</section>` : ''}
+  ${R.length ? `<section class="asec"><span class="sec-h">${esc(w.reportsH)} (${R.length})</span>${R.map(rep_).join('')}</section>` : ''}
+  <section class="asec"><span class="sec-h">${esc(w.agentsH)}</span><span class="help">${esc(w.agentsP)}</span><input class="inp" data-a="ad-q" placeholder="${esc(w.agentsQ)}" value="${esc(S.aQ || '')}">
+  <div class="card" style="overflow:hidden">${ag ? ag.map(a => `<a class="mi" href="#/admin-agent/${a.id}" style="padding:12px 14px;gap:12px">${miniAva(a)}<span style="flex:1;min-width:0;display:flex;flex-direction:column"><b style="font-size:15px">${esc(a.name || '—')}</b><span style="font-size:13px;color:var(--t3)">${esc([a.office, w.adNL.replace('{n}', a.listings)].filter(Boolean).join(' · '))}</span></span>${a.suspended ? `<span class="pill bad">${esc(w.suspended)}</span>` : a.verified ? `<span class="pill ok">${esc(w.licensed)}</span>` : `<span class="pill">${esc(w.notLicensed)}</span>`}</a>`).join('') : '<div style="padding:14px;color:var(--t3)">…</div>'}</div></section></main>` + nav(-1);
+}
+function vAdminAgent(id) {
+  const w = t(), d = S.aAgent?.agent?.id === id ? S.aAgent : null;
+  if (!d) { db.adminAgent(id).then(r => { S.aAgent = r; render(); }).catch(e => { console.error(e); toast(w.err); }); return header() + `<main><div class="ptitle"><a href="#/admin" class="back">${S.lang === 'he' ? '→' : '←'} ${esc(w.adminH)}</a></div></main>` + nav(-1); }
+  const a = d.agent;
+  return header() + `<main><div class="ptitle"><a href="#/admin" class="back">${S.lang === 'he' ? '→' : '←'} ${esc(w.adminH)}</a></div>
+  <section class="card aitem"><div style="display:flex;gap:12px;align-items:center">${miniAva(a)}<div style="flex:1;min-width:0"><b style="font-size:18px">${esc(a.name || '')}</b>${a.suspended ? ` <span class="pill bad">${esc(w.suspended)}</span>` : ''}<p style="margin:2px 0 0;font-size:14px;color:var(--t2)">${esc(a.office || '')}</p></div></div>
+  <p style="margin:0;font-size:14px;color:var(--t2)">${a.verified ? `${esc(w.licensed)} · <span dir="ltr">${esc(a.license_no || '')}</span> · <bdi dir="rtl">${esc(a.license_name || '')}</bdi>` : esc(w.notLicensed)}</p>${contactRow(a)}
+  ${a.suspended ? `<button class="btn ghost" data-a="ad-unsusp" data-id="${a.id}">${esc(w.unsuspend)}</button>` : `<button class="btn danger" data-a="ad-susp" data-id="${a.id}">${esc(w.suspend)}</button><span class="help">${esc(w.suspP)}</span>`}</section>
+  <section class="asec"><span class="sec-h">${S.lang === 'he' ? 'נכסים' : 'Listings'} (${d.listings.length})</span><div class="card" style="overflow:hidden">${d.listings.map(l => `<div class="mi" style="padding:10px 14px;gap:12px;cursor:default">${l.photo ? `<img src="${esc(l.photo)}" alt="" style="width:48px;height:48px;border-radius:8px;object-fit:cover;flex:none">` : '<span style="width:48px;height:48px;border-radius:8px;background:var(--soft);flex:none"></span>'}<span style="flex:1;min-width:0;display:flex;flex-direction:column"><b style="font-size:15px">${esc([l.street, l.house_no].filter(Boolean).join(' ') || '—')}</b>${l.hidden ? `<span style="font-size:13px;color:#B91C1C">${esc(w.hiddenBy)}</span>` : ''}</span><button class="btn ${l.hidden ? 'ghost' : 'danger'} sm" data-a="ad-hide" data-id="${l.id}" data-v="${l.hidden ? '0' : '1'}">${esc(l.hidden ? w.showL : w.hideL)}</button></div>`).join('')}</div></section></main>` + nav(-1);
+}
+function confirmSusp(id) { const w = t(); sheet(`<h2 style="font-size:20px;font-weight:700;margin:4px 2px 8px">${esc(w.suspend)}?</h2><p class="help" style="font-size:15px;margin:0 2px 16px">${esc(w.suspP)}</p><div style="display:flex;flex-direction:column;gap:10px"><button class="btn danger big full" data-a="ad-susp-yes" data-id="${id}">${esc(w.suspend)}</button><button class="btn ghost big full" data-a="close-sheet">${esc(w.cancel || 'Cancel')}</button></div>`); }
+async function adminDo(what, target, val) {
+  try { await db.adminSet(what, target, val); S.aq = await db.adminQueue(); if (S.aAgent) S.aAgent = await db.adminAgent(S.aAgent.agent.id); if (S.aAgents) S.aAgents = await db.adminAgents(S.aQ || ''); render(); toast(t().saved); }
+  catch (e) { console.error(e); toast(t().err); }
+}
+function loadAgents() { db.adminAgents(S.aQ || '').then(r => { S.aAgents = r; if (location.hash.startsWith('#/admin') && !location.hash.startsWith('#/admin-agent')) { const i = $('[data-a="ad-q"]'), p = i?.selectionStart, f = document.activeElement === i; render(); if (f) { const j = $('[data-a="ad-q"]'); j.focus(); j.setSelectionRange(p, p); } } }).catch(e => console.error(e)); }
+
+/* ---------- posts: make a post or story from a listing ---------- */
+const POST_BG = ['#FFFFFF', '#EFE8DC', '#D9C7A7', '#C9A24B', '#57534E', '#000000', '#0A6CD6', '#1D3FAE', '#0F2A44', '#1F4E46', '#6B1E2E'];
+const POST_TAG = ['#0A6CD6', '#F5C518', '#C9A24B', '#EA580C', '#B91C1C', '#DB2777', '#6D28D9', '#0F766E', '#16A34A', '#57534E', '#000000', '#FFFFFF', '#EFE8DC'];
+const POST_FONTS = [
+  { en: "'Figtree', sans-serif", he: "'Heebo', sans-serif" },
+  { en: "'Varela Round', sans-serif", he: "'Varela Round', sans-serif" },
+  { en: "'Rubik', sans-serif", he: "'Rubik', sans-serif" },
+  { en: "'Jost', sans-serif", he: "'Heebo', sans-serif", headEn: "'Prata', serif", headHe: "'Frank Ruhl Libre', serif" }
+];
+let postFontsLoaded = false;
+function loadPostFonts() {
+  if (postFontsLoaded) return; postFontsLoaded = true;
+  const l = document.createElement('link'); l.rel = 'stylesheet'; l.crossOrigin = 'anonymous';
+  l.href = 'https://fonts.googleapis.com/css2?family=Varela+Round&family=Rubik:wght@500;700;800&family=Prata&family=Frank+Ruhl+Libre:wght@500;700&family=Jost:wght@400;500;600&family=Figtree:wght@400;600;800&family=Heebo:wght@400;600;800&display=swap';
+  document.head.appendChild(l);
+}
+const lum = hex => { const n = parseInt(hex.slice(1), 16), c = [n >> 16 & 255, n >> 8 & 255, n & 255].map(v => { v /= 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }); return .2126 * c[0] + .7152 * c[1] + .0722 * c[2]; };
+const isLight = hex => lum(hex) > .45;
+const PW = { en: { forSale: 'FOR SALE', forRent: 'FOR RENT', sold: 'SOLD', rented: 'RENTED', rooms: 'rooms', sqm: 'm²', floor: 'Floor', ground: 'Entrance level', month: '/ month', onRequest: 'Price on request', call: 'Call or WhatsApp' },
+  he: { forSale: 'למכירה', forRent: 'להשכרה', sold: 'נמכר', rented: 'הושכר', rooms: 'חדרים', sqm: 'מ״ר', floor: 'קומה', ground: 'קומת כניסה', month: 'לחודש', onRequest: 'מחיר לפי בקשה', call: 'התקשרו או שלחו וואטסאפ' } };
+const pnL = (p, lang) => p ? (lang === 'he' ? p.name_he : p.name_en) || p.name_en || '' : '';
+function postFacts(x, lang, story) {
+  const p = PW[lang], hood = S.hoods.find(h => h.id == x.neighborhood_id), city = S.cities.find(c => c.id == x.city_id);
+  const f = [];
+  if (x.rooms != null) f.push(`${x.rooms} ${p.rooms}`);
+  if (x.size_sqm) f.push(`${x.size_sqm} ${p.sqm}`);
+  if (x.floor != null && !NO_FLOOR.includes(x.property_type)) f.push(+x.floor === 0 ? p.ground : `${p.floor} ${x.floor}`);
+  return f.join(' · ');
+}
+// Location line under the price (Yossi 17 Dec): street + neighborhood (or city), never the house number.
+function postLink(m) {
+  const k = m.post_link || 'dd';
+  if (k === 'none') return '';
+  if (k === 'web') return (m.website || '').replace(/^https?:\/\//i, '').replace(/^www\./i, '').replace(/\/$/, '');
+  return m.slug ? 'diradeals.com/' + m.slug : '';
+}
+function postWhere(x, lang) {
+  const hood = S.hoods.find(h => h.id == x.neighborhood_id), city = S.cities.find(c => c.id == x.city_id);
+  const area = pnL(hood, lang) || inLang(x.neighborhood_text, lang) || pnL(city, lang) || inLang(x.city_text, lang);
+  return [inLang(x.street, lang), area].filter(Boolean).join(', ');
+}
+function postPrice(x, lang) { const p = PW[lang]; if (x.price_hidden || x.price == null) return p.onRequest; const n = '₪' + Number(x.price).toLocaleString('en-US'); return x.deal === 'rent' ? n + ' ' + p.month : n; }
+function postTagText(x, lang) { const p = PW[lang]; return x.status === 'sold' ? p.sold : x.status === 'rented' ? p.rented : x.deal === 'rent' ? p.forRent : p.forSale; }
+const HEB = /[\u0590-\u05FF]/;
+const inLang = (txt, lang) => !txt ? '' : (lang === 'he' ? HEB.test(txt) : !HEB.test(txt)) ? txt : '';
+function postHeadline(x, P) { return inLang((P.lang === 'he' ? x.title_he : x.title_en) || (x.lang === P.lang ? x.headline : '') || '', P.lang); }
+function postCaption(x, lang) {
+  const p = PW[lang], m = S.me || {}, first = (m.name || '').split(' ')[0];
+  const hood = S.hoods.find(h => h.id == x.neighborhood_id), city = S.cities.find(c => c.id == x.city_id);
+  const head = inLang((lang === 'he' ? x.title_he : x.title_en) || (x.lang === lang ? x.headline : ''), lang);
+  const facts = [x.rooms != null ? `${x.rooms} ${p.rooms}` : '', x.size_sqm ? `${x.size_sqm} ${p.sqm}` : '', x.floor != null && !NO_FLOOR.includes(x.property_type) ? (+x.floor === 0 ? p.ground : `${p.floor} ${x.floor}`) : ''].filter(Boolean).join(', ');
+  const where = [pnL(hood, lang), pnL(city, lang)].filter(Boolean).join(', ');
+  const sold = x.status !== 'active';
+  const parts = [head ? head + (head.match(/[.!?]$/) ? '' : '.') : '', facts ? facts + '.' : '', where ? where + '.' : '', sold ? '' : postPrice(x, lang) + '.',
+    lang === 'he' ? `${p.call} ל${first || m.name || ''}, ${m.phone || ''}.` : `${p.call} ${first || m.name || ''}, ${m.phone || ''}.`, m.slug ? `diradeals.com/${m.slug}` : ''];
+  return parts.filter(Boolean).join(' ');
+}
+function cropCss(c) { c = c || {}; const x = c.x ?? 50, y = c.y ?? 50, z = c.z || 1; return `object-position:${x.toFixed(1)}% ${y.toFixed(1)}%;transform:scale(${z.toFixed(3)});transform-origin:${x.toFixed(1)}% ${y.toFixed(1)}%`; }
+function postGrid(urls, gap, bg, rad, crops = {}) {
+  const n = Math.max(1, Math.min(4, urls.length));
+  const tpl = { 1: ['1fr', '1fr'], 2: ['1fr 1fr', '1fr'], 3: ['2fr 1fr', '1fr 1fr'], 4: ['1fr 1fr', '1fr 1fr'] }[n];
+  const cells = (urls.length ? urls : [null]).slice(0, 4).map((u, i) => `<div ${u ? `data-pi="${i}"` : ''} style="position:relative;overflow:hidden;${n === 3 && i === 0 ? 'grid-row:1 / 3;' : ''}background:#D6D3D1">${u ? `<img src="${esc(u)}" crossorigin="anonymous" alt="" draggable="false" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;${cropCss(crops[u])}">` : ''}</div>`).join('');
+  return `<div style="position:absolute;inset:0;display:grid;grid-template-columns:${tpl[0]};grid-template-rows:${tpl[1]};gap:${gap}px;background:${bg};border-radius:${rad}px;overflow:hidden">${cells}</div>`;
+}
+// The card is laid out at 360 px wide; it is saved at 3x (1080 x 1350 post, 1080 x 1920 story).
+const STICKERS = ['exclusive', 'exclusive-black', 'exclusive-white', 'price-drop', 'price-drop-white', 'sold-box', 'great-investment', 'dream-home', 'dream-home-silver',
+  'band-sold', 'band-exclusive', 'band-listed', 'band-rented', 'btn-hotdeal', 'btn-mustsee', 'emb-newbuild', 'emb-sold', 'emb-listed'];
+const STICKER_EN_ONLY = ['btn-mustsee']; // shown in the card's language; these have no Hebrew version
+const stickersFor = lang => STICKERS.filter(k => lang === 'en' || !STICKER_EN_ONLY.includes(k));
+const ST_DEF = { post: { x: .5, y: .34, s: .33 }, story: { x: .5, y: .32, s: .33 } };
+// Round badges fill their whole square, so they start smaller to look the same size as the wide stickers (Yossi 19 Dec 22:16).
+// How much of its square each sticker's artwork fills, so the sticker list shows them all with the same padding (Yossi 19 Dec 22:33).
+const ST_FILL = { 'band-exclusive': 1, 'band-listed': 1, 'band-rented': 1, 'band-sold': 1, 'btn-hotdeal': .955, 'btn-mustsee': .955, 'dream-home': .955, 'dream-home-silver': .955, 'emb-listed': .995, 'emb-newbuild': .995, 'emb-sold': .995, 'exclusive-black': .887, 'exclusive': .887, 'exclusive-white': .887, 'great-investment': 1, 'price-drop': .96, 'price-drop-white': .963, 'sold-box': .792 };
+const ST_ROUND = ['great-investment', 'band-sold', 'band-exclusive', 'band-listed', 'band-rented', 'btn-hotdeal', 'btn-mustsee', 'emb-newbuild', 'emb-sold', 'emb-listed'];
+function stCenter(k) {
+  const card = $('.pprev .pcard'), cell = card?.querySelector('[data-pi]'); const s = ST_ROUND.includes(k) ? .22 : .29;
+  if (!card || !cell) return { x: .5, y: .4, s };
+  const c = card.getBoundingClientRect(), g = cell.parentElement.getBoundingClientRect();
+  return { x: (g.left + g.width / 2 - c.left) / c.width, y: (g.top + g.height / 2 - c.top) / c.height, s };
+}
+function stPos(P) { return { ...ST_DEF[P.kind], ...{ s: ST_ROUND.includes(P.sticker) ? .22 : .29 }, ...(P.stPos?.[P.kind] || {}) }; }
+function postCard(x, P) {
+  const html = postCardBase(x, P).replace(/(class="pcard" dir="\w+" style=")/, '$1position:relative;');
+  if (!P.sticker || !STICKERS.includes(P.sticker)) return html;
+  const q = stPos(P);
+  const st = `<img data-st src="stickers/${P.sticker}-${P.lang}.svg" alt="" draggable="false" style="position:absolute;left:${(q.x * 100).toFixed(2)}%;top:${(q.y * 100).toFixed(2)}%;width:${(q.s * 360).toFixed(1)}px;height:auto;transform:translate(-50%,-50%);z-index:5">`;
+  return html.slice(0, html.lastIndexOf('</div>')) + st + '</div>';
+}
+const TAGMODE = () => window.__tagMode || (window.__tagPhoto ? 'photo' : 'above'); // Yossi 17 Dec: tag above the price (B)
+const TAGROW = () => TAGMODE() === 'row'; // status tag sits on the price row (Yossi 17 Dec); window.__tagPhoto=1 shows the old on-photo tag for comparison
+function postCardBase(x, P) {
+  const story = P.kind === 'story', CW = 360, H = story ? 640 : 450, lang = P.lang, dir = lang === 'he' ? 'rtl' : 'ltr';
+  const bg = P.bg, light = isLight(bg), fg = light ? '#1C1917' : '#FFFFFF', sub = light ? '#57534E' : 'rgba(255,255,255,.85)', line = light ? 'rgba(28,25,23,.14)' : 'rgba(255,255,255,.22)';
+  const chipbg = light ? 'rgba(28,25,23,.07)' : 'rgba(255,255,255,.16)', tagfg = isLight(P.tag) ? '#1C1917' : '#FFFFFF';
+  const FO = POST_FONTS[Math.min(P.font || 0, POST_FONTS.length - 1)], ff = FO[lang], hf = (lang === 'he' ? FO.headHe : FO.headEn) || ff, m = S.me || {}, head = inLang(P.headline ?? postHeadline(x, P), lang);
+  const feats = [...(x.exclusive ? ['exclusive'] : []), ...(x.ready_now ? ['ready_now'] : []), ...(x.features || [])].slice(0, story ? 4 : 0);
+  const FW = W[lang].feats, start = lang === 'he' ? 'right' : 'left';
+  const chips = feats.map(k => `<span style="font-size:12.5px;font-weight:600;padding:4px 10px;border-radius:999px;background:${chipbg};color:${fg};white-space:nowrap">${esc(FW[k] || k)}</span>`).join('');
+  const tagEl = TAGMODE() !== 'photo' ? '' : `<span style="position:absolute;top:12px;${start}:12px;background:${P.tag};color:${tagfg};font-size:13px;font-weight:700;letter-spacing:.06em;border-radius:6px;padding:5px 10px;font-family:${ff};box-shadow:0 2px 6px rgba(0,0,0,.18)">${esc(postTagText(x, lang))}</span>`;
+  const tagIn = `<span style="flex:none;background:${P.tag};color:${tagfg};font-size:13px;font-weight:700;letter-spacing:${lang === 'he' ? 0 : '.06em'};border-radius:6px;padding:6px 10px;font-family:${ff};line-height:1">${esc(postTagText(x, lang))}</span>`;
+  const desc = story ? inLang((lang === 'he' ? x.description_he : x.description_en) || (x.lang === lang ? x.description : '') || '', lang) : '';
+  const where = postWhere(x, lang);
+  const brand = m.logo_url ? `<span style="flex:none;display:flex;align-items:center;justify-content:center;${light ? '' : 'background:#fff;border-radius:8px;padding:5px 8px;'}"><img src="${esc(m.logo_url)}" crossorigin="anonymous" alt="" style="max-height:${story ? 36 : 30}px;max-width:104px;object-fit:contain;display:block"></span>` : (m.office ? `<span style="font-size:13px;font-weight:600;color:${sub};max-width:130px;text-align:end;line-height:1.25">${esc(m.office)}</span>` : '');
+  const agent = `<span style="display:flex;align-items:center;gap:10px;margin-top:${story ? 6 : 2}px;padding-top:${story ? 10 : 8}px;border-top:1px solid ${line}">${m.headshot_url ? `<img src="${esc(m.headshot_url)}" crossorigin="anonymous" alt="" style="width:${story ? 44 : 36}px;height:${story ? 44 : 36}px;border-radius:50%;object-fit:cover;flex:none">` : ''}<span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:1px"><span style="font-size:${story ? 15 : 14}px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(m.name || '')}</span><span dir="ltr" style="font-size:${story ? 15 : 14}px;font-weight:600;text-align:${start}">${esc(m.phone || '')}</span>${postLink(m) ? `<span dir="ltr" style="font-size:${story ? 13 : 12}px;color:${sub};text-align:${start};white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(postLink(m))}</span>` : ''}</span>${brand}</span>`;
+  const info = `<div style="flex:none;display:flex;flex-direction:column;gap:${story ? 8 : 7}px;color:${fg}">
+    ${head ? `<span style="font-size:${story ? 18 : 15}px;font-weight:${hf === ff ? 700 : 500};line-height:1.25;font-family:${hf}">${esc(head)}</span>` : ''}
+    ${TAGMODE() === 'above' ? `<span style="display:flex">${tagIn}</span>` : ''}${TAGROW() ? `<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 10px">` : ''}<b dir="ltr" style="font-family:${hf};font-size:${story ? 40 : 32}px;font-weight:${hf === ff ? 800 : 400};line-height:1;text-align:${start};letter-spacing:-.01em">${esc(postPrice(x, lang))}</b>${TAGROW() ? `${tagIn}</div>` : ''}
+    ${where ? `<span style="font-size:${story ? 17 : 16}px;font-weight:700;line-height:1.25;margin-top:-2px">${esc(where)}</span>` : ''}
+    <span style="font-size:${story ? 16 : 15}px;color:${sub};font-weight:500">${esc(postFacts(x, lang, story))}</span>
+    ${chips ? `<span style="display:flex;flex-wrap:wrap;gap:5px">${chips}</span>` : ''}
+    ${desc ? `<span style="font-size:14px;line-height:1.45;color:${sub};display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden">${esc(desc)}</span>` : ''}
+    ${agent}</div>`;
+  const border = bg.toUpperCase() === '#FFFFFF' ? 'box-shadow:inset 0 0 0 1px #E7E5E4;' : '';
+  if (P.style === 'full') return `<div class="pcard" dir="${dir}" style="width:${CW}px;height:${H}px;background:${bg};${border}display:flex;flex-direction:column;font-family:${ff};overflow:hidden"><div style="position:relative;flex:1;min-height:0">${postGrid(P.photos, 3, bg, 0, P.crops)}${tagEl}</div><div style="padding:12px 14px 14px">${info}</div></div>`;
+  if (P.style === 'fade') {
+    // Fade: the photo fills the whole card and the text sits on a fade into the chosen color.
+    const fade = `linear-gradient(to bottom, ${bg}00 0%, ${bg}B3 ${story ? 42 : 30}%, ${bg}F2 ${story ? 62 : 52}%, ${bg} 100%)`;
+    return `<div class="pcard" dir="${dir}" style="position:relative;width:${CW}px;height:${H}px;background:${bg};font-family:${ff};overflow:hidden">${postGrid(P.photos, 3, bg, 0, P.crops)}<div style="position:absolute;left:0;right:0;bottom:0;padding:${story ? '150px 18px 22px' : '90px 16px 16px'};background:${fade}">${info}</div>${tagEl}</div>`;
+  }
+  return `<div class="pcard" dir="${dir}" style="width:${CW}px;height:${H}px;background:${bg};${border}display:flex;flex-direction:column;padding:14px;box-sizing:border-box;gap:12px;font-family:${ff};overflow:hidden"><div style="position:relative;flex:1;min-height:0">${postGrid(P.photos, 4, bg, 8, P.crops)}${tagEl}</div>${info}</div>`;
+}
+
+function newPost(x) {
+  const last = S.posts?.[0]?.settings || {};
+  const lang = x.lang === 'he' || (!x.title_en && x.title_he) ? 'he' : (x.lang || S.lang);
+  const P = { kind: 'post', style: last.style || 'framed', photos: (x.photos || []).slice(0, 4), bg: last.bg || '#FFFFFF', tag: last.tag || '#0A6CD6', font: last.font || 0, lang, caption: null, addToListing: true };
+  P.caption = postCaption(x, P.lang); return P;
+}
+function vPost(listingId, postId) {
+  const w = t(), x = S.listings.find(l => l.id === listingId); if (!x) { setTimeout(() => go('#/listings')); return ''; }
+  loadPostFonts();
+  if (!S.post || S.post.listingId !== listingId || S.post.postId !== (postId || null)) {
+    const saved = postId && S.posts.find(p => p.id === postId);
+    S.post = { listingId, postId: postId || null, P: saved ? { ...newPost(x), ...saved.settings, kind: saved.kind } : newPost(x), capEdit: false, busy: '' };
+  }
+  if (S.autoOut) { S.autoOut = false; setTimeout(() => postOut(), 300); }
+  const { P } = S.post, story = P.kind === 'story';
+  const room = Math.min(358, (document.documentElement.clientWidth || 390) - 32), pw = story ? Math.min(250, room) : room, sc = pw / 360, ph = (story ? 640 : 450) * sc;
+  const all = [...new Set([...(x.photos || []), ...P.photos])];
+  const sw = (list, cur, a) => `<div class="swatches" style="grid-template-columns:repeat(${list.length + 1 > 12 ? 7 : 6},38px)">${list.map(c => `<button class="sw" style="background:${c}" aria-label="${c}" aria-pressed="${cur.toUpperCase() === c.toUpperCase()}" data-a="${a}" data-v="${c}"></button>`).join('')}<label class="sw custom" aria-label="${esc(w.p_custom)}" ${list.some(c => c.toUpperCase() === cur.toUpperCase()) ? '' : `aria-pressed="true" style="background:${cur}"`}>${list.some(c => c.toUpperCase() === cur.toUpperCase()) ? '+' : ''}<input type="color" value="${cur}" data-a="${a}-custom"></label></div>`;
+  const tile = (k, name, svg) => `<button class="stile" aria-pressed="${P.style === k}" data-a="p-style" data-v="${k}">${svg}<span>${esc(name)}</span></button>`;
+  const fr = '<svg width="34" height="40" viewBox="0 0 28 34" aria-hidden="true"><rect x=".75" y=".75" width="26.5" height="32.5" rx="3" fill="#fff" stroke="#A8A29E" stroke-width="1.5"/><rect x="4.5" y="4.5" width="19" height="15" rx="1.5" fill="#78716C"/><rect x="4.5" y="23" width="12" height="2.5" rx="1" fill="#A8A29E"/><rect x="4.5" y="27.5" width="8" height="2.5" rx="1" fill="#D6D3D1"/></svg>';
+  const fp = '<svg width="34" height="40" viewBox="0 0 28 34" aria-hidden="true"><rect x=".75" y=".75" width="26.5" height="32.5" rx="3" fill="#fff" stroke="#A8A29E" stroke-width="1.5"/><path d="M3.75 .75h20.5a3 3 0 0 1 3 3V20H.75V3.75a3 3 0 0 1 3-3z" fill="#78716C"/><rect x="4.5" y="23" width="12" height="2.5" rx="1" fill="#A8A29E"/><rect x="4.5" y="27.5" width="8" height="2.5" rx="1" fill="#D6D3D1"/></svg>';
+  const fd = '<svg width="34" height="40" viewBox="0 0 28 34" aria-hidden="true"><defs><linearGradient id="fdg" x1="0" y1="0" x2="0" y2="1"><stop offset=".35" stop-color="#78716C"/><stop offset=".75" stop-color="#fff"/></linearGradient></defs><rect x=".75" y=".75" width="26.5" height="32.5" rx="3" fill="url(#fdg)" stroke="#A8A29E" stroke-width="1.5"/><rect x="4.5" y="23" width="12" height="2.5" rx="1" fill="#A8A29E"/><rect x="4.5" y="27.5" width="8" height="2.5" rx="1" fill="#D6D3D1"/></svg>';
+  const fonts = POST_FONTS.map((f, i) => `<button class="ftile" aria-pressed="${Math.min(P.font || 0, POST_FONTS.length - 1) === i}" data-a="p-font" data-v="${i}"><span style="font-family:${(P.lang === 'he' ? f.headHe : f.headEn) || f[P.lang]};font-size:26px;font-weight:600">${P.lang === 'he' ? 'אב' : 'Aa'}</span><span class="fn">${esc(w.p_fonts[i])}</span></button>`).join('');
+  const strip = all.map(u => { const i = P.photos.indexOf(u); return `<button class="ptile${i >= 0 ? ' on' : ''}" data-a="p-photo" data-v="${esc(u)}" aria-pressed="${i >= 0}"><img src="${esc(u)}" alt="">${i >= 0 ? `<span class="num">${i + 1}</span>` : '<span class="num off"></span>'}</button>`; }).join('');
+  const sec = (title, inner, extra = '') => `<section class="psec"><div class="psec-h"><h2>${esc(title)}</h2>${extra}</div>${inner}</section>`;
+  return backHeader(w.p_title, postId ? '#/posts' : '#/listings').replace('</h1>', `</h1>${postId ? `<button class="iconbtn" data-a="p-del" aria-label="${esc(w.p_delete)}" style="margin-inline-start:auto">${IC.trash}</button>` : ''}`) + `<main style="gap:14px;padding-bottom:120px">
+  <div class="ptop"><div class="seg" style="grid-template-columns:1fr 1fr;flex:1"><button aria-pressed="${!story}" data-a="p-kind" data-v="post">${esc(w.p_post)}</button><button aria-pressed="${story}" data-a="p-kind" data-v="story">${esc(w.p_story)}</button></div><button class="stbtn" data-a="p-stsheet" aria-label="${esc(w.p_sticker)}" title="${esc(w.p_sticker)}">${IC.sticker}</button></div>
+  <div class="pprev" style="width:${pw}px;height:${ph}px;direction:ltr"><div style="transform:scale(${sc});transform-origin:top left;width:360px">${postCard(x, P)}</div></div>
+  <div class="plinkrow"><span>${esc(w.plRow)}: ${postLink(S.me) ? `<bdi dir="ltr">${esc(postLink(S.me))}</bdi>` : esc(w.plNo)}</span><button class="link" data-a="pl-sheet">${esc(w.plChange)}</button></div>
+  <div class="card fromL"><span>${esc(w.p_fromL)}</span><button class="btn ghost full" data-a="p-editL" data-id="${x.id}">${IC.edit}${esc(w.p_editL)}</button><small>${esc(w.p_editLs)}</small></div>
+  <div class="card ppanel">
+  ${sec(w.p_style, `<div class="sgrid">${tile('framed', w.p_framed, fr)}${tile('full', w.p_full, fp)}${tile('fade', w.p_fade, fd)}</div>`)}
+  ${sec(w.photos, `<div class="pstrip-w"><div class="pstrip">${strip}<label class="ptile add">${I('<path d="M12 5v14M5 12h14"/>', 22)}<span>${esc(w.p_addPhoto)}</span><input type="file" accept="image/*" multiple data-a="p-upload" hidden></label></div></div><p class="help">${esc(w.p_photosHelp)}</p><label class="switch"><input type="checkbox" data-a="p-addlisting" ${P.addToListing ? 'checked' : ''}><span>${esc(w.p_alsoListing)}</span></label>`)}
+  ${sec(w.p_bg, sw(POST_BG, P.bg, 'p-bg'))}
+  ${sec(w.p_tag, sw(POST_TAG, P.tag, 'p-tag'))}
+  ${sec(w.p_font, `<div class="fgrid">${fonts}</div>`)}
+  ${sec(w.lang, `<div class="seg" style="grid-template-columns:1fr 1fr"><button aria-pressed="${P.lang === 'en'}" data-a="p-lang" data-v="en">English</button><button aria-pressed="${P.lang === 'he'}" data-a="p-lang" data-v="he">עברית</button></div>${!postHeadline(x, P) && (x.title_en || x.title_he || x.headline) ? `<button class="btn soft sm" data-a="p-translate" ${S.post.busy === 'tr' ? 'disabled' : ''}>${IC.spark}${esc(S.post.busy === 'tr' ? w.reading : w.p_translate)}</button>` : ''}`)}
+  ${sec(w.p_caption, S.post.capEdit ? `<textarea class="inp" rows="6" data-a="p-cap" dir="auto">${esc(P.caption)}</textarea>` : `<p class="pcap" dir="auto">${esc(P.caption)}</p>`, `<button class="linkbtn" data-a="p-capedit">${esc(S.post.capEdit ? w.done : w.edit)}</button>`)}
+  </div></main>
+  <div class="bottombar"><div class="in" style="display:grid;grid-template-columns:1fr 1.6fr;gap:10px"><button class="btn ghost" style="min-height:52px" data-a="p-keep" ${S.post.busy ? 'disabled' : ''}>${S.post.busy === 'keep' ? '<span class="spin sm"></span>' : IC.bookmark}${esc(w.p_keep)}</button><button class="btn pri" style="min-height:52px" data-a="p-out" ${S.post.busy ? 'disabled' : ''}>${S.post.busy === 'out' ? '<span class="spin sm" style="border-color:rgba(255,255,255,.4);border-top-color:#fff"></span>' : IC.share}${esc(w.p_out)}</button></div></div>`;
+}
+async function postImage(x, P) {
+  const { domToBlob } = await import('./vendor/screenshot.min.js');
+  const box = document.createElement('div'); box.style.cssText = 'position:fixed;left:-10000px;top:0;pointer-events:none';
+  box.innerHTML = postCard(x, P); document.body.appendChild(box);
+  try {
+    await document.fonts?.ready;
+    await Promise.all([...box.querySelectorAll('img')].map(im => im.complete ? 0 : new Promise(r => { im.onload = im.onerror = r; })));
+    return await domToBlob(box.firstElementChild, { scale: 3, type: 'image/jpeg', quality: 0.92, backgroundColor: P.bg });
+  } finally { box.remove(); }
+}
+async function savePost(x, P, blob) {
+  const thumb = await resize(blob, 540);
+  const row = { listing_id: x.id, kind: P.kind, settings: { ...P, headline: undefined } };
+  let rec = S.post.postId ? S.posts.find(p => p.id === S.post.postId) : null;
+  try {
+    const url = await db.upload(`${S.me.id}/posts/${rid()}.jpg`, thumb);
+    rec = rec ? await db.updatePost(rec.id, { ...row, thumb_url: url }) : await db.insertPost({ ...row, thumb_url: url });
+    S.posts = [rec, ...S.posts.filter(p => p.id !== rec.id)]; S.post.postId = rec.id;
+    history.replaceState(null, '', '#/post/' + x.id + '/' + rec.id); S.lastH = location.hash;
+  } catch (e) { console.error(e); }
+}
+// Move and zoom photos on the preview: hold a photo, then drag; pinch to zoom. Mouse: drag, wheel to zoom.
+function cellAt(x, y) { return document.elementsFromPoint(x, y).find(e => e.dataset && e.dataset.pi != null && e.closest('.pprev')); }
+function bindPreview() {
+  const box = $('.pprev'); if (!box || box.dataset.bound) return; box.dataset.bound = 1;
+  let g = null, timer = 0;
+  const crop = cell => { const P = S.post.P, u = P.photos[+cell.dataset.pi]; P.crops ||= {}; return (P.crops[u] ||= { x: 50, y: 50, z: 1 }); };
+  const paint = () => { const im = g.cell.querySelector('img'); im.style.objectPosition = `${g.c.x}% ${g.c.y}%`; im.style.transform = `scale(${g.c.z})`; im.style.transformOrigin = `${g.c.x}% ${g.c.y}%`; };
+  const start = (cell, pts) => { g = { cell, c: crop(cell), pts, x0: g?.c?.x, on: true }; g.base = { ...g.c }; cell.classList.add('pmove'); navigator.vibrate?.(8); };
+  const dist = t => Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY);
+  const mid = t => ({ x: (t[0].clientX + (t[1] || t[0]).clientX) / 2, y: (t[0].clientY + (t[1] || t[0]).clientY) / 2 });
+  const move = (pt, d) => { const r = g.cell.getBoundingClientRect(), k = 100 / g.c.z;
+    g.c.x = Math.max(0, Math.min(100, g.base.x - (pt.x - g.p0.x) / r.width * k));
+    g.c.y = Math.max(0, Math.min(100, g.base.y - (pt.y - g.p0.y) / r.height * k));
+    if (d) g.c.z = Math.max(1, Math.min(3, g.base.z * d / g.d0)); paint(); };
+  const end = () => { clearTimeout(timer); if (g?.on) { g.cell.classList.remove('pmove'); g = null; render(); } else g = null; };
+  // Sticker: drag right away, pinch to resize
+  const stEl = () => box.querySelector('[data-st]');
+  let sg = null;
+  const bin = () => box.querySelector('.stbin') || box.appendChild(Object.assign(document.createElement('div'), { className: 'stbin', innerHTML: IC.trash }));
+  const overBin = pt => { const r = bin().getBoundingClientRect(); return pt.x > r.left - 14 && pt.x < r.right + 14 && pt.y > r.top - 14 && pt.y < r.bottom + 14; };
+  const stStart = (pt, d) => { const P = S.post.P, card = box.querySelector('.pcard').getBoundingClientRect(); sg = { base: stPos(P), p0: pt, d0: d || 0, card, last: pt }; stEl().classList.add('pmove'); bin().classList.add('on'); };
+  const stMove = (pt, d) => { const P = S.post.P, q = { ...sg.base };
+    q.x = Math.max(0, Math.min(1, q.x + (pt.x - sg.p0.x) / sg.card.width)); q.y = Math.max(0, Math.min(1, q.y + (pt.y - sg.p0.y) / sg.card.height));
+    if (d && sg.d0) { q.s = Math.max(.12, Math.min(.9, sg.base.s * d / sg.d0)); sg.pinched = true; }
+    P.stPos ||= {}; P.stPos[P.kind] = q; const el = stEl(); el.style.left = q.x * 100 + '%'; el.style.top = q.y * 100 + '%'; el.style.width = q.s * 360 + 'px';
+    sg.last = pt; const o = !d && overBin(pt); bin().classList.toggle('hot', o); el.style.opacity = o ? '.45' : ''; };
+  const stEnd = () => { if (sg) { const P = S.post.P; if (overBin(sg.last) && !sg.pinched) { P.sticker = null; if (P.stPos) delete P.stPos[P.kind]; } sg = null; render(); } };
+  box.addEventListener('touchstart', e => {
+    const t = e.touches, onSt = e.target.closest?.('[data-st]') || (sg && t.length === 2);
+    if (onSt && stEl()) { e.preventDefault(); clearTimeout(timer); g = null; stStart(mid(t), t.length === 2 ? dist(t) : 0); return; }
+    if (sg) return;
+    const cell = cellAt(t[0].clientX, t[0].clientY); if (!cell) return;
+    if (t.length === 2) { clearTimeout(timer); if (!g?.on) start(cell); g.base = { ...g.c }; g.p0 = mid(t); g.d0 = dist(t); e.preventDefault(); return; }
+    g = { cell, on: false, p0: mid(t) };
+    timer = setTimeout(() => { if (g && !g.on) { const p0 = g.p0; start(cell); g.p0 = p0; } }, 350);
+  }, { passive: false });
+  box.addEventListener('touchmove', e => {
+    if (sg) { e.preventDefault(); const t = e.touches; stMove(mid(t), t.length === 2 ? dist(t) : 0); return; }
+    if (!g) return; const t = e.touches;
+    if (!g.on) { const m = mid(t); if (Math.hypot(m.x - g.p0.x, m.y - g.p0.y) > 8) { clearTimeout(timer); g = null; } return; }
+    e.preventDefault();
+    if (t.length === 2) { if (!g.d0) { g.base = { ...g.c }; g.p0 = mid(t); g.d0 = dist(t); } move(mid(t), dist(t)); }
+    else { if (g.d0) { g.base = { ...g.c }; g.p0 = mid(t); g.d0 = 0; } move(mid(t)); }
+  }, { passive: false });
+  box.addEventListener('touchend', e => { if (sg) { if (e.touches.length === 0) stEnd(); else stStart(mid(e.touches), 0); return; } if (e.touches.length === 0) end(); else if (g?.on && e.touches.length === 1) { g.base = { ...g.c }; g.p0 = mid(e.touches); g.d0 = 0; } });
+  box.addEventListener('touchcancel', () => { stEnd(); end(); });
+  box.addEventListener('contextmenu', e => { if (cellAt(e.clientX, e.clientY)) e.preventDefault(); });
+  box.addEventListener('mousedown', e => {
+    if (e.target.closest('[data-st]')) { e.preventDefault(); stStart({ x: e.clientX, y: e.clientY });
+      const mm = ev => stMove({ x: ev.clientX, y: ev.clientY }), mu = () => { removeEventListener('mousemove', mm); removeEventListener('mouseup', mu); stEnd(); };
+      addEventListener('mousemove', mm); addEventListener('mouseup', mu); return; }
+    const cell = cellAt(e.clientX, e.clientY); if (!cell) return; e.preventDefault(); start(cell); g.p0 = { x: e.clientX, y: e.clientY };
+    const mm = ev => move({ x: ev.clientX, y: ev.clientY }), mu = () => { removeEventListener('mousemove', mm); removeEventListener('mouseup', mu); end(); };
+    addEventListener('mousemove', mm); addEventListener('mouseup', mu); });
+  let wt; box.addEventListener('wheel', e => {
+    if (e.target.closest('[data-st]')) { e.preventDefault(); const P = S.post.P, q = stPos(P); q.s = Math.max(.15, Math.min(.9, q.s * (e.deltaY < 0 ? 1.06 : 1 / 1.06))); P.stPos ||= {}; P.stPos[P.kind] = q; stEl().style.width = q.s * 360 + 'px'; clearTimeout(wt); wt = setTimeout(render, 400); return; }
+    const cell = cellAt(e.clientX, e.clientY); if (!cell) return; e.preventDefault();
+    const c = crop(cell); c.z = Math.max(1, Math.min(3, c.z * (e.deltaY < 0 ? 1.08 : 1 / 1.08))); g = { cell, c }; paint(); g = null; clearTimeout(wt); wt = setTimeout(render, 400); }, { passive: false });
+}
+// One-time gesture hints on the preview (shown once per phone, gone on the first touch)
+function coach(kind) {
+  const box = $('.pprev'); if (!box || box.querySelector('.coach')) return;
+  const key = kind === 'st' ? 'ds-hint-st' : 'ds-hint-photo'; let seen = false; try { seen = !!localStorage.getItem(key); } catch {}
+  if (seen) return;
+  const target = kind === 'st' ? box.querySelector('[data-st]') : box.querySelector('[data-pi]'); if (!target) return;
+  const b = box.getBoundingClientRect();
+  // photo hint: centered on the whole photo area, not on one photo
+  const rs = kind === 'st' ? [target.getBoundingClientRect()] : [...box.querySelectorAll('[data-pi]')].map(n => n.getBoundingClientRect());
+  const L = Math.min(...rs.map(q => q.left)), T = Math.min(...rs.map(q => q.top)), R2 = Math.max(...rs.map(q => q.right)), B2 = Math.max(...rs.map(q => q.bottom));
+  const r = { left: L, top: T, width: R2 - L, height: B2 - T };
+  const el = document.createElement('div'); el.className = 'coach'; el.setAttribute('aria-hidden', 'true');
+  el.style.left = (r.left - b.left + r.width / 2) + 'px'; el.style.top = (r.top - b.top + r.height / 2) + 'px';
+  el.innerHTML = `<span class="c-hand"><i class="c-dot a"></i><i class="c-dot b"></i>${I('<path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V10m0-1.5a1.5 1.5 0 0 1 3 0V11m0-1a1.5 1.5 0 0 1 3 0v4.5a6 6 0 0 1-6 6h-1.2a5 5 0 0 1-4-2l-3-4a1.5 1.5 0 0 1 2.3-1.9L9 14V11"/>', 30)}</span><span class="c-txt">${esc(kind === 'st' ? t().p_hintSt : t().p_hintPhoto)}</span>`;
+  box.appendChild(el);
+  // keep the text pill inside the card while the hand stays on the photo
+  const tx = el.querySelector('.c-txt'), tr = tx.getBoundingClientRect(), pad = 10;
+  const dx = Math.max(b.left + pad - tr.left, 0) + Math.min(b.right - pad - tr.right, 0); if (dx) tx.style.transform = `translateX(${dx}px)`;
+  const done = () => { try { localStorage.setItem(key, '1'); } catch {} el.classList.add('out'); setTimeout(() => el.remove(), 300); box.removeEventListener('pointerdown', done, true); box.removeEventListener('touchstart', done, true); };
+  box.addEventListener('pointerdown', done, true); box.addEventListener('touchstart', done, { capture: true, passive: true }); setTimeout(done, 6000);
+}
+function postKey(P) { const { caption, ...r } = P; return S.post.listingId + JSON.stringify(r); }
+let preT;
+// Build the image in the background, so Share can open the share sheet right on the tap (iPhone needs that)
+function prerender() {
+  clearTimeout(preT); const P = S.post?.P; if (!P || !P.photos.length) return;
+  const k = postKey(P); if (S.post.ready?.key === k || S.post.pending === k) return;
+  preT = setTimeout(async () => {
+    if (!S.post) return; const P = S.post.P, k = postKey(P), x = S.listings.find(l => l.id === S.post.listingId);
+    S.post.pending = k;
+    try { const blob = await postImage(x, P); if (S.post && postKey(S.post.P) === k) S.post.ready = { key: k, blob }; } catch (e) { console.error(e); }
+    if (S.post && S.post.pending === k) S.post.pending = '';
+  }, 600);
+}
+function canShareFiles() { try { return !!navigator.canShare?.({ files: [new File([new Blob(['x'], { type: 'image/jpeg' })], 'a.jpg', { type: 'image/jpeg' })] }); } catch { return false; } }
+function postName(x, P) { return `dira-${(x.street || 'listing').replace(/[^\w֐-׿]+/g, '-').toLowerCase()}-${P.kind}.jpg`; }
+// Must run straight from a tap, with nothing awaited before navigator.share
+function postKept() { const w = t(); toast(w.p_kept, 4000, { label: w.p_view, fn: () => go('#/posts') }); }
+function postReady() {
+  const P = S.post.P, x = S.listings.find(l => l.id === S.post.listingId);
+  if (S.post.ready?.key === postKey(P)) return Promise.resolve(S.post.ready.blob);
+  const k = postKey(P); return postImage(x, P).then(blob => { if (S.post) S.post.ready = { key: k, blob }; return blob; });
+}
+async function postKeep() {
+  const w = t(), P = S.post.P, x = S.listings.find(l => l.id === S.post.listingId);
+  if (!P.photos.length) return toast(w.p_needPhoto);
+  S.post.busy = 'keep'; render();
+  try { const blob = await postReady(); await savePost(x, P, blob); postKept(); } catch (e) { console.error(e); toast(w.err); }
+  if (S.post) { S.post.busy = ''; render(); }
+}
+// Share or download: the sheet's buttons are the tap that opens the phone's share sheet, so the image is built first.
+function postOut() {
+  const w = t(), P = S.post.P; if (!P.photos.length) return toast(w.p_needPhoto);
+  const phone = canShareFiles();
+  const opt = (k, ic, h, sub) => `<button class="mi popt" data-a="p-go" data-v="${k}" disabled><span class="pic">${ic}</span><span style="flex:1;display:flex;flex-direction:column;gap:2px;text-align:start"><b>${esc(h)}</b><small>${esc(sub)}</small></span></button>`;
+  sheet(`<h2 style="font-size:20px;font-weight:700;color:var(--ink);margin:4px 4px 8px">${esc(w.p_out)}</h2>${opt('share', IC.share, w.p_o1, w.p_o1s)}${opt('save', IC.dl, phone ? w.p_o2 : w.p_o2d, phone ? w.p_o2s : w.p_o2ds)}<p class="help center" style="margin:12px 0 0" data-pready>${esc(w.p_working)}</p>`);
+  postReady().then(() => { document.querySelectorAll('.popt').forEach(b => b.disabled = false); const p = $('[data-pready]'); if (p) p.textContent = w.p_either; }).catch(e => { console.error(e); closeSheet(); toast(w.err); });
+}
+function postDeliver(kind) {
+  const w = t(), x = S.listings.find(l => l.id === S.post.listingId), P = S.post.P, blob = S.post.ready.blob, name = postName(x, P);
+  const done = () => savePost(x, P, blob).then(() => { if (kind === 'share') toast(w.p_capCopied + ' · ' + w.p_kept, 4500, { label: w.p_view, fn: () => go('#/posts') }); else postKept(); });
+  if (kind === 'share') navigator.clipboard?.writeText(P.caption).catch(() => {});
+  if (canShareFiles()) {
+    navigator.share({ files: [new File([blob], name, { type: 'image/jpeg' })] }).then(done).catch(e => { if (e.name !== 'AbortError') { console.error(e); toast(w.err); } else savePost(x, P, blob); });
+  } else {
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 4000);
+    done();
+  }
+}
+async function postUpload(files) {
+  const w = t(), x = S.listings.find(l => l.id === S.post.listingId), P = S.post.P;
+  for (const f of files) {
+    try {
+      const b = await resize(f, 1600), url = await db.upload(`${S.me.id}/${x.id}/${rid()}.jpg`, b);
+      if (P.addToListing) { replaceListing(await db.update(x.id, { photos: [...(x.photos || []), url], main_photo_url: x.main_photo_url || url })); }
+      if (P.photos.length < 4) P.photos.push(url); else P.extra = [...(P.extra || []), url];
+    } catch (e) { console.error(e); toast(w.err); }
+  }
+  render();
+}
+async function postTranslate() {
+  const x = S.listings.find(l => l.id === S.post.listingId), P = S.post.P, from = x.title_en || x.title_he || x.headline;
+  S.post.busy = 'tr'; render();
+  try {
+    const desc = x.description_en || x.description_he || x.description || '';
+    const r = await ai({ mode: 'translate', fields: { headline: from, ...(desc ? { description: desc } : {}) }, to: P.lang });
+    const f = r.fields || {};
+    if (inLang(f.headline, P.lang)) { const up = { ['title_' + P.lang]: f.headline.slice(0, 60) }; if (inLang(f.description, P.lang)) up['description_' + P.lang] = f.description; replaceListing(await db.update(x.id, up)); P.caption = postCaption(S.listings.find(l => l.id === x.id), P.lang); }
+  } catch (e) { toast(t().aiFail); }
+  S.post.busy = ''; render();
+}
+function vPostsGrid() {
+  const w = t();
+  if (!S.posts.length) return '';
+  return `<div class="pgrid">${S.posts.map(p => { const x = S.listings.find(l => l.id === p.listing_id); return `<a class="pthumb" href="#/post/${p.listing_id}/${p.id}" data-a="pm" data-id="${p.id}"><span class="im ${p.kind}">${p.thumb_url ? `<img src="${esc(p.thumb_url)}" alt="" loading="lazy">` : ''}${p.kind === 'story' ? `<span class="kind">${esc(w.p_story)}</span>` : ''}</span><span class="cap">${esc(x ? addrLine(x) : '')}</span><span class="small">${esc(ago(p.updated_at || p.created_at))}</span></a>`; }).join('')}</div>`;
+}
+
+
+/* ---------- videos: record or upload a 60-second clip, publish it to Dira Deals ---------- */
+const VMAX = 60, VBYTES = 48 * 1024 * 1024;
+const fmtDur = s => { s = Math.max(0, Math.round(s || 0)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
+function vStatus(v) {
+  const w = t();
+  if (v.kind === 'about') { if (!v.on_page) return [w.v_stOff, '#A8A29E']; if (v.home_status === 'approved') return [w.v_stA, '#16A34A']; if (v.home_status === 'review') return [w.v_stIntroR, '#D97706']; if (v.home_status === 'rejected') return [w.v_stR, '#0A6CD6']; return [w.v_stC, '#0A6CD6']; }
+  return v.on_listing || v.on_page ? [w.v_stL, '#0A6CD6'] : [w.v_stApp, '#A8A29E'];
+}
+const vThumb = (v, extra = '') => `<span class="vth"${extra}>${v.poster_url ? `<img src="${esc(v.poster_url)}" alt="" loading="lazy">` : ''}<span class="sh"></span><span class="tm" dir="ltr">${fmtDur(v.duration_s)}</span><span class="pl">${IC.play}</span>${v.title ? `<span class="vt">${esc(v.title)}</span>` : ''}</span>`;
+function vVideos() {
+  const w = t(), V = S.videos;
+  const q = S.admin && S.queue.length ? `<section class="card" style="padding:14px;display:flex;flex-direction:column;gap:10px"><div><h2 style="font-size:17px;font-weight:600;color:var(--ink)">${esc(w.v_rev)}</h2><p class="help">${esc(w.v_revP)}</p></div>${S.queue.map(v => `<div style="display:flex;gap:12px;align-items:center"><button class="vmini" data-a="v-watch" data-url="${esc(v.url)}" aria-label="${esc(w.v_watch)}">${vThumb(v)}</button><div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:6px"><b style="font-size:15px;color:var(--ink)">${esc(v.agents?.name || '')}</b><span class="help" style="margin:0">${esc(v.title || '')}</span><span style="display:flex;gap:8px"><button class="btn pri sm" data-a="v-ok" data-id="${v.id}">${esc(w.v_ok)}</button><button class="btn ghost sm" data-a="v-no" data-id="${v.id}">${esc(w.v_no)}</button></span></div></div>`).join('')}</section>` : '';
+  return header() + `<main><div class="ptitle"><h1>${esc(w.v_h)}</h1><p>${esc(w.v_p)}</p></div>
+  ${q}
+  ${V.length ? `<div class="vgrid">${V.map(v => { const [st, c] = vStatus(v); return `<button class="vitem" data-a="v-menu" data-id="${v.id}">${vThumb(v)}<span class="vst"><span class="dot" style="background:${c}"></span>${esc(st)}</span><span class="vvw">${esc(w.v_views(v.views || 0))}</span></button>`; }).join('')}</div>` : `<section class="card" style="padding:18px;display:flex;flex-direction:column;gap:12px;margin-top:4px"><h2 style="font-size:19px;font-weight:600;color:var(--ink)">${esc(w.v_emH)}</h2><p style="font-size:15px;line-height:1.5;color:var(--t2)">${esc(w.v_none)}</p><button class="btn pri big full" data-a="v-rec">${IC.vcam}${esc(w.v_rec)}</button><label class="btn ghost full" style="min-height:50px;position:relative">${IC.img}${esc(w.v_upl)}<input type="file" accept="video/*" data-a="v-file" style="position:absolute;inset:0;opacity:0;cursor:pointer"></label></section>`}
+  </main>` + nav(2);
+}
+function vVidForm(id) {
+  const w = t(), ed = id ? S.videos.find(v => v.id === id) : null;
+  if (id && !ed) { setTimeout(() => go('#/videos')); return ''; }
+  if (!id && !S.vd) { setTimeout(() => go('#/videos')); return ''; }
+  const D = S.vf ||= ed ? { id, kind: ed.kind, listing_id: ed.listing_id || '', title: ed.title || '', show: ed.kind === 'about' || ed.on_listing || ed.on_page } : { kind: 'about', listing_id: '', title: w.v_hiMe((S.me?.name || '').split(' ')[0] || ''), show: true, auto: true };
+  const src = ed ? ed.url : S.vd.url, poster = ed ? ed.poster_url : S.vd.poster, x = S.listings.find(l => l.id === D.listing_id);
+  const radio = (on, v, ic, h, sub) => `<button class="vradio" aria-pressed="${on}" data-a="vf-show" data-v="${v}"><span class="rd"></span><span style="display:flex;flex-direction:column;gap:2px;text-align:start"><b>${ic}${esc(h)}</b><small>${esc(sub)}</small></span></button>`;
+  const pickRow = x ? `<button class="prow sel" data-a="vf-pick">${x.main_photo_url || x.photos?.[0] ? `<img src="${esc(x.main_photo_url || x.photos[0])}" alt="">` : `<span class="noph">${IC.img}</span>`}<span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;text-align:start"><b>${esc(addrLine(x))}</b><small>${esc(metaLine(x))}</small></span><span style="color:var(--t3)">▾</span></button>` : `<button class="btn ghost full" style="min-height:52px" data-a="vf-pick">${IC.home}${esc(w.v_pick)}</button>`;
+  return backHeader(ed ? w.v_edit : w.v_new, '#/videos') + `<main style="padding-bottom:170px">
+  <div style="display:flex;justify-content:center"><video class="vprev" src="${esc(src)}" ${poster ? `poster="${esc(poster)}"` : ''} controls playsinline preload="metadata"></video></div>
+  <section class="card" style="padding:16px;display:flex;flex-direction:column;gap:12px"><span class="lbl" style="font-size:15px">${esc(w.v_abt)}</span>
+  <div class="seg" style="grid-template-columns:1fr 1fr">${[['about', w.v_me], ['listing', w.v_lst]].map(([k, l]) => `<button aria-pressed="${D.kind === k}" data-a="vf-kind" data-v="${k}">${esc(l)}</button>`).join('')}</div>
+  ${D.kind === 'listing' ? pickRow : `<p class="help" style="margin:0">${esc(w.v_intro)}</p>`}
+  <label class="fld"><span class="lbl">${esc(w.v_title)}</span><input class="inp" data-a="vf-title" maxlength="70" value="${esc(D.title)}"></label></section>
+  ${D.kind === 'listing' ? `<section class="card" style="padding:16px;display:flex;flex-direction:column;gap:10px"><span class="lbl" style="font-size:15px">${esc(w.v_show)}</span>${radio(D.show, '1', IC.globe, w.v_onL, w.v_onLs)}${radio(!D.show, '0', IC.lock, w.v_app, w.v_apps)}</section>` : ''}
+  <p class="help center" style="margin:0">${esc(w.v_shareAll)}</p>
+  ${ed ? `<button class="btn soft full" style="min-height:48px;color:var(--red)" data-a="v-del" data-id="${ed.id}">${IC.trash}${esc(w.v_del)}</button>` : ''}
+  </main><div class="vbar"><button class="btn pri full" style="min-height:54px;font-size:17px" data-a="vf-save">${esc(ed ? w.v_saveCh : w.v_save)}</button></div>`;
+}
+// Recorder: full-screen camera with a 60-second limit. Lives outside render() so the camera keeps running.
+let R = null;
+function recPick() { const c = ['video/mp4;codecs=avc1,mp4a', 'video/mp4', 'video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/webm']; return c.find(m => window.MediaRecorder?.isTypeSupported?.(m)) || ''; }
+async function recOpen(facing = 'user') {
+  const w = t(); recClose(true);
+  const el = document.createElement('div'); el.className = 'vrec'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.dir = S.lang === 'he' ? 'rtl' : 'ltr';
+  el.innerHTML = `<video class="cam" playsinline muted autoplay></video><div class="rtop"><button class="rbtn" data-a="rec-x" aria-label="${esc(w.p_close || 'Close')}">${IC.close}</button><span class="rtime" dir="ltr"><span class="rdot"></span><span data-rt>0:00</span> / 1:00</span><span style="width:44px"></span></div>
+  <p class="rtip">${esc(w.v_tip)}</p><div class="rbot"><label class="rside">${IC.img}<span>${esc(w.v_upl)}</span><input type="file" accept="video/*" data-a="v-file" style="position:absolute;inset:0;opacity:0"></label><button class="rgo" data-a="rec-go" aria-label="${esc(w.v_start)}"><span></span></button><button class="rside" data-a="rec-flip" aria-label="${esc(w.v_flip)}"><span class="rround">${IC.flipcam}</span></button></div>`;
+  document.body.appendChild(el); document.body.style.overflow = 'hidden';
+  R = { el, facing, chunks: [], t0: 0, timer: null };
+  try {
+    R.stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: facing, width: { ideal: 720 }, height: { ideal: 1280 }, aspectRatio: { ideal: 9 / 16 } }, audio: { echoCancellation: true, noiseSuppression: true } });
+    if (!R || R.el !== el) { R?.stream?.getTracks().forEach(x => x.stop()); return; }
+    const v = el.querySelector('.cam'); v.srcObject = R.stream; v.classList.toggle('mirror', facing === 'user'); await v.play().catch(() => {});
+  } catch (e) { console.error(e); el.querySelector('.rtip').textContent = w.v_cam; el.querySelector('.rgo').disabled = true; }
+}
+function recClose(quiet) { if (!R) return; clearInterval(R.timer); try { R.mr?.state === 'recording' && (R.cancel = true, R.mr.stop()); } catch {} R.stream?.getTracks().forEach(x => x.stop()); R.el.remove(); R = null; document.body.style.overflow = ''; }
+function recToggle() {
+  if (!R?.stream) return;
+  if (R.mr?.state === 'recording') return R.mr.stop();
+  const mime = recPick(); R.chunks = []; R.cancel = false;
+  R.mr = new MediaRecorder(R.stream, mime ? { mimeType: mime, videoBitsPerSecond: 2_200_000, audioBitsPerSecond: 96_000 } : undefined);
+  R.mr.ondataavailable = e => e.data.size && R?.chunks.push(e.data);
+  R.mr.onstop = () => { if (!R || R.cancel) return; const type = (R.mr.mimeType || mime || 'video/webm').split(';')[0]; const blob = new Blob(R.chunks, { type }); const dur = (Date.now() - R.t0) / 1000; recClose(true); takeVideo(blob, Math.min(dur, VMAX)); };
+  R.mr.start(1000); R.t0 = Date.now(); R.el.classList.add('on'); R.el.querySelector('.rgo').setAttribute('aria-label', t().v_stop); R.el.querySelector('.rtip').hidden = true;
+  R.timer = setInterval(() => { if (!R) return; const s = (Date.now() - R.t0) / 1000; R.el.querySelector('[data-rt]').textContent = fmtDur(Math.min(s, VMAX)); if (s >= VMAX) R.mr.stop(); }, 250);
+}
+function vidMeta(url) { return new Promise(ok => { const v = document.createElement('video'); v.preload = 'metadata'; v.muted = true; v.playsInline = true; v.src = url; v.onloadedmetadata = () => { const d = v.duration; if (d === Infinity || !isFinite(d)) { v.currentTime = 1e9; v.ontimeupdate = () => { v.ontimeupdate = null; ok({ v, dur: v.duration }); }; } else ok({ v, dur: d }); }; v.onerror = () => ok({ v: null, dur: 0 }); setTimeout(() => ok({ v, dur: v.duration || 0 }), 6000); }); }
+function vidPoster(url) { return new Promise(ok => { const v = document.createElement('video'); v.muted = true; v.playsInline = true; v.preload = 'auto'; v.src = url; const grab = () => { try { const W0 = v.videoWidth, H0 = v.videoHeight; if (!W0) return ok(null); const sc = Math.min(1, 720 / Math.max(W0, H0)); const c = document.createElement('canvas'); c.width = Math.round(W0 * sc); c.height = Math.round(H0 * sc); c.getContext('2d').drawImage(v, 0, 0, c.width, c.height); c.toBlob(b => ok(b), 'image/jpeg', .82); } catch { ok(null); } }; v.onloadeddata = () => { v.currentTime = Math.min(.6, (v.duration || 1) / 2); }; v.onseeked = grab; v.onerror = () => ok(null); setTimeout(() => ok(null), 8000); }); }
+// Big phone videos are re-recorded at a lower bitrate in the browser (takes as long as the clip).
+async function vidShrink(file, dur, onp) {
+  const url = URL.createObjectURL(file), v = document.createElement('video'); v.src = url; v.playsInline = true; v.muted = false; v.volume = 0.0001; await new Promise(r => { v.onloadedmetadata = r; v.onerror = r; });
+  const sc = Math.min(1, 1280 / Math.max(v.videoWidth, v.videoHeight)); const c = document.createElement('canvas'); c.width = Math.round(v.videoWidth * sc / 2) * 2; c.height = Math.round(v.videoHeight * sc / 2) * 2; const g = c.getContext('2d');
+  const vs = c.captureStream(30); let as = null;
+  try { const ac = new (window.AudioContext || window.webkitAudioContext)(); const src = ac.createMediaElementSource(v); const dst = ac.createMediaStreamDestination(); src.connect(dst); as = dst.stream; } catch {}
+  const st = new MediaStream([...vs.getVideoTracks(), ...(as ? as.getAudioTracks() : [])]); const mime = recPick();
+  const mr = new MediaRecorder(st, mime ? { mimeType: mime, videoBitsPerSecond: 2_000_000, audioBitsPerSecond: 96_000 } : undefined); const ch = [];
+  mr.ondataavailable = e => e.data.size && ch.push(e.data);
+  const done = new Promise(r => mr.onstop = r);
+  let raf; const draw = () => { g.drawImage(v, 0, 0, c.width, c.height); onp && onp(v.currentTime / (dur || v.duration || 1)); if (!v.ended) raf = requestAnimationFrame(draw); };
+  mr.start(1000); await v.play(); draw(); await new Promise(r => v.onended = r); cancelAnimationFrame(raf); mr.stop(); await done; URL.revokeObjectURL(url);
+  return new Blob(ch, { type: (mr.mimeType || mime || 'video/webm').split(';')[0] });
+}
+async function takeVideo(blob, dur) {
+  const w = t(); const url = URL.createObjectURL(blob);
+  if (!dur) dur = (await vidMeta(url)).dur;
+  if (dur > VMAX + 1.5) { URL.revokeObjectURL(url); return toast(w.v_long, 4000); }
+  let b = blob;
+  if (b.size > VBYTES) {
+    if (!window.MediaRecorder || !HTMLCanvasElement.prototype.captureStream) { URL.revokeObjectURL(url); return toast(w.v_big, 4000); }
+    sheet(`<div style="padding:12px 4px 20px;display:flex;flex-direction:column;gap:12px;align-items:center;text-align:center"><span class="spin"></span><b style="font-size:17px;color:var(--ink)">${esc(w.v_prep)}</b><span class="help" data-pp>0%</span></div>`);
+    try { b = await vidShrink(blob, dur, p => { const e = $('[data-pp]'); if (e) e.textContent = Math.round(Math.min(1, p) * 100) + '%'; }); } catch (e) { console.error(e); closeSheet(); return toast(w.v_big, 4000); }
+    closeSheet(); if (b.size > VBYTES) { URL.revokeObjectURL(url); return toast(w.v_big, 4000); }
+  }
+  const url2 = b === blob ? url : URL.createObjectURL(b);
+  const pb = await vidPoster(url2);
+  const vd = { blob: b, url: url2, dur, posterBlob: pb, poster: pb ? URL.createObjectURL(pb) : '' };
+  if (S.vTarget === 'form' && S.form) { S.vTarget = null; S.form.video = vd; render(); return; }
+  S.vd = vd; S.vf = null; go('#/vnew');
+}
+async function vfSave() {
+  const w = t(), D = S.vf; if (!D) return;
+  if (D.kind === 'listing' && !D.listing_id) { return toast(w.v_pick); }
+  const btn = $('[data-a="vf-save"]'); if (btn) { btn.disabled = true; btn.textContent = w.v_upping; }
+  const ed = D.id ? S.videos.find(v => v.id === D.id) : null, about = D.kind === 'about';
+  const f = about ? { kind: 'about', listing_id: null, title: D.title.trim() || null, on_page: true, on_listing: false, home_status: ed && ed.kind === 'about' && ['approved', 'review'].includes(ed.home_status) ? ed.home_status : 'review' }
+    : { kind: 'listing', listing_id: D.listing_id, title: D.title.trim() || null, on_page: !!D.show, on_listing: !!D.show, home_status: 'none' };
+  const retire = async keep => { for (const o of S.videos.filter(v => v.kind === 'about' && v.id !== keep && (v.on_page || v.home_status !== 'none'))) { try { const n = await db.updateVideo(o.id, { on_page: false, home_status: 'none' }); S.videos = S.videos.map(q => q.id === n.id ? n : q); } catch (e) { console.error(e); } } };
+  try {
+    if (ed) { const v = await db.updateVideo(ed.id, f); S.videos = S.videos.map(x => x.id === v.id ? v : x); if (about) await retire(v.id); S.vf = null; go('#/videos'); return toast(w.saved); }
+    const uid = S.me.id, key = rid(), ext = S.vd.blob.type.includes('mp4') ? 'mp4' : S.vd.blob.type.includes('quicktime') ? 'mov' : 'webm';
+    const url = await db.uploadVideo(`${uid}/${key}.${ext}`, S.vd.blob);
+    const poster = S.vd.posterBlob ? await db.uploadVideo(`${uid}/${key}.jpg`, S.vd.posterBlob).catch(() => null) : null;
+    const v = await db.insertVideo({ agent_id: uid, url, poster_url: poster, duration_s: Math.round(S.vd.dur || 0), ...f });
+    S.videos = [v, ...S.videos]; if (about) await retire(v.id);
+    const blob = S.vd.blob; S.vd = null; S.vf = null; go('#/videos');
+    setTimeout(() => vLiveSheet(v, blob), 60);
+  } catch (e) { console.error(e); toast(t().err); if (btn) { btn.disabled = false; btn.textContent = ed ? w.v_saveCh : w.v_save; } }
+}
+function vLiveSheet(v, blob) {
+  const w = t(); S.vShare = blob ? { v, blob } : { v };
+  sheet(`<div style="display:flex;flex-direction:column;gap:12px;padding:4px 4px 8px"><h2 style="font-size:20px;font-weight:700;color:var(--ink)">${esc(v.on_page ? w.v_live : w.saved)}</h2><p style="font-size:15px;line-height:1.5;color:var(--t2)">${esc(v.home_status === 'review' ? w.v_liveH : v.on_page ? w.v_liveP : w.v_apps)}</p><button class="btn pri full" style="min-height:52px" data-a="v-share" data-id="${v.id}">${IC.share}${esc(w.v_share)}</button><button class="btn soft full" style="min-height:48px" data-a="close-sheet">${esc(w.done)}</button></div>`);
+}
+async function vShare(id) {
+  const v = S.videos.find(x => x.id === id); if (!v) return; const u = `${CFG.site}/${S.lang}/agent/${S.me.slug}?v=${v.id}`;
+  try {
+    let blob = S.vShare?.v?.id === id ? S.vShare.blob : null;
+    if (!blob && navigator.canShare) { const r = await fetch(v.url); blob = await r.blob(); }
+    if (blob) { const f = new File([blob], `dira-video.${blob.type.includes('mp4') ? 'mp4' : 'webm'}`, { type: blob.type }); if (navigator.canShare?.({ files: [f] })) { await navigator.share({ files: [f], text: (v.title ? v.title + '\n' : '') + u }); return; } }
+    if (navigator.share) { await navigator.share({ title: v.title || '', url: u }); return; }
+  } catch (e) { if (e?.name === 'AbortError') return; console.error(e); }
+  copy(u); toast(t().copied || 'Link copied');
+}
+function vMenu(id) {
+  const w = t(), v = S.videos.find(x => x.id === id); if (!v) return;
+  sheet(`<div class="menu"><button class="mi" data-a="v-watch" data-url="${esc(v.url)}">${IC.play.replace('#fff', 'currentColor')}<span>${esc(w.v_watch)}</span></button><button class="mi" data-a="v-share" data-id="${id}">${IC.share}<span>${esc(w.v_share)}</span></button><button class="mi" data-a="v-edit" data-id="${id}">${IC.edit}<span>${esc(w.v_editD)}</span></button><button class="mi" data-a="v-del" data-id="${id}" style="color:var(--red)">${IC.trash}<span>${esc(w.v_del)}</span></button></div>`);
+}
+function vWatch(url) {
+  closeSheet(); const el = document.createElement('div'); el.className = 'vrec'; el.innerHTML = `<video class="cam" src="${esc(url)}" playsinline controls autoplay></video><div class="rtop"><button class="rbtn" data-a="w-x" aria-label="Close">${IC.close}</button></div>`; document.body.appendChild(el); document.body.style.overflow = 'hidden';
+}
+
+/* ---------- create (+) and the listing picker ---------- */
+function createSheet() {
+  const w = t(), o = (a, ic, h, sub) => `<button class="mi popt" data-a="${a}"><span class="pic">${ic}</span><span style="flex:1;display:flex;flex-direction:column;gap:2px;text-align:start"><b>${esc(h)}</b><small>${esc(sub)}</small></span></button>`;
+  sheet(`<h2 style="font-size:20px;font-weight:700;color:var(--ink);margin:4px 4px 8px">${esc(w.c_h)}</h2>${o('c-listing', IC.home, w.c_l, w.c_ls)}${o('c-post', IC.posts, w.c_p, w.c_ps)}${o('c-video', IC.vid, w.c_v, w.c_vs)}`);
+}
+const liveListings = () => S.listings.filter(x => !x.is_draft && x.status !== 'hidden');
+function pickListing(cb, sel) {
+  const w = t(), L = liveListings(); S.pickCb = cb;
+  const row = x => { const ph = x.main_photo_url || x.photos?.[0]; return `<button class="mi prow${x.id === sel ? ' on' : ''}" data-a="pick-l" data-id="${x.id}" data-s="${esc([addrLine(x), hoodName(x), cityName(x)].join(' ').toLowerCase())}">${ph ? `<img src="${esc(ph)}" alt="" loading="lazy">` : `<span class="noph">${IC.img}</span>`}<span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;text-align:start"><b>${esc(addrLine(x))}</b><small>${esc(metaLine(x))}</small><b class="price" style="font-size:14px">${esc(fmtPrice(x))}</b></span>${x.id === sel ? `<span style="color:var(--blue);display:flex">${IC.check}</span>` : ''}</button>`; };
+  sheet(`<h2 style="font-size:20px;font-weight:700;color:var(--ink);margin:4px 4px 8px">${esc(w.v_pickH)}</h2>${L.length > 5 ? `<label class="inp msearch" style="margin-bottom:6px">${IC.search}<input type="search" data-a="pick-q" placeholder="${esc(w.m_search)}" aria-label="${esc(w.m_search)}"></label>` : ''}<div class="plist">${L.map(row).join('')}</div>`, true);
+}
+function createPost() {
+  closeSheet();
+  if (!liveListings().length) { S.form = { ...emptyForm(), isNew: true, forPost: true }; go('#/add'); return; }
+  setTimeout(() => pickListing(id => go('#/post/' + id)), 60);
+}
+function postMenu(pid) {
+  const w = t(), p = S.posts.find(q => q.id === pid); if (!p) return;
+  const x = S.listings.find(l => l.id === p.listing_id);
+  sheet(`<div style="display:flex;gap:12px;align-items:center;padding:4px 4px 12px">${p.thumb_url ? `<img src="${esc(p.thumb_url)}" alt="" style="width:56px;height:70px;object-fit:cover;border-radius:8px">` : ''}<b style="font-size:17px;color:var(--ink)">${esc(x ? addrLine(x) : '')}</b></div>
+  <button class="mi" data-a="pm-edit" data-id="${pid}">${IC.edit}<span>${esc(w.pm_edit)}</span></button><button class="mi" data-a="pm-share" data-id="${pid}">${IC.share}<span>${esc(w.pm_share)}</span></button>${x ? `<button class="mi" data-a="pm-listing" data-id="${pid}">${IC.home}<span>${esc(w.pm_listing)}</span></button>` : ''}<button class="mi" data-a="pm-del" data-id="${pid}" style="color:var(--red)">${IC.trash}<span>${esc(w.pm_del)}</span></button>`);
+}
+
+/* ---------- sheets ---------- */
+function sheet(html) { closeSheet(); document.querySelectorAll('.toast').forEach(x => x.remove()); const bg = document.createElement('div'); bg.className = 'sheet-bg'; bg.dataset.a = 'close-sheet'; const sh = document.createElement('div'); sh.className = 'sheet'; sh.setAttribute('role', 'dialog'); sh.setAttribute('aria-modal', 'true'); sh.innerHTML = '<span class="grab"></span>' + html; document.body.append(bg, sh); sh.querySelector('button')?.focus(); }
+function closeSheet(anim) {
+  const els = document.querySelectorAll('.sheet,.sheet-bg');
+  if (!anim || matchMedia('(prefers-reduced-motion: reduce)').matches) { els.forEach(e => e.remove()); return; }
+  els.forEach(e => { e.classList.add('closing'); setTimeout(() => e.remove(), 170); });
+}
+// swipe a sheet down to close it
+let shDrag = null, noClickUntil = 0;
+document.addEventListener('pointerdown', e => { const sh = e.target.closest('.sheet'); if (!sh || e.target.closest('input,[data-crop]') || sh.scrollTop > 0) return; shDrag = { sh, y: e.clientY, dy: 0, id: e.pointerId }; });
+document.addEventListener('pointermove', e => { const d = shDrag; if (!d || e.pointerId !== d.id) return; d.dy = Math.max(0, e.clientY - d.y); if (d.dy > 6) { d.moved = true; d.sh.style.transition = 'none'; d.sh.style.transform = `translateY(${d.dy}px)`; } });
+const shEnd = () => { const d = shDrag; shDrag = null; if (!d || !d.moved) return; if (d.dy > 90) { d.sh.style.transition = 'transform .18s'; d.sh.style.transform = 'translateY(110%)'; setTimeout(closeSheet, 170); } else { d.sh.style.transition = 'transform .18s'; d.sh.style.transform = ''; } noClickUntil = Date.now() + 350; };
+document.addEventListener('pointerup', shEnd); document.addEventListener('pointercancel', shEnd);
+function menu(id) {
+  const w = t(), x = S.listings.find(l => l.id === id); if (!x) return;
+  const sold = x.status !== 'active';
+  sheet(`<div style="display:flex;align-items:center;gap:14px;padding:6px 6px 14px;border-bottom:1px solid #F0EEEA">${x.photos?.[0] ? `<img src="${esc(x.photos[0])}" alt="" style="width:96px;height:72px;border-radius:10px;object-fit:cover;flex:none">` : ''}<div style="display:flex;flex-direction:column;gap:3px;min-width:0"><b class="price" style="font-size:20px">${esc(fmtPrice(x))}</b><span class="addr">${esc(addrLine(x))}</span><span class="meta">${esc(metaLine(x))}</span></div></div>
+  <button class="mi" data-a="m-edit" data-id="${id}">${IC.edit}${esc(w.m_edit)}</button>
+  <a class="mi" href="#/post/${id}" data-a="close-sheet-go">${IC.post}<span>${esc(w.m_post)}<small>${esc(w.m_postSub)}</small></span></a>
+  <button class="mi" data-a="view" data-id="${id}">${IC.eye}${esc(w.m_view)}</button>
+  <button class="mi" data-a="copy" data-id="${id}">${IC.link}${esc(w.m_copy)}</button>
+  ${sold ? `<button class="mi" data-a="m-status" data-id="${id}">${IC.undo}<span>${esc(x.deal === 'rent' ? w.m_activeRent : w.m_activeSale)}<small>${esc(x.deal === 'rent' ? w.m_activeSubRent : w.m_activeSub)}</small></span></button>` : `<button class="mi" data-a="m-status" data-id="${id}">${IC.check}${esc(x.deal === 'rent' ? w.m_rented : w.m_sold)}</button>`}
+  <button class="mi danger" data-a="m-del" data-id="${id}">${IC.trash}${esc(w.m_del)}</button>
+`);
+}
+function confirmDel(id) { const w = t(); sheet(`<p style="font-size:17px;line-height:1.5;color:var(--ink);padding:8px 4px 12px">${esc(w.delQ)}</p><button class="btn full" style="min-height:50px;background:var(--red);color:#fff" data-a="m-del-yes" data-id="${id}">${esc(w.del)}</button><button class="btn soft full" style="min-height:50px" data-a="close-sheet">${esc(w.cancel)}</button>`); }
+
+/* ---------- render + routing ---------- */
+const app = () => $('#app');
+function setLang(l) { S.lang = l; document.documentElement.lang = l; document.documentElement.dir = l === 'he' ? 'rtl' : 'ltr'; try { localStorage.setItem('ds-lang', l); } catch {} }
+const DEPTH = { '': 0, listings: 0, posts: 0, videos: 0, 'admin-agent': 2 };
+// List photos fade in as they load instead of popping in.
+function fadeImgs() { app().querySelectorAll('img.ph, .pthumb img, .lcard > img').forEach(i => { if (i.complete || i.dataset.f) return; i.dataset.f = 1; i.classList.add('fade'); i.addEventListener('load', () => i.classList.add('ld'), { once: true }); i.addEventListener('error', () => i.classList.add('ld'), { once: true }); }); }
+async function render() {
+  closeSheet(); setLang(S.lang);
+  const h = location.hash || '#/listings', [, r, id, extra] = h.split('/');
+  if (!S.session) { app().innerHTML = vSignup(); return; }
+  if (!S.loaded) { app().innerHTML = '<div class="loading"><span class="spin"></span></div>'; return; }
+  if (!isDone(S.me) && r !== 'details') { location.replace('#/details'); return; }
+  let html;
+  switch (r) {
+    case 'details': html = vDetails(!!S.detEdit && isDone(S.me)); break;
+    case 'post': html = vPost(id, extra); break;
+    case 'add': clearFrom(); if (!S.form || !S.form.isNew) S.form = { ...emptyForm(), isNew: true }; html = vForm(); break;
+    case 'edit': { const x = S.listings.find(l => l.id === id); if (!x) { go('#/listings'); return; } if (!S.form || S.form.id !== id) S.form = formFrom(x); html = vForm(); break; }
+    case 'live': html = vLive(id, extra); break;
+    case 'drafts': html = vDrafts(); break;
+    case 'import': if (!(S.lastH || '').startsWith('#/import')) S.imp = null; html = vImport(); break;
+    case 'posts': html = vPosts(); break;
+    case 'profile': html = vProfile(); break;
+    case 'videos': html = vVideos(); break;
+    case 'vnew': html = vVidForm(); break;
+    case 'vedit': html = vVidForm(id); break;
+    case 'admin': if (!S.admin) { go('#/listings'); return; } if (!S.aAgents) loadAgents(); html = vAdmin(); break;
+    case 'admin-agent': if (!S.admin) { go('#/listings'); return; } html = vAdminAgent(id); break;
+    default: html = vListings();
+  }
+  const moved = S.lastH !== h; S.lastH = h; const y = window.scrollY;
+  app().innerHTML = html;
+  if (moved) {
+    // Motion (Yossi 21 Dec): going deeper slides in from the side, going back slides the other way, switching tabs fades.
+    const d = DEPTH[r] ?? (r ? 1 : 0), pd = S.lastDepth ?? d; S.lastDepth = d;
+    window.scrollTo(0, 0); const m = app().querySelector('main'); if (m) m.classList.add(d > pd ? 'enter-fwd' : d < pd ? 'enter-back' : 'enter-tab');
+    // List rows and post tiles arrive one after another (first 8 only, so it stays quick).
+    app().querySelectorAll('.lrow, .pthumb, .vrow, .mi').forEach((el, i) => { if (i < 8) { el.style.animationDelay = (60 + i * 35) + 'ms'; el.classList.add('rise'); } });
+    S.prevCard = null;
+  } else {
+    window.scrollTo(0, y);
+    // Post maker: the preview blends when style, color, sticker or photos change.
+    const pc = app().querySelector('.pprev .pcard');
+    if (pc) { const k = pc.innerHTML.length + ':' + pc.className + ':' + pc.getAttribute('style'); if (S.prevCard && S.prevCard !== k) { pc.classList.add('blend'); pc.addEventListener('animationend', () => pc.classList.remove('blend'), { once: true }); } S.prevCard = k; }
+  }
+  fadeImgs();
+  if (r === 'details') checkSlug();
+  if (r === 'post') { bindPreview(); prerender(); coach(); }
+  if (r === 'live') celebrate(extra !== 'updated' && S.listings.filter(l => !l.is_draft).length === 1);
+}
+function celebrate(first) {
+  if (!first || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const box = document.createElement('div'); box.className = 'confetti'; const C = ['#0A6CD6', '#16A34A', '#F59E0B', '#EF4444', '#8B5CF6', '#06B6D4'];
+  box.innerHTML = Array.from({ length: 90 }, () => `<i style="left:${Math.random() * 100}%;background:${C[Math.random() * C.length | 0]};animation-duration:${1.6 + Math.random() * 1.6}s;animation-delay:${Math.random() * .5}s;width:${6 + Math.random() * 5}px"></i>`).join('');
+  document.body.appendChild(box); setTimeout(() => box.remove(), 4000);
+}
+window.addEventListener('hashchange', () => {
+  if (!location.hash.startsWith('#/details')) S.detEdit = false;
+  if (!location.hash.startsWith('#/post/')) S.post = null;
+  const r = (location.hash.split('/')[1] || ''), F = S.form;
+  if (r !== 'add' && r !== 'edit') { if (F && F.is_draft && (F.id || meaningful(F)) && r !== 'live') { clearTimeout(saveTimer); saveDraft(F).then(() => toast(t().savedDraft)); } if (rec) stopRec(true); S.form = null; }
+  render();
+});
+
+async function copyGooglePhoto(url) {
+  try { const r = await fetch(url); if (!r.ok) throw 0; const b = await resize(await r.blob(), 600); const u = await db.upload(`${S.me.id}/profile/${rid()}.jpg`, b); await db.updateMe(S.me.id, { headshot_url: u }); S.me.headshot_url = u; }
+  catch { try { await db.updateMe(S.me.id, { headshot_url: url }); S.me.headshot_url = url; } catch {} }
+  render();
+}
+async function loadAll() {
+  const uid = S.session.user.id;
+  const [me, pl, ls] = await Promise.all([db.me(uid), S.cities.length ? null : db.places(), db.listings(uid)]);
+  S.me = me; if (pl) { S.cities = pl.cities; S.hoods = pl.hoods; } S.listings = ls;
+  try { S.posts = await db.posts(uid); } catch (e) { console.error(e); S.posts = []; }
+  try { S.videos = await db.videos(uid); } catch (e) { console.error(e); S.videos = []; }
+  try { S.admin = await db.isAdmin(uid); S.queue = S.admin ? await db.reviewQueue() : []; } catch { S.admin = false; S.queue = []; }
+  if (S.admin) { try { S.aq = await db.adminQueue(); } catch (e) { console.error(e); S.aq = null; } }
+  const gm = S.session.user.user_metadata || {};
+  if (!S.me.name && (gm.full_name || gm.name)) S.me.name = gm.full_name || gm.name; // prefill from Google; saved with Your details
+  const pic = gm.avatar_url || gm.picture;
+  if (!S.me.headshot_url && pic && !FAKE) copyGooglePhoto(pic.replace(/=s\d+-c$/, '=s600-c'));
+  S.events = await db.events(ls.filter(x => !x.is_draft).map(x => x.id));
+  S.loaded = true;
+}
+async function onSession(s) {
+  const had = S.session?.user?.id; S.session = s;
+  if (!s) { S.loaded = false; S.me = null; S.listings = []; render(); return; }
+  if (had === s.user.id && S.loaded) return;
+  S.loaded = false; render();
+  try { await loadAll(); } catch (e) { console.error(e); toast(t().err); }
+  if (location.hash.includes('access_token') || location.search.includes('code=')) history.replaceState(null, '', location.pathname + (FAKE ? '?fake' : '') + (fromSite() && isDone(S.me) ? '#/add' : '#/listings'));
+  render();
+}
+
+/* ---------- details logic ---------- */
+let slugTimer;
+async function checkSlug() {
+  const inp = $('#slug'), out = $('[data-slug-state]'); if (!inp || !out) return;
+  const v = inp.value.trim().toLowerCase(); if (inp.value !== v) inp.value = v; const u = $('[data-slug-url]'); if (u) u.textContent = 'diradeals.com/' + v;
+  clearTimeout(slugTimer); out.innerHTML = '';
+  if (!v) return;
+  if (!/^[a-z0-9]([a-z0-9-]{1,28})[a-z0-9]$/.test(v) || v.includes('--')) { out.innerHTML = `<span class="err" style="font-size:12px">${esc(t().badSlug)}</span>`; return; }
+  slugTimer = setTimeout(async () => { try { const ok = v === S.me.slug || await db.slugAvailable(v); if ($('#slug')?.value.trim() !== v) return; out.innerHTML = ok ? `<span class="ok">${IC.check}${esc(t().available)}</span>` : `<span class="err" style="font-size:12px">${esc(t().taken)}</span>`; } catch {} }, 350);
+}
+async function saveDetails() {
+  const f = $('[data-form="details"]'), w = t(), err = $('[data-err]'), btn = $('[data-a="save-details"]');
+  const v = k => (f.elements[k]?.value || '').trim();
+  const name = v('name'), phone = v('phone'), office = v('office'), slug = v('slug').toLowerCase();
+  const fail = m => { err.textContent = m; err.hidden = false; err.scrollIntoView({ block: 'center' }); };
+  if (!name) return fail(w.needName);
+  if (phone.replace(/\D/g, '').length < 9) return fail(w.needPhone);
+  if (!office) return fail(w.needOffice);
+  const lic = v('license_no').replace(/\s|-/g, '');
+  if (!lic && !S.admin) return fail(w.licReq);
+  if (lic && !/^\d{5,9}$/.test(lic)) return fail(w.licBad);
+  const needLic = !!lic && !(S.me.verified && S.me.license_no === lic);
+  btn.disabled = true;
+  let licRes = null;
+  if (needLic) {
+    btn.textContent = w.licChecking;
+    try { licRes = await db.checkLicense(lic); } catch (e) { console.error(e); licRes = { error: true }; }
+    btn.textContent = S.detEdit ? w.save : w.create;
+    if (licRes.error) { btn.disabled = false; return fail(w.licErr); }
+    if (!licRes.found) { btn.disabled = false; S.licNF = lic; (S.det ||= {}).license_no = lic; render(); $('#lic')?.scrollIntoView({ block: 'center' }); return; }
+    S.licNF = null;
+    const yes = await licSheet(licRes, lic); closeSheet();
+    if (!yes) { btn.disabled = false; const i = $('#lic'); i?.focus(); i?.select(); return; }
+    try { const r = await db.confirmLicense(lic); if (!r?.found) { btn.disabled = false; return fail(w.licErr); } Object.assign(S.me, { verified: true, license_no: lic, license_name: r.name, license_city: r.city }); }
+    catch (e) { console.error(e); btn.disabled = false; return fail(w.licErr); }
+    nameCheck(name, licRes.name);
+  }
+  try {
+    const extra = S.detEdit ? { bio_en: v('bio_en') || null, bio_he: v('bio_he') || null, whatsapp: v('whatsapp') || null, languages: ['en', 'he', 'fr', 'ru', 'es', 'am'].filter(k => f.elements['lang_' + k]?.checked) } : {};
+    await db.updateMe(S.me.id, { name, phone, office, ...extra });
+    if (slug && slug !== S.me.slug) { try { S.me.slug = await db.claimSlug(slug); } catch (e) { btn.disabled = false; return fail(/taken/.test(e.message) ? w.taken : w.badSlug); } }
+    Object.assign(S.me, { name, phone, office, ...extra }); S.det = null;
+    const wasNew = !S.detEdit; S.detEdit = false;
+    S.form = null; const fs = wasNew && fromSite(); if (fs) clearFrom(); go(wasNew ? (fs ? '#/add' : '#/listings') : '#/profile'); if (!wasNew) toast(w.saved);
+  } catch (e) { console.error(e); btn.disabled = false; fail(w.err); }
+}
+async function nameCheck(typed, official) {
+  if (!typed || !official || (FAKE && !window.__aiFake)) return;
+  try { const r = await ai({ mode: 'namecheck', typed, official }); if (r && r.same && r.same !== 'yes') await db.flagName(r.same, typed); } catch (e) { console.error(e); }
+}
+function cropSheet(file) {
+  const w = t(), url = URL.createObjectURL(file), C = { x: 0, y: 0, z: 1, base: 1, img: null };
+  sheet(`<h2 style="font-size:20px;font-weight:700;color:var(--ink);text-align:center;padding:4px 0 10px">${esc(w.cropH)}</h2><div class="crop" data-crop><img alt="" src="${url}"></div><input type="range" min="1" max="3" step="0.01" value="1" data-cropz style="width:100%;margin:16px 0 6px;accent-color:var(--blue)"><button class="btn pri big full" data-a="crop-done">${esc(w.done)}</button><button class="btn soft full" style="min-height:48px" data-a="close-sheet">${esc(w.cancel)}</button>`);
+  const box = $('[data-crop]'), img = box.querySelector('img'), R0 = 260;
+  const draw = () => { const s = C.base * C.z, iw = img.naturalWidth * s, ih = img.naturalHeight * s; C.x = Math.max(Math.min(C.x, (iw - R0) / 2), -(iw - R0) / 2); C.y = Math.max(Math.min(C.y, (ih - R0) / 2), -(ih - R0) / 2); img.style.width = iw + 'px'; img.style.height = ih + 'px'; img.style.transform = `translate(calc(-50% + ${C.x}px), calc(-50% + ${C.y}px))`; };
+  img.onload = () => { C.base = R0 / Math.min(img.naturalWidth, img.naturalHeight); draw(); };
+  let p = null;
+  box.onpointerdown = e => { p = { x: e.clientX, y: e.clientY, cx: C.x, cy: C.y }; box.setPointerCapture(e.pointerId); };
+  box.onpointermove = e => { if (!p) return; C.x = p.cx + e.clientX - p.x; C.y = p.cy + e.clientY - p.y; draw(); };
+  box.onpointerup = () => { p = null; };
+  $('[data-cropz]').oninput = e => { C.z = +e.target.value; draw(); };
+  S.crop = async () => {
+    const out = 600, s = C.base * C.z, k = out / R0, c = document.createElement('canvas'); c.width = c.height = out;
+    const g = c.getContext('2d'), iw = img.naturalWidth * s * k, ih = img.naturalHeight * s * k;
+    g.drawImage(img, out / 2 - iw / 2 + C.x * k, out / 2 - ih / 2 + C.y * k, iw, ih);
+    const blob = await new Promise(r => c.toBlob(r, 'image/jpeg', 0.88)); URL.revokeObjectURL(url); closeSheet(); return blob;
+  };
+}
+async function uploadHeadshot(file) {
+  try { const b = file; const url = await db.upload(`${S.me.id}/profile/${rid()}.jpg`, b); await db.updateMe(S.me.id, { headshot_url: url }); S.me.headshot_url = url; render(); } catch (e) { console.error(e); toast(t().err); }
+}
+
+/* ---------- listing form logic ---------- */
+let saveTimer, saving = Promise.resolve();
+function rowFromForm(F) {
+  const num = v => v === '' || v == null ? null : Number(String(v).replace(/[^\d.]/g, '')) || (String(v).trim() === '0' ? 0 : null);
+  const noFloor = NO_FLOOR.includes(F.property_type), garden = F.property_type === 'garden';
+  const r = {
+    deal: F.deal, property_type: F.property_type || 'flat', price: num(F.price), price_hidden: !!F.price_hidden, rooms: num(F.rooms), size_sqm: num(F.size_sqm) && Math.round(num(F.size_sqm)),
+    floor: noFloor ? null : garden ? 0 : F.floor === '' ? null : Math.round(Number(F.floor)) || 0,
+    city_id: F.city_id ? +F.city_id : (S.hoods.find(h => h.id == F.neighborhood_id)?.city_id ?? null), neighborhood_id: F.neighborhood_id ? +F.neighborhood_id : null, street: F.street.trim() || null, house_no: F.house_no.trim() || null,
+    features: F.features.filter(k => FEAT_KEYS.includes(k) && !COL_FEATS.includes(k) && (!RENT_ONLY.includes(k) || F.deal === 'rent')), exclusive: !!F.exclusive, ready_now: !!F.ready_now, parking: F.parking || null,
+    photos: F.photos, main_photo_url: F.photos[0] || null, lang: S.lang, headline: F.headline.trim() || null, description: F.description.trim() || null
+  };
+  r['title_' + S.lang] = r.headline; r['description_' + S.lang] = r.description;
+  return r;
+}
+const meaningful = F => !!(F.price || F.rooms || F.street || F.photos.length || F.description || F.headline || F.neighborhood_id);
+function scheduleSave() { const F = S.form; if (!F || !F.is_draft || !meaningful(F)) return; clearTimeout(saveTimer); setSaveState(t().saving); saveTimer = setTimeout(() => saveDraft(), 900); }
+function setSaveState(s) { const el = $('[data-savestate]'); if (el) el.textContent = s; }
+function saveDraft(F0) {
+  saving = saving.then(async () => {
+    const F = F0 || S.form; if (!F || !F.is_draft || !meaningful(F)) return;
+    try {
+      const row = rowFromForm(F);
+      if (!F.id) { const x = await db.insert({ ...row, agent_id: S.me.id, is_draft: true }); F.id = x.id; F.slug = x.slug; S.listings.unshift(x); }
+      else { const x = await db.update(F.id, row); replaceListing(x); }
+      if (S.form === F) setSaveState(t().savedDraft);
+    } catch (e) { console.error(e); setSaveState(navigator.onLine ? t().err : t().offline); }
+  });
+  return saving;
+}
+function replaceListing(x) { const i = S.listings.findIndex(l => l.id === x.id); if (i >= 0) S.listings[i] = x; else S.listings.unshift(x); }
+function findDup(F) {
+  const norm = s => (s || '').toLowerCase().replace(/[^a-z0-9֐-׿]/g, '');
+  return S.listings.find(x => x.id !== F.id && !x.is_draft && ((F.street && norm(x.street) && norm(x.street) === norm(F.street) && !(F.house_no && x.house_no && norm(F.house_no) !== norm(x.house_no))) || (F.rooms && F.price && +x.rooms === +F.rooms && +x.price === +String(F.price).replace(/\D/g, '') && (!F.neighborhood_id || x.neighborhood_id == F.neighborhood_id)) || (F.photos[0] && x.photos?.[0] === F.photos[0]))) || null;
+}
+async function addPhotos(files) {
+  const F = S.form; files = [...files].filter(f => f.type.startsWith('image/')); if (!files.length) return;
+  F.uploading += files.length; render();
+  if (!F.id && F.is_draft) { clearTimeout(saveTimer); await saving; if (!F.id) { try { const x = await db.insert({ ...rowFromForm(F), agent_id: S.me.id, is_draft: true }); F.id = x.id; F.slug = x.slug; S.listings.unshift(x); } catch (e) { console.error(e); F.uploading = 0; render(); return toast(t().err); } } }
+  for (const f of files) {
+    try { const b = await resize(f); const url = await db.upload(`${S.me.id}/${F.id || 'new'}/${rid()}.jpg`, b); F.photos.push(url); } catch (e) { console.error(e); toast(t().err); }
+    F.uploading--; if (S.form === F) render();
+  }
+  if (F.is_draft) scheduleSave(); else F.dirty = true;
+}
+const PT_MAP = { apt: 'flat', garden: 'garden', penthouse: 'penthouse', duplex: 'duplex', house: 'house', cottage: 'cottage', semi: 'semi', studio: 'flat', unit: 'flat' };
+const FT_MAP = { safe: 'safe_room', storage: 'storage', elevator: 'elevator', shabbat: 'shabbat_elevator', sukkah: 'sukkah_balcony', balcony: 'balcony', garden: 'garden', ac: 'ac', renovated: 'renovated', view: 'view', accessible: 'accessible', furnished: 'furnished' };
+function matchPlace(txt, list) { if (!txt) return null; const n = s => (s || '').toLowerCase().replace(/[׳'"״\s.-]/g, ''); const q = n(txt); return list.find(p => n(p.name_en) === q || n(p.name_he) === q) || list.find(p => (n(p.name_en) && q.includes(n(p.name_en))) || (n(p.name_he) && q.includes(n(p.name_he)))) || null; }
+function applyAI(o) {
+  const F = S.form;
+  if (o.deal === 'rent') F.deal = 'rent'; else if (o.deal && o.deal !== 'unknown') F.deal = 'sale';
+  if (o.ptype && PT_MAP[o.ptype]) F.property_type = PT_MAP[o.ptype];
+  if (o.price != null) F.price = o.price; if (o.rooms != null) F.rooms = o.rooms; if (o.sqm != null) F.size_sqm = o.sqm;
+  if (o.floor != null && /^\d+/.test(o.floor)) F.floor = parseInt(o.floor, 10);
+  const city = matchPlace(o.city, S.cities), hood = matchPlace(o.hood, S.hoods.filter(h => !city || h.city_id === city.id));
+  if (hood) { F.neighborhood_id = hood.id; F.city_id = hood.city_id; } else if (city) F.city_id = city.id;
+  if (o.street) { const m = /^(.*[^\d\s])\s+(\d+[A-Za-zא-ת]?)$/.exec(o.street.trim()); if (m && !F.house_no) { F.street = m[1]; F.house_no = m[2]; } else F.street = o.street; }
+  (o.feats || []).forEach(k => { if (k === 'parking') F.parking = F.parking || 1; else if (k === 'exclusive') F.exclusive = true; else if (k === 'immediate') F.ready_now = true; else if (FT_MAP[k] && !F.features.includes(FT_MAP[k])) F.features.push(FT_MAP[k]); });
+  if (o.parkings > 1) F.parking = Math.min(o.parkings, 3);
+  if (o.deal === 'new' && /בלעדי|exclusiv/i.test(F.aiText)) F.exclusive = true;
+  if (o.headline && !F.headline) F.headline = o.headline.slice(0, 60);
+  if (o.desc && !F.description) F.description = o.desc;
+  F.filled = true; F.dup = findDup(F);
+}
+const foundNothing = o => o.price == null && o.rooms == null && o.sqm == null && !o.street && !o.hood && !o.city && !o.ptype;
+async function fillAI(extra = {}) {
+  const F = S.form, txt = F.aiText.trim();
+  if (!txt && !extra.images) return;
+  F.busy = 'ai'; F.aiMsg = ''; F.filled = false; render();
+  try {
+    const url = /^https?:\/\/\S+$/.test(txt) ? txt : null;
+    const o = await ai({ v: 4, ...(url ? { url } : extra.images ? { images: extra.images, text: txt } : { text: txt }) });
+    if (foundNothing(o)) F.aiMsg = extra.images ? t().aiNoneImg : t().aiNoneTxt; else applyAI(o);
+  } catch (e) { F.aiMsg = e.code === 'blocked' ? t().aiBlocked : t().aiFail; }
+  F.busy = ''; if (S.form === F) { render(); scheduleSave(); if (F.filled && !F.photos.length) setTimeout(() => { const a = document.querySelector('.photos'); a?.closest('section')?.scrollIntoView({ behavior: 'smooth', block: 'center' }); a?.querySelector('.pt.add')?.classList.add('nudge'); }, 250); }
+}
+let rec;
+async function startRec() {
+  if (!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder) return toast(t().micNo);
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: true }); const chunks = []; const mr = new MediaRecorder(stream);
+    mr.ondataavailable = e => e.data.size && chunks.push(e.data);
+    const r0 = rec = { mr, stream, t0: Date.now(), cancel: false, timer: setTimeout(() => stopRec(), 120000) };
+    mr.onstop = async () => { stream.getTracks().forEach(x => x.stop()); r0.ac?.close().catch(() => {}); const F = S.form; if (!F) return; if (r0.cancel) { F.busy = ''; return render(); } F.busy = 'ai'; render();
+      try { const audio = await toDataUrl(new Blob(chunks, { type: mr.mimeType || 'audio/webm' })); const r = await ai({ mode: 'audio', audio }); let tx = (r.text || '').trim(); tx = tx.charAt(0).toUpperCase() + tx.slice(1); F.aiText = (F.aiText ? F.aiText + '\n' : '') + tx; F.busy = ''; await fillAI(); } catch { F.busy = ''; F.aiMsg = t().aiFail; render(); } };
+    mr.start(); S.form.busy = 'rec'; render();
+    try { const AC = window.AudioContext || window.webkitAudioContext; r0.ac = new AC(); const an = r0.ac.createAnalyser(); an.fftSize = 256; r0.ac.createMediaStreamSource(stream).connect(an); r0.an = an; } catch {}
+    const tick = () => { if (rec !== r0) return; const cv = $('[data-wave]'), tm = $('[data-rectime]'); const sec = Math.floor((Date.now() - r0.t0) / 1000); if (tm) tm.textContent = Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0');
+      if (cv && r0.an) { const g = cv.getContext('2d'), d = new Uint8Array(r0.an.frequencyBinCount); r0.an.getByteFrequencyData(d); g.clearRect(0, 0, cv.width, cv.height); const n = 28, bw = cv.width / n; g.fillStyle = '#DC2626'; for (let i = 0; i < n; i++) { const v = d[Math.floor(i * d.length / n / 1.6)] / 255, h = Math.max(4, v * cv.height); g.beginPath(); g.roundRect ? g.roundRect(i * bw + 2, (cv.height - h) / 2, bw - 4, h, 3) : g.rect(i * bw + 2, (cv.height - h) / 2, bw - 4, h); g.fill(); } }
+      requestAnimationFrame(tick); };
+    requestAnimationFrame(tick);
+  } catch { toast(t().micNo); }
+}
+function stopRec(cancel) { if (!rec) return; const r0 = rec; r0.cancel = !!cancel; clearTimeout(r0.timer); rec = null; r0.mr.state !== 'inactive' ? r0.mr.stop() : r0.stream.getTracks().forEach(x => x.stop()); }
+function missingOf(F) {
+  const r = rowFromForm(F), M = {};
+  if (r.price == null) M.price = 1; if (r.rooms == null) M.rooms = 1; if (r.size_sqm == null) M.size = 1;
+  if (FLOOR_REQ.includes(r.property_type) && r.floor == null) M.floor = 1;
+  if (!r.city_id) M.city = 1; else if (S.hoods.some(h => h.city_id === r.city_id) && !r.neighborhood_id) M.hood = 1;
+  if (!r.street) M.street = 1; if (!F.photos.length) M.photos = 1;
+  return M;
+}
+async function publish() {
+  const F = S.form, w = t(); clearTimeout(saveTimer); await saving;
+  const M = missingOf(F), r = rowFromForm(F);
+  if (Object.keys(M).length) { F.missing = M; render(); setTimeout(() => ($('.inp.bad') || $('.ferr'))?.scrollIntoView({ block: 'center', behavior: 'smooth' })); return; }
+  F.missing = null;
+  if (!F.dupOk && (F.dup = findDup(F))) { render(); return; }
+  const wasDraft = F.is_draft; F.busy = 'pub'; render();
+  try {
+    const row = { ...r, is_draft: false, publish: true };
+    const x = F.id ? await db.update(F.id, row) : await db.insert({ ...row, agent_id: S.me.id });
+    replaceListing(x);
+    if (F.video) {
+      try {
+        const old = S.videos.filter(v => v.listing_id === x.id && v.kind === 'listing'), key = rid(), ext = F.video.blob.type.includes('mp4') ? 'mp4' : F.video.blob.type.includes('quicktime') ? 'mov' : 'webm';
+        const url = await db.uploadVideo(`${S.me.id}/${key}.${ext}`, F.video.blob), poster = F.video.posterBlob ? await db.uploadVideo(`${S.me.id}/${key}.jpg`, F.video.posterBlob).catch(() => null) : null;
+        const v = await db.insertVideo({ agent_id: S.me.id, kind: 'listing', listing_id: x.id, url, poster_url: poster, duration_s: Math.round(F.video.dur || 0), title: addrLine(x), on_page: true, on_listing: true, home_status: 'none' });
+        for (const o of old) await db.removeVideo(o.id).catch(() => {});
+        S.videos = [v, ...S.videos.filter(q => !old.includes(q))];
+      } catch (e) { console.error(e); toast(w.err); }
+    }
+    const forPost = F.forPost, back = S.backTo; S.form = null; S.backTo = null;
+    if (!S.events.length) S.events = await db.events(S.listings.filter(l => !l.is_draft).map(l => l.id));
+    if (forPost) { go('#/post/' + x.id); return; }
+    if (back) { go(back); return; }
+    go('#/live/' + x.id + (wasDraft ? '' : '/updated'));
+  } catch (e) { console.error(e); F.busy = ''; render(); toast(w.err); }
+}
+async function setStatus(id) {
+  const x = S.listings.find(l => l.id === id), active = x.status === 'active';
+  try { replaceListing(await db.update(id, { status: active ? (x.deal === 'rent' ? 'rented' : 'sold') : 'active' })); closeSheet(); render(); toast(active ? (x.deal === 'rent' ? t().markedRented : t().markedSold) : (x.deal === 'rent' ? t().markedActiveRent : t().markedActive), 2600, active ? { label: t().undo, fn: () => setStatus(id) } : null); } catch (e) { console.error(e); toast(t().err); }
+}
+async function delListing(id) {
+  const x = S.listings.find(l => l.id === id);
+  try { await db.remove(id); await db.unload((x.photos || []).map(pathOf).filter(Boolean)).catch(() => {}); S.listings = S.listings.filter(l => l.id !== id); closeSheet(); render(); toast(t().deleted); } catch (e) { console.error(e); toast(t().err); }
+}
+function openSite(x) { if (x.is_draft || x.publish === false || x.status === 'hidden') return toast(t().soonSite, 3600); window.open(listingUrl(x), '_blank', 'noopener'); }
+
+/* ---------- events ---------- */
+document.addEventListener('click', async e => {
+  if (Date.now() < noClickUntil) { e.preventDefault(); return; }
+  const el = e.target.closest('[data-a]'); if (!el) return;
+  const a = el.dataset.a, id = el.dataset.id, F = S.form;
+  const handled = {
+    'close-sheet': () => closeSheet(true), 'close-sheet-go': () => closeSheet(),
+    'p-kind': () => { S.post.P.kind = el.dataset.v; render(); }, 'p-style': () => { S.post.P.style = el.dataset.v; render(); },
+    'p-stsheet': () => { const P = S.post.P, w = t(); sheet(`<h2 style="font-size:20px;font-weight:700;margin:4px 4px 14px">${esc(w.p_stickers)}</h2><div class="stgrid">${stickersFor(P.lang).map(k => `<button class="sttile" aria-pressed="${P.sticker === k}" data-a="p-st" data-v="${k}"><img src="stickers/${k}-${P.lang}.svg" alt="" style="width:${(72 / (ST_FILL[k] || 1)).toFixed(1)}%"></button>`).join('')}</div>`); },
+    'p-st': () => { const P = S.post.P, v = el.dataset.v; closeSheet(); P.sticker = v; P.stPos ||= {}; P.stPos[P.kind] = stCenter(v); render(); setTimeout(() => coach('st'), 60); },
+    'p-photo': () => { const P = S.post.P, u = el.dataset.v, i = P.photos.indexOf(u); if (i >= 0) { if (P.photos.length > 1) P.photos.splice(i, 1); } else if (P.photos.length < 4) P.photos.push(u); else return toast(t().p_photosHelp); render(); },
+    'p-bg': () => { S.post.P.bg = el.dataset.v; render(); }, 'p-tag': () => { S.post.P.tag = el.dataset.v; render(); },
+    'p-font': () => { S.post.P.font = +el.dataset.v; render(); },
+    'p-lang': () => { const P = S.post.P, x = S.listings.find(l => l.id === S.post.listingId); if (P.lang === el.dataset.v) return; P.lang = el.dataset.v; if (P.sticker && !stickersFor(P.lang).includes(P.sticker)) P.sticker = null; P.caption = postCaption(x, P.lang); render(); },
+    'p-translate': () => postTranslate(), 'p-capedit': () => { S.post.capEdit = !S.post.capEdit; render(); },
+    'p-keep': () => postKeep(), 'p-out': () => postOut(), 'p-go': () => { const k = el.dataset.v; closeSheet(); postDeliver(k); }, 'p-editL': () => { S.backTo = location.hash; S.form = null; go('#/edit/' + id); },
+    'p-del': () => sheet(`<p style="font-size:17px;line-height:1.5;color:var(--ink);padding:8px 4px 12px">${esc(t().p_delQ)}</p><button class="btn full" style="min-height:50px;background:var(--red);color:#fff" data-a="p-del-yes">${esc(t().p_delete)}</button><button class="btn soft full" style="min-height:48px" data-a="close-sheet">${esc(t().cancel)}</button>`),
+    'p-del-yes': async () => { try { await db.removePost(S.post.postId); S.posts = S.posts.filter(p => p.id !== S.post.postId); S.post = null; closeSheet(); go('#/posts'); } catch (e) { toast(t().err); } }, menu: () => menu(id), 'm-edit': () => { closeSheet(); go('#/edit/' + id); }, 'm-status': () => setStatus(id), 'm-del': () => confirmDel(id), 'm-del-yes': () => delListing(id),
+    view: () => openSite(S.listings.find(l => l.id === id)), copy: () => copy(listingUrl(S.listings.find(l => l.id === id))),
+    drafts: () => go('#/drafts'),
+    'imp-create': () => importCreate(),
+    'add-menu': () => { const w = t(); sheet(`<h2 style="font-size:20px;font-weight:700;margin:4px 4px 12px">${esc(w.i_addH)}</h2><div style="display:flex;flex-direction:column;gap:10px"><a class="card opt" href="#/add">${IC.plus}<span><b>${esc(w.add_one)}</b><small>${esc(w.add_oneP)}</small></span></a><a class="card opt" href="#/import">${I('<rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M4 9h16M4 15h16M10 3v18"/>', 22)}<span><b>${esc(w.add_sheet)}</b><small>${esc(w.add_sheetP)}</small></span></a></div>`); },
+    'f-deal': () => { S.filter.deal = el.dataset.v; render(); },
+    deal: () => { F.deal = el.dataset.v; render(); F.is_draft ? scheduleSave() : (F.dirty = true); },
+    feat: () => { const k = el.dataset.v; if (COL_FEATS.includes(k)) F[k] = el.type === 'checkbox' ? el.checked : !F[k]; else F.features = F.features.includes(k) ? F.features.filter(x => x !== k) : [...F.features, k]; if (el.type !== 'checkbox') el.setAttribute('aria-pressed', String(COL_FEATS.includes(k) ? F[k] : F.features.includes(k))); F.is_draft ? scheduleSave() : (F.dirty = true); },
+    more: () => { F.more = true; render(); },
+    parking: () => { F.parking = +el.dataset.v; render(); F.is_draft ? scheduleSave() : (F.dirty = true); },
+    'price-hide': () => {},
+    'rec-cancel': () => stopRec(true),
+    'ph-del': () => { const [u] = F.photos.splice(+el.dataset.i, 1); render(); F.is_draft ? scheduleSave() : (F.dirty = true); if (F.is_draft && pathOf(u)) db.unload([pathOf(u)]).catch(() => {}); },
+    'ph-main': () => { const [u] = F.photos.splice(+el.dataset.i, 1); F.photos.unshift(u); render(); F.is_draft ? scheduleSave() : (F.dirty = true); },
+    fill: () => fillAI(), rec: () => startRec(), 'rec-stop': () => stopRec(), 'dup-ok': () => { F.dupOk = true; render(); }, publish: () => publish(),
+    'logo-del': async () => { try { await db.updateMe(S.me.id, { logo_url: null }); S.me.logo_url = null; render(); } catch { toast(t().err); } },
+    'crop-done': async () => { const b = await S.crop(); uploadHeadshot(b); },
+    'save-details': () => saveDetails(), 'edit-details': () => { S.detEdit = true; go('#/details'); }, 'view-page': () => window.open(`${CFG.site}/${S.lang}/agent/${S.me.slug}`, '_blank', 'noopener'),
+    'copy-page': () => copy(pageUrl()),
+    'share-page': async () => { const u = pageUrl(); if (navigator.share) { try { await navigator.share({ url: u }); } catch {} } else copy(u); },
+    lang: () => { setLang(el.dataset.v); render(); }, signout: async () => { await db.signOut(); location.hash = ''; },
+    google: async () => { try { await db.google(); } catch { toast(t().err); } },
+    resend: async () => { try { await db.sendLink(S.sent); toast(t().sent_h); } catch { toast(t().err); } }, 'other-email': () => { S.sent = null; render(); },
+    post: () => {},
+    'v-rec': () => recOpen(), 'rec-x': () => recClose(), 'rec-go': () => recToggle(), 'rec-flip': () => { if (R?.mr?.state === 'recording') return; recOpen(R?.facing === 'user' ? 'environment' : 'user'); },
+    'w-x': () => { document.querySelectorAll('.vrec').forEach(x => x.remove()); document.body.style.overflow = ''; },
+    'v-menu': () => vMenu(id), 'v-watch': () => vWatch(el.dataset.url), 'v-share': () => { closeSheet(); vShare(id); },
+    'v-edit': () => { closeSheet(); S.vf = null; go('#/vedit/' + id); },
+    'v-del': () => sheet(`<p style="font-size:17px;line-height:1.5;color:var(--ink);padding:8px 4px 12px">${esc(t().v_delQ)}</p><button class="btn full" style="min-height:50px;background:var(--red);color:#fff" data-a="v-del-yes" data-id="${id}">${esc(t().v_del)}</button><button class="btn soft full" style="min-height:48px;margin-top:8px" data-a="close-sheet">${esc(t().cancel || 'Cancel')}</button>`),
+    'v-del-yes': async () => { const v = S.videos.find(x => x.id === id); try { await db.removeVideo(id); S.videos = S.videos.filter(x => x.id !== id); const p = [v?.url, v?.poster_url].map(u => u && (u.split('/videos/')[1] || '')).filter(Boolean); db.unloadVideo(p).catch(() => {}); closeSheet(); S.vf = null; go('#/videos'); render(); } catch { toast(t().err); } },
+    'v-ok': async () => { try { await db.review(id, true); S.queue = S.queue.filter(v => v.id !== id); S.videos = S.videos.map(v => v.id === id ? { ...v, home_status: 'approved' } : v); render(); } catch { toast(t().err); } },
+    'v-no': async () => { try { await db.review(id, false); S.queue = S.queue.filter(v => v.id !== id); S.videos = S.videos.map(v => v.id === id ? { ...v, home_status: 'rejected' } : v); render(); } catch { toast(t().err); } },
+    'vf-kind': () => { const D = S.vf; D.kind = el.dataset.v; if (D.kind === 'listing' && D.show == null) D.show = true; if (D.auto) { const x = S.listings.find(l => l.id === D.listing_id); D.title = D.kind === 'about' ? t().v_hiMe((S.me?.name || '').split(' ')[0] || '') : x ? addrLine(x) : ''; } render(); },
+    'vf-save': () => vfSave(),
+    create: () => createSheet(), 'c-listing': () => { closeSheet(); S.form = null; go('#/add'); }, 'c-post': () => createPost(), 'c-video': () => { closeSheet(); S.vTarget = null; recOpen(); },
+    'pick-l': () => { const cb = S.pickCb; closeSheet(); S.pickCb = null; cb && cb(id); },
+    pm: () => { e.preventDefault(); postMenu(id); },
+    'pm-edit': () => { const p = S.posts.find(q => q.id === id); closeSheet(); go('#/post/' + p.listing_id + '/' + p.id); },
+    'pm-share': () => { const p = S.posts.find(q => q.id === id); closeSheet(); S.autoOut = true; go('#/post/' + p.listing_id + '/' + p.id); },
+    'pm-listing': () => { const p = S.posts.find(q => q.id === id); closeSheet(); S.backTo = '#/post/' + p.listing_id + '/' + p.id; S.form = null; go('#/edit/' + p.listing_id); },
+    'pm-del': () => sheet(`<p style="font-size:17px;line-height:1.5;color:var(--ink);padding:8px 4px 12px">${esc(t().p_delQ)}</p><button class="btn full" style="min-height:50px;background:var(--red);color:#fff" data-a="pm-del-yes" data-id="${id}">${esc(t().p_delete)}</button><button class="btn soft full" style="min-height:48px;margin-top:8px" data-a="close-sheet">${esc(t().cancel || 'Cancel')}</button>`),
+    'pm-del-yes': async () => { try { await db.removePost(id); S.posts = S.posts.filter(p => p.id !== id); closeSheet(); render(); } catch { toast(t().err); } },
+    'fv-rec': () => { S.vTarget = 'form'; recOpen('environment'); },
+    'fv-rm': async () => { const F = S.form; if (F.video) { F.video = null; render(); return; } const v = S.videos.find(q => q.id === id); if (!v) return; try { await db.removeVideo(id); S.videos = S.videos.filter(q => q.id !== id); render(); } catch { toast(t().err); } },
+    'vf-pick': () => pickListing(lid => { const D = S.vf; D.listing_id = lid; const x = S.listings.find(l => l.id === lid); if (x && (D.auto || !D.title.trim())) { D.title = addrLine(x); D.auto = true; } render(); }, S.vf?.listing_id),
+    'vf-show': () => { S.vf.show = el.dataset.v === '1'; render(); },
+    'lic-yes': () => { const d = S.licDone; S.licDone = null; d && d(true); },
+    'lic-no': () => { const d = S.licDone; S.licDone = null; d && d(false); },
+    'pl-sheet': () => { S.pl = null; plSheet(); },
+    'pl-set': async () => { const v = el.dataset.v, inS = !!el.closest('.sheet'); S.pl = { k: v, site: S.pl?.site ?? S.me.website ?? '' }; if (v === 'web') { if (inS) plSheet(); else render(); $('#pl-site')?.focus(); return; } try { await db.updateMe(S.me.id, { post_link: v }); S.me.post_link = v; S.pl = null; render(); toast(t().saved); } catch (e) { console.error(e); toast(t().err); } },
+    'pl-save': async () => { let u = ($('#pl-site')?.value || '').trim(); if (!/^[^\s.]+\.[^\s]{2,}$/.test(u.replace(/^https?:\/\//i, ''))) { $('#pl-site')?.classList.add('bad'); return toast(t().plWebBad); } if (!/^https?:\/\//i.test(u)) u = 'https://' + u; try { await db.updateMe(S.me.id, { post_link: 'web', website: u }); Object.assign(S.me, { post_link: 'web', website: u }); S.pl = null; render(); toast(t().saved); } catch (e) { console.error(e); toast(t().err); } },
+    'ad-flag': () => adminDo('flag', id, false), 'ad-rdis': () => adminDo('report', id, false),
+    'ad-hide': () => adminDo('hide_listing', id, el.dataset.v === '1'),
+    'ad-susp': () => { if (confirmSusp(id)) return; }, 'ad-unsusp': () => adminDo('suspend', id, false),
+    'ad-susp-yes': () => { closeSheet(); adminDo('suspend', id, true); }
+  }[a];
+  if (!handled) return;
+  if (el.tagName === 'A' && a !== 'post') e.preventDefault();
+  if (el.tagName === 'BUTTON' && el.closest('form')) e.preventDefault();
+  await handled();
+});
+document.addEventListener('submit', async e => {
+  const f = e.target, k = f.dataset.form; if (!k) return; e.preventDefault();
+  const btn = f.querySelector('[type=submit]'); btn && (btn.disabled = true);
+  try {
+    if (k === 'email') { const em = f.elements.email.value.trim(); if (!/^\S+@\S+\.\S+$/.test(em)) { btn.disabled = false; return; } await db.sendLink(em); S.sent = em; render(); }
+    if (k === 'code') { await db.verifyCode(S.sent, f.elements.code.value.trim()); }
+  } catch (err) { console.error(err); const m = String(err?.message || '') + (err?.status || ''); toast(/429|rate limit|security purposes/i.test(m) ? t().tooMany : k === 'code' ? t().badCode : t().err, 4000); btn && (btn.disabled = false); }
+});
+document.addEventListener('input', e => {
+  if (e.target.dataset?.a === 'p-cap' && S.post) { S.post.P.caption = e.target.value; return; }
+  if (e.target.dataset?.a === 'pick-q') { const q = e.target.value.trim().toLowerCase(); document.querySelectorAll('.prow').forEach(r => r.hidden = q && !r.dataset.s.includes(q)); return; }
+  if (e.target.dataset?.a === 'ad-q') { S.aQ = e.target.value; clearTimeout(S.aqT); S.aqT = setTimeout(loadAgents, 300); return; }
+  if (e.target.dataset?.a === 'pl-site') { (S.pl ||= { k: 'web' }).site = e.target.value; e.target.classList.remove('bad'); return; }
+  if (e.target.id === 'lic' && S.licNF) { S.licNF = null; e.target.classList.remove('bad'); }
+  if (e.target.dataset?.a === 'vf-title' && S.vf) { S.vf.title = e.target.value; S.vf.auto = false; return; }
+  if (e.target.dataset?.a === 'm-q') { S.filter.q = e.target.value; clearTimeout(S.qT); S.qT = setTimeout(() => { const p = e.target.selectionStart; render(); const i = $('[data-a="m-q"]'); if (i) { i.focus(); i.setSelectionRange(p, p); } }, 250); return; }
+  const el = e.target;
+  if (el.id === 'slug') { (S.det ||= {}).slug = el.value; return checkSlug(); }
+  if (el.type === 'checkbox' && el.name?.startsWith('lang_')) { const D = S.det ||= {}; const L = new Set(D.languages ?? S.me.languages ?? []); el.checked ? L.add(el.name.slice(5)) : L.delete(el.name.slice(5)); D.languages = [...L]; return; }
+  if (el.closest('[data-form="details"]')) { (S.det ||= {})[el.name] = el.value; const p = $(`[data-p="${el.name}"]`); if (p) p.textContent = el.value || (el.name === 'name' ? t().name : ''); if (el.name === 'name' && (!S.me.slug || /^[0-9a-f]{8}$/.test(S.me.slug))) { const s = $('#slug'); if (s && S.det.slug == null) { s.value = suggestSlug({ name: el.value }); checkSlug(); } } return; }
+  const k = el.dataset.f, F = S.form; if (!k || !F) return;
+  if (k === 'price') { const raw = el.value.replace(/[^\d]/g, '').slice(0, 10); F.price = raw; const f = fmtNum(raw); if (el.value !== f) { el.value = f; el.setSelectionRange(f.length, f.length); } }
+  else F[k] = el.value;
+  if (k === 'headline') { const c = $('[data-hlcount]'); if (c) c.textContent = el.value.length + '/60'; }
+  if (k === 'aiText') { if (F.aiMsg) F.aiMsg = ''; return; }
+  if (F.missing) { el.classList.remove('bad'); el.closest('.pfx')?.classList.remove('bad'); }
+  F.is_draft ? scheduleSave() : (F.dirty = true);
+});
+document.addEventListener('change', async e => {
+  { const el = e.target, a = el.dataset?.a;
+    if (a === 'fv-file' && el.files[0]) { const f = el.files[0]; el.value = ''; S.vTarget = 'form'; return takeVideo(f, 0); }
+    if (a === 'v-file' && el.files[0]) { const f = el.files[0]; el.value = ''; recClose(true); return takeVideo(f, 0); }
+    if (a === 'vf-chk' && S.vf) { S.vf[el.dataset.k] = el.checked; return; }
+    if (a === 'vf-listing' && S.vf) { S.vf.listing_id = el.value; el.classList.remove('bad'); const x = S.listings.find(l => l.id === el.value); if (S.vf.auto && x) { S.vf.title = addrLine(x); render(); } return; }
+    if (a === 'p-bg-custom') { S.post.P.bg = el.value; return render(); }
+    if (a === 'p-tag-custom') { S.post.P.tag = el.value; return render(); }
+    if (a === 'p-addlisting') { S.post.P.addToListing = el.checked; return; }
+    if (a === 'p-upload' && el.files.length) { const f = [...el.files]; el.value = ''; return postUpload(f); } }
+  const el = e.target, a = el.dataset.a, F = S.form;
+  if (a === 'f-area') { S.filter.area = el.value; return render(); }
+  if (a === 'f-sort') { S.filter.sort = el.value; return render(); }
+  if (a === 'headshot' && el.files[0]) { const f = el.files[0]; el.value = ''; return cropSheet(f); }
+  if (a === 'logo' && el.files[0]) { const f = el.files[0]; el.value = ''; return uploadLogo(f); }
+  if (a === 'photos') return addPhotos(el.files);
+  if (a === 'imp-file') return el.files[0] && importFile(el.files[0]);
+  if (a === 'imp-on') { S.imp.items[+el.dataset.i].on = el.checked; return render(); }
+  if (a === 'shot') { const imgs = []; for (const f of [...el.files].slice(0, 5)) imgs.push(await toDataUrl(await resize(f, 1400))); return fillAI({ images: imgs }); }
+  if (a === 'price-hide' && F) { F.price_hidden = el.checked; render(); return F.is_draft ? scheduleSave() : (F.dirty = true); }
+  const k = el.dataset.f; if (!k || !F) return;
+  if (k === 'price') return;
+  F[k] = el.value;
+  if (k === 'property_type' || k === 'deal') render();
+  if (k === 'city_id') { if (F.neighborhood_id && S.hoods.find(h => h.id == F.neighborhood_id)?.city_id != el.value) F.neighborhood_id = ''; render(); }
+  if (k === 'neighborhood_id' && el.value) { F.city_id = S.hoods.find(h => h.id == el.value)?.city_id || F.city_id; render(); }
+  if (k === 'street' || k === 'price' || k === 'rooms') { const d = findDup(F); if (d && !F.dupOk && d !== F.dup) { F.dup = d; render(); } }
+  F.is_draft ? scheduleSave() : (F.dirty = true);
+});
+window.addEventListener('beforeunload', e => { if (S.form && !S.form.is_draft && S.form.dirty) { e.preventDefault(); e.returnValue = ''; } });
+
+/* ---------- start ---------- */
+setLang(S.lang);
+db.onAuth(s => onSession(s));
+db.session().then(s => onSession(s)).catch(() => onSession(null));
+window.__studio = { S, db, render }; // for tests

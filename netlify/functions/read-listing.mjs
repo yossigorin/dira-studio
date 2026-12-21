@@ -4,8 +4,22 @@ const OAI = 'https://api.openai.com/v1';
 const CHAT = [process.env.AI_MODEL, 'gpt-4.1-mini', 'gpt-4o-mini'].filter(Boolean);
 const STT = [process.env.AI_STT_MODEL, 'gpt-4o-mini-transcribe', 'whisper-1'].filter(Boolean);
 const CODES = (process.env.ACCESS_IDS || 'yossi').split(',').map(s => s.trim()).filter(Boolean);
+// Signed-in Dira Studio agents: the request carries their Supabase sign-in token. We check it with Supabase.
+const SB_URL = process.env.SUPABASE_URL || 'https://onvjkrdalprfjamoezsd.supabase.co';
+const SB_KEY = process.env.SUPABASE_PUBLISHABLE_KEY || 'sb_publishable__wihyTVOKR6ceg9bxLrj_w_88I8kUB0';
+const okTokens = new Map();
+async function signedIn(req) {
+  const m = /^Bearer\s+(.+)$/i.exec(req.headers.get('authorization') || ''); if (!m || m[1].length < 20) return false;
+  const tok = m[1], hit = okTokens.get(tok); if (hit && hit > Date.now()) return true;
+  try {
+    const r = await fetch(SB_URL + '/auth/v1/user', { headers: { apikey: SB_KEY, authorization: 'Bearer ' + tok }, signal: AbortSignal.timeout(6000) });
+    if (!r.ok) return false; const u = await r.json(); if (!u || !u.id) return false;
+    okTokens.set(tok, Date.now() + 5 * 60e3); if (okTokens.size > 500) okTokens.delete(okTokens.keys().next().value); return true;
+  } catch { return false; }
+}
 const UA = 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Mobile/15E148 Safari/604.1';
 const FEATS = ['balcony','parking','elevator','safe','storage','ac','garden','pool','basement','guest'];
+const FEATS4 = [...FEATS, 'shabbat', 'sukkah', 'renovated', 'view', 'accessible', 'furnished', 'exclusive', 'immediate'];
 const PTYPES = ['apt','garden','penthouse','duplex','house','cottage','semi','studio','unit','land','office','shop','other'];
 
 // The key as pasted in Netlify, cleaned of quotes, spaces, "Bearer " or "OPENAI_API_KEY=" by mistake.
@@ -18,7 +32,7 @@ function keyInfo(){
   const raw = String(process.env.OPENAI_API_KEY || ''), k = cleanKey();
   return { present: !!raw, rawLength: raw.length, cleanLength: k.length, startsWith: k.slice(0, 8), looksRight: /^sk-[A-Za-z0-9_\-]{40,}$/.test(k), hadExtra: raw !== k, spacesInside: /\s/.test(raw.trim()) };
 }
-const H = { 'content-type': 'application/json', 'access-control-allow-origin': '*', 'access-control-allow-headers': 'content-type' };
+const H = { 'content-type': 'application/json', 'access-control-allow-origin': '*', 'access-control-allow-headers': 'content-type, authorization' };
 const out = (o, status = 200) => new Response(JSON.stringify(o), { status, headers: H });
 const err = (code, status = 400) => out({ error: code }, status);
 
@@ -46,6 +60,7 @@ async function transcribe(dataUrl, lang) {
       f.append('file', new Blob([buf], { type: m[1].split(';')[0] }), 'rec.' + ext);
       f.append('model', model);
       f.append('response_format', 'text');
+      f.append('prompt', lang === 'he' ? 'מודעת נדל"ן. כתבו מספרים בספרות: דירת 4 חדרים, 95 מ"ר, קומה 2, 2,500,000 ש"ח.' : 'Real estate listing. Write numbers as digits: 4-room apartment, 95 sqm, floor 2, 2,500,000 shekels.');
       if (lang === 'he' || lang === 'en' || lang === 'fr') f.append('language', lang);
       return (await oai('/audio/transcriptions', f, true)).trim();
     } catch (e) { last = e; if (e.status === 401 || e.code === 'quota') break; }
@@ -99,6 +114,19 @@ const SCHEMA = {
   }
 };
 
+// Dira Studio v4 (listing-first): adds a description, parking count and more features; the headline leads with the place.
+const SCHEMA4 = JSON.parse(JSON.stringify(SCHEMA));
+SCHEMA4.required.push('desc', 'parkings');
+SCHEMA4.properties.desc = { type: ['string','null'] };
+SCHEMA4.properties.parkings = { type: ['number','null'] };
+SCHEMA4.properties.feats = { type: 'array', items: { type: 'string', enum: FEATS4 } };
+function prompt4(lang, imgs) {
+  const L = { he: 'Hebrew', fr: 'French' }[lang] || 'English';
+  return prompt(lang, imgs)
+    .replace(/- headline:[^\n]*\n/, `- headline: one short line in ${L}, max 60 characters, that buyers see first. Lead with the place (street or neighborhood) and the home type, then the best real selling point, e.g. "Nachal Dolev garden apartment with parking" or "Penthouse with Old City views in Arnona". No price, no phone, no exclamation marks, nothing invented.\n- desc: a short description in ${L}, 2-4 plain sentences, using only facts from the input (layout, condition, features, location, entry date). No price, phone numbers, agent names or links. null if the input has nothing beyond the basic fields.\n- parkings: the number of parking spots if stated (\"2 חניות\" = 2), else null.\n`)
+    .replace(/- feats: only features clearly mentioned\./, '- feats: only features clearly mentioned. "מעלית שבת" = shabbat, "מרפסת סוכה" = sukkah, "משופצת"/renovated = renovated, "נוף" = view, "נגישה"/accessible = accessible, "מרוהטת"/furnished = furnished, "בלעדיות"/exclusive = exclusive, "כניסה מיידית"/immediate entry = immediate.');
+}
+
 function prompt(lang, imgs) {
   const L = { he: 'Hebrew', fr: 'French' }[lang] || 'English';
   return `You read Israeli real estate listings and return structured fields for a listing card.
@@ -125,7 +153,7 @@ Rules:
 - photos: ${imgs && imgs.length ? 'pick up to 4 URLs from the candidate list that look like photos of this property (largest, not logos, not other listings). Best photo first.' : 'return an empty array.'}`;
 }
 
-async function extract({ text, image, images, lang, imgs }) {
+async function extract({ text, image, images, lang, imgs, v4 }) {
   const content = [];
   let t = text ? 'Listing:\n' + text : 'Read the listing from the attached images.';
   if (imgs && imgs.length) t += '\n\nPhoto candidates:\n' + imgs.join('\n');
@@ -137,8 +165,8 @@ async function extract({ text, image, images, lang, imgs }) {
     try {
       const r = await oai('/chat/completions', {
         model, temperature: 0,
-        messages: [{ role: 'system', content: prompt(lang, imgs) }, { role: 'user', content }],
-        response_format: { type: 'json_schema', json_schema: { name: 'listing', strict: true, schema: SCHEMA } }
+        messages: [{ role: 'system', content: v4 ? prompt4(lang, imgs) : prompt(lang, imgs) }, { role: 'user', content }],
+        response_format: { type: 'json_schema', json_schema: { name: 'listing', strict: true, schema: v4 ? SCHEMA4 : SCHEMA } }
       });
       const o = JSON.parse(r.choices[0].message.content);
       o.photos = (o.photos || []).filter(p => imgs && imgs.includes(p)).slice(0, 4);
@@ -164,6 +192,13 @@ async function chatJSON(system, user, schema, name) {
     } catch (e) { last = e; if (e.status === 401 || e.code === 'quota') break; }
   }
   throw last;
+}
+// Is the name an agent typed the same person as the name in the government broker list (usually Hebrew)? Yossi 18 Dec.
+async function nameCheck(typed, official) {
+  typed = String(typed || '').slice(0, 120); official = String(official || '').slice(0, 120);
+  if (!typed || !official) return { same: 'unsure' };
+  return chatJSON('You compare two person names. The first was typed by a real estate agent (often in English). The second is from the Israeli government broker registry (usually Hebrew, family name first or last). Decide if they are very likely the same person: transliteration, Hebrew vs English forms (Rebecca = רבקה, Yaakov = Jacob = יעקב), nicknames, missing middle names and swapped order all count as the same. Answer "yes" if clearly the same, "no" if clearly different people, "unsure" otherwise.', `Typed: ${typed}\nRegistry: ${official}`,
+    { type: 'object', additionalProperties: false, properties: { same: { type: 'string', enum: ['yes', 'no', 'unsure'] } }, required: ['same'] }, 'namecheck');
 }
 const LANGS = { he: 'Hebrew', en: 'English', fr: 'French' };
 const NOFACTS = 'Use only the facts given. Never invent features, numbers or claims. No phone numbers, no agent or agency names, no links, no emojis except at most two in the Instagram caption.';
@@ -221,18 +256,19 @@ export default async (req) => {
   if (req.method !== 'POST') return err('method', 405);
   if (!process.env.OPENAI_API_KEY) return err('nokey', 503);
   let b; try { b = await req.json(); } catch { return err('badjson'); }
-  if (!CODES.includes(b.code || '')) return err('code', 403);
+  if (!CODES.includes(b.code || '') && !(await signedIn(req))) return err('code', 403);
   try {
     if (b.mode === 'audio') return out({ text: await transcribe(b.audio, b.lang) });
     const L = b.listing && typeof b.listing === 'object' ? b.listing : null;
     if (b.mode === 'caption') { if (!L) return err('empty'); return out(await writeCaption(L, b.lang)); }
     if (b.mode === 'suggest') { if (!L) return err('empty'); return out(await suggestLines(L, b.lang)); }
     if (b.mode === 'translate') return out(await translateFields(b.fields, b.to));
+    if (b.mode === 'namecheck') return out(await nameCheck(b.typed, b.official));
     const images = Array.isArray(b.images) ? b.images.filter(u => typeof u === 'string' && u.startsWith('data:image/')).slice(0, 5) : [];
     let text = (b.text || '').slice(0, 14000), imgs = null, source = (b.image || images.length) ? 'shot' : 'text';
     if (b.url) { const p = await readPage(b.url); text = p.text; imgs = p.imgs; source = 'link'; }
     if (!text && !b.image && !images.length) return err('empty');
-    const o = await extract({ text, image: b.image, images, lang: b.lang, imgs });
+    const o = await extract({ text, image: b.image, images, lang: b.lang, imgs, v4: b.v === 4 });
     o.source = source;
     return out(o);
   } catch (e) {
