@@ -660,7 +660,8 @@ function plSection(w, m, inSheet) {
   if (inSheet) return `<div style="display:flex;flex-direction:column" role="radiogroup" aria-label="${esc(w.plH)}">${inner}</div>`;
   return `<section style="display:flex;flex-direction:column;gap:8px"><span class="sec-h">${esc(w.plH)}</span><div class="card" style="padding:6px 14px 12px;display:flex;flex-direction:column" role="radiogroup" aria-label="${esc(w.plH)}">${inner}</div></section>`;
 }
-function plSheet() { const w = t(); sheet(`<h2 style="font-size:20px;font-weight:700;margin:4px 2px 4px">${esc(w.plH)}</h2>${plSection(w, S.me, true)}`); }
+// Picking an option updates the open sheet in place, so it never slides in again or jumps.
+function plSheet() { const w = t(), open = document.querySelector('.sheet:not(.closing) [data-plbody]'); if (open) { open.innerHTML = plSection(w, S.me, true); return; } sheet(`<h2 style="font-size:20px;font-weight:700;margin:4px 2px 4px">${esc(w.plH)}</h2><div data-plbody>${plSection(w, S.me, true)}</div>`); }
 function vProfile() {
   const w = t(), m = S.me || {};
   return header() + `<main><div class="ptitle"><h1>${esc(w.prof_h)}</h1></div>
@@ -1230,6 +1231,13 @@ function closeSheet(anim) {
   if (!anim || matchMedia('(prefers-reduced-motion: reduce)').matches) { els.forEach(e => e.remove()); return; }
   els.forEach(e => { e.classList.add('closing'); setTimeout(() => e.remove(), 170); });
 }
+// Phone keyboard: keep an open sheet sitting right on top of it.
+function sheetAboveKeyboard() {
+  const sh = document.querySelector('.sheet:not(.closing)'), v = window.visualViewport; if (!sh || !v || v.scale > 1.01) return;
+  const gap = Math.round(document.documentElement.clientHeight - v.height - v.offsetTop), up = gap > 80 && !!sh.querySelector('input:focus,textarea:focus');
+  sh.style.bottom = up ? gap + 'px' : ''; sh.style.maxHeight = v.height < window.innerHeight - 80 ? Math.round(v.height * .92) + 'px' : '';
+}
+window.visualViewport?.addEventListener('resize', sheetAboveKeyboard); window.visualViewport?.addEventListener('scroll', sheetAboveKeyboard);
 // swipe a sheet down to close it
 let shDrag = null, noClickUntil = 0;
 document.addEventListener('pointerdown', e => { const sh = e.target.closest('.sheet'); if (!sh || e.target.closest('input,[data-crop]') || sh.scrollTop > 0) return; shDrag = { sh, y: e.clientY, dy: 0, id: e.pointerId }; });
@@ -1624,7 +1632,7 @@ document.addEventListener('click', async e => {
     'lic-yes': () => { const d = S.licDone; S.licDone = null; d && d(true); },
     'lic-no': () => { const d = S.licDone; S.licDone = null; d && d(false); },
     'pl-sheet': () => { S.pl = null; plSheet(); },
-    'pl-set': async () => { const v = el.dataset.v, inS = !!el.closest('.sheet'); S.pl = { k: v, site: S.pl?.site ?? S.me.website ?? '' }; if (v === 'web') { if (inS) plSheet(); else render(); $('#pl-site')?.focus(); return; } try { await db.updateMe(S.me.id, { post_link: v }); S.me.post_link = v; S.pl = null; render(); toast(t().saved); } catch (e) { console.error(e); toast(t().err); } },
+    'pl-set': async () => { const v = el.dataset.v, inS = !!el.closest('.sheet'); S.pl = { k: v, site: S.pl?.site ?? S.me.website ?? '' }; if (v === 'web') { if (inS) plSheet(); else render(); document.querySelector((inS ? '.sheet ' : '') + '[data-a="pl-set"][data-v="web"]')?.focus({ preventScroll: true }); return; } try { await db.updateMe(S.me.id, { post_link: v }); S.me.post_link = v; S.pl = null; render(); toast(t().saved); } catch (e) { console.error(e); toast(t().err); } },
     'pl-save': async () => { let u = ($('#pl-site')?.value || '').trim(); if (!/^[^\s.]+\.[^\s]{2,}$/.test(u.replace(/^https?:\/\//i, ''))) { $('#pl-site')?.classList.add('bad'); return toast(t().plWebBad); } if (!/^https?:\/\//i.test(u)) u = 'https://' + u; try { await db.updateMe(S.me.id, { post_link: 'web', website: u }); Object.assign(S.me, { post_link: 'web', website: u }); S.pl = null; render(); toast(t().saved); } catch (e) { console.error(e); toast(t().err); } },
     'ad-flag': () => adminDo('flag', id, false), 'ad-rdis': () => adminDo('report', id, false),
     'ad-hide': () => adminDo('hide_listing', id, el.dataset.v === '1'),

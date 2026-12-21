@@ -482,3 +482,5 @@ img.fade.ld{opacity:1}
 @media (prefers-reduced-motion:reduce){.morecue svg{animation:none}}
 /* Create a post: edit listing details is a plain link under the preview (21 Dec) */
 .peditL{align-self:center;min-height:44px;padding:0 12px;margin:-4px 0 -12px}
+/* The dim layer reaches past the screen, so the page never shows through when the keyboard moves things */
+.sheet-bg{inset:-60vh 0}
