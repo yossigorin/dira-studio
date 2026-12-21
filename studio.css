@@ -544,3 +544,5 @@ img.fade.ld{opacity:1}
 .hmst{display:inline-flex;align-items:center;gap:7px;margin-top:10px;font-size:14px;font-weight:500;color:#15803D}
 .hmst::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
 .hmst.on{color:#B45309}
+.mdmore{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;background:none;border:0;padding:4px 0;font:inherit;font-size:15px;font-weight:500;color:var(--blue);cursor:pointer}
+.mdbox{display:flex;flex-direction:column;gap:18px;border-top:1px solid var(--line2);padding-top:18px}
