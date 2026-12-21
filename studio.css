@@ -493,7 +493,6 @@ img.fade.ld{opacity:1}
 .vsh h2{font-size:18px;font-weight:600;color:var(--ink);flex:1}
 .vsi{width:32px;height:32px;border-radius:9px;background:#EEF4FC;color:var(--blue);display:flex;align-items:center;justify-content:center;flex:none}
 .vsi svg{width:18px;height:18px}
-.vpin{display:inline-flex;align-items:center;gap:4px;font-size:13px;color:var(--t3)}
 .vcount{font-size:14px;color:var(--t3)}
 .vintro{display:flex;gap:14px;align-items:stretch;background:#fff;border:0;border-radius:16px;padding:12px;text-align:start;font:inherit;color:inherit;cursor:pointer;box-shadow:0 1px 2px rgba(28,25,23,.06),0 6px 18px rgba(28,25,23,.06)}
 .vintro .vth{width:88px;flex:none}
