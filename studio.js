@@ -66,7 +66,7 @@ const W = {
     added: d => 'Added ' + d, listed: d => 'Listed ' + d, onRequest: 'Price on request', undo: 'Undo', today: 'today', yesterday: 'yesterday', daysAgo: n => n + ' days ago', weeksAgo: n => n === 1 ? '1 week ago' : n + ' weeks ago', monthsAgo: n => n === 1 ? '1 month ago' : n + ' months ago',
     rooms: 'rooms', room1: 'room', sqm: 'm²', floor: 'Floor', ground: 'Entrance level', groundShort: 'entrance', month: '/ month',
     add_h: 'Add a listing', edit_h: 'Edit listing', ai_h: 'Fill in the form for me', optTag: 'Optional', detailsH: 'Details', textH: 'Title and description', aiPh: 'Beautiful 4-room garden apartment in RBS A, Nachal Dolev 21…',
-    aiHelp: 'Paste your listing text or a link, or just say it out loud. We fill in the form below, then you check it and add photos.', send: 'Fill in the details',
+    aiHelp: 'Paste your listing or a link, or record yourself. We fill in the details below.', nudgeH: 'Add your photo', nudgeP: 'Buyers call agents they can see. Your photo shows on every listing.', nudgeB: 'Add photo', send: 'Fill in the details',
     record: 'Record', stop: 'Done', listening: 'Listening… describe the home', cancelRec: 'Cancel', shot: 'Screenshot', fill: 'Fill in the form', reading: 'Reading your listing…', orForm: 'Or fill in the form yourself below.',
     filled: 'Done. Check the details below.', filledPh: 'Done. Now add photos, then check the details.', aiFail: 'Couldn\'t read it. Try again.', aiNoneImg: 'Couldn\'t find listing details in this image. Try a screenshot of the listing itself.', aiNoneTxt: 'Couldn\'t find listing details in that text. Try pasting the full listing.', aiBlocked: 'That site blocks reading links. Paste the text or add a screenshot.',
     dup: (a, r, p, d) => 'Is this the same home as ' + a + ', ' + r + ', ' + p + ', added ' + d + '?', openThat: 'Open that one', different: 'No, it\'s different',
@@ -134,7 +134,7 @@ const W = {
     added: d => 'נוסף ' + d, listed: d => 'פורסם ' + d, onRequest: 'מחיר לפי בקשה', undo: 'ביטול', today: 'היום', yesterday: 'אתמול', daysAgo: n => 'לפני ' + n + ' ימים', weeksAgo: n => n === 1 ? 'לפני שבוע' : n === 2 ? 'לפני שבועיים' : 'לפני ' + n + ' שבועות', monthsAgo: n => n === 1 ? 'לפני חודש' : 'לפני ' + n + ' חודשים',
     rooms: 'חדרים', room1: 'חדר', sqm: 'מ״ר', floor: 'קומה', ground: 'קומת כניסה', groundShort: 'כניסה', month: 'לחודש',
     add_h: 'הוספת נכס', edit_h: 'עריכת הנכס', ai_h: 'מלאו לי את הטופס', optTag: 'לא חובה', detailsH: 'פרטים', textH: 'כותרת ותיאור', aiPh: 'דירת גן מהממת 4 חדרים ברמב״ש א׳, נחל דולב 21…',
-    aiHelp: 'הדביקו את טקסט המודעה או קישור, או פשוט אמרו אותו בקול. אנחנו נמלא את הטופס למטה, ואתם בודקים ומוסיפים תמונות.', send: 'מילוי הפרטים',
+    aiHelp: 'הדביקו את המודעה או קישור, או הקליטו את עצמכם. אנחנו נמלא את הפרטים למטה.', nudgeH: 'הוסיפו תמונה שלכם', nudgeP: 'קונים מתקשרים לסוכנים שהם רואים. התמונה שלכם מופיעה בכל נכס.', nudgeB: 'הוספת תמונה', send: 'מילוי הפרטים',
     record: 'הקלטה', stop: 'סיום', listening: 'מקשיבים… תארו את הנכס', cancelRec: 'ביטול', shot: 'צילום מסך', fill: 'מילוי הטופס', reading: 'קוראים את המודעה…', orForm: 'או מלאו את הטופס בעצמכם למטה.',
     filled: 'מוכן. בדקו את הפרטים למטה.', filledPh: 'מוכן. עכשיו הוסיפו תמונות, ואז בדקו את הפרטים.', aiFail: 'לא הצלחנו לקרוא. נסו שוב.', aiNoneImg: 'לא מצאנו פרטי נכס בתמונה הזו. נסו צילום מסך של המודעה עצמה.', aiNoneTxt: 'לא מצאנו פרטי נכס בטקסט. נסו להדביק את כל המודעה.', aiBlocked: 'האתר הזה חוסם קריאת קישורים. הדביקו את הטקסט או הוסיפו צילום מסך.',
     dup: (a, r, p, d) => 'האם זה אותו נכס כמו ' + a + ', ' + r + ', ' + p + ', שנוסף ' + d + '?', openThat: 'לפתיחת הנכס', different: 'לא, זה נכס אחר',
@@ -440,9 +440,13 @@ function counts() {
   }
   return s;
 }
+function photoNudge(w) {
+  if (S.me?.headshot_url) return '';
+  return `<div class="nudge"><span class="ava" style="width:48px;height:48px;flex:none">${IC.user}</span><div style="flex:1;min-width:0"><b>${esc(w.nudgeH)}</b><p>${esc(w.nudgeP)}</p></div><button class="btn pri sm" data-a="edit-details">${esc(w.nudgeB)}</button></div>`;
+}
 function vListings() {
   const w = t(), live = S.listings.filter(x => !x.is_draft), drafts = S.listings.filter(x => x.is_draft), f = S.filter, st = counts();
-  if (!S.listings.length) return header() + `<main>${topSwitch(0)}<div class="ptitle"><h1>${esc(w.my_h)}</h1><p>${esc(w.my_p)}</p></div>
+  if (!S.listings.length) return header() + `<main>${topSwitch(0)}<div class="ptitle"><h1>${esc(w.my_h)}</h1><p>${esc(w.my_p)}</p></div>${photoNudge(w)}
   <section class="card" style="padding:18px;display:flex;flex-direction:column;gap:12px;margin-top:4px"><h2 style="font-size:19px;font-weight:600;color:var(--ink)">${esc(w.em_h)}</h2><p style="font-size:15px;line-height:1.5;color:var(--t2)">${esc(w.em_p)}</p><a class="btn pri big full" href="#/add">${IC.plus}${esc(w.add_h)}</a><a class="btn ghost full" style="min-height:50px" href="#/import"><span style="color:#16A34A;display:flex">${IC.sheet}</span>${esc(w.csv)}</a><p class="help center" style="margin:0">${esc(w.csv_s)}</p></section></main>` + nav(0);
   const areas = [...new Set(live.map(x => x.neighborhood_id ? 'h' + x.neighborhood_id : x.city_id ? 'c' + x.city_id : null).filter(Boolean))];
   let L = live.filter(x => f.deal === 'all' ? true : f.deal === 'attn' ? !!attnOf(x) : f.deal === 'sold' ? x.status !== 'active' : x.status === 'active' && x.deal === f.deal);
@@ -453,7 +457,7 @@ function vListings() {
   const n = k => live.filter(x => k === 'attn' ? !!attnOf(x) : k === 'sold' ? x.status !== 'active' : x.status === 'active' && x.deal === k).length, many = live.length > 10;
   const chip = (k, label) => `<button class="chip" aria-pressed="${f.deal === k}" data-a="f-deal" data-v="${k}">${esc(label)}</button>`;
   const areaName = k => k[0] === 'h' ? pn(S.hoods.find(h => 'h' + h.id === k)) : pn(S.cities.find(c => 'c' + c.id === k));
-  return header() + `<main>${topSwitch(0)}<div class="ptitle"><h1>${esc(w.my_h)}</h1><p>${esc(w.my_p)}</p></div>
+  return header() + `<main>${topSwitch(0)}<div class="ptitle"><h1>${esc(w.my_h)}</h1><p>${esc(w.my_p)}</p></div>${photoNudge(w)}
   ${drafts.length ? `<button class="banner" data-a="drafts"><span class="dpill">${esc(w.draft)}</span><span style="flex:1;font-size:15px;font-weight:600;color:var(--ink)">${esc(w.drafts(drafts.length))}</span><span style="color:var(--blue);font-weight:600;font-size:15px">${esc(w.cont)}</span></button>` : ''}
   <section style="display:flex;flex-direction:column;gap:8px"><h2 class="sec-h">${esc(w.last7)}</h2><div class="card stats"><div><b>${st.v}</b><span>${esc(w.views)}</span></div><div><b>${st.c}</b><span>${esc(w.calls)}</span></div><div><b>${st.w}</b><span>${esc(w.wa)}</span></div></div></section>
   ${live.length ? `<div style="display:flex;flex-direction:column;gap:10px;margin-top:6px"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><h2 style="font-size:15px;font-weight:600;color:var(--ink)">${esc(w.nListings(L.length))}</h2><span style="display:flex;gap:4px">

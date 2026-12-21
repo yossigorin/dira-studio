@@ -471,3 +471,8 @@ img.fade.ld{opacity:1}
 /* Add a listing: the AI helper looks like a helper, not a form section (mock 20 Dec) */
 .fcard.aicard{background:#F2F7FE;border-color:#D4E5FA;box-shadow:none}
 .fcard.aicard .aibox textarea,.fcard.aicard .aibox{background:#fff}
+/* Add-photo nudge on My listings (21 Dec) */
+.nudge{display:flex;align-items:center;gap:12px;padding:14px;border-radius:14px;background:#F2F7FE;border:1px solid #D4E5FA}
+.nudge b{display:block;font-size:16px;font-weight:600;color:var(--ink)}
+.nudge p{margin:2px 0 0;font-size:14px;color:var(--t2);line-height:1.4}
+.nudge .btn.sm{min-height:40px;padding:0 14px;font-size:15px}
