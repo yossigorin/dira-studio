@@ -364,7 +364,8 @@ const pathOf = url => { const m = /\/object\/public\/photos\/(.+)$/.exec(url || 
 const rid = () => Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
 
 /* ---------- shell ---------- */
-const header = () => `<header class="top"><div class="row"><a class="wm" href="#/listings" aria-label="Dira Studio">${LOGO}<span class="st">Dira Studio<span class="by">${t().by}</span></span></a><a class="ddl" href="${CFG.site}/${S.lang}" target="_blank" rel="noopener">${esc(t().ddLink)}${IC.out}</a><a class="ava${location.hash.startsWith('#/profile') ? ' on' : ''}${adminCount() ? ' dot' : ''}" href="#/profile" aria-label="${esc(t().profile)}" ${location.hash.startsWith('#/profile') ? 'aria-current="page"' : ''}>${S.me?.headshot_url ? `<img src="${esc(S.me.headshot_url)}" alt="">` : IC.user}${adminCount() ? '<i class="adot" aria-hidden="true"></i>' : ''}</a></div></header>${S.me?.suspended ? `<div class="suspbar">${esc(t().suspNote)}</div>` : ''}`;
+const actBar = () => S.actAs ? `<div class="actbar" role="status"><span>${esc(S.lang === 'he' ? 'עובדים בתור' : 'Working as')} <b>${esc(S.me?.name || '')}</b></span><button data-a="act-exit">${esc(S.lang === 'he' ? 'חזרה לחשבון שלי' : 'Back to my account')}</button></div>` : '';
+const header = () => actBar() + `<header class="top"><div class="row"><a class="wm" href="#/listings" aria-label="Dira Studio">${LOGO}<span class="st">Dira Studio<span class="by">${t().by}</span></span></a><a class="ddl" href="${CFG.site}/${S.lang}" target="_blank" rel="noopener">${esc(t().ddLink)}${IC.out}</a><a class="ava${location.hash.startsWith('#/profile') ? ' on' : ''}${adminCount() ? ' dot' : ''}" href="#/profile" aria-label="${esc(t().profile)}" ${location.hash.startsWith('#/profile') ? 'aria-current="page"' : ''}>${S.me?.headshot_url ? `<img src="${esc(S.me.headshot_url)}" alt="">` : IC.user}${adminCount() ? '<i class="adot" aria-hidden="true"></i>' : ''}</a></div></header>${S.me?.suspended ? `<div class="suspbar">${esc(t().suspNote)}</div>` : ''}`;
 const adminCount = () => S.admin && S.aq ? (S.aq.flags || []).length + (S.aq.reports || []).length : 0;
 const NAVB = /[?&]navb\b/.test(location.search);
 const backHeader = (title, to = '#/listings') => `<header class="top"><div class="row back"><a class="iconbtn" href="${to}" aria-label="Back">${IC.back}</a><h1>${esc(title)}</h1></div></header>`;
@@ -677,7 +678,7 @@ function vProfile() {
   ${S.admin ? `<a class="card mi adminrow" href="#/admin" style="padding:14px"><span class="aico">${I('<path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/>')}</span><span style="flex:1;font-size:15px;font-weight:600">${esc(w.adminRow)}</span>${adminCount() ? `<span class="acount">${adminCount()}</span>` : ''}<span style="color:var(--t3);display:flex">${S.lang === 'he' ? '‹' : '›'}</span></a>` : ''}
   <section style="display:flex;flex-direction:column;gap:8px"><span class="sec-h">${esc(w.settingsH)}</span><div class="card" style="overflow:hidden">
   <div class="mi" style="padding:14px;cursor:default"><span style="width:40px;height:40px;border-radius:10px;background:#F5F5F4;display:flex;align-items:center;justify-content:center;flex:none">${I('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>')}</span><span style="flex:1;font-size:15px;font-weight:600">${esc(w.lang)}</span><div class="seg" style="grid-template-columns:1fr 1fr;width:150px"><button aria-pressed="${S.lang === 'en'}" data-a="lang" data-v="en">English</button><button aria-pressed="${S.lang === 'he'}" data-a="lang" data-v="he">עברית</button></div></div>
-  <button class="mi" data-a="signout" style="padding:14px"><span style="width:40px;height:40px;border-radius:10px;background:#F5F5F4;display:flex;align-items:center;justify-content:center;color:var(--t2);flex:none">${I('<path d="M15 4h4v16h-4M10 17l-5-5 5-5M5 12h11"/>')}</span><span style="flex:1;font-size:15px;font-weight:600">${esc(w.signout)}</span></button></div></section></main>` + nav(-1);
+  <button class="mi" data-a="signout" style="padding:14px"><span style="width:40px;height:40px;border-radius:10px;background:#F5F5F4;display:flex;align-items:center;justify-content:center;color:var(--t2);flex:none">${I('<path d="M15 4h4v16h-4M10 17l-5-5 5-5M5 12h11"/>')}</span><span style="flex:1;font-size:15px;font-weight:600">${esc(w.signout)}</span></button></div></section><p class="small center" style="margin:6px 0 0;color:var(--t3)"><a href="privacy.html" target="_blank" rel="noopener" style="color:inherit">${esc(S.lang === 'he' ? 'מדיניות פרטיות' : 'Privacy policy')}</a> · <a href="terms.html" target="_blank" rel="noopener" style="color:inherit">${esc(S.lang === 'he' ? 'תנאי שימוש' : 'Terms of use')}</a></p></main>` + nav(-1);
 }
 
 /* ---------- admin (Yossi): flags, reported listings, all agents ---------- */
@@ -714,6 +715,7 @@ function vAdminAgent(id) {
   return header() + `<main><div class="ptitle"><a href="#/admin" class="back">${S.lang === 'he' ? '→' : '←'} ${esc(w.adminH)}</a></div>
   <section class="card aitem"><div style="display:flex;gap:12px;align-items:center">${miniAva(a)}<div style="flex:1;min-width:0"><b style="font-size:18px">${esc(a.name || '')}</b>${a.suspended ? ` <span class="pill bad">${esc(w.suspended)}</span>` : ''}<p style="margin:2px 0 0;font-size:14px;color:var(--t2)">${esc(a.office || '')}</p></div></div>
   <p style="margin:0;font-size:14px;color:var(--t2)">${a.verified ? `${esc(w.licensed)} · <span dir="ltr">${esc(a.license_no || '')}</span> · <bdi dir="rtl">${esc(a.license_name || '')}</bdi>` : esc(w.notLicensed)}</p>${contactRow(a)}
+  <button class="btn pri" data-a="act-as" data-id="${a.id}">${IC.user}${esc(S.lang === 'he' ? 'עבודה בתור הסוכן' : 'Work as this agent')}</button><span class="help">${esc(S.lang === 'he' ? 'פותח את ה-Studio של הסוכן כדי להוסיף ולערוך נכסים בשבילו. כל מה שתעשו יופיע בחשבון שלו.' : 'Opens their Studio so you can add and edit listings for them. Everything you do shows up in their account.')}</span>
   ${a.suspended ? `<button class="btn ghost" data-a="ad-unsusp" data-id="${a.id}">${esc(w.unsuspend)}</button>` : `<button class="btn danger" data-a="ad-susp" data-id="${a.id}">${esc(w.suspend)}</button><span class="help">${esc(w.suspP)}</span>`}</section>
   <section class="asec"><span class="sec-h">${S.lang === 'he' ? 'נכסים' : 'Listings'} (${d.listings.length})</span><div class="card" style="overflow:hidden">${d.listings.map(l => `<div class="mi" style="padding:10px 14px;gap:12px;cursor:default">${l.photo ? `<img src="${esc(l.photo)}" alt="" style="width:48px;height:48px;border-radius:8px;object-fit:cover;flex:none">` : '<span style="width:48px;height:48px;border-radius:8px;background:var(--soft);flex:none"></span>'}<span style="flex:1;min-width:0;display:flex;flex-direction:column"><b style="font-size:15px">${esc([l.street, l.house_no].filter(Boolean).join(' ') || '—')}</b>${l.hidden ? `<span style="font-size:13px;color:#B91C1C">${esc(w.hiddenBy)}</span>` : ''}</span><button class="btn ${l.hidden ? 'ghost' : 'danger'} sm" data-a="ad-hide" data-id="${l.id}" data-v="${l.hidden ? '0' : '1'}">${esc(l.hidden ? w.showL : w.hideL)}</button></div>`).join('')}</div></section></main>` + nav(-1);
 }
@@ -1336,15 +1338,16 @@ async function copyGooglePhoto(url) {
   catch { try { await db.updateMe(S.me.id, { headshot_url: url }); S.me.headshot_url = url; } catch {} }
   render();
 }
-async function loadAll() {
-  const uid = S.session.user.id;
+async function loadAll(as) {
+  const self = S.session.user.id, uid = as || self; S.actAs = as || null;
   const [me, pl, ls] = await Promise.all([db.me(uid), S.cities.length ? null : db.places(), db.listings(uid)]);
   S.me = me; if (pl) { S.cities = pl.cities; S.hoods = pl.hoods; } S.listings = ls;
   try { S.posts = await db.posts(uid); } catch (e) { console.error(e); S.posts = []; }
   try { S.videos = await db.videos(uid); } catch (e) { console.error(e); S.videos = []; }
-  try { S.admin = await db.isAdmin(uid); S.queue = S.admin ? await db.reviewQueue() : []; } catch { S.admin = false; S.queue = []; }
+  try { S.admin = await db.isAdmin(self); S.queue = S.admin ? await db.reviewQueue() : []; } catch { S.admin = false; S.queue = []; }
+  if (as && !S.admin) return loadAll();
   if (S.admin) { try { S.aq = await db.adminQueue(); } catch (e) { console.error(e); S.aq = null; } }
-  const gm = S.session.user.user_metadata || {};
+  const gm = as ? {} : S.session.user.user_metadata || {};
   if (!S.me.name && (gm.full_name || gm.name)) S.me.name = gm.full_name || gm.name; // prefill from Google; saved with Your details
   const pic = gm.avatar_url || gm.picture;
   if (!S.me.headshot_url && pic && !FAKE) copyGooglePhoto(pic.replace(/=s\d+-c$/, '=s600-c'));
@@ -1643,6 +1646,8 @@ document.addEventListener('click', async e => {
     'pl-save': async () => { let u = ($('#pl-site')?.value || '').trim(); if (!/^[^\s.]+\.[^\s]{2,}$/.test(u.replace(/^https?:\/\//i, ''))) { $('#pl-site')?.classList.add('bad'); return toast(t().plWebBad); } if (!/^https?:\/\//i.test(u)) u = 'https://' + u; try { await db.updateMe(S.me.id, { post_link: 'web', website: u }); Object.assign(S.me, { post_link: 'web', website: u }); S.pl = null; render(); toast(t().saved); } catch (e) { console.error(e); toast(t().err); } },
     'ad-flag': () => adminDo('flag', id, false), 'ad-rdis': () => adminDo('report', id, false),
     'ad-hide': () => adminDo('hide_listing', id, el.dataset.v === '1'),
+    'act-as': async () => { S.loaded = false; render(); try { await loadAll(id); go('#/listings'); toast((S.lang === 'he' ? 'עובדים בתור ' : 'Working as ') + (S.me.name || '')); } catch (e) { console.error(e); toast(t().err); await loadAll(); } render(); },
+    'act-exit': async () => { S.loaded = false; render(); try { await loadAll(); } catch (e) { console.error(e); toast(t().err); } go('#/admin'); render(); },
     'ad-susp': () => { if (confirmSusp(id)) return; }, 'ad-unsusp': () => adminDo('suspend', id, false),
     'ad-susp-yes': () => { closeSheet(); adminDo('suspend', id, true); }
   }[a];
