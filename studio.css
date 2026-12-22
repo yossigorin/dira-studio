@@ -690,3 +690,10 @@ html.dsb.dform .app>main.aig{grid-column:1/-1;width:100%;max-width:640px;margin-
 .adtabs button[aria-selected=true]{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
 .adtabs .adn{background:#DC2626;color:#fff;font-size:12px;border-radius:999px;min-width:20px;height:20px;padding:0 6px;display:inline-flex;align-items:center;justify-content:center}
 .adtabs .adc{color:var(--t3);font-weight:500;font-size:14px}
+
+.adweek{display:flex;flex-direction:column;gap:8px;margin:2px 0 10px}.adwh{font-size:14px;font-weight:600;color:var(--t2)}
+.adwg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}.adwg div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 10px 9px;display:flex;flex-direction:column;gap:2px}
+.adwg b{font-size:22px;font-weight:600;color:var(--ink);line-height:1.1}.adwg span{font-size:12.5px;color:var(--t2);line-height:1.25}
+@media (max-width:560px){.adwg{display:flex;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px}.adwg::-webkit-scrollbar{display:none}.adwg div{flex:none;width:112px}}
+
+.adsort{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--t2)}.adsort select{font:inherit;font-size:14px;font-weight:500;color:var(--ink);border:1px solid var(--line);border-radius:10px;background:#fff;height:36px;padding:0 8px}
