@@ -198,7 +198,7 @@ const IC = {
   share: I('<path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M16 6l-4-4-4 4M12 2v13"/>', 18), copy: I('<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a1 1 0 0 1 1-1h10"/>', 18), undo: I('<path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/>', 20), chev: I('<path d="m6 9 6 6 6-6"/>', 14, 'stroke-width="2.4"'), big: I('<path d="m5 12 5 5 9-10"/>', 30, 'stroke-width="2.6"'), warn: I('<path d="M12 3.5 2.5 20h19z"/><path d="M12 10v4.5M12 17.5v.01"/>', 18)
 };
 IC.eyeOff = I('<path d="M3 3l18 18M10.6 6.1A10.4 10.4 0 0 1 12 6c6.4 0 10 6 10 6a17.6 17.6 0 0 1-3.2 3.8M6.6 6.6A17.4 17.4 0 0 0 2 12s3.6 6 10 6a10 10 0 0 0 4.4-1M9.9 9.9a3 3 0 0 0 4.2 4.2"/>');
-const LOGO = `<svg width="22" height="27" viewBox="18 10 90 110" aria-hidden="true" style="display:block;flex:none"><path fill-rule="evenodd" fill="#0A6CD6" d="M20 12H60A46 46 0 0 1 60 104H38L20 118ZM40 34H58A24 24 0 0 1 58 82H40Z"/></svg>`;
+const LOGO = `<svg width="22" height="27" viewBox="18 10 90 110" aria-hidden="true" style="display:block;flex:none"><path fill-rule="evenodd" fill="#1A66FF" d="M20 12H60A46 46 0 0 1 60 104H38L20 118ZM40 34H58A24 24 0 0 1 58 82H40Z"/></svg>`;
 const GOOGLE_G = `<svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.611 20.083H42V20H24v8h11.303c-1.649 4.657-6.08 8-11.303 8-6.627 0-12-5.373-12-12s5.373-12 12-12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4 12.955 4 4 12.955 4 24s8.955 20 20 20 20-8.955 20-20c0-1.341-.138-2.65-.389-3.917z"/><path fill="#FF3D00" d="m6.306 14.691 6.571 4.819C14.655 15.108 18.961 12 24 12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4 16.318 4 9.656 8.337 6.306 14.691z"/><path fill="#4CAF50" d="M24 44c5.166 0 9.86-1.977 13.409-5.192l-6.19-5.238A11.91 11.91 0 0 1 24 36c-5.202 0-9.619-3.317-11.283-7.946l-6.522 5.025C9.505 39.556 16.227 44 24 44z"/><path fill="#1976D2" d="M43.611 20.083H42V20H24v8h11.303a12.04 12.04 0 0 1-4.087 5.571l.003-.002 6.19 5.238C36.971 39.205 44 34 44 24c0-1.341-.138-2.65-.389-3.917z"/></svg>`;
 
 /* ---------- data layer ---------- */
@@ -392,7 +392,7 @@ function vSignup() {
   const fs = fromSite();
   return `<main style="padding:28px 24px 28px;gap:0">${fs ? `<a href="${CFG.site}/${S.lang}" class="backdd">${S.lang === 'he' ? '→' : '←'} ${esc(w.backDD)}</a>` : ''}
   <div style="display:flex;justify-content:center"><span class="wm" style="flex:none;font-size:20px">${LOGO}<span class="st">Dira Studio<span class="by">${w.by}</span></span></span></div>
-  <div class="empty-ill" aria-hidden="true" style="margin-top:36px;height:210px"><div class="ghostcard" style="top:24px;left:calc(50% - 155px);transform:rotate(-8deg);opacity:.7"><div class="p"></div><div class="l" style="width:40%"></div><div class="l" style="width:70%"></div></div><div class="ghostcard" style="top:24px;left:calc(50% + 5px);transform:rotate(8deg);opacity:.7"><div class="p"></div><div class="l" style="width:40%"></div><div class="l" style="width:70%"></div></div><div class="ghostcard" style="top:0;left:calc(50% - 75px);z-index:2"><div class="p" style="background:#DCE9F9"></div><div class="l" style="width:45%;background:#0A6CD6;opacity:.5"></div><div class="l" style="width:75%"></div><div class="l" style="width:55%"></div></div></div>
+  <div class="empty-ill" aria-hidden="true" style="margin-top:36px;height:210px"><div class="ghostcard" style="top:24px;left:calc(50% - 155px);transform:rotate(-8deg);opacity:.7"><div class="p"></div><div class="l" style="width:40%"></div><div class="l" style="width:70%"></div></div><div class="ghostcard" style="top:24px;left:calc(50% + 5px);transform:rotate(8deg);opacity:.7"><div class="p"></div><div class="l" style="width:40%"></div><div class="l" style="width:70%"></div></div><div class="ghostcard" style="top:0;left:calc(50% - 75px);z-index:2"><div class="p" style="background:#DCE9F9"></div><div class="l" style="width:45%;background:#1A66FF;opacity:.5"></div><div class="l" style="width:75%"></div><div class="l" style="width:55%"></div></div></div>
   <div class="ptitle center" style="margin-top:24px;gap:10px"><h1>${esc(fs ? w.fromSiteH : w.signup_h)}</h1><p style="font-size:17px">${esc(fs ? w.fromSiteP : w.signup_p)}</p><span style="align-self:center;display:inline-flex;align-items:center;gap:6px;margin-top:4px;font-size:15px;font-weight:600;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:6px 12px">${esc(w.founding)}<span style="font-size:12px;font-weight:600;color:#fff;background:var(--blue);border-radius:999px;padding:2px 8px;letter-spacing:.04em">PRO</span></span></div>
   <form data-form="email" style="display:flex;flex-direction:column;gap:12px;margin-top:auto;padding-top:28px">
   ${CFG.google ? `<button type="button" class="btn ghost big" data-a="google" style="border-color:#D6D2CC">${GOOGLE_G}${esc(w.google)}</button>` : ''}
@@ -1171,8 +1171,8 @@ const VMAX = 60, VBYTES = 48 * 1024 * 1024;
 const fmtDur = s => { s = Math.max(0, Math.round(s || 0)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
 function vStatus(v) {
   const w = t();
-  if (v.kind === 'about') { if (!v.on_page) return [w.v_stOff, '#A8A29E']; if (v.home_status === 'approved') return [w.v_stA, '#16A34A']; if (v.home_status === 'review') return [w.v_stIntroR, '#D97706']; if (v.home_status === 'rejected') return [w.v_stR, '#0A6CD6']; return [w.v_stC, '#0A6CD6']; }
-  return v.on_listing || v.on_page ? [w.v_stL, '#0A6CD6'] : [w.v_stApp, '#A8A29E'];
+  if (v.kind === 'about') { if (!v.on_page) return [w.v_stOff, '#A8A29E']; if (v.home_status === 'approved') return [w.v_stA, '#16A34A']; if (v.home_status === 'review') return [w.v_stIntroR, '#D97706']; if (v.home_status === 'rejected') return [w.v_stR, '#1A66FF']; return [w.v_stC, '#1A66FF']; }
+  return v.on_listing || v.on_page ? [w.v_stL, '#1A66FF'] : [w.v_stApp, '#A8A29E'];
 }
 const vThumb = (v, extra = '') => `<span class="vth"${extra}>${v.poster_url ? `<img src="${esc(v.poster_url)}" alt="" loading="lazy">` : ''}<span class="sh"></span><span class="tm" dir="ltr">${fmtDur(v.duration_s)}</span><span class="pl">${IC.play}</span>${v.title ? `<span class="vt">${esc(v.title)}</span>` : ''}</span>`;
 /* ---------- Buyers: buyer requests from Dira Deals (database functions agent_requests / agent_send_homes / agent_set_areas) ---------- */
@@ -1268,7 +1268,7 @@ function bSendSheet(id) {
   <p class="help" style="margin:0 2px 10px">${esc([r.r[0] && b.rooms(...r.r), r.max && b.upTo(bPrice(r)), r.hoods.length ? r.hoods.map(hoodN).join(', ') : b.areasAll].filter(Boolean).join(' · '))}</p>
   <h3 class="sec-h" style="margin:4px 2px">${esc(b.pick)}</h3>
   <div class="bpicks">${live.map(({ x, f }) => `<button class="bpick" aria-pressed="${sel.includes(x.id)}" data-a="b-pick" data-id="${x.id}"><img src="${esc(x.main_photo_url || x.photos?.[0] || '')}" alt=""><span class="bd"><b class="price">${esc(fmtPrice(x))}</b><span>${esc(addrLine(x))}</span><span class="m">${esc(metaLine(x))}</span>${f.txt ? `<span class="fit">${esc(f.txt)}</span>` : `<span class="fit no">${esc(b.outside)}</span>`}</span><span class="ck">${I('<path d="M20 6 9 17l-5-5"/>', 16)}</span></button>`).join('')}
-  <div class="bpick off">${I('<path d="M12 5v14M5 12h14"/>', 20)}<span class="bd"><b style="font-size:15px">${esc(b.offH)}</b></span><span class="spill" style="background:#EEF4FC;color:#0A6CD6">${esc(b.soon)}</span></div></div>
+  <div class="bpick off">${I('<path d="M12 5v14M5 12h14"/>', 20)}<span class="bd"><b style="font-size:15px">${esc(b.offH)}</b></span><span class="spill" style="background:#EEF3FF;color:#1A66FF">${esc(b.soon)}</span></div></div>
   <label class="fl" style="margin-top:10px"><span class="sec-h">${esc(b.note)}</span><textarea class="inp" id="bnote" rows="2" maxlength="200" placeholder="${esc(b.notePh)}" style="width:100%;padding:10px 12px;font:inherit;font-size:16px;border-radius:10px;border:1px solid var(--line);margin-top:6px;resize:none"></textarea></label>
   <button class="btn pri big full" style="margin-top:8px" data-a="b-go" ${sel.length ? '' : 'disabled'}>${esc(sel.length ? b.sendN(sel.length) : b.sendPick)}</button>
   <p class="help center" style="font-size:14px;margin:2px 8px 4px">${esc(b.sendHelp)}</p>`);
@@ -1547,7 +1547,7 @@ async function render() {
 }
 function celebrate(first) {
   if (!first || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const box = document.createElement('div'); box.className = 'confetti'; const C = ['#0A6CD6', '#16A34A', '#F59E0B', '#EF4444', '#8B5CF6', '#06B6D4'];
+  const box = document.createElement('div'); box.className = 'confetti'; const C = ['#1A66FF', '#16A34A', '#F59E0B', '#EF4444', '#8B5CF6', '#06B6D4'];
   box.innerHTML = Array.from({ length: 90 }, () => `<i style="left:${Math.random() * 100}%;background:${C[Math.random() * C.length | 0]};animation-duration:${1.6 + Math.random() * 1.6}s;animation-delay:${Math.random() * .5}s;width:${6 + Math.random() * 5}px"></i>`).join('');
   document.body.appendChild(box); setTimeout(() => box.remove(), 4000);
 }
