@@ -211,7 +211,7 @@ const real = {
   async verifyCode(email, token) { const { error } = await sb.auth.verifyOtp({ email, token, type: 'email' }); if (error) throw error; },
   async google() { const { error } = await sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.origin + location.pathname } }); if (error) throw error; },
   async signOut() { await sb.auth.signOut(); },
-  async me(uid) { const { data, error } = await sb.from('agents').select('id,slug,name,phone,whatsapp,office,license_no,license_name,license_city,suspended,post_link,website,headshot_url,logo_url,plan,plan_until,verified,bio_en,bio_he,languages,hidden').eq('id', uid).single(); if (error) throw error; return data; },
+  async me(uid) { const { data, error } = await sb.from('agents').select('id,slug,name,phone,whatsapp,office,license_no,license_name,license_city,suspended,post_link,website,headshot_url,logo_url,plan,plan_until,verified,bio_en,bio_he,languages,hidden,req_hoods').eq('id', uid).single(); if (error) throw error; return data; },
   async updateMe(uid, f) { const { error } = await sb.from('agents').update(f).eq('id', uid); if (error) throw error; },
   async slugAvailable(s) { const { data, error } = await sb.rpc('slug_available', { s }); if (error) throw error; return data; },
   async claimSlug(s) { const { data, error } = await sb.rpc('claim_slug', { s }); if (error) throw error; return data; },
@@ -243,7 +243,10 @@ const real = {
   async adminQueue() { const { data, error } = await sb.rpc('admin_queue'); if (error) throw error; return data; },
   async adminAgents(q) { const { data, error } = await sb.rpc('admin_agents', { q }); if (error) throw error; return data; },
   async adminAgent(aid) { const { data, error } = await sb.rpc('admin_agent', { aid }); if (error) throw error; return data; },
-  async adminSet(what, target, val) { const { error } = await sb.rpc('admin_set', { what, target, val }); if (error) throw error; }
+  async adminSet(what, target, val) { const { error } = await sb.rpc('admin_set', { what, target, val }); if (error) throw error; },
+  async buyerReqs(aid) { const { data, error } = await sb.rpc('agent_requests', { p_agent: aid }); if (error) throw error; return data || []; },
+  async sendHomes(rid, ids, note, aid) { const { error } = await sb.rpc('agent_send_homes', { p_request: rid, p_listings: ids, p_note: note || null, p_agent: aid }); if (error) throw error; },
+  async setAreas(hoods, aid) { const { error } = await sb.rpc('agent_set_areas', { p_hoods: hoods, p_agent: aid }); if (error) throw error; }
 };
 
 // In-memory stand-in for tests and demos (?fake). Same shape as the real layer.
@@ -284,7 +287,8 @@ const fake = (() => {
     async flagName(verdict, typed) { (D.flags ||= []).push({ verdict, typed }); persist(); },
     async adminQueue() { return D.aq || { flags: [], reports: [] }; },
     async adminAgents() { return D.aa || []; }, async adminAgent() { return D.ag || null; },
-    async adminSet(what, target, val) { (D.adminLog ||= []).push([what, target, val]); persist(); }
+    async adminSet(what, target, val) { (D.adminLog ||= []).push([what, target, val]); persist(); },
+    async buyerReqs() { return null; }, async sendHomes() {}, async setAreas(h) { D.agent.req_hoods = h; persist(); }
   };
 })();
 const db = FAKE ? fake : real;
@@ -1155,13 +1159,13 @@ function vStatus(v) {
   return v.on_listing || v.on_page ? [w.v_stL, '#0A6CD6'] : [w.v_stApp, '#A8A29E'];
 }
 const vThumb = (v, extra = '') => `<span class="vth"${extra}>${v.poster_url ? `<img src="${esc(v.poster_url)}" alt="" loading="lazy">` : ''}<span class="sh"></span><span class="tm" dir="ltr">${fmtDur(v.duration_s)}</span><span class="pl">${IC.play}</span>${v.title ? `<span class="vt">${esc(v.title)}</span>` : ''}</span>`;
-/* ---------- Buyers (MOCK 22 Dec: buyer requests, fake data until approved) ---------- */
+/* ---------- Buyers: buyer requests from Dira Deals (database functions agent_requests / agent_send_homes / agent_set_areas) ---------- */
 const BWT = {
   en: { tab: 'Buyers', h: 'Buyers', p: "Active requests from Dira Deals buyers in your areas. Reply with matching homes and get the buyer's details when they pick one.",
     areas: 'Your areas', areasAll: 'All of Beit Shemesh', change: 'Change', all: 'All', fNew: 'New', fSent: 'Sent', fInt: 'Interested',
     buyer: n => 'Buyer #' + n, toBuy: 'To buy', toRent: 'To rent', isNew: 'New', rooms: (a, b) => b && b !== a ? `${a}–${b} rooms` : `${a}+ rooms`, upTo: p => 'up to ' + p, perMonth: '/month',
     move: { m3: 'Moving in the next 3 months', m6: 'Moving in 3–6 months', m12: 'Moving in 6–12 months', look: 'Just looking' },
-    where: { il: 'In Israel', abroad: 'Abroad' }, mort: { ok: 'Mortgage approved', cash: 'Paying cash', no: 'No mortgage approval yet' },
+    where: { il: 'In Israel', abroad: 'Abroad' }, mort: { ok: 'Mortgage approved', cash: 'Paying cash', no: 'No mortgage approval yet', ns: 'Not sure about the mortgage' }, empty: 'No buyer requests in your areas right now. We\'ll email you when one comes in.', full: 'Five agents already replied to this request.',
     replied: (n, m) => `${n} of ${m} agents replied`, send: 'Send homes', sentL: (n, d) => `You sent ${n} homes · ${d}`, waiting: 'Waiting for the buyer to choose.', more: 'Send more',
     intH: (nm, a) => `${nm} is interested in ${a}`, intP: 'You now have each other\'s details. Reach out today.', call: 'Call', wa: 'WhatsApp',
     sH: n => 'Send homes to Buyer #' + n, pick: 'Pick up to 3 of your homes', fits: 'Fits', fArea: 'area', fRooms: 'rooms', fPrice: 'price', outside: 'Not what they asked for',
@@ -1173,7 +1177,7 @@ const BWT = {
     areas: 'האזורים שלכם', areasAll: 'כל בית שמש', change: 'שינוי', all: 'הכל', fNew: 'חדשים', fSent: 'נשלחו', fInt: 'מתעניינים',
     buyer: n => 'קונה #' + n, toBuy: 'לקנייה', toRent: 'לשכירות', isNew: 'חדש', rooms: (a, b) => b && b !== a ? `\u2066${a}–${b}\u2069 חדרים` : `\u2066${a}+\u2069 חדרים`, upTo: p => 'עד ' + p, perMonth: '/חודש',
     move: { m3: 'עוברים בשלושת החודשים הקרובים', m6: 'עוברים בעוד 3–6 חודשים', m12: 'עוברים בעוד 6–12 חודשים', look: 'רק מסתכלים' },
-    where: { il: 'בארץ', abroad: 'בחו״ל' }, mort: { ok: 'משכנתא מאושרת', cash: 'משלמים במזומן', no: 'עוד בלי אישור משכנתא' },
+    where: { il: 'בארץ', abroad: 'בחו״ל' }, mort: { ok: 'משכנתא מאושרת', cash: 'משלמים במזומן', no: 'עוד בלי אישור משכנתא', ns: 'לא בטוחים לגבי משכנתא' }, empty: 'אין כרגע בקשות של קונים באזורים שלכם. נשלח לכם מייל כשתגיע אחת.', full: 'חמישה סוכנים כבר ענו לבקשה הזו.',
     replied: (n, m) => `${n} מתוך ${m} סוכנים ענו`, send: 'שליחת נכסים', sentL: (n, d) => `שלחתם ${n} נכסים · ${d}`, waiting: 'מחכים שהקונה יבחר.', more: 'שליחת עוד',
     intH: (nm, a) => `${nm} מתעניינת ב${a}`, intP: 'עכשיו יש לכם את הפרטים אחד של השני. כדאי ליצור קשר היום.', call: 'שיחה', wa: 'וואטסאפ',
     sH: n => 'שליחת נכסים לקונה #' + n, pick: 'בחרו עד 3 נכסים שלכם', fits: 'מתאים', fArea: 'אזור', fRooms: 'חדרים', fPrice: 'מחיר', outside: 'לא מה שביקשו',
@@ -1184,31 +1188,44 @@ const BWT = {
 };
 const bw = () => BWT[S.lang === 'he' ? 'he' : 'en'];
 const fmtIls = n => '₪' + n.toLocaleString('en-US');
-S.bf = 'all'; S.areas = { mode: 'all', hoods: [1, 4] };
-S.breq = [
+S.bf = 'all'; S.areas = { mode: 'all', hoods: [] };
+const SAMPLE_BREQ = [
   { n: 214, deal: 'sale', hoods: [1, 4], r: [4, 5], max: 2800000, must: ['safe_room', 'elevator', 'parking'], move: 'm6', where: 'abroad', mort: 'ok', ago: 'h2', rep: 1, st: 'new',
     note: { en: 'Family of 6, need to be walking distance to shuls. Ground floor or elevator.', he: 'משפחה של 6, צריכים מרחק הליכה מבתי כנסת. קומת קרקע או מעלית.' } },
   { n: 209, deal: 'rent', hoods: [1], r: [3, 4], max: 7500, must: ['balcony'], move: 'm3', where: 'il', mort: null, ago: 'h5', rep: 0, st: 'new' },
   { n: 205, deal: 'sale', hoods: [5, 6], r: [5], max: 3600000, must: ['garden', 'safe_room'], move: 'm12', where: 'abroad', mort: 'cash', ago: 'd2', rep: 3, st: 'sent', sent: 2, sentAgo: 'd2', homes: ['l4', 'l3'] },
   { n: 198, deal: 'sale', hoods: [1], r: [4], max: 2400000, must: ['safe_room'], move: 'm3', where: 'il', mort: 'ok', ago: 'd4', rep: 4, st: 'int', who: { en: 'Dana', he: 'דנה' }, home: 'l2', phone: '054-772-1930' }
 ];
+S.breq = FAKE ? SAMPLE_BREQ : [];
+const agoT = iso => { const m = Math.floor((Date.now() - new Date(iso).getTime()) / 6e4), he = S.lang === 'he'; if (m < 60) return he ? 'עכשיו' : 'Just now'; const h = Math.floor(m / 60); if (h < 24) return he ? (h === 1 ? 'לפני שעה' : h === 2 ? 'לפני שעתיים' : `לפני ${h} שעות`) : (h === 1 ? '1 hour ago' : `${h} hours ago`); return ago(iso); };
+const MV = ['m3', 'm6', 'm12', 'look'], MO = ['ok', 'no', 'cash', 'ns'];
+function mapReq(x) {
+  const sent = x.sent || [], sh = sent.find(h => h.choice === 'share');
+  return { n: x.id, deal: x.deal, hoods: x.hoods || [], r: [x.rooms_min ?? x.rooms_max, x.rooms_max], max: x.budget_max, must: x.must || [], move: MV[x.move_when], where: x.now_where, mort: x.deal === 'sale' ? MO[x.mortgage] : null,
+    agoTxt: agoT(x.created_at), rep: x.agents_replied || 0, st: x.buyer ? 'int' : sent.length ? 'sent' : 'new', note: x.note || '', mine: x.in_my_hoods,
+    homes: sent.map(h => h.listing_id), sent: sent.length, sentAgoTxt: sent.length ? agoT(sent[sent.length - 1].created_at) : '',
+    who: x.buyer ? x.buyer.first_name : '', phone: x.buyer?.phone || '', email: x.buyer?.email || '', home: sh?.listing_id };
+}
+async function loadBuyers() {
+  try { const d = await db.buyerReqs(S.actAs || undefined); if (d) { S.breq = d.map(mapReq); S.breqAt = Date.now(); if (['buyers', 'listings'].includes((location.hash || '#/listings').split('/')[1])) render(); } } catch (e) { console.error(e); }
+}
 const MUSTN = { en: { safe_room: 'Safe room', elevator: 'Elevator', parking: 'Parking', balcony: 'Balcony', garden: 'Garden' }, he: { safe_room: 'ממ״ד', elevator: 'מעלית', parking: 'חניה', balcony: 'מרפסת', garden: 'גינה' } };
 const hoodN = id => pn(S.hoods.find(h => h.id === id));
 const bPrice = r => r.deal === 'rent' ? fmtIls(r.max) + bw().perMonth : (r.max >= 1e6 ? '₪' + (r.max / 1e6).toFixed(r.max % 1e5 ? 2 : 1).replace(/0$/, '') + (S.lang === 'he' ? ' מיליון' : 'M') : fmtIls(r.max));
 function reqCard(r) {
   const b = bw(), L = S.lang === 'he' ? 'he' : 'en';
   const facts = [b.move[r.move], b.where[r.where], r.mort ? b.mort[r.mort] : ''].filter(Boolean);
-  const x = r.home && S.listings.find(l => l.id === r.home);
-  const foot = r.st === 'int' ? `<div class="bint"><div class="bint-h">${I('<path d="M20 6 9 17l-5-5"/>', 18)}<b>${esc(b.intH(r.who[L], x ? addrLine(x) : ''))}</b></div><p>${esc(b.intP)}</p><div class="bint-c"><span class="bph" dir="ltr">${esc(r.phone)}</span><span style="display:flex;gap:8px"><a class="btn sm bwa" href="#">${esc(b.wa)}</a><a class="btn ghost sm" href="#">${esc(b.call)}</a></span></div></div>`
-    : r.st === 'sent' ? `<div class="bfoot"><span class="bsent">${I('<path d="M20 6 9 17l-5-5"/>', 16)}${esc(b.sentL(r.sent, b.ago[r.sentAgo]))}</span><div class="bsh">${(r.homes || []).map(hid => { const x = S.listings.find(l => l.id === hid); return x ? `<span class="bsh1"><img src="${esc(x.main_photo_url || '')}" alt=""><span><b class="price">${esc(fmtPrice(x))}</b><small>${esc(addrLine(x))}</small></span></span>` : ''; }).join('')}</div><div class="bfoot row"><span class="help" style="font-size:14px">${esc(b.waiting)}</span>${(r.homes || []).length < 3 ? `<button class="btn ghost sm" data-a="b-send" data-id="${r.n}">${esc(b.more)}</button>` : ''}</div></div>`
+  const x = r.home && S.listings.find(l => l.id === r.home), who = typeof r.who === 'string' ? r.who : r.who?.[L], waNum = String(r.phone || '').replace(/\D/g, '').replace(/^0/, '972');
+  const foot = r.st === 'int' ? `<div class="bint"><div class="bint-h">${I('<path d="M20 6 9 17l-5-5"/>', 18)}<b>${esc(b.intH(who, x ? addrLine(x) : ''))}</b></div><p>${esc(b.intP)}</p><div class="bint-c"><span class="bph" dir="ltr">${esc(r.phone || r.email || '')}</span><span style="display:flex;gap:8px">${r.phone ? `<a class="btn sm bwa" href="https://wa.me/${waNum}" target="_blank" rel="noopener">${esc(b.wa)}</a><a class="btn ghost sm" href="tel:${esc(String(r.phone).replace(/[^\d+]/g, ''))}">${esc(b.call)}</a>` : ''}${r.email ? `<a class="btn ghost sm" href="mailto:${esc(r.email)}">${esc(S.lang === 'he' ? 'מייל' : 'Email')}</a>` : ''}</span></div></div>`
+    : r.st === 'sent' ? `<div class="bfoot"><span class="bsent">${I('<path d="M20 6 9 17l-5-5"/>', 16)}${esc(b.sentL(r.sent, r.sentAgoTxt || b.ago[r.sentAgo]))}</span><div class="bsh">${(r.homes || []).map(hid => { const x = S.listings.find(l => l.id === hid); return x ? `<span class="bsh1"><img src="${esc(x.main_photo_url || '')}" alt=""><span><b class="price">${esc(fmtPrice(x))}</b><small>${esc(addrLine(x))}</small></span></span>` : ''; }).join('')}</div><div class="bfoot row"><span class="help" style="font-size:14px">${esc(b.waiting)}</span>${(r.homes || []).length < 3 ? `<button class="btn ghost sm" data-a="b-send" data-id="${r.n}">${esc(b.more)}</button>` : ''}</div></div>`
     : `<div class="bfoot row"><span class="help" style="font-size:14px">${esc(b.replied(r.rep, 5))}</span><button class="btn pri sm" data-a="b-send" data-id="${r.n}">${esc(b.send)}</button></div>`;
   return `<article class="card breq${r.st === 'new' ? ' isnew' : ''}">
-    <div class="bh"><b>${esc(b.buyer(r.n))}</b><span class="spill ${r.deal === 'rent' ? 'brent' : 'bbuy'}">${esc(r.deal === 'rent' ? b.toRent : b.toBuy)}</span>${r.st === 'new' ? `<span class="spill new">${esc(b.isNew)}</span>` : ''}<span class="bago">${esc(b.ago[r.ago])}</span></div>
-    <div class="bmain"><bdi>${esc(b.rooms(...r.r))}</bdi> · <bdi>${esc(b.upTo(bPrice(r)))}</bdi></div>
-    <div class="barea">${I('<path d="M12 21s-7-6.1-7-11.5A7 7 0 0 1 19 9.5C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>', 16)}${esc(r.hoods.map(hoodN).join(', '))}</div>
-    <div class="bmust">${r.must.map(m => `<span>${esc(MUSTN[L][m])}</span>`).join('')}</div>
+    <div class="bh"><b>${esc(b.buyer(r.n))}</b><span class="spill ${r.deal === 'rent' ? 'brent' : 'bbuy'}">${esc(r.deal === 'rent' ? b.toRent : b.toBuy)}</span>${r.st === 'new' ? `<span class="spill new">${esc(b.isNew)}</span>` : ''}<span class="bago">${esc(r.agoTxt || b.ago[r.ago])}</span></div>
+    <div class="bmain">${[r.r[0] ? `<bdi>${esc(b.rooms(...r.r))}</bdi>` : '', r.max ? `<bdi>${esc(b.upTo(bPrice(r)))}</bdi>` : ''].filter(Boolean).join(' · ') || esc(r.deal === 'rent' ? b.toRent : b.toBuy)}</div>
+    <div class="barea">${I('<path d="M12 21s-7-6.1-7-11.5A7 7 0 0 1 19 9.5C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>', 16)}${esc(r.hoods.length ? r.hoods.map(hoodN).join(', ') : b.areasAll)}</div>
+    <div class="bmust">${r.must.map(m => `<span>${esc(MUSTN[L][m] || t().feat?.[m] || m)}</span>`).join('')}</div>
     <ul class="bfacts">${facts.map(f => `<li>${esc(f)}</li>`).join('')}</ul>
-    ${r.note ? `<p class="bnote">${esc(r.note[L])}</p>` : ''}
+    ${r.note ? `<p class="bnote">${esc(typeof r.note === 'string' ? r.note : r.note[L])}</p>` : ''}
     ${foot}</article>`;
 }
 function vBuyers() {
@@ -1220,23 +1237,23 @@ function vBuyers() {
   return header() + `<main><div class="ptitle"><h1>${esc(b.h)}</h1><p>${esc(b.p)}</p></div>
   <p class="bareas">${I('<path d="M12 21s-7-6.1-7-11.5A7 7 0 0 1 19 9.5C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>', 18)}<span>${esc(b.areas)}: <b>${esc(ar)}</b></span><a href="#/areas">${esc(b.change)}</a></p>
   <div class="chips scroll">${chip('all', b.all + ' ' + R.length)}${chip('new', b.fNew + ' ' + n('new'))}${chip('sent', b.fSent + ' ' + n('sent'))}${chip('int', b.fInt + ' ' + n('int'))}</div>
-  <div class="breqs">${L.map(reqCard).join('')}</div></main>` + nav(3);
+  <div class="breqs">${L.length ? L.map(reqCard).join('') : `<div class="card" style="padding:20px;text-align:center"><p class="help" style="margin:0">${esc(b.empty)}</p></div>`}</div></main>` + nav(3);
 }
 function bFit(x, r) {
-  const b = bw(), okA = r.hoods.includes(x.neighborhood_id), okR = x.rooms >= r.r[0] && x.rooms <= (r.r[1] || 99), okP = x.deal === r.deal && x.price <= r.max;
+  const b = bw(), okA = r.hoods.includes(x.neighborhood_id), okR = !r.r[0] || (x.rooms >= r.r[0] && x.rooms <= (r.r[1] || 99)), okP = x.deal === r.deal && (!r.max || x.price <= r.max);
   const fits = [okA && b.fArea, okR && b.fRooms, okP && b.fPrice].filter(Boolean);
   return { score: fits.length + (x.deal === r.deal ? 1 : -9), txt: x.deal !== r.deal || fits.length < 2 ? '' : b.fits + ': ' + fits.join(', ') };
 }
 function bSendSheet(id) {
   const b = bw(), r = S.breq.find(q => q.n === +id); S.bpick = S.bpick?.id === r.n ? S.bpick : { id: r.n, sel: [] };
-  const live = S.listings.filter(l => !l.is_draft && l.status === 'active' && !(r.homes || []).includes(l.id)).map(x => ({ x, f: bFit(x, r) })).sort((a, z) => z.f.score - a.f.score);
+  const live = S.listings.filter(l => !l.is_draft && l.status === 'active' && l.publish !== false && !l.hidden_by_admin && !(r.homes || []).includes(l.id)).map(x => ({ x, f: bFit(x, r) })).sort((a, z) => z.f.score - a.f.score);
   const sel = S.bpick.sel;
   sheet(`<h2 style="font-size:20px;font-weight:700;margin:2px 2px 2px;color:var(--ink)">${esc(b.sH(r.n))}</h2>
-  <p class="help" style="margin:0 2px 10px">${esc(b.rooms(...r.r))} · ${esc(b.upTo(bPrice(r)))} · ${esc(r.hoods.map(hoodN).join(', '))}</p>
+  <p class="help" style="margin:0 2px 10px">${esc([r.r[0] && b.rooms(...r.r), r.max && b.upTo(bPrice(r)), r.hoods.length ? r.hoods.map(hoodN).join(', ') : b.areasAll].filter(Boolean).join(' · '))}</p>
   <h3 class="sec-h" style="margin:4px 2px">${esc(b.pick)}</h3>
   <div class="bpicks">${live.map(({ x, f }) => `<button class="bpick" aria-pressed="${sel.includes(x.id)}" data-a="b-pick" data-id="${x.id}"><img src="${esc(x.main_photo_url || x.photos?.[0] || '')}" alt=""><span class="bd"><b class="price">${esc(fmtPrice(x))}</b><span>${esc(addrLine(x))}</span><span class="m">${esc(metaLine(x))}</span>${f.txt ? `<span class="fit">${esc(f.txt)}</span>` : `<span class="fit no">${esc(b.outside)}</span>`}</span><span class="ck">${I('<path d="M20 6 9 17l-5-5"/>', 16)}</span></button>`).join('')}
   <div class="bpick off">${I('<path d="M12 5v14M5 12h14"/>', 20)}<span class="bd"><b style="font-size:15px">${esc(b.offH)}</b></span><span class="spill" style="background:#EEF4FC;color:#0A6CD6">${esc(b.soon)}</span></div></div>
-  <label class="fl" style="margin-top:10px"><span class="sec-h">${esc(b.note)}</span><textarea class="inp" rows="2" maxlength="200" placeholder="${esc(b.notePh)}" style="width:100%;padding:10px 12px;font:inherit;font-size:16px;border-radius:10px;border:1px solid var(--line);margin-top:6px;resize:none"></textarea></label>
+  <label class="fl" style="margin-top:10px"><span class="sec-h">${esc(b.note)}</span><textarea class="inp" id="bnote" rows="2" maxlength="200" placeholder="${esc(b.notePh)}" style="width:100%;padding:10px 12px;font:inherit;font-size:16px;border-radius:10px;border:1px solid var(--line);margin-top:6px;resize:none"></textarea></label>
   <button class="btn pri big full" style="margin-top:8px" data-a="b-go" ${sel.length ? '' : 'disabled'}>${esc(sel.length ? b.sendN(sel.length) : b.sendPick)}</button>
   <p class="help center" style="font-size:14px;margin:2px 8px 4px">${esc(b.sendHelp)}</p>`);
 }
@@ -1482,7 +1499,7 @@ async function render() {
     case 'posts': html = vPosts(); break;
     case 'profile': html = vProfile(); break;
     case 'videos': html = vVideos(); break;
-    case 'buyers': html = vBuyers(); break;
+    case 'buyers': if (!FAKE && Date.now() - (S.breqAt || 0) > 60000) { S.breqAt = Date.now(); loadBuyers(); } html = vBuyers(); break;
     case 'areas': html = vAreas(); break;
     case 'vnew': html = vVidForm(); break;
     case 'vedit': html = vVidForm(id); break;
@@ -1547,6 +1564,8 @@ async function loadAll(as) {
   const pic = gm.avatar_url || gm.picture;
   if (!S.me.headshot_url && pic && !FAKE) copyGooglePhoto(pic.replace(/=s\d+-c$/, '=s600-c'));
   S.events = await db.events(ls.filter(x => !x.is_draft).map(x => x.id));
+  const rh = S.me.req_hoods || []; S.areas = { mode: rh.length ? 'some' : 'all', hoods: [...rh] };
+  loadBuyers();
   if (!as) ownerCookie(self);
   S.loaded = true;
 }
@@ -1804,8 +1823,11 @@ document.addEventListener('click', async e => {
     'f-deal': () => { S.filter.deal = el.dataset.v; render(); }, manual: () => { S.form.manual = true; render(); }, 'ai-open': () => { S.form.aiOpen = true; render(); },
     'b-f': () => { S.bf = el.dataset.v; render(); }, 'b-send': () => { S.bpick = null; bSendSheet(id); },
     'b-pick': () => { const P = S.bpick, i = P.sel.indexOf(id); if (i >= 0) P.sel.splice(i, 1); else if (P.sel.length < 3) P.sel.push(id); bSendSheet(P.id); },
-    'b-go': () => { const r = S.breq.find(q => q.n === S.bpick.id); r.st = 'sent'; r.homes = [...(r.homes || []), ...S.bpick.sel.filter(x => !(r.homes || []).includes(x))]; r.sent = r.homes.length; r.sentAgo = 'h2'; r.ago = r.ago; closeSheet(); render(); toast(bw().sentT); },
-    'ar-mode': () => { S.areas.mode = el.dataset.v; render(); }, 'ar-hood': () => { const H = S.areas.hoods, v = +id, i = H.indexOf(v); i >= 0 ? H.splice(i, 1) : H.push(v); render(); }, 'ar-save': () => { go('#/buyers'); toast(bw().saved); },
+    'b-go': async () => { const r = S.breq.find(q => q.n === S.bpick.id), sel = [...S.bpick.sel], note = document.getElementById('bnote')?.value || ''; el.disabled = true;
+      try { await db.sendHomes(r.n, sel, note, S.actAs || undefined); } catch (e) { console.error(e); el.disabled = false; toast(/full/.test(e.message) ? bw().full : t().err); return; }
+      if (FAKE) { r.st = 'sent'; r.homes = [...(r.homes || []), ...sel]; r.sent = r.homes.length; r.sentAgo = 'h2'; } else await loadBuyers();
+      closeSheet(); render(); toast(bw().sentT); },
+    'ar-mode': () => { S.areas.mode = el.dataset.v; render(); }, 'ar-hood': () => { const H = S.areas.hoods, v = +id, i = H.indexOf(v); i >= 0 ? H.splice(i, 1) : H.push(v); render(); }, 'ar-save': async () => { const h = S.areas.mode === 'all' ? [] : [...S.areas.hoods]; try { await db.setAreas(h, S.actAs || undefined); S.me.req_hoods = h; } catch (e) { console.error(e); toast(t().err); return; } go('#/buyers'); toast(bw().saved); loadBuyers(); },
     deal: () => { F.deal = el.dataset.v; render(); F.is_draft ? scheduleSave() : (F.dirty = true); },
     'md-open': () => { F.mdOpen = true; render(); },
     'md-close': () => { F.mdOpen = false; render(); },
