@@ -677,3 +677,10 @@ html.dsb.dform .app>main.aig{grid-column:1/-1;width:100%;max-width:640px;margin-
 .aidone-b button{align-self:flex-start;background:none;border:0;color:var(--blue);font-weight:600;font-size:14px;cursor:pointer;padding:2px 0}
 .bsh{display:flex;flex-direction:column;gap:6px;margin:4px 0}.bsh1{display:flex;gap:10px;align-items:center}.bsh1 img{width:48px;height:40px;border-radius:6px;object-fit:cover;flex:none}.bsh1>span{display:flex;flex-direction:column;min-width:0}.bsh1 b{font-size:15px}.bsh1 small{font-size:13px;color:var(--t3)}
 .bfoot .bfoot.row{border-top:0;padding-top:0;margin-top:0}
+
+/* Admin: buyers with no answer */
+.ush{font-size:20px;font-weight:600;color:var(--ink);display:flex;align-items:center;gap:8px;margin:0}.ush span{font-size:13px;font-weight:600;background:#FEF3C7;color:#B45309;border-radius:999px;min-width:22px;height:22px;padding:0 7px;display:inline-flex;align-items:center;justify-content:center}
+.ucard{gap:12px}.ucard .uh{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.ucard .uh b{display:block;font-size:19px;font-weight:600;color:var(--ink)}
+.ucard .ukind{display:block;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--blue);margin-top:2px}.ucard .uago{font-size:14px;color:var(--t2);white-space:nowrap}
+.ucard .ulines{display:flex;flex-direction:column;gap:2px}.ucard .ulines span{font-size:16px;color:var(--ink)}.ucard .ulines span+span{color:var(--t2);font-size:15px}
+.ucard .ust{display:flex;flex-direction:column;gap:1px;background:#FFF7ED;border-radius:10px;padding:10px 12px}.ucard .ust b{font-size:14px;font-weight:600;color:#B45309}.ucard .ust span{font-size:14px;color:#9A3412}
