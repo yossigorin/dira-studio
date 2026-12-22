@@ -661,3 +661,18 @@ html[dir=rtl] .gate-back .ar{transform:scaleX(-1)}
 .bpick .ck{width:24px;height:24px;border-radius:7px;border:1.5px solid #D6D3D1;flex:none;display:flex;align-items:center;justify-content:center;color:transparent}
 .bpick[aria-pressed=true]{border-color:var(--blue);background:#F5F9FE}.bpick[aria-pressed=true] .ck{background:var(--blue);border-color:var(--blue);color:#fff}
 .bpick.off{border-style:dashed;color:var(--t3);cursor:default}.bpick.off svg{margin:0 22px;color:var(--t4)}
+/* AI-first add (mock 22 Dec) */
+main.aig{gap:14px;padding-top:28px}
+.aig-card{background:linear-gradient(180deg,#F3F8FE,#fff 70%);border:1px solid #D6E5F6;border-radius:18px;padding:22px 18px 18px;display:flex;flex-direction:column;gap:12px}
+.aig-i{width:44px;height:44px;border-radius:12px;background:#fff;color:var(--blue);display:flex;align-items:center;justify-content:center;box-shadow:0 1px 3px rgba(10,108,214,.18)}
+.aig-card h2{font-size:24px;font-weight:700;color:var(--ink);letter-spacing:-.01em}
+.aig-card>p{font-size:15px;line-height:1.5;color:var(--t2)}
+.aig-tips{display:flex;flex-wrap:wrap;gap:6px}.aig-tips span{font-size:13px;font-weight:500;color:#0A55A8;background:#fff;border:1px solid #CFE0F4;border-radius:999px;padding:4px 10px}
+.aig-t{width:100%;border:1.5px solid #CFE0F4;border-radius:12px;padding:12px 14px;font:inherit;font-size:16px;line-height:1.45;color:var(--ink);background:#fff;resize:vertical;min-height:150px}
+.aig-t:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(10,108,214,.15)}
+.aig-b{display:grid;grid-template-columns:auto 1fr;gap:8px}
+.aig-or{align-self:center;background:none;border:0;color:var(--blue);font-weight:600;font-size:16px;padding:10px;cursor:pointer;text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(10,108,214,.35)}
+html.dsb.dform .app>main.aig{grid-column:1/-1;width:100%;max-width:640px;margin-inline:auto}
+.aidone{display:flex;align-items:center;gap:10px;background:#F0FAF4;border:1px solid #CDEBD8;border-radius:14px;padding:12px 14px;color:#166534}
+.aidone svg{flex:none}.aidone span{flex:1;font-size:15px;font-weight:500;color:var(--ink);line-height:1.4}
+.aidone button{background:none;border:0;color:var(--blue);font-weight:600;font-size:14px;cursor:pointer;white-space:nowrap;padding:4px 0}
