@@ -697,3 +697,5 @@ html.dsb.dform .app>main.aig{grid-column:1/-1;width:100%;max-width:640px;margin-
 @media (max-width:560px){.adwg{display:flex;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px}.adwg::-webkit-scrollbar{display:none}.adwg div{flex:none;width:112px}}
 
 .adsort{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--t2)}.adsort select{font:inherit;font-size:14px;font-weight:500;color:var(--ink);border:1px solid var(--line);border-radius:10px;background:#fff;height:36px;padding:0 8px}
+
+.adbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:4px 0}.adbar .chips{margin:0}
