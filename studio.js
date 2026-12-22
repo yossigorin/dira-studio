@@ -610,19 +610,19 @@ function vForm() {
   const vsec = `<section class="fcard"><h2>${esc(w.fv_h)}${opt}</h2>${F.video || lv ? `<div style="display:flex;gap:12px;align-items:center"><span class="vth" style="width:72px;flex:none">${(F.video ? F.video.poster : lv.poster_url) ? `<img src="${esc(F.video ? F.video.poster : lv.poster_url)}" alt="">` : ''}<span class="tm" dir="ltr">${fmtDur(F.video ? F.video.dur : lv.duration_s)}</span></span><span style="flex:1;display:flex;flex-direction:column;gap:6px"><b style="font-size:15px;color:var(--ink)">${esc(F.video ? w.fv_att : w.fv_saved)}</b><span style="display:flex;gap:14px"><label class="linkbtn" style="position:relative">${esc(w.fv_chg)}<input type="file" accept="video/*" data-a="fv-file" style="position:absolute;inset:0;opacity:0"></label><button class="linkbtn" style="color:var(--red)" data-a="fv-rm" data-id="${lv ? lv.id : ''}">${esc(w.fv_rm)}</button></span></span></div>` : `<p class="help" style="margin-top:-6px">${esc(w.fv_p)}</p><div class="grid2" style="gap:8px"><button class="btn ghost" style="min-height:46px" data-a="fv-rec">${IC.vid}${esc(w.fv_rec)}</button><label class="btn ghost" style="min-height:46px;position:relative">${IC.img}${esc(w.fv_up)}<input type="file" accept="video/*" data-a="fv-file" style="position:absolute;inset:0;opacity:0;cursor:pointer"></label></div>`}</section>`;
   // AI first (mock 22 Dec): a new listing opens with only the AI box; the form opens after filling, or by hand.
   if (!editing && !F.filled && !F.manual && !meaningful(F)) {
-    const G = S.lang === 'he' ? { h: 'ספרו לנו על הנכס', p: 'הדביקו את טקסט המודעה או קישור, או הקליטו את עצמכם מתארים את הנכס. אנחנו נמלא את הטופס, ואתם רק בודקים ומוסיפים תמונות.', ph: 'לדוגמה: דירת 4 חדרים ברמב״ש א׳, נחל דולב 21, קומה 2 עם מעלית, ממ״ד ומרפסת סוכה. 2,650,000 ₪. כניסה בקיץ.', or: 'או מלאו את הטופס בעצמכם', tips: ['טקסט ממודעה', 'קישור ליד2 או לאתר שלכם', 'הקלטה קולית'], rec: 'הקלטה', go: 'מילוי הטופס' }
-      : { h: 'Tell us about the home', p: 'Paste your listing text or a link, or record yourself describing the home. We fill in the form, and you just check it and add photos.', ph: 'e.g. 4-room apartment in RBS A, Nachal Dolev 21, 2nd floor with elevator, safe room and a sukkah balcony. ₪2,650,000. Entry in the summer.', or: 'Or fill it in by hand', tips: ['Listing text', 'A link to Yad2 or your website', 'A voice recording'], rec: 'Record', go: 'Fill in the form' };
+    const G = S.lang === 'he' ? { h: 'תארו את הנכס', p: 'הדביקו טקסט או קישור, או הקליטו את עצמכם.', ph: 'לדוגמה: דירת 4 חדרים ברמב״ש א׳, נחל דולב 21, קומה 2 עם מעלית וממ״ד. 2,650,000 ₪.', or: 'או', manual: 'הזנה ידנית' }
+      : { h: 'Describe the property', p: 'Paste text or a link, or record yourself.', ph: 'e.g. 4-room apartment in RBS A, Nachal Dolev 21, 2nd floor, elevator, safe room. ₪2,650,000.', or: 'or', manual: 'Type the details yourself' };
     const body = recording ? `<div class="recbar"><span class="dot"></span><span style="flex:none;display:flex;flex-direction:column;gap:2px"><span class="recl">${esc(w.listening)}</span><span class="tm" data-rectime>0:00</span></span><canvas data-wave width="300" height="68"></canvas></div><div class="grid2" style="gap:8px"><button class="btn soft" data-a="rec-cancel">${esc(w.cancelRec)}</button><button class="btn rec" data-a="rec-stop">${IC.check}${esc(w.stop)}</button></div>`
-      : `<textarea class="aig-t" data-f="aiText" rows="7" placeholder="${esc(G.ph)}" aria-label="${esc(G.h)}">${esc(F.aiText)}</textarea>
-      <div class="aig-b"><button class="btn ghost" data-a="rec">${IC.mic}${esc(G.rec)}</button><button class="btn pri" data-a="fill" ${F.busy ? 'disabled' : ''}>${reading ? '<span class="spin" style="width:18px;height:18px;border-color:rgba(255,255,255,.4);border-top-color:#fff"></span>' : IC.ai}${esc(G.go)}</button></div>${F.aiMsg ? `<p class="err" role="alert">${esc(F.aiMsg)}</p>` : ''}`;
+      : `<div class="aibox aig-box"><textarea data-f="aiText" rows="6" placeholder="${esc(G.ph)}" aria-label="${esc(G.h)}">${esc(F.aiText)}</textarea>
+      <div class="aitools"><button class="aitool" data-a="rec" aria-label="${esc(w.record)}" title="${esc(w.record)}">${IC.mic}</button><button class="aisend" data-a="fill" aria-label="${esc(w.send)}" title="${esc(w.send)}" ${F.busy ? 'disabled' : ''}>${reading ? '<span class="spin" style="width:18px;height:18px;border-color:rgba(255,255,255,.4);border-top-color:#fff"></span>' : I('<path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/>', 20)}</button></div></div>${F.aiMsg ? `<p class="err" role="alert">${esc(F.aiMsg)}</p>` : ''}`;
     return backHeader(F.forPost ? w.np_h : w.add_h, S.backTo || '#/listings') + `<main class="aig">
     ${F.forPost ? `<div class="npnote">${I('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>', 20)}<span>${esc(w.np_note)}</span></div>` : ''}
-    <section class="aig-card"><span class="aig-i">${IC.ai}</span><h2>${esc(G.h)}</h2><p>${esc(G.p)}</p><div class="aig-tips">${G.tips.map(x => `<span>${esc(x)}</span>`).join('')}</div>${body}</section>
-    <button class="aig-or" data-a="manual">${esc(G.or)}</button></main>`;
+    <section class="aig-card"><div class="aig-h"><span class="aig-i">${IC.ai}</span><div><h2>${esc(G.h)}</h2><p>${esc(G.p)}</p></div></div>${body}</section>
+    <div class="aig-or"><span>${esc(G.or)}</span></div><button class="btn ghost full" data-a="manual">${esc(G.manual)}</button></main>`;
   }
   return backHeader(F.forPost ? w.np_h : editing ? w.edit_h : w.add_h, S.backTo || '#/listings').replace('</h1>', `</h1><span class="savest" data-savestate aria-live="polite"></span>${editing ? `<span class="dlive">${esc(w.d_live)}</span><button class="btn ghost dact" data-a="view" data-id="${F.id}">${IC.out}${esc(w.view)}</button>` : ''}<button class="btn pri dact" data-a="dpublish" ${F.busy === 'pub' ? 'disabled' : ''}>${esc(editing ? w.saveChanges : w.publish)}</button>`) + `<aside class="dprev">${dPrev(F)}</aside><main style="gap:16px;padding-bottom:170px">
   ${F.forPost ? `<div class="npnote">${I('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>', 20)}<span>${esc(w.np_note)}</span></div>` : ''}
-  ${editing ? '' : F.filled && !F.aiOpen ? `<div class="aidone">${IC.check}<span>${esc(S.lang === 'he' ? 'מילאנו את הטופס ממה שכתבתם. בדקו את הפרטים והוסיפו תמונות.' : 'We filled in the form from your text. Check the details and add photos.')}</span><button data-a="ai-open">${esc(S.lang === 'he' ? 'לשנות את הטקסט' : 'Change text')}</button></div>` : `<section class="fcard aicard">${ai.replace(/<div class="divider"><\/div>\s*$/, '')}</section>`}
+  ${editing ? '' : F.filled && !F.aiOpen ? `<div class="aidone"><span class="aidone-i">${IC.check}</span><div class="aidone-b"><b>${esc(S.lang === 'he' ? 'מילאנו את הטופס ממה שכתבתם' : 'We filled in the form from your text')}</b><p class="aidone-t">${esc(F.aiText || '')}</p><button data-a="ai-open">${esc(S.lang === 'he' ? 'עריכת הטקסט' : 'Edit text')}</button></div></div>` : `<section class="fcard aicard">${ai.replace(/<div class="divider"><\/div>\s*$/, '')}</section>`}
   <section class="fcard">${photos}</section>
   ${vsec}
   ${F.dup && !F.dupOk ? `<section class="warn"><p>${esc(w.dup(addrLine(F.dup), roomsTxt(F.dup.rooms), fmtPrice(F.dup), ago(F.dup.created_at)))}</p><div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn ghost sm" href="#/edit/${F.dup.id}">${esc(w.openThat)}</a><button class="btn ghost sm" data-a="dup-ok">${esc(w.different)}</button></div></section>` : ''}
@@ -1157,29 +1157,29 @@ function vStatus(v) {
 const vThumb = (v, extra = '') => `<span class="vth"${extra}>${v.poster_url ? `<img src="${esc(v.poster_url)}" alt="" loading="lazy">` : ''}<span class="sh"></span><span class="tm" dir="ltr">${fmtDur(v.duration_s)}</span><span class="pl">${IC.play}</span>${v.title ? `<span class="vt">${esc(v.title)}</span>` : ''}</span>`;
 /* ---------- Buyers (MOCK 22 Dec: buyer requests, fake data until approved) ---------- */
 const BWT = {
-  en: { tab: 'Buyers', h: 'Buyers', p: "People looking for a home in your areas. Send them homes that fit. If they're interested, you both get each other's details.",
+  en: { tab: 'Buyers', h: 'Buyers', p: "Active requests from Dira Deals buyers in your areas. Reply with matching homes and get the buyer's details when they pick one.",
     areas: 'Your areas', areasAll: 'All of Beit Shemesh', change: 'Change', all: 'All', fNew: 'New', fSent: 'Sent', fInt: 'Interested',
     buyer: n => 'Buyer #' + n, toBuy: 'To buy', toRent: 'To rent', isNew: 'New', rooms: (a, b) => b && b !== a ? `${a}–${b} rooms` : `${a}+ rooms`, upTo: p => 'up to ' + p, perMonth: '/month',
     move: { m3: 'Moving in the next 3 months', m6: 'Moving in 3–6 months', m12: 'Moving in 6–12 months', look: 'Just looking' },
     where: { il: 'In Israel', abroad: 'Abroad' }, mort: { ok: 'Mortgage approved', cash: 'Paying cash', no: 'No mortgage approval yet' },
-    replied: (n, m) => `${n} of ${m} agents replied`, send: 'Send homes', sentL: (n, d) => `You sent ${n} homes · ${d}`, waiting: 'Waiting for the buyer to choose.',
+    replied: (n, m) => `${n} of ${m} agents replied`, send: 'Send homes', sentL: (n, d) => `You sent ${n} homes · ${d}`, waiting: 'Waiting for the buyer to choose.', more: 'Send more',
     intH: (nm, a) => `${nm} is interested in ${a}`, intP: 'You now have each other\'s details. Reach out today.', call: 'Call', wa: 'WhatsApp',
     sH: n => 'Send homes to Buyer #' + n, pick: 'Pick up to 3 of your homes', fits: 'Fits', fArea: 'area', fRooms: 'rooms', fPrice: 'price', outside: 'Not what they asked for',
     offH: 'A home that isn\'t online yet', soon: 'Soon', note: 'A short note (optional)', notePh: 'e.g. This one just came in, 2 minutes from the shul.',
     sendHelp: 'The buyer sees these homes with your name, photo and office. You get their details if they\'re interested.', sendN: n => n === 1 ? 'Send 1 home' : `Send ${n} homes`, sendPick: 'Pick a home to send', sentT: 'Sent. We\'ll tell you if the buyer is interested.',
-    arH: 'Areas I work in', arP: 'Buyer requests for these areas come first, with a notification. They also show on your Dira Deals page.', city: 'City', arAll: 'All of Beit Shemesh', arSome: 'Some neighbourhoods', arNote: 'You still see requests from the rest of Beit Shemesh, lower down.', save: 'Save', saved: 'Saved',
+    arH: 'Areas I work in', arP: 'Requests in these areas come first and notify you. Your areas also show on your Dira Deals page.', city: 'City', arAll: 'All of Beit Shemesh', arSome: 'Neighbourhoods', arNote: 'Requests from the rest of Beit Shemesh still show, further down the list.', save: 'Save', saved: 'Saved',
     ago: { h2: '2 hours ago', h5: '5 hours ago', d1: 'Yesterday', d2: '2 days ago', d4: '4 days ago' } },
-  he: { tab: 'קונים', h: 'קונים', p: 'אנשים שמחפשים בית באזורים שלכם. שלחו להם נכסים שמתאימים. אם הם מתעניינים, שניכם מקבלים את הפרטים אחד של השני.',
+  he: { tab: 'קונים', h: 'קונים', p: 'בקשות פעילות של קונים מ-Dira Deals באזורים שלכם. ענו עם נכסים מתאימים, וקבלו את פרטי הקונה כשהוא בוחר אחד.',
     areas: 'האזורים שלכם', areasAll: 'כל בית שמש', change: 'שינוי', all: 'הכל', fNew: 'חדשים', fSent: 'נשלחו', fInt: 'מתעניינים',
     buyer: n => 'קונה #' + n, toBuy: 'לקנייה', toRent: 'לשכירות', isNew: 'חדש', rooms: (a, b) => b && b !== a ? `\u2066${a}–${b}\u2069 חדרים` : `\u2066${a}+\u2069 חדרים`, upTo: p => 'עד ' + p, perMonth: '/חודש',
     move: { m3: 'עוברים בשלושת החודשים הקרובים', m6: 'עוברים בעוד 3–6 חודשים', m12: 'עוברים בעוד 6–12 חודשים', look: 'רק מסתכלים' },
     where: { il: 'בארץ', abroad: 'בחו״ל' }, mort: { ok: 'משכנתא מאושרת', cash: 'משלמים במזומן', no: 'עוד בלי אישור משכנתא' },
-    replied: (n, m) => `${n} מתוך ${m} סוכנים ענו`, send: 'שליחת נכסים', sentL: (n, d) => `שלחתם ${n} נכסים · ${d}`, waiting: 'מחכים שהקונה יבחר.',
+    replied: (n, m) => `${n} מתוך ${m} סוכנים ענו`, send: 'שליחת נכסים', sentL: (n, d) => `שלחתם ${n} נכסים · ${d}`, waiting: 'מחכים שהקונה יבחר.', more: 'שליחת עוד',
     intH: (nm, a) => `${nm} מתעניינת ב${a}`, intP: 'עכשיו יש לכם את הפרטים אחד של השני. כדאי ליצור קשר היום.', call: 'שיחה', wa: 'וואטסאפ',
     sH: n => 'שליחת נכסים לקונה #' + n, pick: 'בחרו עד 3 נכסים שלכם', fits: 'מתאים', fArea: 'אזור', fRooms: 'חדרים', fPrice: 'מחיר', outside: 'לא מה שביקשו',
     offH: 'נכס שעוד לא באתר', soon: 'בקרוב', note: 'הודעה קצרה (לא חובה)', notePh: 'לדוגמה: הנכס הזה רק נכנס, שתי דקות מבית הכנסת.',
     sendHelp: 'הקונה רואה את הנכסים עם השם, התמונה והמשרד שלכם. אם הוא מתעניין, אתם מקבלים את הפרטים שלו.', sendN: n => n === 1 ? 'שליחת נכס אחד' : `שליחת ${n} נכסים`, sendPick: 'בחרו נכס לשליחה', sentT: 'נשלח. נעדכן אתכם אם הקונה מתעניין.',
-    arH: 'האזורים שאני עובד בהם', arP: 'בקשות של קונים באזורים האלה מופיעות ראשונות, עם התראה. הם מופיעים גם בעמוד שלכם ב-Dira Deals.', city: 'עיר', arAll: 'כל בית שמש', arSome: 'חלק מהשכונות', arNote: 'בקשות משאר בית שמש עדיין מופיעות, למטה.', save: 'שמירה', saved: 'נשמר',
+    arH: 'האזורים שאני עובד בהם', arP: 'בקשות באזורים האלה מופיעות ראשונות, עם התראה. האזורים מופיעים גם בעמוד שלכם ב-Dira Deals.', city: 'עיר', arAll: 'כל בית שמש', arSome: 'שכונות', arNote: 'בקשות משאר בית שמש עדיין מופיעות, נמוך יותר ברשימה.', save: 'שמירה', saved: 'נשמר',
     ago: { h2: 'לפני שעתיים', h5: 'לפני 5 שעות', d1: 'אתמול', d2: 'לפני יומיים', d4: 'לפני 4 ימים' } }
 };
 const bw = () => BWT[S.lang === 'he' ? 'he' : 'en'];
@@ -1189,7 +1189,7 @@ S.breq = [
   { n: 214, deal: 'sale', hoods: [1, 4], r: [4, 5], max: 2800000, must: ['safe_room', 'elevator', 'parking'], move: 'm6', where: 'abroad', mort: 'ok', ago: 'h2', rep: 1, st: 'new',
     note: { en: 'Family of 6, need to be walking distance to shuls. Ground floor or elevator.', he: 'משפחה של 6, צריכים מרחק הליכה מבתי כנסת. קומת קרקע או מעלית.' } },
   { n: 209, deal: 'rent', hoods: [1], r: [3, 4], max: 7500, must: ['balcony'], move: 'm3', where: 'il', mort: null, ago: 'h5', rep: 0, st: 'new' },
-  { n: 205, deal: 'sale', hoods: [5, 6], r: [5], max: 3600000, must: ['garden', 'safe_room'], move: 'm12', where: 'abroad', mort: 'cash', ago: 'd2', rep: 3, st: 'sent', sent: 2, sentAgo: 'd2' },
+  { n: 205, deal: 'sale', hoods: [5, 6], r: [5], max: 3600000, must: ['garden', 'safe_room'], move: 'm12', where: 'abroad', mort: 'cash', ago: 'd2', rep: 3, st: 'sent', sent: 2, sentAgo: 'd2', homes: ['l4', 'l3'] },
   { n: 198, deal: 'sale', hoods: [1], r: [4], max: 2400000, must: ['safe_room'], move: 'm3', where: 'il', mort: 'ok', ago: 'd4', rep: 4, st: 'int', who: { en: 'Dana', he: 'דנה' }, home: 'l2', phone: '054-772-1930' }
 ];
 const MUSTN = { en: { safe_room: 'Safe room', elevator: 'Elevator', parking: 'Parking', balcony: 'Balcony', garden: 'Garden' }, he: { safe_room: 'ממ״ד', elevator: 'מעלית', parking: 'חניה', balcony: 'מרפסת', garden: 'גינה' } };
@@ -1200,7 +1200,7 @@ function reqCard(r) {
   const facts = [b.move[r.move], b.where[r.where], r.mort ? b.mort[r.mort] : ''].filter(Boolean);
   const x = r.home && S.listings.find(l => l.id === r.home);
   const foot = r.st === 'int' ? `<div class="bint"><div class="bint-h">${I('<path d="M20 6 9 17l-5-5"/>', 18)}<b>${esc(b.intH(r.who[L], x ? addrLine(x) : ''))}</b></div><p>${esc(b.intP)}</p><div class="bint-c"><span class="bph" dir="ltr">${esc(r.phone)}</span><span style="display:flex;gap:8px"><a class="btn sm bwa" href="#">${esc(b.wa)}</a><a class="btn ghost sm" href="#">${esc(b.call)}</a></span></div></div>`
-    : r.st === 'sent' ? `<div class="bfoot"><span class="bsent">${I('<path d="M20 6 9 17l-5-5"/>', 16)}${esc(b.sentL(r.sent, b.ago[r.sentAgo]))}</span><span class="help" style="font-size:14px">${esc(b.waiting)}</span></div>`
+    : r.st === 'sent' ? `<div class="bfoot"><span class="bsent">${I('<path d="M20 6 9 17l-5-5"/>', 16)}${esc(b.sentL(r.sent, b.ago[r.sentAgo]))}</span><div class="bsh">${(r.homes || []).map(hid => { const x = S.listings.find(l => l.id === hid); return x ? `<span class="bsh1"><img src="${esc(x.main_photo_url || '')}" alt=""><span><b class="price">${esc(fmtPrice(x))}</b><small>${esc(addrLine(x))}</small></span></span>` : ''; }).join('')}</div><div class="bfoot row"><span class="help" style="font-size:14px">${esc(b.waiting)}</span>${(r.homes || []).length < 3 ? `<button class="btn ghost sm" data-a="b-send" data-id="${r.n}">${esc(b.more)}</button>` : ''}</div></div>`
     : `<div class="bfoot row"><span class="help" style="font-size:14px">${esc(b.replied(r.rep, 5))}</span><button class="btn pri sm" data-a="b-send" data-id="${r.n}">${esc(b.send)}</button></div>`;
   return `<article class="card breq${r.st === 'new' ? ' isnew' : ''}">
     <div class="bh"><b>${esc(b.buyer(r.n))}</b><span class="spill ${r.deal === 'rent' ? 'brent' : 'bbuy'}">${esc(r.deal === 'rent' ? b.toRent : b.toBuy)}</span>${r.st === 'new' ? `<span class="spill new">${esc(b.isNew)}</span>` : ''}<span class="bago">${esc(b.ago[r.ago])}</span></div>
@@ -1218,7 +1218,7 @@ function vBuyers() {
   const chip = (k, l) => `<button class="chip" aria-pressed="${f === k}" data-a="b-f" data-v="${k}">${esc(l)}</button>`;
   const ar = S.areas.mode === 'all' ? b.areasAll : S.areas.hoods.map(hoodN).join(', ');
   return header() + `<main><div class="ptitle"><h1>${esc(b.h)}</h1><p>${esc(b.p)}</p></div>
-  <a class="card bareas" href="#/areas">${I('<path d="M12 21s-7-6.1-7-11.5A7 7 0 0 1 19 9.5C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>', 20)}<span><small>${esc(b.areas)}</small><b>${esc(ar)}</b></span><em>${esc(b.change)}</em></a>
+  <p class="bareas">${I('<path d="M12 21s-7-6.1-7-11.5A7 7 0 0 1 19 9.5C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>', 18)}<span>${esc(b.areas)}: <b>${esc(ar)}</b></span><a href="#/areas">${esc(b.change)}</a></p>
   <div class="chips scroll">${chip('all', b.all + ' ' + R.length)}${chip('new', b.fNew + ' ' + n('new'))}${chip('sent', b.fSent + ' ' + n('sent'))}${chip('int', b.fInt + ' ' + n('int'))}</div>
   <div class="breqs">${L.map(reqCard).join('')}</div></main>` + nav(3);
 }
@@ -1229,7 +1229,7 @@ function bFit(x, r) {
 }
 function bSendSheet(id) {
   const b = bw(), r = S.breq.find(q => q.n === +id); S.bpick = S.bpick?.id === r.n ? S.bpick : { id: r.n, sel: [] };
-  const live = S.listings.filter(l => !l.is_draft && l.status === 'active').map(x => ({ x, f: bFit(x, r) })).sort((a, z) => z.f.score - a.f.score);
+  const live = S.listings.filter(l => !l.is_draft && l.status === 'active' && !(r.homes || []).includes(l.id)).map(x => ({ x, f: bFit(x, r) })).sort((a, z) => z.f.score - a.f.score);
   const sel = S.bpick.sel;
   sheet(`<h2 style="font-size:20px;font-weight:700;margin:2px 2px 2px;color:var(--ink)">${esc(b.sH(r.n))}</h2>
   <p class="help" style="margin:0 2px 10px">${esc(b.rooms(...r.r))} · ${esc(b.upTo(bPrice(r)))} · ${esc(r.hoods.map(hoodN).join(', '))}</p>
@@ -1237,8 +1237,8 @@ function bSendSheet(id) {
   <div class="bpicks">${live.map(({ x, f }) => `<button class="bpick" aria-pressed="${sel.includes(x.id)}" data-a="b-pick" data-id="${x.id}"><img src="${esc(x.main_photo_url || x.photos?.[0] || '')}" alt=""><span class="bd"><b class="price">${esc(fmtPrice(x))}</b><span>${esc(addrLine(x))}</span><span class="m">${esc(metaLine(x))}</span>${f.txt ? `<span class="fit">${esc(f.txt)}</span>` : `<span class="fit no">${esc(b.outside)}</span>`}</span><span class="ck">${I('<path d="M20 6 9 17l-5-5"/>', 16)}</span></button>`).join('')}
   <div class="bpick off">${I('<path d="M12 5v14M5 12h14"/>', 20)}<span class="bd"><b style="font-size:15px">${esc(b.offH)}</b></span><span class="spill" style="background:#EEF4FC;color:#0A6CD6">${esc(b.soon)}</span></div></div>
   <label class="fl" style="margin-top:10px"><span class="sec-h">${esc(b.note)}</span><textarea class="inp" rows="2" maxlength="200" placeholder="${esc(b.notePh)}" style="width:100%;padding:10px 12px;font:inherit;font-size:16px;border-radius:10px;border:1px solid var(--line);margin-top:6px;resize:none"></textarea></label>
-  <p class="help" style="font-size:14px;margin:4px 2px 8px">${esc(b.sendHelp)}</p>
-  <button class="btn pri big full" data-a="b-go" ${sel.length ? '' : 'disabled'}>${esc(sel.length ? b.sendN(sel.length) : b.sendPick)}</button>`);
+  <button class="btn pri big full" style="margin-top:8px" data-a="b-go" ${sel.length ? '' : 'disabled'}>${esc(sel.length ? b.sendN(sel.length) : b.sendPick)}</button>
+  <p class="help center" style="font-size:14px;margin:2px 8px 4px">${esc(b.sendHelp)}</p>`);
 }
 function vAreas() {
   const b = bw(), A = S.areas, hs = S.hoods.filter(h => h.city_id === 1);
@@ -1804,7 +1804,7 @@ document.addEventListener('click', async e => {
     'f-deal': () => { S.filter.deal = el.dataset.v; render(); }, manual: () => { S.form.manual = true; render(); }, 'ai-open': () => { S.form.aiOpen = true; render(); },
     'b-f': () => { S.bf = el.dataset.v; render(); }, 'b-send': () => { S.bpick = null; bSendSheet(id); },
     'b-pick': () => { const P = S.bpick, i = P.sel.indexOf(id); if (i >= 0) P.sel.splice(i, 1); else if (P.sel.length < 3) P.sel.push(id); bSendSheet(P.id); },
-    'b-go': () => { const r = S.breq.find(q => q.n === S.bpick.id); r.st = 'sent'; r.sent = S.bpick.sel.length; r.sentAgo = 'h2'; r.ago = r.ago; closeSheet(); render(); toast(bw().sentT); },
+    'b-go': () => { const r = S.breq.find(q => q.n === S.bpick.id); r.st = 'sent'; r.homes = [...(r.homes || []), ...S.bpick.sel.filter(x => !(r.homes || []).includes(x))]; r.sent = r.homes.length; r.sentAgo = 'h2'; r.ago = r.ago; closeSheet(); render(); toast(bw().sentT); },
     'ar-mode': () => { S.areas.mode = el.dataset.v; render(); }, 'ar-hood': () => { const H = S.areas.hoods, v = +id, i = H.indexOf(v); i >= 0 ? H.splice(i, 1) : H.push(v); render(); }, 'ar-save': () => { go('#/buyers'); toast(bw().saved); },
     deal: () => { F.deal = el.dataset.v; render(); F.is_draft ? scheduleSave() : (F.dirty = true); },
     'md-open': () => { F.mdOpen = true; render(); },
