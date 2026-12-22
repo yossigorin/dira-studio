@@ -633,3 +633,31 @@ html[dir=rtl].dsb .sheet{left:auto;right:50%;transform:translate(50%,-50%)}}
 .gate-link{display:inline-flex;align-items:center;gap:8px;background:none;border:0;padding:8px;font:inherit;font-size:17px;font-weight:600;color:var(--blue);cursor:pointer}
 .gate-back{display:inline-flex;align-items:center;gap:6px;font-size:15px;color:var(--t3);text-decoration:none;padding:6px}
 html[dir=rtl] .gate-back .ar{transform:scaleX(-1)}
+/* Buyers (mock 22 Dec) */
+.nvi{position:relative;display:flex}.nbadge{position:absolute;top:-4px;inset-inline-end:-9px;min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:var(--blue);color:#fff;font-size:11px;font-weight:700;font-style:normal;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 2px #fff}
+.bareas{display:flex;align-items:center;gap:12px;padding:12px 14px;text-decoration:none;color:var(--blue)}
+.bareas span{flex:1;display:flex;flex-direction:column;gap:1px}.bareas small{font-size:13px;color:var(--t3)}.bareas b{font-size:16px;font-weight:600;color:var(--ink)}.bareas em{font-style:normal;font-weight:600;font-size:15px}
+.breqs{display:flex;flex-direction:column;gap:12px}
+.breq{padding:16px;display:flex;flex-direction:column;gap:8px}
+.breq.isnew{border-color:#BFD5EE;box-shadow:0 0 0 1px #BFD5EE,var(--sh)}
+.bh{display:flex;align-items:center;gap:8px}.bh b{font-size:15px;font-weight:600;color:var(--ink)}.bago{margin-inline-start:auto;font-size:13px;color:var(--t4)}
+.spill.bbuy{background:#EEF4FC;color:#0A6CD6}.spill.brent{background:#FEF3C7;color:#92400E}
+.bmain{font-size:20px;font-weight:700;color:var(--ink);letter-spacing:-.01em}
+.barea{display:flex;align-items:center;gap:6px;font-size:15px;color:var(--t2);font-weight:500}.barea svg{color:var(--blue);flex:none}
+.bmust{display:flex;flex-wrap:wrap;gap:6px}.bmust span{font-size:13px;font-weight:500;color:var(--t2);background:#F5F5F4;border-radius:6px;padding:4px 9px}
+.bfacts{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:3px}.bfacts li{font-size:14px;color:var(--t3);padding-inline-start:14px;position:relative}.bfacts li::before{content:"";position:absolute;inset-inline-start:2px;top:8px;width:5px;height:5px;border-radius:50%;background:#C9C5C0}
+.bnote{font-size:15px;line-height:1.45;color:var(--t2);background:#FAFAF9;border-inline-start:3px solid #E2DFDA;padding:8px 12px;border-radius:4px}
+.bfoot{display:flex;flex-direction:column;gap:4px;border-top:1px solid var(--line2);padding-top:12px;margin-top:4px}.bfoot.row{flex-direction:row;align-items:center;justify-content:space-between;gap:10px}
+.bsent{display:flex;align-items:center;gap:6px;font-size:15px;font-weight:600;color:#166534}
+.bint{background:#F0FAF4;border:1px solid #CDEBD8;border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:6px;margin-top:4px}
+.bint-h{display:flex;gap:8px;align-items:flex-start;color:#166534}.bint-h svg{flex:none;margin-top:2px}.bint-h b{font-size:16px;font-weight:600;color:var(--ink)}.bint p{font-size:14px;color:var(--t2)}
+.bint-c{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.bph{font-size:17px;font-weight:600;color:var(--ink)}
+.btn.bwa{background:#1FA855;color:#fff}
+.bpicks{display:flex;flex-direction:column;gap:8px}
+.bpick{display:flex;gap:12px;align-items:center;padding:8px;border:1.5px solid var(--line);border-radius:12px;background:#fff;text-align:start;cursor:pointer;color:inherit;font:inherit}
+.bpick img{width:64px;height:64px;border-radius:8px;object-fit:cover;flex:none;background:var(--soft)}
+.bpick .bd{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px;font-size:14px;color:var(--t2)}.bpick .bd b{font-size:16px;color:var(--ink)}.bpick .m{color:var(--t3);font-size:13px}
+.bpick .fit{font-size:13px;font-weight:600;color:#166534;margin-top:2px}.bpick .fit.no{color:var(--t4);font-weight:500}
+.bpick .ck{width:24px;height:24px;border-radius:7px;border:1.5px solid #D6D3D1;flex:none;display:flex;align-items:center;justify-content:center;color:transparent}
+.bpick[aria-pressed=true]{border-color:var(--blue);background:#F5F9FE}.bpick[aria-pressed=true] .ck{background:var(--blue);border-color:var(--blue);color:#fff}
+.bpick.off{border-style:dashed;color:var(--t3);cursor:default}.bpick.off svg{margin:0 22px;color:var(--t4)}

@@ -189,6 +189,7 @@ const IC = {
   plus: I('<path d="M12 5v14M5 12h14"/>', 20, 'stroke-width="2.4"'), back: I('<path d="M15 18l-6-6 6-6"/>', 22, 'class="flip"'), dots: `<svg width="20" height="20" viewBox="0 0 24 24" fill="#57534E" aria-hidden="true"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg>`,
   post: I('<rect x="3.5" y="3.5" width="17" height="17" rx="3.5"/><circle cx="9" cy="9" r="1.7"/><path d="m20.5 15.5-4.5-4.5-9.5 9.5"/>', 16), home: I('<path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/>', 22), posts: I('<rect x="3.5" y="3.5" width="17" height="17" rx="3.5"/><circle cx="9" cy="9" r="1.7"/><path d="m20.5 15.5-4.5-4.5-9.5 9.5"/>', 22),
   ai: '<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10 4c.9 5.2 2.8 7.1 8 8-5.2.9-7.1 2.8-8 8-.9-5.2-2.8-7.1-8-8 5.2-.9 7.1-2.8 8-8z"/><path d="M18.5 1.5c.45 2.6 1.4 3.55 4 4-2.6.45-3.55 1.4-4 4-.45-2.6-1.4-3.55-4-4 2.6-.45 3.55-1.4 4-4z"/><path d="M19 16c.3 1.75.95 2.4 2.7 2.7-1.75.3-2.4.95-2.7 2.7-.3-1.75-.95-2.4-2.7-2.7 1.75-.3 2.4-.95 2.7-2.7z"/></svg>',
+  buyers: I('<circle cx="9" cy="8" r="3.2"/><path d="M3 19.5c0-3.2 2.7-5.5 6-5.5 1.6 0 3 .5 4.1 1.4"/><circle cx="17" cy="15" r="3"/><path d="m19.2 17.2 2.3 2.3"/>', 22),
   user: I('<circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.6 3.1-6 7-6s7 2.4 7 6"/>', 22), spark: I('<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/>', 18),
   mic: I('<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>', 17), img: I('<rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="m21 16-5-5-9 9"/>', 17),
   check: I('<path d="m5 12 5 5 9-10"/>', 16), edit: I('<path d="M4 20h4L19 9l-4-4L4 16z"/>'), eye: I('<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>', 18),
@@ -259,7 +260,7 @@ const fake = (() => {
     async google() { throw new Error('off'); }, async signOut() { D.user = null; persist(); subs.forEach(f => f(null)); },
     async me() { return { ...D.agent }; }, async updateMe(_u, f) { Object.assign(D.agent, f); persist(); },
     async slugAvailable(s) { return /^[a-z0-9]([a-z0-9-]{1,28})[a-z0-9]$/.test(s) && !D.slugs.includes(s); }, async claimSlug(s) { if (!(await this.slugAvailable(s))) throw new Error('taken'); D.agent.slug = s; persist(); return s; },
-    async places() { return { cities: [{ id: 1, slug: 'beit-shemesh', name_en: 'Beit Shemesh', name_he: 'בית שמש', sort: 1 }, { id: 2, slug: 'jerusalem', name_en: 'Jerusalem', name_he: 'ירושלים', sort: 2 }], hoods: [{ id: 1, city_id: 1, slug: 'rbs-a', name_en: 'RBS A', name_he: 'רמב״ש א׳', sort: 1 }, { id: 2, city_id: 1, slug: 'rbs-b', name_en: 'RBS B', name_he: 'רמב״ש ב׳', sort: 2 }, { id: 3, city_id: 2, slug: 'baka', name_en: 'Baka', name_he: 'בקעה', sort: 1 }] }; },
+    async places() { return { cities: [{ id: 1, slug: 'beit-shemesh', name_en: 'Beit Shemesh', name_he: 'בית שמש', sort: 1 }, { id: 2, slug: 'jerusalem', name_en: 'Jerusalem', name_he: 'ירושלים', sort: 2 }], hoods: [{ id: 1, city_id: 1, slug: 'rbs-a', name_en: 'RBS A', name_he: 'רמב״ש א׳', sort: 1 }, { id: 2, city_id: 1, slug: 'rbs-b', name_en: 'RBS B', name_he: 'רמב״ש ב׳', sort: 2 }, { id: 4, city_id: 1, slug: 'sheinfeld', name_en: 'Sheinfeld', name_he: 'שיינפלד', sort: 3 }, { id: 5, city_id: 1, slug: 'mishkafayim', name_en: 'Mishkafayim', name_he: 'משקפיים', sort: 4 }, { id: 6, city_id: 1, slug: 'neve-shamir', name_en: 'Neve Shamir', name_he: 'נווה שמיר', sort: 5 }, { id: 7, city_id: 1, slug: 'rbs-gimel', name_en: 'RBS Gimel', name_he: 'רמב״ש ג׳', sort: 6 }, { id: 3, city_id: 2, slug: 'baka', name_en: 'Baka', name_he: 'בקעה', sort: 1 }] }; },
     async listings() { return D.listings.map(x => ({ ...x })).sort((a, b) => b.updated_at.localeCompare(a.updated_at)); },
     async events(ids) { return ids.flatMap((id, i) => Array.from({ length: (i + 1) * 3 }, (_, k) => ({ listing_id: id, kind: k % 3 ? 'view' : 'phone_tap', created_at: new Date(Date.now() - k * 36e5).toISOString() }))); },
     async insert(row) { const now = new Date().toISOString(); const x = { id: 'l-' + uid(), slug: uid(), status: 'active', publish: true, photos: [], features: [], created_at: now, updated_at: now, published_at: row.is_draft ? null : now, ...row }; D.listings.push(x); persist(); return { ...x }; },
@@ -370,7 +371,7 @@ const header = () => actBar() + `<header class="top"><div class="row"><a class="
 const adminCount = () => S.admin && S.aq ? (S.aq.flags || []).length + (S.aq.reports || []).length : 0;
 const NAVB = /[?&]navb\b/.test(location.search);
 const backHeader = (title, to = '#/listings') => `<header class="top"><div class="row back"><a class="iconbtn" href="${to}" aria-label="Back">${IC.back}</a><h1>${esc(title)}</h1></div></header>`;
-function nav(i) { const w = t(), it = [['#/listings', IC.home], ['#/posts', IC.posts], ['#/videos', IC.vid]]; if (NAVB) return ''; return `<button class="fab" data-a="create" aria-label="${esc(w.c_h)}">${I('<path d="M12 5v14M5 12h14"/>', 28)}</button><nav class="nav"><div class="in">${it.map(([h, ic], k) => `<a href="${h}" ${k === i ? 'aria-current="page"' : ''}>${ic}${esc(w.tabs[k])}</a>`).join('')}</div></nav>`; }
+function nav(i) { const w = t(), it = [['#/listings', IC.home], ['#/posts', IC.posts], ['#/videos', IC.vid], ['#/buyers', IC.buyers]], lb = [...w.tabs, bw().tab], nb = (S.breq || []).filter(r => r.st === 'new').length; if (NAVB) return ''; return `<button class="fab" data-a="create" aria-label="${esc(w.c_h)}">${I('<path d="M12 5v14M5 12h14"/>', 28)}</button><nav class="nav"><div class="in">${it.map(([h, ic], k) => `<a href="${h}" ${k === i ? 'aria-current="page"' : ''}><span class="nvi">${ic}${k === 3 && nb ? `<i class="nbadge">${nb}</i>` : ''}</span>${esc(lb[k])}</a>`).join('')}</div></nav>`; }
 function topSwitch(i) { if (!NAVB || i < 0) return ''; const w = t(); return `<div class="seg topsw" style="grid-template-columns:1fr 1fr">${[['#/listings', w.tabs[0]], ['#/posts', w.tabs[1]]].map(([h, l], k) => `<a href="${h}" aria-pressed="${k === i}">${esc(l)}</a>`).join('')}</div>`; }
 const TAGP = '<svg class="tp" viewBox="0 0 12 22" aria-hidden="true"><path d="M12.5 0H10a3 3 0 0 0-2.2 1L1 9.6a2.2 2.2 0 0 0 0 2.8L7.8 21a3 3 0 0 0 2.2 1h2.5z" fill="var(--tb)"/></svg>';
 const tag = (cls, txt) => `<span class="tag ${cls}"><span class="tb">${esc(txt)}</span></span>`;
@@ -1142,6 +1143,101 @@ function vStatus(v) {
   return v.on_listing || v.on_page ? [w.v_stL, '#0A6CD6'] : [w.v_stApp, '#A8A29E'];
 }
 const vThumb = (v, extra = '') => `<span class="vth"${extra}>${v.poster_url ? `<img src="${esc(v.poster_url)}" alt="" loading="lazy">` : ''}<span class="sh"></span><span class="tm" dir="ltr">${fmtDur(v.duration_s)}</span><span class="pl">${IC.play}</span>${v.title ? `<span class="vt">${esc(v.title)}</span>` : ''}</span>`;
+/* ---------- Buyers (MOCK 22 Dec: buyer requests, fake data until approved) ---------- */
+const BWT = {
+  en: { tab: 'Buyers', h: 'Buyers', p: "People looking for a home in your areas. Send them homes that fit. If they're interested, you both get each other's details.",
+    areas: 'Your areas', areasAll: 'All of Beit Shemesh', change: 'Change', all: 'All', fNew: 'New', fSent: 'Sent', fInt: 'Interested',
+    buyer: n => 'Buyer #' + n, toBuy: 'To buy', toRent: 'To rent', isNew: 'New', rooms: (a, b) => b && b !== a ? `${a}–${b} rooms` : `${a}+ rooms`, upTo: p => 'up to ' + p, perMonth: '/month',
+    move: { m3: 'Moving in the next 3 months', m6: 'Moving in 3–6 months', m12: 'Moving in 6–12 months', look: 'Just looking' },
+    where: { il: 'In Israel', abroad: 'Abroad' }, mort: { ok: 'Mortgage approved', cash: 'Paying cash', no: 'No mortgage approval yet' },
+    replied: (n, m) => `${n} of ${m} agents replied`, send: 'Send homes', sentL: (n, d) => `You sent ${n} homes · ${d}`, waiting: 'Waiting for the buyer to choose.',
+    intH: (nm, a) => `${nm} is interested in ${a}`, intP: 'You now have each other\'s details. Reach out today.', call: 'Call', wa: 'WhatsApp',
+    sH: n => 'Send homes to Buyer #' + n, pick: 'Pick up to 3 of your homes', fits: 'Fits', fArea: 'area', fRooms: 'rooms', fPrice: 'price', outside: 'Not what they asked for',
+    offH: 'A home that isn\'t online yet', soon: 'Soon', note: 'A short note (optional)', notePh: 'e.g. This one just came in, 2 minutes from the shul.',
+    sendHelp: 'The buyer sees these homes with your name, photo and office. You get their details if they\'re interested.', sendN: n => n === 1 ? 'Send 1 home' : `Send ${n} homes`, sendPick: 'Pick a home to send', sentT: 'Sent. We\'ll tell you if the buyer is interested.',
+    arH: 'Areas I work in', arP: 'Buyer requests for these areas come first, with a notification. They also show on your Dira Deals page.', city: 'City', arAll: 'All of Beit Shemesh', arSome: 'Some neighbourhoods', arNote: 'You still see requests from the rest of Beit Shemesh, lower down.', save: 'Save', saved: 'Saved',
+    ago: { h2: '2 hours ago', h5: '5 hours ago', d1: 'Yesterday', d2: '2 days ago', d4: '4 days ago' } },
+  he: { tab: 'קונים', h: 'קונים', p: 'אנשים שמחפשים בית באזורים שלכם. שלחו להם נכסים שמתאימים. אם הם מתעניינים, שניכם מקבלים את הפרטים אחד של השני.',
+    areas: 'האזורים שלכם', areasAll: 'כל בית שמש', change: 'שינוי', all: 'הכל', fNew: 'חדשים', fSent: 'נשלחו', fInt: 'מתעניינים',
+    buyer: n => 'קונה #' + n, toBuy: 'לקנייה', toRent: 'לשכירות', isNew: 'חדש', rooms: (a, b) => b && b !== a ? `\u2066${a}–${b}\u2069 חדרים` : `\u2066${a}+\u2069 חדרים`, upTo: p => 'עד ' + p, perMonth: '/חודש',
+    move: { m3: 'עוברים בשלושת החודשים הקרובים', m6: 'עוברים בעוד 3–6 חודשים', m12: 'עוברים בעוד 6–12 חודשים', look: 'רק מסתכלים' },
+    where: { il: 'בארץ', abroad: 'בחו״ל' }, mort: { ok: 'משכנתא מאושרת', cash: 'משלמים במזומן', no: 'עוד בלי אישור משכנתא' },
+    replied: (n, m) => `${n} מתוך ${m} סוכנים ענו`, send: 'שליחת נכסים', sentL: (n, d) => `שלחתם ${n} נכסים · ${d}`, waiting: 'מחכים שהקונה יבחר.',
+    intH: (nm, a) => `${nm} מתעניינת ב${a}`, intP: 'עכשיו יש לכם את הפרטים אחד של השני. כדאי ליצור קשר היום.', call: 'שיחה', wa: 'וואטסאפ',
+    sH: n => 'שליחת נכסים לקונה #' + n, pick: 'בחרו עד 3 נכסים שלכם', fits: 'מתאים', fArea: 'אזור', fRooms: 'חדרים', fPrice: 'מחיר', outside: 'לא מה שביקשו',
+    offH: 'נכס שעוד לא באתר', soon: 'בקרוב', note: 'הודעה קצרה (לא חובה)', notePh: 'לדוגמה: הנכס הזה רק נכנס, שתי דקות מבית הכנסת.',
+    sendHelp: 'הקונה רואה את הנכסים עם השם, התמונה והמשרד שלכם. אם הוא מתעניין, אתם מקבלים את הפרטים שלו.', sendN: n => n === 1 ? 'שליחת נכס אחד' : `שליחת ${n} נכסים`, sendPick: 'בחרו נכס לשליחה', sentT: 'נשלח. נעדכן אתכם אם הקונה מתעניין.',
+    arH: 'האזורים שאני עובד בהם', arP: 'בקשות של קונים באזורים האלה מופיעות ראשונות, עם התראה. הם מופיעים גם בעמוד שלכם ב-Dira Deals.', city: 'עיר', arAll: 'כל בית שמש', arSome: 'חלק מהשכונות', arNote: 'בקשות משאר בית שמש עדיין מופיעות, למטה.', save: 'שמירה', saved: 'נשמר',
+    ago: { h2: 'לפני שעתיים', h5: 'לפני 5 שעות', d1: 'אתמול', d2: 'לפני יומיים', d4: 'לפני 4 ימים' } }
+};
+const bw = () => BWT[S.lang === 'he' ? 'he' : 'en'];
+const fmtIls = n => '₪' + n.toLocaleString('en-US');
+S.bf = 'all'; S.areas = { mode: 'all', hoods: [1, 4] };
+S.breq = [
+  { n: 214, deal: 'sale', hoods: [1, 4], r: [4, 5], max: 2800000, must: ['safe_room', 'elevator', 'parking'], move: 'm6', where: 'abroad', mort: 'ok', ago: 'h2', rep: 1, st: 'new',
+    note: { en: 'Family of 6, need to be walking distance to shuls. Ground floor or elevator.', he: 'משפחה של 6, צריכים מרחק הליכה מבתי כנסת. קומת קרקע או מעלית.' } },
+  { n: 209, deal: 'rent', hoods: [1], r: [3, 4], max: 7500, must: ['balcony'], move: 'm3', where: 'il', mort: null, ago: 'h5', rep: 0, st: 'new' },
+  { n: 205, deal: 'sale', hoods: [5, 6], r: [5], max: 3600000, must: ['garden', 'safe_room'], move: 'm12', where: 'abroad', mort: 'cash', ago: 'd2', rep: 3, st: 'sent', sent: 2, sentAgo: 'd2' },
+  { n: 198, deal: 'sale', hoods: [1], r: [4], max: 2400000, must: ['safe_room'], move: 'm3', where: 'il', mort: 'ok', ago: 'd4', rep: 4, st: 'int', who: { en: 'Dana', he: 'דנה' }, home: 'l2', phone: '054-772-1930' }
+];
+const MUSTN = { en: { safe_room: 'Safe room', elevator: 'Elevator', parking: 'Parking', balcony: 'Balcony', garden: 'Garden' }, he: { safe_room: 'ממ״ד', elevator: 'מעלית', parking: 'חניה', balcony: 'מרפסת', garden: 'גינה' } };
+const hoodN = id => pn(S.hoods.find(h => h.id === id));
+const bPrice = r => r.deal === 'rent' ? fmtIls(r.max) + bw().perMonth : (r.max >= 1e6 ? '₪' + (r.max / 1e6).toFixed(r.max % 1e5 ? 2 : 1).replace(/0$/, '') + (S.lang === 'he' ? ' מיליון' : 'M') : fmtIls(r.max));
+function reqCard(r) {
+  const b = bw(), L = S.lang === 'he' ? 'he' : 'en';
+  const facts = [b.move[r.move], b.where[r.where], r.mort ? b.mort[r.mort] : ''].filter(Boolean);
+  const x = r.home && S.listings.find(l => l.id === r.home);
+  const foot = r.st === 'int' ? `<div class="bint"><div class="bint-h">${I('<path d="M20 6 9 17l-5-5"/>', 18)}<b>${esc(b.intH(r.who[L], x ? addrLine(x) : ''))}</b></div><p>${esc(b.intP)}</p><div class="bint-c"><span class="bph" dir="ltr">${esc(r.phone)}</span><span style="display:flex;gap:8px"><a class="btn sm bwa" href="#">${esc(b.wa)}</a><a class="btn ghost sm" href="#">${esc(b.call)}</a></span></div></div>`
+    : r.st === 'sent' ? `<div class="bfoot"><span class="bsent">${I('<path d="M20 6 9 17l-5-5"/>', 16)}${esc(b.sentL(r.sent, b.ago[r.sentAgo]))}</span><span class="help" style="font-size:14px">${esc(b.waiting)}</span></div>`
+    : `<div class="bfoot row"><span class="help" style="font-size:14px">${esc(b.replied(r.rep, 5))}</span><button class="btn pri sm" data-a="b-send" data-id="${r.n}">${esc(b.send)}</button></div>`;
+  return `<article class="card breq${r.st === 'new' ? ' isnew' : ''}">
+    <div class="bh"><b>${esc(b.buyer(r.n))}</b><span class="spill ${r.deal === 'rent' ? 'brent' : 'bbuy'}">${esc(r.deal === 'rent' ? b.toRent : b.toBuy)}</span>${r.st === 'new' ? `<span class="spill new">${esc(b.isNew)}</span>` : ''}<span class="bago">${esc(b.ago[r.ago])}</span></div>
+    <div class="bmain"><bdi>${esc(b.rooms(...r.r))}</bdi> · <bdi>${esc(b.upTo(bPrice(r)))}</bdi></div>
+    <div class="barea">${I('<path d="M12 21s-7-6.1-7-11.5A7 7 0 0 1 19 9.5C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>', 16)}${esc(r.hoods.map(hoodN).join(', '))}</div>
+    <div class="bmust">${r.must.map(m => `<span>${esc(MUSTN[L][m])}</span>`).join('')}</div>
+    <ul class="bfacts">${facts.map(f => `<li>${esc(f)}</li>`).join('')}</ul>
+    ${r.note ? `<p class="bnote">${esc(r.note[L])}</p>` : ''}
+    ${foot}</article>`;
+}
+function vBuyers() {
+  const b = bw(), R = S.breq, f = S.bf;
+  const n = k => R.filter(r => r.st === k).length;
+  const L = R.filter(r => f === 'all' || r.st === f);
+  const chip = (k, l) => `<button class="chip" aria-pressed="${f === k}" data-a="b-f" data-v="${k}">${esc(l)}</button>`;
+  const ar = S.areas.mode === 'all' ? b.areasAll : S.areas.hoods.map(hoodN).join(', ');
+  return header() + `<main><div class="ptitle"><h1>${esc(b.h)}</h1><p>${esc(b.p)}</p></div>
+  <a class="card bareas" href="#/areas">${I('<path d="M12 21s-7-6.1-7-11.5A7 7 0 0 1 19 9.5C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>', 20)}<span><small>${esc(b.areas)}</small><b>${esc(ar)}</b></span><em>${esc(b.change)}</em></a>
+  <div class="chips scroll">${chip('all', b.all + ' ' + R.length)}${chip('new', b.fNew + ' ' + n('new'))}${chip('sent', b.fSent + ' ' + n('sent'))}${chip('int', b.fInt + ' ' + n('int'))}</div>
+  <div class="breqs">${L.map(reqCard).join('')}</div></main>` + nav(3);
+}
+function bFit(x, r) {
+  const b = bw(), okA = r.hoods.includes(x.neighborhood_id), okR = x.rooms >= r.r[0] && x.rooms <= (r.r[1] || 99), okP = x.deal === r.deal && x.price <= r.max;
+  const fits = [okA && b.fArea, okR && b.fRooms, okP && b.fPrice].filter(Boolean);
+  return { score: fits.length + (x.deal === r.deal ? 1 : -9), txt: x.deal !== r.deal || fits.length < 2 ? '' : b.fits + ': ' + fits.join(', ') };
+}
+function bSendSheet(id) {
+  const b = bw(), r = S.breq.find(q => q.n === +id); S.bpick = S.bpick?.id === r.n ? S.bpick : { id: r.n, sel: [] };
+  const live = S.listings.filter(l => !l.is_draft && l.status === 'active').map(x => ({ x, f: bFit(x, r) })).sort((a, z) => z.f.score - a.f.score);
+  const sel = S.bpick.sel;
+  sheet(`<h2 style="font-size:20px;font-weight:700;margin:2px 2px 2px;color:var(--ink)">${esc(b.sH(r.n))}</h2>
+  <p class="help" style="margin:0 2px 10px">${esc(b.rooms(...r.r))} · ${esc(b.upTo(bPrice(r)))} · ${esc(r.hoods.map(hoodN).join(', '))}</p>
+  <h3 class="sec-h" style="margin:4px 2px">${esc(b.pick)}</h3>
+  <div class="bpicks">${live.map(({ x, f }) => `<button class="bpick" aria-pressed="${sel.includes(x.id)}" data-a="b-pick" data-id="${x.id}"><img src="${esc(x.main_photo_url || x.photos?.[0] || '')}" alt=""><span class="bd"><b class="price">${esc(fmtPrice(x))}</b><span>${esc(addrLine(x))}</span><span class="m">${esc(metaLine(x))}</span>${f.txt ? `<span class="fit">${esc(f.txt)}</span>` : `<span class="fit no">${esc(b.outside)}</span>`}</span><span class="ck">${I('<path d="M20 6 9 17l-5-5"/>', 16)}</span></button>`).join('')}
+  <div class="bpick off">${I('<path d="M12 5v14M5 12h14"/>', 20)}<span class="bd"><b style="font-size:15px">${esc(b.offH)}</b></span><span class="spill" style="background:#EEF4FC;color:#0A6CD6">${esc(b.soon)}</span></div></div>
+  <label class="fl" style="margin-top:10px"><span class="sec-h">${esc(b.note)}</span><textarea class="inp" rows="2" maxlength="200" placeholder="${esc(b.notePh)}" style="width:100%;padding:10px 12px;font:inherit;font-size:16px;border-radius:10px;border:1px solid var(--line);margin-top:6px;resize:none"></textarea></label>
+  <p class="help" style="font-size:14px;margin:4px 2px 8px">${esc(b.sendHelp)}</p>
+  <button class="btn pri big full" data-a="b-go" ${sel.length ? '' : 'disabled'}>${esc(sel.length ? b.sendN(sel.length) : b.sendPick)}</button>`);
+}
+function vAreas() {
+  const b = bw(), A = S.areas, hs = S.hoods.filter(h => h.city_id === 1);
+  return backHeader(b.arH, '#/buyers') + `<main><div class="ptitle"><p>${esc(b.arP)}</p></div>
+  <section class="card" style="padding:16px;display:flex;flex-direction:column;gap:14px">
+  <div><span class="sec-h">${esc(b.city)}</span><div class="inp" style="margin-top:6px;display:flex;align-items:center;min-height:48px;padding:0 12px;border:1px solid var(--line);border-radius:10px;font-size:16px;color:var(--ink)">${esc(pn(S.cities[0]))}</div></div>
+  <div class="seg" style="grid-template-columns:1fr 1fr"><button aria-pressed="${A.mode === 'all'}" data-a="ar-mode" data-v="all">${esc(b.arAll)}</button><button aria-pressed="${A.mode === 'some'}" data-a="ar-mode" data-v="some">${esc(b.arSome)}</button></div>
+  ${A.mode === 'some' ? `<div class="chips">${hs.map(h => `<button class="chip" aria-pressed="${A.hoods.includes(h.id)}" data-a="ar-hood" data-id="${h.id}">${esc(pn(h))}</button>`).join('')}</div><p class="help" style="font-size:14px">${esc(b.arNote)}</p>` : ''}
+  </section><button class="btn pri big full" data-a="ar-save" style="margin-top:4px">${esc(b.save)}</button></main>`;
+}
+
 function vVideos() {
   const w = t(), V = S.videos, intro = V.find(v => v.kind === 'about'), homes = V.filter(v => v.kind !== 'about');
   const q = S.admin && S.queue.length ? `<section class="card" style="padding:14px;display:flex;flex-direction:column;gap:10px"><div><h2 style="font-size:17px;font-weight:600;color:var(--ink)">${esc(w.v_rev)}</h2><p class="help">${esc(w.v_revP)}</p></div>${S.queue.map(v => `<div style="display:flex;gap:12px;align-items:center"><button class="vmini" data-a="v-watch" data-url="${esc(v.url)}" aria-label="${esc(w.v_watch)}">${vThumb(v)}</button><div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:6px"><b style="font-size:15px;color:var(--ink)">${esc(v.agents?.name || '')}</b><span class="help" style="margin:0">${esc(v.title || '')}</span><span style="display:flex;gap:8px"><button class="btn pri sm" data-a="v-ok" data-id="${v.id}">${esc(w.v_ok)}</button><button class="btn ghost sm" data-a="v-no" data-id="${v.id}">${esc(w.v_no)}</button></span></div></div>`).join('')}</section>` : '';
@@ -1336,7 +1432,7 @@ function confirmDel(id) { const w = t(); sheet(`<p style="font-size:17px;line-he
 /* ---------- render + routing ---------- */
 const app = () => $('#app');
 function setLang(l) { S.lang = l; document.documentElement.lang = l; document.documentElement.dir = l === 'he' ? 'rtl' : 'ltr'; try { localStorage.setItem('ds-lang', l); } catch {} }
-const DEPTH = { '': 0, listings: 0, posts: 0, videos: 0, 'admin-agent': 2 };
+const DEPTH = { '': 0, listings: 0, posts: 0, videos: 0, buyers: 0, 'admin-agent': 2 };
 // List photos fade in as they load instead of popping in.
 function fadeImgs() { app().querySelectorAll('img.ph, .pthumb img, .lcard > img').forEach(i => { if (i.complete || i.dataset.f) return; i.dataset.f = 1; i.classList.add('fade'); i.addEventListener('load', () => i.classList.add('ld'), { once: true }); i.addEventListener('error', () => i.classList.add('ld'), { once: true }); }); }
 // Add a listing: the 'below' cue shows only at the top of the page.
@@ -1347,8 +1443,8 @@ function dSide(r) {
   if (!S.session || !S.loaded || !S.me) { if (el) el.remove(); document.documentElement.classList.remove('dsb'); return; }
   if (!el) { el = document.createElement('aside'); el.id = 'dside'; document.body.prepend(el); }
   document.documentElement.classList.add('dsb');
-  const w = t(), cur = { listings: 0, '': 0, add: 0, edit: 0, live: 0, drafts: 0, import: 0, posts: 1, post: 1, videos: 2, vnew: 2, vedit: 2, profile: 3, details: 3, admin: 3, 'admin-agent': 3 }[r || ''] ?? 0;
-  const it = [['#/listings', IC.home, w.tabs[0]], ['#/posts', IC.posts, w.tabs[1]], ['#/videos', IC.vid, w.tabs[2]], ['#/profile', IC.user, w.prof_h]];
+  const w = t(), cur = { listings: 0, '': 0, add: 0, edit: 0, live: 0, drafts: 0, import: 0, posts: 1, post: 1, videos: 2, vnew: 2, vedit: 2, buyers: 3, areas: 3, profile: 4, details: 4, admin: 4, 'admin-agent': 4 }[r || ''] ?? 0;
+  const it = [['#/listings', IC.home, w.tabs[0]], ['#/posts', IC.posts, w.tabs[1]], ['#/videos', IC.vid, w.tabs[2]], ['#/buyers', IC.buyers, bw().tab], ['#/profile', IC.user, w.prof_h]];
   const m = S.me, ph = m.headshot_url;
   el.innerHTML = `<a class="dbrand" href="#/listings">${LOGO}<span><b>Dira Studio</b><small>${esc(t().by)}</small></span></a>
   <button class="btn pri full dnew" data-a="dcreate">${IC.plus}${esc(w.d_create)}</button>
@@ -1374,6 +1470,8 @@ async function render() {
     case 'posts': html = vPosts(); break;
     case 'profile': html = vProfile(); break;
     case 'videos': html = vVideos(); break;
+    case 'buyers': html = vBuyers(); break;
+    case 'areas': html = vAreas(); break;
     case 'vnew': html = vVidForm(); break;
     case 'vedit': html = vVidForm(id); break;
     case 'admin': if (!S.admin) { go('#/listings'); return; } if (!S.aAgents) loadAgents(); html = vAdmin(); break;
@@ -1692,6 +1790,10 @@ document.addEventListener('click', async e => {
     'imp-create': () => importCreate(),
     'add-menu': () => { const w = t(); sheet(`<h2 style="font-size:20px;font-weight:700;margin:4px 4px 12px">${esc(w.i_addH)}</h2><div style="display:flex;flex-direction:column;gap:10px"><a class="card opt" href="#/add">${IC.plus}<span><b>${esc(w.add_one)}</b><small>${esc(w.add_oneP)}</small></span></a><a class="card opt" href="#/import">${I('<rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M4 9h16M4 15h16M10 3v18"/>', 22)}<span><b>${esc(w.add_sheet)}</b><small>${esc(w.add_sheetP)}</small></span></a></div>`); },
     'f-deal': () => { S.filter.deal = el.dataset.v; render(); },
+    'b-f': () => { S.bf = el.dataset.v; render(); }, 'b-send': () => { S.bpick = null; bSendSheet(id); },
+    'b-pick': () => { const P = S.bpick, i = P.sel.indexOf(id); if (i >= 0) P.sel.splice(i, 1); else if (P.sel.length < 3) P.sel.push(id); bSendSheet(P.id); },
+    'b-go': () => { const r = S.breq.find(q => q.n === S.bpick.id); r.st = 'sent'; r.sent = S.bpick.sel.length; r.sentAgo = 'h2'; r.ago = r.ago; closeSheet(); render(); toast(bw().sentT); },
+    'ar-mode': () => { S.areas.mode = el.dataset.v; render(); }, 'ar-hood': () => { const H = S.areas.hoods, v = +id, i = H.indexOf(v); i >= 0 ? H.splice(i, 1) : H.push(v); render(); }, 'ar-save': () => { go('#/buyers'); toast(bw().saved); },
     deal: () => { F.deal = el.dataset.v; render(); F.is_draft ? scheduleSave() : (F.dirty = true); },
     'md-open': () => { F.mdOpen = true; render(); },
     'md-close': () => { F.mdOpen = false; render(); },
