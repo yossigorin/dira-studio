@@ -668,7 +668,7 @@ main.aig{gap:14px;padding-top:28px}
 .aig-card h2{font-size:21px;font-weight:700;color:var(--ink);letter-spacing:-.01em}
 .aig-h p{font-size:15px;color:var(--t3)}
 .aig-box textarea{min-height:150px}
-.aig-or{display:flex;align-items:center;gap:14px;margin:6px 0}.aig-ml{background:none;border:0;padding:8px 2px;font:inherit;font-size:15px;font-weight:600;color:var(--blue);cursor:pointer;white-space:nowrap}.aig-ml:hover{text-decoration:underline;text-underline-offset:4px}.aig-or::before,.aig-or::after{content:"";flex:1;height:1px;background:var(--line)}
+.aig-or{display:flex;justify-content:center;margin:4px 0}.aig-ml{background:none;border:0;padding:8px 2px;font:inherit;font-size:15px;font-weight:600;color:var(--blue);cursor:pointer;white-space:nowrap}.aig-ml:hover{text-decoration:underline;text-underline-offset:4px}
 html.dsb.dform .app>main.aig{grid-column:1/-1;width:100%;max-width:640px;margin-inline:auto}
 .aidone{display:flex;align-items:flex-start;gap:10px;background:#F0FAF4;border:1px solid #CDEBD8;border-radius:14px;padding:12px 14px}
 .aidone-i{color:#16A34A;display:flex;flex:none;margin-top:1px}.aidone-b{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
