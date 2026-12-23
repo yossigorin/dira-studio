@@ -706,3 +706,21 @@ html.dsb.dform .app>main.aig{grid-column:1/-1;width:100%;max-width:640px;margin-
 .dwm-d{display:inline-block;width:.704em;height:.845em;vertical-align:-.11em;margin-inline-end:.03em}
 .dtag{font-style:normal;font-family:Figtree,sans-serif;font-weight:600;font-size:10px;letter-spacing:.08em;color:#1A66FF;border:1px solid #1A66FF;border-radius:5px;padding:3px 5px 2px;line-height:1}
 .wm .dwmx,.dbrand .dwmx{gap:8px}
+
+/* sign-in from the site: back link in the screen corner; on computers the buttons follow the text */
+@media (min-width:760px){.backdd{position:fixed;top:18px;inset-inline-start:24px;margin:0;z-index:5}.sgn-form{margin-top:36px !important;padding-top:0 !important}}
+
+/* My listings top: greeting, one-line week stats, things that need you */
+.hello{font-size:15px;color:var(--t2,#57534E);font-weight:500;margin-bottom:-2px}
+.wkline{font-size:14px;color:var(--t2,#57534E)}
+.todays{display:flex;flex-direction:column;gap:8px}
+.today{display:flex;align-items:center;gap:12px;width:100%;text-align:start;background:#fff;border:1px solid var(--line,#E7E5E4);border-radius:12px;padding:12px 14px;font:inherit;font-size:15px;font-weight:600;color:var(--ink,#1C1917);text-decoration:none;cursor:pointer}
+.today>svg:first-child{color:#1A66FF;flex:none}.today span{flex:1;min-width:0}.today>svg:last-child{color:#A8A29E;flex:none}
+:root[dir=rtl] .today>svg:last-child,[dir=rtl] .today>svg:last-child{transform:scaleX(-1)}
+.bempty{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;max-width:300px;margin:72px auto 0;color:var(--t2,#57534E)}
+.bempty>svg{width:52px;height:52px;padding:11px;border-radius:50%;background:#F1F0EE;color:#78716C;box-sizing:border-box;margin-bottom:6px}
+.bempty h2{font-size:18px;font-weight:600;color:var(--ink,#1C1917)}.bempty p{font-size:15px;line-height:1.5}
+/* 4.27.0: Studio logo all blue so it stands apart from page headings; Dira Deals link quieter */
+.dwm{color:#1A66FF}
+.ddl{color:var(--t2,#57534E);font-weight:500}
+.ddl:hover{color:var(--ink,#1C1917)}

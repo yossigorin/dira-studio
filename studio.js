@@ -395,7 +395,7 @@ function vSignup() {
   <div style="display:flex;justify-content:center"><span class="wm" style="flex:none;font-size:20px">${WM}</span></div>
   <div class="empty-ill" aria-hidden="true" style="margin-top:36px;height:210px"><div class="ghostcard" style="top:24px;left:calc(50% - 155px);transform:rotate(-8deg);opacity:.7"><div class="p"></div><div class="l" style="width:40%"></div><div class="l" style="width:70%"></div></div><div class="ghostcard" style="top:24px;left:calc(50% + 5px);transform:rotate(8deg);opacity:.7"><div class="p"></div><div class="l" style="width:40%"></div><div class="l" style="width:70%"></div></div><div class="ghostcard" style="top:0;left:calc(50% - 75px);z-index:2"><div class="p" style="background:#DCE9F9"></div><div class="l" style="width:45%;background:#1A66FF;opacity:.5"></div><div class="l" style="width:75%"></div><div class="l" style="width:55%"></div></div></div>
   <div class="ptitle center" style="margin-top:24px;gap:10px"><h1>${esc(fs ? w.fromSiteH : w.signup_h)}</h1><p style="font-size:17px">${esc(fs ? w.fromSiteP : w.signup_p)}</p><span style="align-self:center;display:inline-flex;align-items:center;gap:6px;margin-top:4px;font-size:15px;font-weight:600;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:6px 12px">${esc(w.founding)}<span style="font-size:12px;font-weight:600;color:#fff;background:var(--blue);border-radius:999px;padding:2px 8px;letter-spacing:.04em">PRO</span></span></div>
-  <form data-form="email" style="display:flex;flex-direction:column;gap:12px;margin-top:auto;padding-top:28px">
+  <form data-form="email" class="sgn-form" style="display:flex;flex-direction:column;gap:12px;margin-top:auto;padding-top:28px">
   ${CFG.google ? `<button type="button" class="btn ghost big" data-a="google" style="border-color:#D6D2CC">${GOOGLE_G}${esc(w.google)}</button>` : ''}
   ${CFG.email || !CFG.google ? `<input class="inp" type="email" name="email" autocomplete="email" required placeholder="${esc(w.emailPh)}" dir="ltr" aria-label="${esc(w.emailPh)}">
   <button class="btn ${CFG.google ? 'soft' : 'pri'} big" type="submit">${IC.mail}${esc(w.sendLink)}</button>` : ''}
@@ -456,9 +456,26 @@ function photoNudge(w) {
   if (S.me?.headshot_url) return '';
   return `<div class="nudge"><span class="ava" style="width:48px;height:48px;flex:none">${IC.user}</span><div style="flex:1;min-width:0"><b>${esc(w.nudgeH)}</b><p>${esc(w.nudgeP)}</p></div><button class="btn pri sm" data-a="edit-details">${esc(w.nudgeB)}</button></div>`;
 }
+function hello(w) {
+  const h = new Date().getHours(), he = S.lang === 'he', first = (S.me?.name || '').trim().split(/\s+/)[0] || '';
+  const g = he ? (h < 12 ? 'בוקר טוב' : h < 17 ? 'צהריים טובים' : 'ערב טוב') : (h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening');
+  return `<p class="hello">${esc(g)}${first ? ', ' + esc(first) : ''}</p>`;
+}
+function todayCards(live) {
+  const go = I('<path d="M9 6l6 6-6 6"/>', 18);
+  const he = S.lang === 'he', nb = (S.breq || []).filter(r => r.st === 'new').length, na = live.filter(x => !!attnOf(x)).length, out = [];
+  if (nb) out.push(`<a class="today" href="#/buyers">${IC.buyers}<span>${esc(he ? (nb === 1 ? 'בקשת קונה חדשה באזורים שלכם' : nb + ' בקשות קונים חדשות באזורים שלכם') : (nb === 1 ? '1 new buyer request in your areas' : nb + ' new buyer requests in your areas'))}</span>${go}</a>`);
+  if (na) out.push(`<button class="today" data-a="go-attn">${IC.warn}<span>${esc(he ? (na === 1 ? 'נכס אחד צריך תשומת לב' : na + ' נכסים צריכים תשומת לב') : (na === 1 ? '1 listing needs attention' : na + ' listings need attention'))}</span>${go}</button>`);
+  return out.length ? `<div class="todays">${out.join('')}</div>` : '';
+}
+function weekLine(st) {
+  if (!(st.v + st.c + st.w)) return '';
+  const he = S.lang === 'he';
+  return `<p class="wkline">${esc(he ? `השבוע: ${st.v} צפיות · ${st.c} שיחות · ${st.w} וואטסאפ` : `This week: ${st.v} views · ${st.c} calls · ${st.w} WhatsApp`)}</p>`;
+}
 function vListings() {
   const w = t(), live = S.listings.filter(x => !x.is_draft), drafts = S.listings.filter(x => x.is_draft), f = S.filter, st = counts();
-  if (!S.listings.length) return header() + `<main>${topSwitch(0)}<div class="ptitle"><h1>${esc(w.my_h)}</h1><p>${esc(w.my_p)}</p></div>${photoNudge(w)}
+  if (!S.listings.length) return header() + `<main>${topSwitch(0)}<div class="ptitle">${hello(w)}<h1>${esc(w.my_h)}</h1></div>${photoNudge(w)}
   <section class="card" style="padding:18px;display:flex;flex-direction:column;gap:12px;margin-top:4px"><h2 style="font-size:19px;font-weight:600;color:var(--ink)">${esc(w.em_h)}</h2><p style="font-size:15px;line-height:1.5;color:var(--t2)">${esc(w.em_p)}</p><a class="btn pri big full" href="#/add">${IC.plus}${esc(w.add_h)}</a><a class="btn ghost full" style="min-height:50px" href="#/import"><span style="color:#16A34A;display:flex">${IC.sheet}</span>${esc(w.csv)}</a><p class="help center" style="margin:0">${esc(w.csv_s)}</p></section></main>` + nav(0);
   const areas = [...new Set(live.map(x => x.neighborhood_id ? 'h' + x.neighborhood_id : x.city_id ? 'c' + x.city_id : null).filter(Boolean))];
   let L = live.filter(x => f.deal === 'all' ? true : f.deal === 'attn' ? !!attnOf(x) : f.deal === 'sold' ? x.status !== 'active' : x.status === 'active' && x.deal === f.deal);
@@ -469,9 +486,8 @@ function vListings() {
   const n = k => live.filter(x => k === 'attn' ? !!attnOf(x) : k === 'sold' ? x.status !== 'active' : x.status === 'active' && x.deal === k).length, many = live.length > 10;
   const chip = (k, label) => `<button class="chip" aria-pressed="${f.deal === k}" data-a="f-deal" data-v="${k}">${esc(label)}</button>`;
   const areaName = k => k[0] === 'h' ? pn(S.hoods.find(h => 'h' + h.id === k)) : pn(S.cities.find(c => 'c' + c.id === k));
-  return header() + `<main>${topSwitch(0)}<div class="ptitle"><h1>${esc(w.my_h)}</h1><p>${esc(w.my_p)}</p></div>${S.me?.hidden ? `<div class="hidbar">${IC.eyeOff}<span>${esc(w.hm_on)}</span><button data-a="hm-off">${esc(w.hm_back)}</button></div>` : photoNudge(w)}
+  return header() + `<main>${topSwitch(0)}<div class="ptitle">${hello(w)}<h1>${esc(w.my_h)}</h1>${weekLine(st)}</div>${todayCards(live)}${S.me?.hidden ? `<div class="hidbar">${IC.eyeOff}<span>${esc(w.hm_on)}</span><button data-a="hm-off">${esc(w.hm_back)}</button></div>` : photoNudge(w)}
   ${drafts.length ? `<button class="banner" data-a="drafts"><span class="dpill">${esc(w.draft)}</span><span style="flex:1;font-size:15px;font-weight:600;color:var(--ink)">${esc(w.drafts(drafts.length))}</span><span style="color:var(--blue);font-weight:600;font-size:15px">${esc(w.cont)}</span></button>` : ''}
-  <section style="display:flex;flex-direction:column;gap:8px"><h2 class="sec-h">${esc(w.last7)}</h2><div class="card stats"><div><b>${st.v}</b><span>${esc(w.views)}</span></div><div><b>${st.c}</b><span>${esc(w.calls)}</span></div><div><b>${st.w}</b><span>${esc(w.wa)}</span></div></div></section>
   ${live.length ? `<div style="display:flex;flex-direction:column;gap:10px;margin-top:6px"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><h2 style="font-size:15px;font-weight:600;color:var(--ink)">${esc(w.nListings(L.length))}</h2><span style="display:flex;gap:4px">
   ${areas.length > 1 ? `<label class="btn sm" style="position:relative;padding:0 6px;border:0">${esc(f.area === 'all' ? w.allAreas : areaName(f.area))}${IC.chev}<select data-a="f-area" aria-label="${esc(w.allAreas)}" style="position:absolute;inset:0;opacity:0"><option value="all">${esc(w.allAreas)}</option>${areas.map(k => `<option value="${k}" ${f.area === k ? 'selected' : ''}>${esc(areaName(k))}</option>`).join('')}</select></label>` : ''}
   <label class="btn sm" style="position:relative;padding:0 6px;border:0">${esc({ new: w.newest, old: w.oldest, hi: w.priceHi, lo: w.priceLo }[f.sort])}${IC.chev}<select data-a="f-sort" aria-label="${esc(w.newest)}" style="position:absolute;inset:0;opacity:0">${[['new', w.newest], ['old', w.oldest], ['hi', w.priceHi], ['lo', w.priceLo]].map(([k, v]) => `<option value="${k}" ${f.sort === k ? 'selected' : ''}>${esc(v)}</option>`).join('')}</select></label></span></div>
@@ -693,7 +709,7 @@ function vLive(id, mode) {
   <a class="btn ghost full" href="#/add" style="min-height:48px">${IC.plus}${esc(w.another)}</a>
   <div class="livelinks" style="margin-top:4px"><button data-a="view" data-id="${x.id}">${IC.eye}${esc(w.view)}</button><span aria-hidden="true">·</span><button data-a="copy" data-id="${x.id}">${IC.link}${esc(w.copy)}</button></div></main>`;
 }
-function vPosts() { const w = t(); return header() + `<main>${topSwitch(1)}<div class="ptitle"><h1>${esc(w.posts_h)}</h1><p>${esc(w.posts_p)}</p></div>${S.posts.length ? vPostsGrid() : `<section class="card" style="padding:18px;display:flex;flex-direction:column;gap:12px;margin-top:4px"><h2 style="font-size:19px;font-weight:600;color:var(--ink)">${esc(w.ps_emH)}</h2><p style="font-size:15px;line-height:1.5;color:var(--t2)">${esc(w.posts_soon)}</p><button class="btn pri big full" data-a="c-post">${IC.plus}${esc(w.p_title)}</button></section>`}</main>` + nav(1); }
+function vPosts() { const w = t(); return header() + `<main>${topSwitch(1)}<div class="ptitle"><h1>${esc(w.posts_h)}</h1></div>${S.posts.length ? vPostsGrid() : `<section class="card" style="padding:18px;display:flex;flex-direction:column;gap:12px;margin-top:4px"><h2 style="font-size:19px;font-weight:600;color:var(--ink)">${esc(w.ps_emH)}</h2><p style="font-size:15px;line-height:1.5;color:var(--t2)">${esc(w.posts_soon)}</p><button class="btn pri big full" data-a="c-post">${IC.plus}${esc(w.p_title)}</button></section>`}</main>` + nav(1); }
 
 function plSection(w, m, inSheet) {
   const k = S.pl?.k || m.post_link || 'dd', site = S.pl?.site ?? m.website ?? '';
@@ -1178,7 +1194,7 @@ function vStatus(v) {
 const vThumb = (v, extra = '') => `<span class="vth"${extra}>${v.poster_url ? `<img src="${esc(v.poster_url)}" alt="" loading="lazy">` : ''}<span class="sh"></span><span class="tm" dir="ltr">${fmtDur(v.duration_s)}</span><span class="pl">${IC.play}</span>${v.title ? `<span class="vt">${esc(v.title)}</span>` : ''}</span>`;
 /* ---------- Buyers: buyer requests from Dira Deals (database functions agent_requests / agent_send_homes / agent_set_areas) ---------- */
 const BWT = {
-  en: { tab: 'Buyers', h: 'Buyers', p: "Active requests from Dira Deals buyers in your areas. Reply with matching homes and get the buyer's details when they pick one.",
+  en: { tab: 'Buyers', h: 'Buyers', p: 'Requests from Dira Deals buyers', emH: 'No buyer requests yet', emP: "When a Dira Deals buyer is looking in your areas, it shows up here and we email you.",
     areas: 'Your areas', areasAll: 'All of Beit Shemesh', change: 'Change', all: 'All', fNew: 'New', fSent: 'Sent', fInt: 'Interested',
     buyer: n => 'Buyer #' + n, toBuy: 'To buy', toRent: 'To rent', isNew: 'New', rooms: (a, b) => b && b !== a ? `${a}–${b} rooms` : `${a}+ rooms`, upTo: p => 'up to ' + p, perMonth: '/month',
     move: { m3: 'Moving in the next 3 months', m6: 'Moving in 3–6 months', m12: 'Moving in 6–12 months', look: 'Just looking' },
@@ -1190,7 +1206,7 @@ const BWT = {
     sendHelp: 'The buyer sees these homes with your name, photo and office. You get their details if they\'re interested.', sendN: n => n === 1 ? 'Send 1 home' : `Send ${n} homes`, sendPick: 'Pick a home to send', sentT: 'Sent. We\'ll tell you if the buyer is interested.',
     arH: 'Areas I work in', arP: 'Requests in these areas come first and notify you. Your areas also show on your Dira Deals page.', city: 'City', arAll: 'All of Beit Shemesh', arSome: 'Neighbourhoods', arNote: 'Requests from the rest of Beit Shemesh still show, further down the list.', save: 'Save', saved: 'Saved',
     ago: { h2: '2 hours ago', h5: '5 hours ago', d1: 'Yesterday', d2: '2 days ago', d4: '4 days ago' } },
-  he: { tab: 'קונים', h: 'קונים', p: 'בקשות פעילות של קונים מ-Dira Deals באזורים שלכם. ענו עם נכסים מתאימים, וקבלו את פרטי הקונה כשהוא בוחר אחד.',
+  he: { tab: 'קונים', h: 'קונים', p: 'בקשות מקונים של Dira Deals', emH: 'עוד אין בקשות של קונים', emP: 'כשקונה מ-Dira Deals יחפש באזורים שלכם, הבקשה תופיע כאן ונשלח לכם מייל.',
     areas: 'האזורים שלכם', areasAll: 'כל בית שמש', change: 'שינוי', all: 'הכל', fNew: 'חדשים', fSent: 'נשלחו', fInt: 'מתעניינים',
     buyer: n => 'קונה #' + n, toBuy: 'לקנייה', toRent: 'לשכירות', isNew: 'חדש', rooms: (a, b) => b && b !== a ? `\u2066${a}–${b}\u2069 חדרים` : `\u2066${a}+\u2069 חדרים`, upTo: p => 'עד ' + p, perMonth: '/חודש',
     move: { m3: 'עוברים בשלושת החודשים הקרובים', m6: 'עוברים בעוד 3–6 חודשים', m12: 'עוברים בעוד 6–12 חודשים', look: 'רק מסתכלים' },
@@ -1253,8 +1269,8 @@ function vBuyers() {
   const ar = S.areas.mode === 'all' ? b.areasAll : S.areas.hoods.map(hoodN).join(', ');
   return header() + `<main><div class="ptitle"><h1>${esc(b.h)}</h1><p>${esc(b.p)}</p></div>
   <p class="bareas">${I('<path d="M12 21s-7-6.1-7-11.5A7 7 0 0 1 19 9.5C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>', 18)}<span>${esc(b.areas)}: <b>${esc(ar)}</b></span><a href="#/areas">${esc(b.change)}</a></p>
-  <div class="chips scroll">${chip('all', b.all + ' ' + R.length)}${chip('new', b.fNew + ' ' + n('new'))}${chip('sent', b.fSent + ' ' + n('sent'))}${chip('int', b.fInt + ' ' + n('int'))}</div>
-  <div class="breqs">${L.length ? L.map(reqCard).join('') : `<div class="card" style="padding:20px;text-align:center"><p class="help" style="margin:0">${esc(b.empty)}</p></div>`}</div></main>` + nav(3);
+  ${R.length ? `<div class="chips scroll">${chip('all', b.all + ' ' + R.length)}${chip('new', b.fNew + ' ' + n('new'))}${chip('sent', b.fSent + ' ' + n('sent'))}${chip('int', b.fInt + ' ' + n('int'))}</div>` : ''}
+  ${R.length ? `<div class="breqs">${L.length ? L.map(reqCard).join('') : `<p class="help" style="text-align:center;padding:16px 0">${esc(b.empty)}</p>`}</div>` : `<div class="bempty">${I('<circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3 2.8-4.8 5.5-4.8s4.9 1.8 5.5 4.8"/><path d="M15.5 5.2a3 3 0 0 1 0 5.6M17.5 14.6c1.6.6 2.7 2.2 3 4.4"/>', 30)}<h2>${esc(b.emH)}</h2><p>${esc(b.emP)}</p></div>`}</main>` + nav(3);
 }
 function bFit(x, r) {
   const b = bw(), okA = r.hoods.includes(x.neighborhood_id), okR = !r.r[0] || (x.rooms >= r.r[0] && x.rooms <= (r.r[1] || 99)), okP = x.deal === r.deal && (!r.max || x.price <= r.max);
@@ -1837,7 +1853,7 @@ document.addEventListener('click', async e => {
     drafts: () => go('#/drafts'),
     'imp-create': () => importCreate(),
     'add-menu': () => { const w = t(); sheet(`<h2 style="font-size:20px;font-weight:700;margin:4px 4px 12px">${esc(w.i_addH)}</h2><div style="display:flex;flex-direction:column;gap:10px"><a class="card opt" href="#/add">${IC.plus}<span><b>${esc(w.add_one)}</b><small>${esc(w.add_oneP)}</small></span></a><a class="card opt" href="#/import">${I('<rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M4 9h16M4 15h16M10 3v18"/>', 22)}<span><b>${esc(w.add_sheet)}</b><small>${esc(w.add_sheetP)}</small></span></a></div>`); },
-    'f-deal': () => { S.filter.deal = el.dataset.v; render(); }, manual: () => { S.form.manual = true; render(); }, 'ai-open': () => { S.form.aiOpen = true; render(); },
+    'f-deal': () => { S.filter.deal = el.dataset.v; render(); }, 'go-attn': () => { S.filter.deal = 'attn'; render(); }, manual: () => { S.form.manual = true; render(); }, 'ai-open': () => { S.form.aiOpen = true; render(); },
     'b-f': () => { S.bf = el.dataset.v; render(); }, 'ad-tab': () => { S.adTab = el.dataset.v; render(); }, 'ad-af': () => { S.adAf = el.dataset.v; render(); },
     'ad-remind': async () => { try { await db.adminReqAct('remind', +id); S.ar = await db.adminRequests() ?? S.ar; render(); toast(S.lang === 'he' ? 'התזכורת נשלחה' : 'Reminder sent'); } catch (e) { console.error(e); toast(t().err); } },
     'ad-mdis': async () => { try { await db.adminReqAct('dismiss_mail', +id); if (S.ar) S.ar.mail_fails = (S.ar.mail_fails || []).filter(m => m.id !== +id); render(); } catch (e) { console.error(e); toast(t().err); } },
