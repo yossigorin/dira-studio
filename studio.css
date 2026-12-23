@@ -589,8 +589,7 @@ img.fade.ld{opacity:1}
   html.dsb:is([data-r=listings],[data-r=posts],[data-r=videos],[data-r=profile],[data-r=admin],[data-r=admin-agent],[data-r=drafts]) .app{max-width:1000px;background:none;box-shadow:none}
   html.dsb:is([data-r=listings],[data-r=posts],[data-r=videos],[data-r=profile],[data-r=admin],[data-r=admin-agent]) main{padding:36px 32px 80px;gap:20px}
   /* My listings: two cards per row */
-  html.dsb .lrows{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))}
-  html.dsb .crows{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px}
+  html.dsb .lrows,html.dsb .crows{display:flex!important;flex-direction:column}
   html.dsb[data-r=listings] .stats{max-width:560px}
   /* Posts: five across */
   html.dsb .pgrid{grid-template-columns:repeat(5,minmax(0,1fr));gap:18px}
@@ -724,3 +723,31 @@ html.dsb.dform .app>main.aig{grid-column:1/-1;width:100%;max-width:640px;margin-
 .dwm{color:#1A66FF}
 .ddl{color:var(--t2,#57534E);font-weight:500}
 .ddl:hover{color:var(--ink,#1C1917)}
+
+/* 4.28.0 mock: blue only for the main button, links, selected states and the logo; decorative icons and empty slots neutral */
+.vsi,.aico,.imp-ic,.gate-ic,.aig-i,.mdplus{background:#F1F0EE;color:#57534E}
+.vslot,.pith.none{background:#F1F0EE;color:#78716C}
+.vintro.none{border-color:#D6D3D1;background:#fff}
+.vaddt{border-color:#D6D3D1;background:#FAFAF9;color:#57534E}
+.card.opt svg,.bareas svg,.barea svg,.today>svg:first-child{color:#57534E}
+.lab,.ucard .ukind{color:#57534E}
+.ptitle{margin-bottom:8px}
+@media (min-width:1100px){.ptitle{margin-bottom:16px}}
+.nudge{background:#fff;border-color:var(--line)}
+
+/* computers: white page behind the content; videos page not full width */
+@media (min-width:1100px){
+  html.dsb body{background:#fff}
+  html.dsb[data-r=videos] main{max-width:900px}
+  html.dsb[data-r=videos] .vgrid{grid-template-columns:repeat(4,minmax(0,1fr))}
+  html.dsb[data-r=videos] .vintro{max-width:560px}
+}
+
+/* computers: grey sidebar, white page; My listings one column, narrower; today items and photo nudge without boxes */
+@media (min-width:1100px){
+  #dside{background:#FAFAF9}
+  html.dsb[data-r=listings] main{max-width:760px}
+}
+.today{border:0;border-radius:0;padding:8px 2px;background:none}
+.todays{gap:0}
+.nudge{border:0;background:none;padding:6px 0;border-radius:0}
