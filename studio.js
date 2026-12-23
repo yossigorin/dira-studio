@@ -1196,7 +1196,7 @@ const vThumb = (v, extra = '') => `<span class="vth"${extra}>${v.poster_url ? `<
 const BWT = {
   en: { tab: 'Buyers', h: 'Buyers', p: 'Requests from Dira Deals buyers', emH: 'No buyer requests yet', emP: "When a Dira Deals buyer is looking in your areas, it shows up here and we email you.",
     areas: 'Your areas', areasAll: 'All of Beit Shemesh', change: 'Change', all: 'All', fNew: 'New', fSent: 'Sent', fInt: 'Interested',
-    buyer: n => 'Buyer #' + n, toBuy: 'To buy', toRent: 'To rent', isNew: 'New', rooms: (a, b) => b && b !== a ? `${a}–${b} rooms` : `${a}+ rooms`, upTo: p => 'up to ' + p, perMonth: '/month',
+    buyer: n => 'Buyer #' + n, toBuy: 'To buy', toRent: 'To rent', isNew: 'New', updated: 'Updated', rooms: (a, b) => b && b !== a ? `${a}–${b} rooms` : `${a}+ rooms`, upTo: p => 'up to ' + p, perMonth: '/month',
     move: { m3: 'Moving in the next 3 months', m6: 'Moving in 3–6 months', m12: 'Moving in 6–12 months', look: 'Just looking' },
     where: { il: 'In Israel', abroad: 'Abroad' }, mort: { ok: 'Mortgage approved', cash: 'Paying cash', no: 'No mortgage approval yet', ns: 'Not sure about the mortgage' }, empty: 'No buyer requests in your areas right now. We\'ll email you when one comes in.', full: 'Five agents already replied to this request.',
     replied: (n, m) => `${n} of ${m} agents replied`, send: 'Send homes', sentL: (n, d) => `You sent ${n} homes · ${d}`, waiting: 'Waiting for the buyer to choose.', more: 'Send more',
@@ -1208,7 +1208,7 @@ const BWT = {
     ago: { h2: '2 hours ago', h5: '5 hours ago', d1: 'Yesterday', d2: '2 days ago', d4: '4 days ago' } },
   he: { tab: 'קונים', h: 'קונים', p: 'בקשות מקונים של Dira Deals', emH: 'עוד אין בקשות של קונים', emP: 'כשקונה מ-Dira Deals יחפש באזורים שלכם, הבקשה תופיע כאן ונשלח לכם מייל.',
     areas: 'האזורים שלכם', areasAll: 'כל בית שמש', change: 'שינוי', all: 'הכל', fNew: 'חדשים', fSent: 'נשלחו', fInt: 'מתעניינים',
-    buyer: n => 'קונה #' + n, toBuy: 'לקנייה', toRent: 'לשכירות', isNew: 'חדש', rooms: (a, b) => b && b !== a ? `\u2066${a}–${b}\u2069 חדרים` : `\u2066${a}+\u2069 חדרים`, upTo: p => 'עד ' + p, perMonth: '/חודש',
+    buyer: n => 'קונה #' + n, toBuy: 'לקנייה', toRent: 'לשכירות', isNew: 'חדש', updated: 'עודכן', rooms: (a, b) => b && b !== a ? `\u2066${a}–${b}\u2069 חדרים` : `\u2066${a}+\u2069 חדרים`, upTo: p => 'עד ' + p, perMonth: '/חודש',
     move: { m3: 'עוברים בשלושת החודשים הקרובים', m6: 'עוברים בעוד 3–6 חודשים', m12: 'עוברים בעוד 6–12 חודשים', look: 'רק מסתכלים' },
     where: { il: 'בארץ', abroad: 'בחו״ל' }, mort: { ok: 'משכנתא מאושרת', cash: 'משלמים במזומן', no: 'עוד בלי אישור משכנתא', ns: 'לא בטוחים לגבי משכנתא' }, empty: 'אין כרגע בקשות של קונים באזורים שלכם. נשלח לכם מייל כשתגיע אחת.', full: 'חמישה סוכנים כבר ענו לבקשה הזו.',
     replied: (n, m) => `${n} מתוך ${m} סוכנים ענו`, send: 'שליחת נכסים', sentL: (n, d) => `שלחתם ${n} נכסים · ${d}`, waiting: 'מחכים שהקונה יבחר.', more: 'שליחת עוד',
@@ -1235,7 +1235,7 @@ const MV = ['m3', 'm6', 'm12', 'look'], MO = ['ok', 'no', 'cash', 'ns'];
 function mapReq(x) {
   const sent = x.sent || [], sh = sent.find(h => h.choice === 'share');
   return { n: x.id, deal: x.deal, hoods: x.hoods || [], r: [x.rooms_min ?? x.rooms_max, x.rooms_max], max: x.budget_max, must: x.must || [], move: MV[x.move_when], where: x.now_where, mort: x.deal === 'sale' ? MO[x.mortgage] : null,
-    agoTxt: agoT(x.created_at), rep: x.agents_replied || 0, st: x.buyer ? 'int' : sent.length ? 'sent' : 'new', note: x.note || '', mine: x.in_my_hoods,
+    agoTxt: agoT(x.created_at), upd: !!(x.updated_at && Date.now() - new Date(x.updated_at).getTime() < 14 * 864e5), rep: x.agents_replied || 0, st: x.buyer ? 'int' : sent.length ? 'sent' : 'new', note: x.note || '', mine: x.in_my_hoods,
     homes: sent.map(h => h.listing_id), sent: sent.length, sentAgoTxt: sent.length ? agoT(sent[sent.length - 1].created_at) : '',
     who: x.buyer ? x.buyer.first_name : '', phone: x.buyer?.phone || '', email: x.buyer?.email || '', home: sh?.listing_id };
 }
@@ -1253,7 +1253,7 @@ function reqCard(r) {
     : r.st === 'sent' ? `<div class="bfoot"><span class="bsent">${I('<path d="M20 6 9 17l-5-5"/>', 16)}${esc(b.sentL(r.sent, r.sentAgoTxt || b.ago[r.sentAgo]))}</span><div class="bsh">${(r.homes || []).map(hid => { const x = S.listings.find(l => l.id === hid); return x ? `<span class="bsh1"><img src="${esc(x.main_photo_url || '')}" alt=""><span><b class="price">${esc(fmtPrice(x))}</b><small>${esc(addrLine(x))}</small></span></span>` : ''; }).join('')}</div><div class="bfoot row"><span class="help" style="font-size:14px">${esc(b.waiting)}</span>${(r.homes || []).length < 3 ? `<button class="btn ghost sm" data-a="b-send" data-id="${r.n}">${esc(b.more)}</button>` : ''}</div></div>`
     : `<div class="bfoot row"><span class="help" style="font-size:14px">${esc(b.replied(r.rep, 5))}</span><button class="btn pri sm" data-a="b-send" data-id="${r.n}">${esc(b.send)}</button></div>`;
   return `<article class="card breq${r.st === 'new' ? ' isnew' : ''}">
-    <div class="bh"><b>${esc(b.buyer(r.n))}</b><span class="spill ${r.deal === 'rent' ? 'brent' : 'bbuy'}">${esc(r.deal === 'rent' ? b.toRent : b.toBuy)}</span>${r.st === 'new' ? `<span class="spill new">${esc(b.isNew)}</span>` : ''}<span class="bago">${esc(r.agoTxt || b.ago[r.ago])}</span></div>
+    <div class="bh"><b>${esc(b.buyer(r.n))}</b><span class="spill ${r.deal === 'rent' ? 'brent' : 'bbuy'}">${esc(r.deal === 'rent' ? b.toRent : b.toBuy)}</span>${r.upd ? `<span class="spill upd">${esc(b.updated)}</span>` : r.st === 'new' ? `<span class="spill new">${esc(b.isNew)}</span>` : ''}<span class="bago">${esc(r.agoTxt || b.ago[r.ago])}</span></div>
     <div class="bmain">${[r.r[0] ? `<bdi>${esc(b.rooms(...r.r))}</bdi>` : '', r.max ? `<bdi>${esc(b.upTo(bPrice(r)))}</bdi>` : ''].filter(Boolean).join(' · ') || esc(r.deal === 'rent' ? b.toRent : b.toBuy)}</div>
     <div class="barea">${I('<path d="M12 21s-7-6.1-7-11.5A7 7 0 0 1 19 9.5C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>', 16)}${esc(r.hoods.length ? r.hoods.map(hoodN).join(', ') : b.areasAll)}</div>
     <div class="bmust">${r.must.map(m => `<span>${esc(MUSTN[L][m] || t().feat?.[m] || m)}</span>`).join('')}</div>
