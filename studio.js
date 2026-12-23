@@ -199,6 +199,7 @@ const IC = {
 };
 IC.eyeOff = I('<path d="M3 3l18 18M10.6 6.1A10.4 10.4 0 0 1 12 6c6.4 0 10 6 10 6a17.6 17.6 0 0 1-3.2 3.8M6.6 6.6A17.4 17.4 0 0 0 2 12s3.6 6 10 6a10 10 0 0 0 4.4-1M9.9 9.9a3 3 0 0 0 4.2 4.2"/>');
 const LOGO = `<svg width="22" height="27" viewBox="18 10 90 110" aria-hidden="true" style="display:block;flex:none"><path fill-rule="evenodd" fill="#1A66FF" d="M20 12H60A46 46 0 0 1 60 104H38L20 118ZM40 34H58A24 24 0 0 1 58 82H40Z"/></svg>`;
+const WM = `<span class="dwmx" dir="ltr"><span class="dwm"><svg class="dwm-d" viewBox="18 10 90 110" aria-hidden="true"><path fill-rule="evenodd" fill="currentColor" d="M20 12H60A46 46 0 0 1 60 104H38L20 118ZM40 34H58A24 24 0 0 1 58 82H40Z"/></svg>ira</span><i class="dtag">STUDIO</i></span>`;
 const GOOGLE_G = `<svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.611 20.083H42V20H24v8h11.303c-1.649 4.657-6.08 8-11.303 8-6.627 0-12-5.373-12-12s5.373-12 12-12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4 12.955 4 4 12.955 4 24s8.955 20 20 20 20-8.955 20-20c0-1.341-.138-2.65-.389-3.917z"/><path fill="#FF3D00" d="m6.306 14.691 6.571 4.819C14.655 15.108 18.961 12 24 12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4 16.318 4 9.656 8.337 6.306 14.691z"/><path fill="#4CAF50" d="M24 44c5.166 0 9.86-1.977 13.409-5.192l-6.19-5.238A11.91 11.91 0 0 1 24 36c-5.202 0-9.619-3.317-11.283-7.946l-6.522 5.025C9.505 39.556 16.227 44 24 44z"/><path fill="#1976D2" d="M43.611 20.083H42V20H24v8h11.303a12.04 12.04 0 0 1-4.087 5.571l.003-.002 6.19 5.238C36.971 39.205 44 34 44 24c0-1.341-.138-2.65-.389-3.917z"/></svg>`;
 
 /* ---------- data layer ---------- */
@@ -374,7 +375,7 @@ const rid = () => Math.random().toString(36).slice(2, 10) + Date.now().toString(
 
 /* ---------- shell ---------- */
 const actBar = () => S.actAs ? `<div class="actbar" role="status"><span>${esc(S.lang === 'he' ? 'עובדים בתור' : 'Working as')} <b>${esc(S.me?.name || '')}</b></span><button data-a="act-exit">${esc(S.lang === 'he' ? 'חזרה לחשבון שלי' : 'Back to my account')}</button></div>` : '';
-const header = () => actBar() + `<header class="top"><div class="row"><a class="wm" href="#/listings" aria-label="Dira Studio">${LOGO}<span class="st">Dira Studio<span class="by">${t().by}</span></span></a><a class="ddl" href="${CFG.site}/${S.lang}" target="_blank" rel="noopener">${esc(t().ddLink)}${IC.out}</a><a class="ava${location.hash.startsWith('#/profile') ? ' on' : ''}${adminCount() ? ' dot' : ''}" href="#/profile" aria-label="${esc(t().profile)}" ${location.hash.startsWith('#/profile') ? 'aria-current="page"' : ''}>${S.me?.headshot_url ? `<img src="${esc(S.me.headshot_url)}" alt="">` : IC.user}${adminCount() ? '<i class="adot" aria-hidden="true"></i>' : ''}</a></div></header>${S.me?.suspended ? `<div class="suspbar">${esc(t().suspNote)}</div>` : ''}`;
+const header = () => actBar() + `<header class="top"><div class="row"><a class="wm" href="#/listings" aria-label="Dira Studio">${WM}</a><a class="ddl" href="${CFG.site}/${S.lang}" target="_blank" rel="noopener">${esc(t().ddLink)}${IC.out}</a><a class="ava${location.hash.startsWith('#/profile') ? ' on' : ''}${adminCount() ? ' dot' : ''}" href="#/profile" aria-label="${esc(t().profile)}" ${location.hash.startsWith('#/profile') ? 'aria-current="page"' : ''}>${S.me?.headshot_url ? `<img src="${esc(S.me.headshot_url)}" alt="">` : IC.user}${adminCount() ? '<i class="adot" aria-hidden="true"></i>' : ''}</a></div></header>${S.me?.suspended ? `<div class="suspbar">${esc(t().suspNote)}</div>` : ''}`;
 const adminCount = () => S.admin && S.aq ? (S.aq.flags || []).length + (S.aq.reports || []).length + (S.ar?.unanswered || []).length + (S.ar?.mail_fails || []).length + (S.queue || []).length : 0;
 const NAVB = /[?&]navb\b/.test(location.search);
 const backHeader = (title, to = '#/listings') => `<header class="top"><div class="row back"><a class="iconbtn" href="${to}" aria-label="Back">${IC.back}</a><h1>${esc(title)}</h1></div></header>`;
@@ -391,7 +392,7 @@ function vSignup() {
   <div class="center" style="display:flex;justify-content:center;gap:12px"><button class="link" data-a="resend">${esc(w.resend)}</button><button class="link" data-a="other-email">${esc(w.otherEmail)}</button></div></main>`;
   const fs = fromSite();
   return `<main style="padding:28px 24px 28px;gap:0">${fs ? `<a href="${CFG.site}/${S.lang}" class="backdd">${S.lang === 'he' ? '→' : '←'} ${esc(w.backDD)}</a>` : ''}
-  <div style="display:flex;justify-content:center"><span class="wm" style="flex:none;font-size:20px">${LOGO}<span class="st">Dira Studio<span class="by">${w.by}</span></span></span></div>
+  <div style="display:flex;justify-content:center"><span class="wm" style="flex:none;font-size:20px">${WM}</span></div>
   <div class="empty-ill" aria-hidden="true" style="margin-top:36px;height:210px"><div class="ghostcard" style="top:24px;left:calc(50% - 155px);transform:rotate(-8deg);opacity:.7"><div class="p"></div><div class="l" style="width:40%"></div><div class="l" style="width:70%"></div></div><div class="ghostcard" style="top:24px;left:calc(50% + 5px);transform:rotate(8deg);opacity:.7"><div class="p"></div><div class="l" style="width:40%"></div><div class="l" style="width:70%"></div></div><div class="ghostcard" style="top:0;left:calc(50% - 75px);z-index:2"><div class="p" style="background:#DCE9F9"></div><div class="l" style="width:45%;background:#1A66FF;opacity:.5"></div><div class="l" style="width:75%"></div><div class="l" style="width:55%"></div></div></div>
   <div class="ptitle center" style="margin-top:24px;gap:10px"><h1>${esc(fs ? w.fromSiteH : w.signup_h)}</h1><p style="font-size:17px">${esc(fs ? w.fromSiteP : w.signup_p)}</p><span style="align-self:center;display:inline-flex;align-items:center;gap:6px;margin-top:4px;font-size:15px;font-weight:600;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:6px 12px">${esc(w.founding)}<span style="font-size:12px;font-weight:600;color:#fff;background:var(--blue);border-radius:999px;padding:2px 8px;letter-spacing:.04em">PRO</span></span></div>
   <form data-form="email" style="display:flex;flex-direction:column;gap:12px;margin-top:auto;padding-top:28px">
@@ -406,7 +407,7 @@ function vDetails(edit) {
   const v = k => D[k] ?? m[k] ?? '';
   const slug = D.slug ?? suggestSlug({ ...m, name: v('name') });
   const req = `<span class="req">${esc(w.required)}</span>`;
-  return `${edit ? backHeader(w.editDetails, '#/profile') : `<header class="top"><div class="row"><span class="wm" style="flex:1">${LOGO}<span class="st">Dira Studio<span class="by">${w.by}</span></span></span></div></header>`}
+  return `${edit ? backHeader(w.editDetails, '#/profile') : `<header class="top"><div class="row"><span class="wm" style="flex:1">${WM}</span></div></header>`}
   <main style="gap:14px">${edit ? '' : `<div class="ptitle"><h1>${esc(w.det_h)}</h1><p>${esc(w.det_p)}</p></div>`}
   <form data-form="details" style="display:flex;flex-direction:column;gap:14px" novalidate>
   <div style="display:flex;align-items:center;gap:14px"><span class="ava" style="width:72px;height:72px;border:1.5px dashed #A8A29E;background:#fff">${m.headshot_url ? `<img src="${esc(m.headshot_url)}" alt="">` : IC.cam}</span><label class="btn soft" style="min-height:44px">${esc(m.headshot_url ? w.changePhoto : w.addPhoto)}<input type="file" accept="image/*" data-a="headshot" hidden></label></div>
@@ -1491,7 +1492,7 @@ function dSide(r) {
   const w = t(), cur = { listings: 0, '': 0, add: 0, edit: 0, live: 0, drafts: 0, import: 0, posts: 1, post: 1, videos: 2, vnew: 2, vedit: 2, buyers: 3, areas: 3, profile: 4, details: 4, admin: 4, 'admin-agent': 4 }[r || ''] ?? 0;
   const it = [['#/listings', IC.home, w.tabs[0]], ['#/posts', IC.posts, w.tabs[1]], ['#/videos', IC.vid, w.tabs[2]], ['#/buyers', IC.buyers, bw().tab], ['#/profile', IC.user, w.prof_h]];
   const m = S.me, ph = m.headshot_url;
-  el.innerHTML = `<a class="dbrand" href="#/listings">${LOGO}<span><b>Dira Studio</b><small>${esc(t().by)}</small></span></a>
+  el.innerHTML = `<a class="dbrand" href="#/listings">${WM}</a>
   <button class="btn pri full dnew" data-a="dcreate">${IC.plus}${esc(w.d_create)}</button>
   <nav>${it.map(([h, ic, l], k) => `<a href="${h}" ${k === cur ? 'aria-current="page"' : ''}>${ic}<span>${esc(l)}</span></a>`).join('')}</nav>
   <span style="flex:1"></span><a class="dlink" href="${CFG.site}/${S.lang}" target="_blank" rel="noopener">${IC.out}<span>Dira Deals</span></a>
