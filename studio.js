@@ -1486,7 +1486,7 @@ function postMenu(pid) {
 }
 
 /* ---------- sheets ---------- */
-function sheet(html) { closeSheet(); document.querySelectorAll('.toast').forEach(x => x.remove()); const bg = document.createElement('div'); bg.className = 'sheet-bg'; bg.dataset.a = 'close-sheet'; const sh = document.createElement('div'); sh.className = 'sheet'; sh.setAttribute('role', 'dialog'); sh.setAttribute('aria-modal', 'true'); sh.innerHTML = '<span class="grab"></span>' + html; document.body.append(bg, sh); sh.querySelector('button')?.focus(); }
+function sheet(html) { closeSheet(); document.querySelectorAll('.toast').forEach(x => x.remove()); const bg = document.createElement('div'); bg.className = 'sheet-bg'; bg.dataset.a = 'close-sheet'; const sh = document.createElement('div'); sh.className = 'sheet'; sh.setAttribute('role', 'dialog'); sh.setAttribute('aria-modal', 'true'); sh.innerHTML = '<span class="grab"></span>' + html; document.body.append(bg, sh); sh.querySelector('button')?.focus({ preventScroll: true }); sh.scrollTop = 0; }
 function closeSheet(anim) {
   const els = document.querySelectorAll('.sheet,.sheet-bg');
   if (!anim || matchMedia('(prefers-reduced-motion: reduce)').matches) { els.forEach(e => e.remove()); return; }
