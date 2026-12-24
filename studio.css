@@ -758,3 +758,8 @@ html.dsb.dform .app>main.aig{grid-column:1/-1;width:100%;max-width:640px;margin-
 .adlst{display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:600;color:var(--ink)}
 .adlst i{width:9px;height:9px;border-radius:50%;background:#A8A29E}
 .adlst.on i{background:#16A34A;box-shadow:0 0 0 3px rgba(22,163,74,.2)}
+
+/* Admin: agent of the week */
+.aw-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.aw-row .btn{display:inline-flex;align-items:center;gap:8px}
+.aw-on{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:#1A66FF;text-transform:uppercase;letter-spacing:.05em}
