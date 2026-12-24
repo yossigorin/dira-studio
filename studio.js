@@ -790,7 +790,7 @@ function vAdmin() {
   return header() + `<main><div class="ptitle"><a href="#/profile" class="back">${S.lang === 'he' ? '→' : '←'} ${esc(w.prof_h)}</a><h1>${esc(w.adminH)}</h1></div>
   ${launch}${wk}${tabs}${tab === 'att' ? att : agents}</main>` + nav(-1);
 }
-const AW_SVG = '<svg width="18" height="19" viewBox="0 0 28 30" aria-hidden="true"><path d="M14 2.8 23.6 6.2v7.2c0 6.6-4.1 11.5-9.6 14.4C8.5 24.9 4.4 20 4.4 13.4V6.2z" fill="#1A66FF"/><path d="M14 8.9l1.75 3.55 3.92.57-2.84 2.77.67 3.9L14 17.85l-3.5 1.84.67-3.9-2.84-2.77 3.92-.57z" fill="#fff"/></svg>';
+const AW_SVG = '<svg width="18" height="19" viewBox="0 0 28 30" aria-hidden="true"><path d="M14 2.8 23.6 6.2v7.2c0 6.6-4.1 11.5-9.6 14.4C8.5 24.9 4.4 20 4.4 13.4V6.2z" fill="#E9A408"/><path d="M14 8.9l1.75 3.55 3.92.57-2.84 2.77.67 3.9L14 17.85l-3.5 1.84.67-3.9-2.84-2.77 3.92-.57z" fill="#fff"/></svg>';
 function vAdminAgent(id) {
   const w = t(), d = S.aAgent?.agent?.id === id ? S.aAgent : null;
   if (!d) { db.adminAgent(id).then(r => { S.aAgent = r; render(); }).catch(e => { console.error(e); toast(w.err); }); return header() + `<main><div class="ptitle"><a href="#/admin" class="back">${S.lang === 'he' ? '→' : '←'} ${esc(w.adminH)}</a></div></main>` + nav(-1); }
