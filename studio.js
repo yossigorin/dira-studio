@@ -1201,7 +1201,7 @@ const BWT = {
     where: { il: 'In Israel', abroad: 'Abroad' }, mort: { ok: 'Mortgage approved', cash: 'Paying cash', no: 'No mortgage approval yet', ns: 'Not sure about the mortgage' }, empty: 'No buyer requests in your areas right now. We\'ll email you when one comes in.', full: 'Five agents already replied to this request.',
     replied: (n, m) => `${n} of ${m} agents replied`, send: 'Send homes', sentL: (n, d) => `You sent ${n} homes · ${d}`, waiting: 'Waiting for the buyer to choose.', more: 'Send more',
     intH: (nm, a) => `${nm} is interested in ${a}`, intP: 'You now have each other\'s details. Reach out today.', call: 'Call', wa: 'WhatsApp',
-    sH: n => 'Send homes to Buyer #' + n, pick: 'Pick up to 3 of your homes', fits: 'Fits', fArea: 'area', fRooms: 'rooms', fPrice: 'price', outside: 'Not what they asked for',
+    sH: n => 'Send homes to Buyer #' + n, pick: 'Your homes that fit this search', fits: 'Fits', fArea: 'area', fRooms: 'rooms', fPrice: 'price', outside: 'Not what they asked for', noFit: 'None of your homes fit this search yet.', otherN: n => n === 1 ? '1 other home doesn\'t fit this search.' : `${n} other homes don't fit this search.`,
     offH: 'A home that isn\'t online yet', soon: 'Soon', note: 'A short note (optional)', notePh: 'e.g. This one just came in, 2 minutes from the shul.',
     sendHelp: 'The buyer sees these homes with your name, photo and office. You get their details if they\'re interested.', sendN: n => n === 1 ? 'Send 1 home' : `Send ${n} homes`, sendPick: 'Pick a home to send', sentT: 'Sent. We\'ll tell you if the buyer is interested.',
     arH: 'Areas I work in', arP: 'Requests in these areas come first and notify you. Your areas also show on your Dira Deals page.', city: 'City', arAll: 'All of Beit Shemesh', arSome: 'Neighbourhoods', arNote: 'Requests from the rest of Beit Shemesh still show, further down the list.', save: 'Save', saved: 'Saved',
@@ -1213,7 +1213,7 @@ const BWT = {
     where: { il: 'בארץ', abroad: 'בחו״ל' }, mort: { ok: 'משכנתא מאושרת', cash: 'משלמים במזומן', no: 'עוד בלי אישור משכנתא', ns: 'לא בטוחים לגבי משכנתא' }, empty: 'אין כרגע בקשות של קונים באזורים שלכם. נשלח לכם מייל כשתגיע אחת.', full: 'חמישה סוכנים כבר ענו לבקשה הזו.',
     replied: (n, m) => `${n} מתוך ${m} סוכנים ענו`, send: 'שליחת נכסים', sentL: (n, d) => `שלחתם ${n} נכסים · ${d}`, waiting: 'מחכים שהקונה יבחר.', more: 'שליחת עוד',
     intH: (nm, a) => `${nm} מתעניינת ב${a}`, intP: 'עכשיו יש לכם את הפרטים אחד של השני. כדאי ליצור קשר היום.', call: 'שיחה', wa: 'וואטסאפ',
-    sH: n => 'שליחת נכסים לקונה #' + n, pick: 'בחרו עד 3 נכסים שלכם', fits: 'מתאים', fArea: 'אזור', fRooms: 'חדרים', fPrice: 'מחיר', outside: 'לא מה שביקשו',
+    sH: n => 'שליחת נכסים לקונה #' + n, pick: 'הנכסים שלכם שמתאימים לחיפוש', fits: 'מתאים', fArea: 'אזור', fRooms: 'חדרים', fPrice: 'מחיר', outside: 'לא מה שביקשו', noFit: 'עוד אין לכם נכסים שמתאימים לחיפוש הזה.', otherN: n => n === 1 ? 'נכס אחד נוסף לא מתאים לחיפוש.' : `${n} נכסים נוספים לא מתאימים לחיפוש.`,
     offH: 'נכס שעוד לא באתר', soon: 'בקרוב', note: 'הודעה קצרה (לא חובה)', notePh: 'לדוגמה: הנכס הזה רק נכנס, שתי דקות מבית הכנסת.',
     sendHelp: 'הקונה רואה את הנכסים עם השם, התמונה והמשרד שלכם. אם הוא מתעניין, אתם מקבלים את הפרטים שלו.', sendN: n => n === 1 ? 'שליחת נכס אחד' : `שליחת ${n} נכסים`, sendPick: 'בחרו נכס לשליחה', sentT: 'נשלח. נעדכן אתכם אם הקונה מתעניין.',
     arH: 'האזורים שאני עובד בהם', arP: 'בקשות באזורים האלה מופיעות ראשונות, עם התראה. האזורים מופיעים גם בעמוד שלכם ב-Dira Deals.', city: 'עיר', arAll: 'כל בית שמש', arSome: 'שכונות', arNote: 'בקשות משאר בית שמש עדיין מופיעות, נמוך יותר ברשימה.', save: 'שמירה', saved: 'נשמר',
@@ -1272,19 +1272,26 @@ function vBuyers() {
   ${R.length ? `<div class="chips scroll">${chip('all', b.all + ' ' + R.length)}${chip('new', b.fNew + ' ' + n('new'))}${chip('sent', b.fSent + ' ' + n('sent'))}${chip('int', b.fInt + ' ' + n('int'))}</div>` : ''}
   ${R.length ? `<div class="breqs">${L.length ? L.map(reqCard).join('') : `<p class="help" style="text-align:center;padding:16px 0">${esc(b.empty)}</p>`}</div>` : `<div class="bempty">${I('<circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3 2.8-4.8 5.5-4.8s4.9 1.8 5.5 4.8"/><path d="M15.5 5.2a3 3 0 0 1 0 5.6M17.5 14.6c1.6.6 2.7 2.2 3 4.4"/>', 30)}<h2>${esc(b.emH)}</h2><p>${esc(b.emP)}</p></div>`}</main>` + nav(3);
 }
+// A home fits a buyer search when the deal matches, it is in one of their neighbourhoods, its rooms are in their range
+// and its price is at most 10% over their budget. Same rule as private.home_fits in the database (agent_send_homes checks it).
 function bFit(x, r) {
-  const b = bw(), okA = r.hoods.includes(x.neighborhood_id), okR = !r.r[0] || (x.rooms >= r.r[0] && x.rooms <= (r.r[1] || 99)), okP = x.deal === r.deal && (!r.max || x.price <= r.max);
-  const fits = [okA && b.fArea, okR && b.fRooms, okP && b.fPrice].filter(Boolean);
-  return { score: fits.length + (x.deal === r.deal ? 1 : -9), txt: x.deal !== r.deal || fits.length < 2 ? '' : b.fits + ': ' + fits.join(', ') };
+  const b = bw(), okD = x.deal === r.deal,
+    okA = !r.hoods.length || x.neighborhood_id == null || r.hoods.includes(x.neighborhood_id),
+    okR = x.rooms == null || ((!r.r[0] || x.rooms >= r.r[0]) && (!r.r[1] || x.rooms <= r.r[1])),
+    okP = !r.max || x.price_hidden || x.price == null || x.price <= r.max * 1.1;
+  const ok = okD && okA && okR && okP;
+  return { ok, score: ok ? 1 : 0, txt: ok ? b.fits + ': ' + [b.fArea, b.fRooms, b.fPrice].join(', ') : '' };
 }
 function bSendSheet(id) {
   const b = bw(), r = S.breq.find(q => q.n === +id); S.bpick = S.bpick?.id === r.n ? S.bpick : { id: r.n, sel: [] };
-  const live = S.listings.filter(l => !l.is_draft && l.status === 'active' && l.publish !== false && !l.hidden_by_admin && !(r.homes || []).includes(l.id)).map(x => ({ x, f: bFit(x, r) })).sort((a, z) => z.f.score - a.f.score);
+  const all = S.listings.filter(l => !l.is_draft && l.status === 'active' && l.publish !== false && !l.hidden_by_admin && !(r.homes || []).includes(l.id)).map(x => ({ x, f: bFit(x, r) }));
+  const live = all.filter(q => q.f.ok), others = all.length - live.length;
   const sel = S.bpick.sel;
   sheet(`<h2 style="font-size:20px;font-weight:700;margin:2px 2px 2px;color:var(--ink)">${esc(b.sH(r.n))}</h2>
   <p class="help" style="margin:0 2px 10px">${esc([r.r[0] && b.rooms(...r.r), r.max && b.upTo(bPrice(r)), r.hoods.length ? r.hoods.map(hoodN).join(', ') : b.areasAll].filter(Boolean).join(' · '))}</p>
   <h3 class="sec-h" style="margin:4px 2px">${esc(b.pick)}</h3>
-  <div class="bpicks">${live.map(({ x, f }) => `<button class="bpick" aria-pressed="${sel.includes(x.id)}" data-a="b-pick" data-id="${x.id}"><img src="${esc(x.main_photo_url || x.photos?.[0] || '')}" alt=""><span class="bd"><b class="price">${esc(fmtPrice(x))}</b><span>${esc(addrLine(x))}</span><span class="m">${esc(metaLine(x))}</span>${f.txt ? `<span class="fit">${esc(f.txt)}</span>` : `<span class="fit no">${esc(b.outside)}</span>`}</span><span class="ck">${I('<path d="M20 6 9 17l-5-5"/>', 16)}</span></button>`).join('')}
+  <div class="bpicks">${live.map(({ x, f }) => `<button class="bpick" aria-pressed="${sel.includes(x.id)}" data-a="b-pick" data-id="${x.id}"><img src="${esc(x.main_photo_url || x.photos?.[0] || '')}" alt=""><span class="bd"><b class="price">${esc(fmtPrice(x))}</b><span>${esc(addrLine(x))}</span><span class="m">${esc(metaLine(x))}</span><span class="fit">${esc(f.txt)}</span></span><span class="ck">${I('<path d="M20 6 9 17l-5-5"/>', 16)}</span></button>`).join('')}
+  ${live.length ? '' : `<p class="help" style="margin:2px 2px 6px">${esc(b.noFit)}</p>`}${others ? `<p class="help" style="margin:2px 2px 6px;font-size:14px">${esc(b.otherN(others))}</p>` : ''}
   <div class="bpick off">${I('<path d="M12 5v14M5 12h14"/>', 20)}<span class="bd"><b style="font-size:15px">${esc(b.offH)}</b></span><span class="spill" style="background:#EEF3FF;color:#1A66FF">${esc(b.soon)}</span></div></div>
   <label class="fl" style="margin-top:10px"><span class="sec-h">${esc(b.note)}</span><textarea class="inp" id="bnote" rows="2" maxlength="200" placeholder="${esc(b.notePh)}" style="width:100%;padding:10px 12px;font:inherit;font-size:16px;border-radius:10px;border:1px solid var(--line);margin-top:6px;resize:none"></textarea></label>
   <button class="btn pri big full" style="margin-top:8px" data-a="b-go" ${sel.length ? '' : 'disabled'}>${esc(sel.length ? b.sendN(sel.length) : b.sendPick)}</button>
@@ -1859,7 +1866,7 @@ document.addEventListener('click', async e => {
     'ad-mdis': async () => { try { await db.adminReqAct('dismiss_mail', +id); if (S.ar) S.ar.mail_fails = (S.ar.mail_fails || []).filter(m => m.id !== +id); render(); } catch (e) { console.error(e); toast(t().err); } },
     'ad-sendas': () => { const he = S.lang === 'he', L = (S.aAgents || []).filter(a => a.listings && !a.suspended); sheet(`<h2 style="font-size:20px;font-weight:600;margin:2px 2px 4px;color:var(--ink)">${esc(he ? 'שליחת נכסים בתור סוכן' : 'Send homes as an agent')}</h2><p class="help" style="margin:0 2px 10px">${esc(he ? 'בחרו סוכן. Dira Studio ייפתח בחשבון שלו, בלשונית הקונים.' : "Pick an agent. Dira Studio opens in their account, on the Buyers tab.")}</p><div class="card" style="overflow:hidden">${L.map(a => `<button class="mi" data-a="ad-asgo" data-id="${a.id}" style="padding:12px 14px;gap:12px;width:100%;background:none;border:0;text-align:start">${miniAva(a)}<span style="flex:1;min-width:0;display:flex;flex-direction:column"><b style="font-size:16px">${esc(a.name || '')}</b><span style="font-size:14px;color:var(--t3)">${esc(a.office || '')}</span></span></button>`).join('') || `<div style="padding:14px;color:var(--t3)">${esc(he ? 'אין עדיין סוכנים עם נכסים' : 'No agents with listings yet')}</div>`}</div>`); },
     'ad-asgo': async () => { closeSheet(); S.loaded = false; render(); try { await loadAll(id); go('#/buyers'); toast((S.lang === 'he' ? 'עובדים בתור ' : 'Working as ') + (S.me.name || '')); } catch (e) { console.error(e); toast(t().err); await loadAll(); render(); } }, 'b-send': () => { S.bpick = null; bSendSheet(id); },
-    'b-pick': () => { const P = S.bpick, i = P.sel.indexOf(id); if (i >= 0) P.sel.splice(i, 1); else if (P.sel.length < 3) P.sel.push(id); bSendSheet(P.id); },
+    'b-pick': () => { const P = S.bpick, i = P.sel.indexOf(id); if (i >= 0) P.sel.splice(i, 1); else P.sel.push(id); bSendSheet(P.id); },
     'b-go': async () => { const r = S.breq.find(q => q.n === S.bpick.id), sel = [...S.bpick.sel], note = document.getElementById('bnote')?.value || ''; el.disabled = true;
       try { await db.sendHomes(r.n, sel, note, S.actAs || undefined); } catch (e) { console.error(e); el.disabled = false; toast(/full/.test(e.message) ? bw().full : t().err); return; }
       if (FAKE) { r.st = 'sent'; r.homes = [...(r.homes || []), ...sel]; r.sent = r.homes.length; r.sentAgo = 'h2'; } else await loadBuyers();
