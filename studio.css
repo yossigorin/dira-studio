@@ -751,3 +751,10 @@ html.dsb.dform .app>main.aig{grid-column:1/-1;width:100%;max-width:640px;margin-
 .today{border:0;border-radius:0;padding:8px 2px;background:none}
 .todays{gap:0}
 .nudge{border:0;background:none;padding:6px 0;border-radius:0}
+
+/* Admin: launch switch */
+.adlaunch{padding:16px 18px;margin-bottom:14px;display:flex;flex-direction:column;gap:10px}
+.adlaunch p{margin:0;font-size:15px;line-height:1.45;color:var(--t2)}
+.adlst{display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:600;color:var(--ink)}
+.adlst i{width:9px;height:9px;border-radius:50%;background:#A8A29E}
+.adlst.on i{background:#16A34A;box-shadow:0 0 0 3px rgba(22,163,74,.2)}
