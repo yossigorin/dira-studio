@@ -521,9 +521,9 @@ img.fade.ld{opacity:1}
 .hidbar svg{flex:none}.hidbar span{flex:1}
 .hidbar button{flex:none;border:0;background:#fff;color:#6B4A0E;font:inherit;font-weight:600;font-size:13px;border-radius:999px;padding:7px 12px;cursor:pointer;box-shadow:0 0 0 1px #F2D9A8}
 .hmcard{padding:16px}.hmcard b{font-size:16px;font-weight:600;color:var(--ink)}.hmcard p{margin:4px 0 0;font-size:14px;line-height:1.45;color:var(--t3)}
-.sw{flex:none;width:48px;height:28px;border-radius:999px;border:0;background:#D6D3D1;position:relative;cursor:pointer;padding:0;transition:background .2s}
-.sw i{position:absolute;top:3px;inset-inline-start:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2);transition:inset-inline-start .2s}
-.sw[aria-checked=true]{background:#1A66FF}.sw[aria-checked=true] i{inset-inline-start:23px}
+.sw[role=switch]{flex:none;width:48px;height:28px;border-radius:999px;border:0;background:#D6D3D1;position:relative;cursor:pointer;padding:0;transition:background .2s}
+.sw[role=switch] i{position:absolute;top:3px;inset-inline-start:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2);transition:inset-inline-start .2s}
+.sw[role=switch][aria-checked=true]{background:#1A66FF}.sw[role=switch][aria-checked=true] i{inset-inline-start:23px}
 .phtag .tag.hid{--tb:#57534E;--tf:#fff}
 .lrow.is-hid .ph{opacity:.5}
 /* videos page round 2: light blue empty slots, an add tile in the home videos grid */
