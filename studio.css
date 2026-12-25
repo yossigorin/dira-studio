@@ -765,9 +765,9 @@ html.dsb.dform .app>main.aig{grid-column:1/-1;width:100%;max-width:640px;margin-
 .aw-on{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:#1A66FF;text-transform:uppercase;letter-spacing:.05em}
 
 /* Invites (mock) */
-.invspots{padding:16px;display:flex;flex-direction:column;gap:10px}.invspots b{font-size:16px;font-weight:600}.invspots span{display:block;font-size:14px;color:var(--t2);margin-top:2px}
+.invspots{padding:4px 2px 6px;display:flex;flex-direction:column;gap:10px}.invspots b{font-size:16px;font-weight:600}.invspots span{display:block;font-size:14px;color:var(--t2);margin-top:2px}
 .invbar{height:8px;border-radius:99px;background:#EEF3FF;overflow:hidden}.invbar i{display:block;height:100%;background:var(--blue);border-radius:99px}
-.invrow{display:flex;flex-direction:column;gap:10px;padding:14px 16px;border-top:1px solid var(--line)}.invrow:first-child{border-top:0}
+.invlist{display:flex;flex-direction:column;gap:10px}.invrow{display:flex;flex-direction:column;gap:10px;padding:16px}
 .invmain{display:flex;flex-direction:column;gap:2px}.invmain b{font-size:16px;font-weight:600}.invmain>span{font-size:14px;color:var(--t2)}
 .invwhen{display:flex;align-items:center;gap:8px;margin-top:4px;font-size:13px;color:var(--t3)}
 .invst{font-style:normal;font-size:12px;font-weight:600;padding:2px 8px;border-radius:99px;background:#F1F0EE;color:#57534E}.invst.ok{background:#E7F6EC;color:#166534}.invst.info{background:#EEF3FF;color:#1A66FF}
