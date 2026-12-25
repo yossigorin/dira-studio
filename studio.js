@@ -1216,7 +1216,7 @@ function vStatus(v) {
 const vThumb = (v, extra = '') => `<span class="vth"${extra}>${v.poster_url ? `<img src="${esc(v.poster_url)}" alt="" loading="lazy">` : ''}<span class="sh"></span><span class="tm" dir="ltr">${fmtDur(v.duration_s)}</span><span class="pl">${IC.play}</span>${v.title ? `<span class="vt">${esc(v.title)}</span>` : ''}</span>`;
 /* ---------- Buyers: buyer requests from Dira Deals (database functions agent_requests / agent_send_homes / agent_set_areas) ---------- */
 const BWT = {
-  en: { tab: 'Buyers', h: 'Buyers', p: 'Requests from Dira Deals buyers', emH: 'No buyer requests yet', emP: "When a Dira Deals buyer is looking in your areas, it shows up here and we email you.",
+  en: { tab: 'Buyers', h: 'Buyer requests', p: '', emH: 'No buyer requests yet', emP: "When a Dira Deals buyer is looking in your areas, it shows up here and we email you.",
     areas: 'Your areas', areasAll: 'All of Beit Shemesh', change: 'Change', all: 'All', fNew: 'New', fSent: 'Sent', fInt: 'Interested',
     buyer: n => 'Buyer #' + n, toBuy: 'To buy', toRent: 'To rent', isNew: 'New', updated: 'Updated', rooms: (a, b) => b && b !== a ? `${a}–${b} rooms` : `${a}+ rooms`, upTo: p => 'up to ' + p, perMonth: '/month',
     move: { m3: 'Moving in the next 3 months', m6: 'Moving in 3–6 months', m12: 'Moving in 6–12 months', look: 'Just looking' },
@@ -1228,7 +1228,7 @@ const BWT = {
     sendHelp: 'The buyer sees these homes with your name, photo and office. You get their details if they\'re interested.', sendN: n => n === 1 ? 'Send 1 home' : `Send ${n} homes`, sendPick: 'Pick a home to send', sentT: 'Sent. We\'ll tell you if the buyer is interested.',
     arH: 'Areas I work in', arP: 'Requests in these areas come first and notify you. Your areas also show on your Dira Deals page.', city: 'City', arAll: 'All of Beit Shemesh', arSome: 'Neighbourhoods', arNote: 'Requests from the rest of Beit Shemesh still show, further down the list.', save: 'Save', saved: 'Saved',
     ago: { h2: '2 hours ago', h5: '5 hours ago', d1: 'Yesterday', d2: '2 days ago', d4: '4 days ago' } },
-  he: { tab: 'קונים', h: 'קונים', p: 'בקשות מקונים של Dira Deals', emH: 'עוד אין בקשות של קונים', emP: 'כשקונה מ-Dira Deals יחפש באזורים שלכם, הבקשה תופיע כאן ונשלח לכם מייל.',
+  he: { tab: 'קונים', h: 'בקשות של קונים', p: '', emH: 'עוד אין בקשות של קונים', emP: 'כשקונה מ-Dira Deals יחפש באזורים שלכם, הבקשה תופיע כאן ונשלח לכם מייל.',
     areas: 'האזורים שלכם', areasAll: 'כל בית שמש', change: 'שינוי', all: 'הכל', fNew: 'חדשים', fSent: 'נשלחו', fInt: 'מתעניינים',
     buyer: n => 'קונה #' + n, toBuy: 'לקנייה', toRent: 'לשכירות', isNew: 'חדש', updated: 'עודכן', rooms: (a, b) => b && b !== a ? `\u2066${a}–${b}\u2069 חדרים` : `\u2066${a}+\u2069 חדרים`, upTo: p => 'עד ' + p, perMonth: '/חודש',
     move: { m3: 'עוברים בשלושת החודשים הקרובים', m6: 'עוברים בעוד 3–6 חודשים', m12: 'עוברים בעוד 6–12 חודשים', look: 'רק מסתכלים' },
@@ -1289,7 +1289,7 @@ function vBuyers() {
   const L = R.filter(r => f === 'all' || r.st === f);
   const chip = (k, l) => `<button class="chip" aria-pressed="${f === k}" data-a="b-f" data-v="${k}">${esc(l)}</button>`;
   const ar = S.areas.mode === 'all' ? b.areasAll : S.areas.hoods.map(hoodN).join(', ');
-  return header() + `<main><div class="ptitle"><h1>${esc(b.h)}</h1><p>${esc(b.p)}</p></div>
+  return header() + `<main><div class="ptitle"><h1>${esc(b.h)}</h1>${b.p ? `<p>${esc(b.p)}</p>` : ''}</div>
   <p class="bareas">${I('<path d="M12 21s-7-6.1-7-11.5A7 7 0 0 1 19 9.5C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>', 18)}<span>${esc(b.areas)}: <b>${esc(ar)}</b></span><a href="#/areas">${esc(b.change)}</a></p>
   ${R.length ? `<div class="chips scroll">${chip('all', b.all + ' ' + R.length)}${chip('new', b.fNew + ' ' + n('new'))}${chip('sent', b.fSent + ' ' + n('sent'))}${chip('int', b.fInt + ' ' + n('int'))}</div>` : ''}
   ${R.length ? `<div class="breqs">${L.length ? L.map(reqCard).join('') : `<p class="help" style="text-align:center;padding:16px 0">${esc(b.empty)}</p>`}</div>` : `<div class="bempty">${I('<circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3 2.8-4.8 5.5-4.8s4.9 1.8 5.5 4.8"/><path d="M15.5 5.2a3 3 0 0 1 0 5.6M17.5 14.6c1.6.6 2.7 2.2 3 4.4"/>', 30)}<h2>${esc(b.emH)}</h2><p>${esc(b.emP)}</p></div>`}</main>` + nav(3);
