@@ -855,9 +855,6 @@ html.dsb.dform .app>main.aig{grid-column:1/-1;width:100%;max-width:640px;margin-
 .pscard h2{font-size:16px !important;margin:0 !important}
 .pshd p{font-size:13.5px !important;color:var(--t3) !important;margin:2px 0 0 !important}
 .psi small{display:block;font-size:13px;color:var(--t3);line-height:1.35;margin-top:1px}
-.psmore summary{font-size:14px;font-weight:500;color:var(--blue);cursor:pointer;padding:10px 0 2px;list-style:none;border-top:1px solid #F0EEEC}
-.psmore summary::-webkit-details-marker{display:none}
-.psmore[open] summary{display:none}
 .psall{margin:0;font-size:14px;color:var(--green)}
 .psfine{font-size:12px !important}
 .pgrp{display:flex;flex-direction:column;gap:8px}
@@ -868,3 +865,15 @@ html.dsb.dform .app>main.aig{grid-column:1/-1;width:100%;max-width:640px;margin-
 .pico .pith{width:38px;height:38px;border-radius:10px}
 .prt{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}.prt b{font-size:15.5px;font-weight:600;color:var(--ink)}.prt small{font-size:13.5px;color:var(--t3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pgo{color:var(--t3);font-size:20px}
+
+/* Strength card collapsed by default (r4). */
+details.pscard{gap:0 !important}
+details.pscard>summary{list-style:none;cursor:pointer}
+details.pscard>summary::-webkit-details-marker{display:none}
+details.pscard[open]>summary{margin-bottom:10px}
+details.pscard .psring{width:48px !important;height:48px !important}
+.psmore{flex:none;display:inline-flex;align-items:center;gap:4px;font-size:14px;font-weight:600;color:var(--blue);white-space:nowrap}
+.psmore i{display:flex;transition:transform .2s}
+details.pscard[open] .psmore i{transform:rotate(180deg)}
+details.pscard[open] .psfine{margin-top:10px !important}
+details.pscard:not([open]) .psfine{display:none}

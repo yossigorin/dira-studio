@@ -758,11 +758,11 @@ function strengthCard(m) {
   const live = (S.listings || []).filter(x => !x.is_draft && x.publish !== false && x.status === 'active').length, vids = (S.videos || []).length, pages = 1 + live + vids;
   const C = 2 * Math.PI * 24, todo = it.filter(x => !x[0]);
   const row = x => `<button class="psi" data-a="${x[3]}"><span class="psc"></span><span class="pst"><b>${esc(x[1])}</b><small>${esc(x[2])}</small></span><span class="psg">${he ? '‹' : '›'}</span></button>`;
-  const first = todo.slice(0, 2), rest = todo.slice(2);
-  return `<section class="card pscard"><div class="pshd"><svg class="psring" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="24" fill="none" stroke="#EEF0F4" stroke-width="6"/><circle cx="28" cy="28" r="24" fill="none" stroke="url(#psg)" stroke-width="6" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C * (1 - pct / 100)}" transform="rotate(-90 28 28)"/><defs><linearGradient id="psg" x1="0" x2="1"><stop offset="0" stop-color="#1A66FF"/><stop offset="1" stop-color="#7C3AED"/></linearGradient></defs><text x="28" y="32.5" text-anchor="middle" font-size="13" font-weight="700" fill="#1C1917">${pct}%</text></svg>
-  <div style="flex:1;min-width:0"><h2>${esc(he ? 'עוצמת העמוד' : 'Page strength')}: ${esc(lv)}</h2><p>${pages === 1 ? (he ? 'עמוד אחד ב-Dira Deals עם השם שלכם' : '1 page on Dira Deals with your name') : esc(he ? `${pages} עמודים ב-Dira Deals עם השם שלכם` : `${pages} pages on Dira Deals with your name`)}</p></div></div>
-  ${todo.length ? `<div class="psl">${first.map(row).join('')}${rest.length ? `<details class="psmore"><summary>${esc(he ? `עוד ${rest.length}` : `${rest.length} more`)}</summary>${rest.map(row).join('')}</details>` : ''}</div>` : `<p class="psall">${esc(he ? 'העמוד שלכם מלא. כל הכבוד.' : 'Your page is complete.')}</p>`}
-  <p class="psfine">${esc(he ? 'עמוד מלא יותר עוזר לגוגל ולעוזרי AI להבין מי אתם. אנחנו לא שולטים בהם.' : "A fuller page helps Google and AI assistants understand who you are. We don't control them.")}</p></section>`;
+  // Compact strip; tap to see what to add. Stays open across re-renders while editing.
+  return `<details class="card pscard" ${S.psOpen ? 'open' : ''} data-ps><summary class="pshd"><svg class="psring" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="24" fill="none" stroke="#EEF0F4" stroke-width="6"/><circle cx="28" cy="28" r="24" fill="none" stroke="url(#psg)" stroke-width="6" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C * (1 - pct / 100)}" transform="rotate(-90 28 28)"/><defs><linearGradient id="psg" x1="0" x2="1"><stop offset="0" stop-color="#1A66FF"/><stop offset="1" stop-color="#7C3AED"/></linearGradient></defs><text x="28" y="32.5" text-anchor="middle" font-size="13" font-weight="700" fill="#1C1917">${pct}%</text></svg>
+  <span style="flex:1;min-width:0"><h2>${esc(he ? 'עוצמת העמוד' : 'Page strength')}: ${esc(lv)}</h2><p>${pages === 1 ? (he ? 'עמוד אחד ב-Dira Deals עם השם שלכם' : '1 page on Dira Deals with your name') : esc(he ? `${pages} עמודים ב-Dira Deals עם השם שלכם` : `${pages} pages on Dira Deals with your name`)}</p></span>${todo.length ? `<span class="psmore">${esc(he ? `${todo.length} להוספה` : `${todo.length} to add`)}<i aria-hidden="true">${I('<path d="M6 9l6 6 6-6"/>', 16)}</i></span>` : ''}</summary>
+  ${todo.length ? `<div class="psl">${todo.map(row).join('')}</div>` : `<p class="psall">${esc(he ? 'העמוד שלכם מלא.' : 'Your page is complete.')}</p>`}
+  <p class="psfine">${esc(he ? 'עמוד מלא יותר עוזר לגוגל ולעוזרי AI להבין מי אתם. אנחנו לא שולטים בהם.' : "A fuller page helps Google and AI assistants understand who you are. We don't control them.")}</p></details>`;
 }
 function aboutCard(m) {
   const he = S.lang === 'he', sp = m.specialties || [], qn = (m.qa || []).filter(Boolean).length;
@@ -2124,3 +2124,5 @@ setLang(S.lang);
 db.onAuth(s => onSession(s));
 db.session().then(s => onSession(s)).catch(() => onSession(null));
 window.__studio = { S, db, render }; // for tests
+// Remember whether the page strength card is open, so saving a sheet doesn't fold it again.
+document.addEventListener('toggle', e => { if (e.target?.matches?.('[data-ps]')) S.psOpen = e.target.open; }, true);
