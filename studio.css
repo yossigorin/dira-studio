@@ -822,3 +822,49 @@ html.dsb.dform .app>main.aig{grid-column:1/-1;width:100%;max-width:640px;margin-
 .adweek .adwg::-webkit-scrollbar{display:none}
 .adweek .adwg div{flex:none !important;width:auto !important;background:none !important;border:0 !important;padding:0 !important;flex-direction:row !important;align-items:baseline;gap:4px !important}
 .adweek .adwg b{font-size:16px !important}.adweek .adwg span{white-space:nowrap}
+
+/* Admin home (27 Dec, r3): week stats as a dashboard, To do inline, everything else one tap away. No tabs. */
+.adwk{display:flex;flex-direction:column;gap:8px;margin:2px 0 18px}
+.adwkh{font-size:14px;font-weight:400;color:var(--t3)}
+.adst{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.adst div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 12px 11px;display:flex;flex-direction:column;gap:4px}
+.adst b{font-size:26px;font-weight:700;color:var(--ink);line-height:1;letter-spacing:-.02em}
+.adst span{font-size:13px;color:var(--t2);line-height:1.25}
+@media (max-width:440px){.adst{grid-template-columns:1fr 1fr}}
+.adtodo{display:flex;flex-direction:column;gap:10px;margin-bottom:18px}
+.adsh{display:flex;align-items:center;gap:8px;font-size:18px;font-weight:700;color:var(--ink);margin:0}
+.adsh .adn{background:#DC2626;color:#fff;font-size:12px;font-weight:600;border-radius:999px;min-width:20px;height:20px;padding:0 6px;display:inline-flex;align-items:center;justify-content:center}
+.adclear{display:flex;align-items:center;gap:8px;margin:0;font-size:15px;color:var(--t2)}.adclear svg{color:var(--green)}
+.adrows{overflow:hidden;padding:0;margin-bottom:22px}
+.adrow{width:100%;padding:14px !important;gap:12px;border:0;background:none;font:inherit;text-align:start;cursor:pointer}
+.adrow+.adrow{border-top:1px solid var(--line)}
+.adri{width:38px;height:38px;border-radius:10px;background:#F5F5F4;color:var(--t2);display:flex;align-items:center;justify-content:center;flex:none}
+.adrt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.adrt b{font-size:16px;font-weight:600;color:var(--ink)}.adrt small{font-size:13.5px;color:var(--t3)}
+.adgo{color:var(--t3);font-size:20px}
+.ptitle button.back{background:none;border:0;padding:0;font-family:inherit;font-size:15px;font-weight:600;color:var(--blue);cursor:pointer}
+.adtodo .asec h2.ush{font-size:15px}
+
+/* Profile page (27 Dec, r3): identity, a compact strength card, then grouped rows. */
+.pid{padding:16px;display:flex;flex-direction:column;gap:12px}
+.pidtop{display:flex;align-items:center;gap:12px}
+.pidt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.pidt b{font-size:17px;font-weight:600;color:var(--ink)}.pidt span{font-size:14px;color:var(--t3)}
+.purl{display:flex;align-items:center;gap:8px;background:#F7F5F2;border:1px solid #E7E3DD;border-radius:10px;padding:11px 12px;cursor:pointer;width:100%;font:inherit}
+.purl b{flex:1;font-size:16px;font-weight:600;color:var(--ink);text-align:start}
+.pscard{padding:16px !important;gap:10px !important}
+.pscard .psring{width:56px;height:56px;flex:none}
+.pscard h2{font-size:16px !important;margin:0 !important}
+.pshd p{font-size:13.5px !important;color:var(--t3) !important;margin:2px 0 0 !important}
+.psi small{display:block;font-size:13px;color:var(--t3);line-height:1.35;margin-top:1px}
+.psmore summary{font-size:14px;font-weight:500;color:var(--blue);cursor:pointer;padding:10px 0 2px;list-style:none;border-top:1px solid #F0EEEC}
+.psmore summary::-webkit-details-marker{display:none}
+.psmore[open] summary{display:none}
+.psall{margin:0;font-size:14px;color:var(--green)}
+.psfine{font-size:12px !important}
+.pgrp{display:flex;flex-direction:column;gap:8px}
+.plist{overflow:hidden;padding:0}
+.prow{width:100%;padding:12px 14px !important;gap:12px;border:0;background:none;font:inherit;text-align:start;cursor:pointer;align-items:center}
+.prow+.prow{border-top:1px solid var(--line)}
+.pico{width:38px;height:38px;border-radius:10px;background:#F5F5F4;color:var(--t2);display:flex;align-items:center;justify-content:center;flex:none;overflow:hidden}
+.pico .pith{width:38px;height:38px;border-radius:10px}
+.prt{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}.prt b{font-size:15.5px;font-weight:600;color:var(--ink)}.prt small{font-size:13.5px;color:var(--t3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pgo{color:var(--t3);font-size:20px}
