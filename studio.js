@@ -793,28 +793,27 @@ function linkSheet() {
 function vProfile() {
   const w = t(), m = S.me || {}, he = S.lang === 'he', go = `<span class="pgo">${he ? '‹' : '›'}</span>`;
   // One row style for everything that opens a sheet: icon, title, one short status line.
-  const prow = (act, icon, title, sub, extra = '') => `<button class="mi prow" data-a="${act}"${extra}><span class="pico">${icon}</span><span class="prt"><b>${esc(title)}</b>${sub ? `<small>${esc(sub)}</small>` : ''}</span>${go}</button>`;
+  const prow = (act, icon, title, val, extra = '', warn = false) => `<button class="mi prow" data-a="${act}"${extra}><span class="pico">${icon}</span><b class="prt1">${esc(title)}</b>${val ? `<span class="pval${warn ? ' pwarn' : ''}">${esc(val)}</span>` : ''}${go}</button>`;
   const iv = (S.videos || []).find(v => v.kind === 'about'), nSoc = SOC.filter(k => (m[k] || '').trim()).length, sp = m.specialties || [], qn = (m.qa || []).filter(Boolean).length;
-  const plk = m.post_link || 'dd', plTxt = plk === 'web' ? (m.website || '').replace(/^https?:\/\//i, '') : plk === 'none' ? (he ? 'בלי קישור' : 'No link') : 'diradeals.com/' + (m.slug || '');
+  const plk = m.post_link || 'dd', plTxt = plk === 'web' ? (he ? 'האתר שלי' : 'My website') : plk === 'none' ? (he ? 'בלי' : 'None') : (he ? 'עמוד Dira Deals' : 'Dira Deals page');
   return header() + `<main><div class="ptitle"><h1>${esc(w.prof_h)}</h1></div>
-  <section class="card pid"><div class="pidtop"><span class="ava" style="width:56px;height:56px">${m.headshot_url ? `<img src="${esc(m.headshot_url)}" alt="">` : IC.user}</span><div class="pidt"><b>${esc(m.name || '')}</b><span>${esc([m.office, m.phone].filter(Boolean).join(' · '))}</span></div><button class="btn ghost sm" data-a="edit-details">${IC.edit}${esc(w.edit)}</button></div>
+  <section class="card pid"><div class="pidtop"><span class="ava" style="width:56px;height:56px">${m.headshot_url ? `<img src="${esc(m.headshot_url)}" alt="">` : IC.user}</span><div class="pidt"><b>${esc(m.name || '')}</b><span>${esc(m.office || '')}</span></div><button class="btn ghost sm" data-a="edit-details">${IC.edit}${esc(w.edit)}</button></div>
   <button class="purl" data-a="copy-page"><span style="color:var(--blue);display:flex">${IC.link}</span><b dir="ltr">diradeals.com/${esc(m.slug || '')}</b><span style="color:var(--t3);display:flex">${IC.copy}</span></button>
   <div class="grid2" style="gap:10px"><button class="btn ghost" data-a="view-page">${IC.eye}${esc(w.viewPage)}</button><button class="btn pri" data-a="share-page">${IC.share}${esc(w.share)}</button></div></section>
   ${strengthCard(m)}
   <section class="pgrp"><span class="sec-h">${esc(he ? 'העמוד שלכם' : 'Your page')}</span><div class="card plist">
-  ${prow('p-intro', iv ? `<span class="pith">${iv.poster_url ? `<img src="${esc(iv.poster_url)}" alt="">` : ''}<span>${IC.play}</span></span>` : IC.vcam, w.v_inRow, iv ? vStatus(iv)[0] : w.v_inRowNo)}
-  ${prow('ab-open', I('<path d="M4 5h16v11H8l-4 4z"/><path d="M8 9h8M8 12h5"/>'), he ? 'קצת עליכם' : 'About you', sp.length || qn ? (he ? `${sp.length} התמחויות · ${qn} מתוך 3 תשובות` : `${sp.length} specialties · ${qn} of 3 answers`) : (he ? 'התמחויות ושלוש תשובות קצרות' : 'Specialties and three short answers'))}
-  ${prow('soc-open', I('<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/>'), he ? 'אתר ורשתות' : 'Website and social links', nSoc ? (he ? `${nSoc} מופיעים בעמוד שלכם` : `${nSoc} showing on your page`) : (he ? 'אתר, גוגל, אינסטגרם ועוד' : 'Website, Google, Instagram and more'))}
-  ${prow('lb-open', IC.link, he ? 'קישור חזרה לעמוד שלכם' : 'Link back to your page', he ? 'כפתור לאתר וקישור לביו' : 'A button for your site and a link for your bio')}
+  ${prow('p-intro', IC.vcam, w.v_inRow, iv ? vStatus(iv)[0] : (he ? 'לא נוסף' : 'Not added'), '', !iv)}
+  ${prow('ab-open', I('<path d="M4 5h16v11H8l-4 4z"/><path d="M8 9h8M8 12h5"/>'), he ? 'קצת עליכם' : 'About you', sp.length || qn ? (he ? `${qn} מתוך 3 תשובות` : `${qn} of 3 answers`) : (he ? 'לא נוסף' : 'Not added'), '', !(sp.length || qn))}
+  ${prow('soc-open', I('<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/>'), he ? 'אתר ורשתות' : 'Website and social links', nSoc ? String(nSoc) : (he ? 'לא נוסף' : 'Not added'), '', !nSoc)}
+  ${prow('lb-open', IC.link, he ? 'קישור חזרה לעמוד שלכם' : 'Link back to your page', '')}
   </div></section>
-  <section class="pgrp"><span class="sec-h">${esc(he ? 'פוסטים' : 'Posts')}</span><div class="card plist">
-  ${prow('pl-sheet', I('<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>'), w.plH, plTxt)}
-  </div></section>
+
   ${S.admin ? `<a class="card mi adminrow" href="#/admin" style="padding:14px"><span class="aico">${I('<path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/>')}</span><span style="flex:1;font-size:15px;font-weight:600">${esc(w.adminRow)}</span>${adminCount() ? `<span class="acount">${adminCount()}</span>` : ''}<span style="color:var(--t3);display:flex">${he ? '‹' : '›'}</span></a>` : ''}
   <section class="pgrp"><span class="sec-h">${esc(w.settingsH)}</span><div class="card plist">
-  <div class="mi prow" style="cursor:default"><span class="pico">${I('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>')}</span><span class="prt"><b>${esc(w.lang)}</b></span><div class="seg" style="grid-template-columns:1fr 1fr;width:150px"><button aria-pressed="${S.lang === 'en'}" data-a="lang" data-v="en">English</button><button aria-pressed="${he}" data-a="lang" data-v="he">עברית</button></div></div>
-  <div class="mi prow" style="cursor:default"><span class="pico">${I('<path d="M3 3l18 18"/><path d="M10.6 5.1A10 10 0 0 1 12 5c5 0 9 4.5 10 7-.4 1-1.2 2.3-2.4 3.5M6.6 6.6C4.4 8 2.8 10.1 2 12c1 2.5 5 7 10 7 1.8 0 3.4-.6 4.8-1.4"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/>')}</span><span class="prt"><b>${esc(w.hm_h)}</b><small${m.hidden ? ' style="color:#B45309"' : ''}>${esc(m.hidden ? w.hm_stOn : w.hm_stOff)}</small></span><button class="sw" role="switch" aria-checked="${!!m.hidden}" aria-label="${esc(w.hm_h)}" data-a="${m.hidden ? 'hm-off' : 'hm-ask'}"><i></i></button></div>
-  <button class="mi prow" data-a="signout"><span class="pico">${I('<path d="M15 4h4v16h-4M10 17l-5-5 5-5M5 12h11"/>')}</span><span class="prt"><b>${esc(w.signout)}</b></span></button>
+  ${prow('pl-sheet', I('<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>'), w.plH, plTxt)}
+  <div class="mi prow" style="cursor:default"><span class="pico">${I('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>')}</span><b class="prt1">${esc(w.lang)}</b><div class="seg" style="grid-template-columns:1fr 1fr;width:150px"><button aria-pressed="${S.lang === 'en'}" data-a="lang" data-v="en">English</button><button aria-pressed="${he}" data-a="lang" data-v="he">עברית</button></div></div>
+  <div class="mi prow" style="cursor:default"><span class="pico">${I('<path d="M3 3l18 18"/><path d="M10.6 5.1A10 10 0 0 1 12 5c5 0 9 4.5 10 7-.4 1-1.2 2.3-2.4 3.5M6.6 6.6C4.4 8 2.8 10.1 2 12c1 2.5 5 7 10 7 1.8 0 3.4-.6 4.8-1.4"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/>')}</span><b class="prt1">${esc(w.hm_h)}</b><button class="sw" role="switch" aria-checked="${!!m.hidden}" aria-label="${esc(w.hm_h)}" data-a="${m.hidden ? 'hm-off' : 'hm-ask'}"><i></i></button></div>
+  <button class="mi prow" data-a="signout"><span class="pico">${I('<path d="M15 4h4v16h-4M10 17l-5-5 5-5M5 12h11"/>')}</span><b class="prt1">${esc(w.signout)}</b></button>
   </div></section><p class="small center" style="margin:6px 0 0;color:var(--t3)"><a href="privacy.html" target="_blank" rel="noopener" style="color:inherit">${esc(he ? 'מדיניות פרטיות' : 'Privacy policy')}</a> · <a href="terms.html" target="_blank" rel="noopener" style="color:inherit">${esc(he ? 'תנאי שימוש' : 'Terms of use')}</a></p></main>` + nav(-1);
 }
 

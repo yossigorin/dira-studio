@@ -877,3 +877,17 @@ details.pscard .psring{width:48px !important;height:48px !important}
 details.pscard[open] .psmore i{transform:rotate(180deg)}
 details.pscard[open] .psfine{margin-top:10px !important}
 details.pscard:not([open]) .psfine{display:none}
+
+/* r15: bigger page titles everywhere, more air; Profile rows on one line (title, value, chevron), plain icons */
+.ptitle h1{font-size:34px;letter-spacing:-.025em}
+.ptitle{margin:6px 0 18px !important}
+@media (min-width:1100px){.ptitle h1{font-size:38px}.ptitle{margin:8px 0 24px !important}}
+.prow{min-height:54px;padding:10px 16px !important}
+.prow .pico{background:none;width:24px;height:24px;color:#57534E}
+.prow .pico svg{width:20px;height:20px}
+.prt1{flex:1;min-width:0;font-size:16px;font-weight:500;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pval{flex:none;max-width:45%;font-size:15px;color:#78716C;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pval.pwarn{color:#B45309}
+.prow+.prow{border-top:1px solid var(--line);margin-inline-start:0}
+.pgrp{gap:10px;margin-top:8px}
+.pid{gap:14px}
