@@ -799,3 +799,26 @@ html.dsb.dform .app>main.aig{grid-column:1/-1;width:100%;max-width:640px;margin-
 .invchk{display:flex;align-items:center;gap:8px;font-size:15px;margin:4px 2px}
 .invtag{align-self:center;font-size:13px;font-weight:600;color:var(--blue);background:#EEF3FF;border-radius:99px;padding:4px 12px}
 .invres{display:inline-flex;align-items:center;gap:6px;margin-top:6px;font-size:13px;font-weight:600;color:#166534;background:#E7F6EC;border-radius:99px;padding:3px 10px;align-self:flex-start}
+
+/* MOCK 27 Dec: calmer Admin. Title + status chip, slim week row, tabs To do / Agents / Invites / Settings, compact items */
+.adhd{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.adlst.sm{font-size:13px;padding:6px 10px}
+.adweek .adwh{font-size:12px !important}
+.adweek .adwg b{font-size:18px !important}.adweek .adwg span{font-size:12.5px !important}
+.asec .help{font-size:13px !important;color:var(--t3) !important;margin:-2px 2px 8px !important}
+.asec .ush{font-size:13px !important;text-transform:uppercase;letter-spacing:.05em;color:var(--t3) !important;font-weight:600 !important;margin:18px 2px 8px !important}
+.asec .ush span{font-size:12px !important}
+.aitem{padding:14px !important;gap:10px !important}
+.aitem .ado{font-size:13.5px !important;padding:8px 10px !important}
+.adset{padding:16px;display:flex;flex-direction:column;gap:6px;margin-top:12px}.adset h3{font-size:16px;font-weight:700;margin:0}.adset p{font-size:14px;color:var(--t2);margin:0;line-height:1.45}
+
+.adtabs{display:flex !important;gap:22px !important;background:none !important;border-radius:0 !important;padding:0 2px !important;margin:6px 0 10px !important;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+.adtabs::-webkit-scrollbar{display:none}
+.adtabs button{flex:none;min-height:44px !important;border-radius:0 !important;padding:0 !important;font-size:15.5px !important;border-bottom:2px solid transparent !important;margin-bottom:-1px}
+.adtabs button[aria-selected=true]{background:none !important;box-shadow:none !important;border-bottom-color:var(--ink) !important}
+.adweek{flex-direction:row !important;align-items:center;gap:12px !important;margin:0 0 6px !important}
+.adweek .adwh{flex:none}
+.adweek .adwg{display:flex !important;gap:14px !important;overflow-x:auto;scrollbar-width:none;margin:0 !important;padding:0 !important}
+.adweek .adwg::-webkit-scrollbar{display:none}
+.adweek .adwg div{flex:none !important;width:auto !important;background:none !important;border:0 !important;padding:0 !important;flex-direction:row !important;align-items:baseline;gap:4px !important}
+.adweek .adwg b{font-size:16px !important}.adweek .adwg span{white-space:nowrap}
