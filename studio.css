@@ -787,3 +787,15 @@ html.dsb.dform .app>main.aig{grid-column:1/-1;width:100%;max-width:640px;margin-
 .lbprev{background:#F7F8FC;border:1px dashed #D6DCEB;border-radius:12px;padding:18px;display:flex;justify-content:center;margin:8px 0 10px}
 .lbbadge{display:inline-flex;align-items:center;gap:9px;background:#fff;border:1px solid #E7E5E4;border-radius:999px;padding:7px 14px 7px 7px;font-size:14px;color:#1C1917;box-shadow:0 4px 10px rgba(15,30,54,.06)}
 .lbd{width:24px;height:24px;border-radius:50%;background:#1C1917;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px}
+
+/* Invites (mock) */
+.invspots{padding:4px 2px 6px;display:flex;flex-direction:column;gap:10px}.invspots b{font-size:16px;font-weight:600}.invspots span{display:block;font-size:14px;color:var(--t2);margin-top:2px}
+.invbar{height:8px;border-radius:99px;background:#EEF3FF;overflow:hidden}.invbar i{display:block;height:100%;background:var(--blue);border-radius:99px}
+.invlist{display:flex;flex-direction:column;gap:10px}.invrow{display:flex;flex-direction:column;gap:10px;padding:16px}
+.invmain{display:flex;flex-direction:column;gap:2px}.invmain b{font-size:16px;font-weight:600}.invmain>span{font-size:14px;color:var(--t2)}
+.invwhen{display:flex;align-items:center;gap:8px;margin-top:4px;font-size:13px;color:var(--t3)}
+.invst{font-style:normal;font-size:12px;font-weight:600;padding:2px 8px;border-radius:99px;background:#F1F0EE;color:#57534E}.invst.ok{background:#E7F6EC;color:#166534}.invst.info{background:#EEF3FF;color:#1A66FF}
+.invact{display:flex;gap:8px;flex-wrap:wrap}.btn.sm{height:36px;padding:0 12px;font-size:14px}
+.invchk{display:flex;align-items:center;gap:8px;font-size:15px;margin:4px 2px}
+.invtag{align-self:center;font-size:13px;font-weight:600;color:var(--blue);background:#EEF3FF;border-radius:99px;padding:4px 12px}
+.invres{display:inline-flex;align-items:center;gap:6px;margin-top:6px;font-size:13px;font-weight:600;color:#166534;background:#E7F6EC;border-radius:99px;padding:3px 10px;align-self:flex-start}
