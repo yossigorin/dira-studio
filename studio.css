@@ -891,3 +891,17 @@ details.pscard:not([open]) .psfine{display:none}
 .prow+.prow{border-top:1px solid var(--line);margin-inline-start:0}
 .pgrp{gap:10px;margin-top:8px}
 .pid{gap:14px}
+
+/* r16: calmer details card: page link is a quiet line under the office (opens the page); edit + share as two round buttons */
+.pid{padding:16px !important}
+.pidt .plink{align-self:flex-start;background:none;border:0;padding:0;margin-top:3px;font:inherit;font-size:14px;font-weight:500;color:var(--blue);cursor:pointer;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html[dir=rtl] .pidt .plink{align-self:flex-end}
+.pacts{display:flex;gap:8px;flex:none}
+.picb{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--ink);display:flex;align-items:center;justify-content:center;cursor:pointer}
+.picb.pri{background:var(--blue);border-color:var(--blue);color:#fff}
+.picb svg{width:19px;height:19px}
+
+.pid .plink{display:flex;align-items:center;gap:6px;align-self:stretch;margin:2px 0 0;padding:0 0 0 68px;background:none;border:0;font:inherit;font-size:14.5px;font-weight:500;color:var(--blue);cursor:pointer;text-align:start;white-space:nowrap;overflow:hidden}
+html[dir=rtl] .pid .plink{padding:0 68px 0 0}
+.pid .plink span{overflow:hidden;text-overflow:ellipsis}
+.pid{gap:6px !important}

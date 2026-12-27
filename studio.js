@@ -797,9 +797,9 @@ function vProfile() {
   const iv = (S.videos || []).find(v => v.kind === 'about'), nSoc = SOC.filter(k => (m[k] || '').trim()).length, sp = m.specialties || [], qn = (m.qa || []).filter(Boolean).length;
   const plk = m.post_link || 'dd', plTxt = plk === 'web' ? (he ? 'האתר שלי' : 'My website') : plk === 'none' ? (he ? 'בלי' : 'None') : (he ? 'עמוד Dira Deals' : 'Dira Deals page');
   return header() + `<main><div class="ptitle"><h1>${esc(w.prof_h)}</h1></div>
-  <section class="card pid"><div class="pidtop"><span class="ava" style="width:56px;height:56px">${m.headshot_url ? `<img src="${esc(m.headshot_url)}" alt="">` : IC.user}</span><div class="pidt"><b>${esc(m.name || '')}</b><span>${esc(m.office || '')}</span></div><button class="btn ghost sm" data-a="edit-details">${IC.edit}${esc(w.edit)}</button></div>
-  <button class="purl" data-a="copy-page"><span style="color:var(--blue);display:flex">${IC.link}</span><b dir="ltr">diradeals.com/${esc(m.slug || '')}</b><span style="color:var(--t3);display:flex">${IC.copy}</span></button>
-  <div class="grid2" style="gap:10px"><button class="btn ghost" data-a="view-page">${IC.eye}${esc(w.viewPage)}</button><button class="btn pri" data-a="share-page">${IC.share}${esc(w.share)}</button></div></section>
+  <section class="card pid"><div class="pidtop"><span class="ava" style="width:56px;height:56px">${m.headshot_url ? `<img src="${esc(m.headshot_url)}" alt="">` : IC.user}</span><div class="pidt"><b>${esc(m.name || '')}</b><span>${esc(m.office || '')}</span></div>
+  <div class="pacts"><button class="picb" data-a="edit-details" aria-label="${esc(w.edit)}">${IC.edit}</button><button class="picb pri" data-a="share-page" aria-label="${esc(w.share)}">${IC.share}</button></div></div>
+  <button class="plink" data-a="view-page"><span dir="ltr">diradeals.com/${esc(m.slug || '')}</span><i aria-hidden="true">${he ? '↖' : '↗'}</i></button></section>
   ${strengthCard(m)}
   <section class="pgrp"><span class="sec-h">${esc(he ? 'העמוד שלכם' : 'Your page')}</span><div class="card plist">
   ${prow('p-intro', IC.vcam, w.v_inRow, iv ? vStatus(iv)[0] : (he ? 'לא נוסף' : 'Not added'), '', !iv)}
