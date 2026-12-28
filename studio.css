@@ -983,3 +983,19 @@ a.prow{text-decoration:none;color:var(--ink)}
 .pstr-c .btn{border-radius:999px;gap:6px;font-weight:500;color:var(--ink)}
 .pstr-c .btn svg{width:16px;height:16px;color:var(--blue)}
 .plist>.mi{border-top:0}
+
+/* r24: strength card opens to chips; Edit profile in sections; more air */
+.pstrc>summary{list-style:none}.pstrc>summary::-webkit-details-marker{display:none}
+.es-chev{flex:none;color:#A8A29E;display:flex;transition:transform .2s}
+details[open]>summary .es-chev{transform:rotate(180deg)}
+.plsh{color:#78716C}.plsh:hover{background:#F1F0EE}.plrow{gap:10px}
+.esec{background:#fff;border:1px solid var(--line2);border-radius:14px;box-shadow:var(--sh)}
+.esec>summary{list-style:none;display:flex;align-items:center;gap:10px;padding:16px;min-height:58px;cursor:pointer}
+.esec>summary::-webkit-details-marker{display:none}
+.esec>summary b{flex:1;font-size:17px;font-weight:600;color:var(--ink)}
+.es-st{font-size:15px}.es-miss{color:#B45309}.es-ok{color:#16A34A;font-weight:700}
+.esec-b{display:flex;flex-direction:column;gap:22px;padding:4px 16px 20px;border-top:1px solid var(--line)}
+.esec-b>:first-child{margin-top:14px}
+.esec-b .chips{gap:8px}
+.esec-b .plist .prow{padding-inline:0 !important}
+form[data-form=details]:has(.esec){gap:12px !important}

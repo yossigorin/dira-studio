@@ -414,6 +414,7 @@ function vDetails(edit) {
   return `${edit ? backHeader(w.editDetails, '#/profile') : `<header class="top"><div class="row"><span class="wm" style="flex:1">${WM}</span></div></header>`}
   <main style="gap:14px">${edit ? '' : `<div class="ptitle"><h1>${esc(w.det_h)}</h1><p>${esc(w.det_p)}</p></div>`}
   <form data-form="details" style="display:flex;flex-direction:column;gap:14px" novalidate>
+  ${edit ? esOpen('basics', S.lang === 'he' ? 'פרטים בסיסיים' : 'Basics', S.me?.headshot_url ? 0 : 1) : ''}
   <div style="display:flex;align-items:center;gap:14px"><span class="ava" style="width:72px;height:72px;border:1.5px dashed #A8A29E;background:#fff">${m.headshot_url ? `<img src="${esc(m.headshot_url)}" alt="">` : IC.cam}</span><label class="btn soft" style="min-height:44px">${esc(m.headshot_url ? w.changePhoto : w.addPhoto)}<input type="file" accept="image/*" data-a="headshot" hidden></label></div>
   <label class="fld"><span class="lbl">${esc(w.name)}${req}</span><input class="inp" name="name" value="${esc(v('name'))}" autocomplete="name" required></label>
   <label class="fld"><span class="lbl">${esc(w.phone)}${req}</span><input class="inp" name="phone" value="${esc(v('phone'))}" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" placeholder="052-123-4567" required><span class="help">${esc(w.phoneHelp)}</span></label>
@@ -421,16 +422,23 @@ function vDetails(edit) {
   <div class="fld"><span class="lbl">${esc(w.logo)} <span class="opt">(${esc(w.optional)})</span></span><div style="display:flex;align-items:center;gap:12px">${m.logo_url ? `<span class="logobox"><img src="${esc(m.logo_url)}" alt=""></span>` : ''}<label class="btn soft" style="min-height:44px">${esc(m.logo_url ? w.logoChange : w.logoAdd)}<input type="file" accept="image/*" data-a="logo" hidden></label>${m.logo_url ? `<button class="linkbtn" data-a="logo-del">${esc(w.remove)}</button>` : ''}</div><span class="help">${esc(w.logoHelp)}</span></div>
   ${licField(w, v, req)}
   <div class="fld"><label class="lbl" for="slug">${esc(w.addr)}${req}</label><div class="inp slug"><input id="slug" name="slug" value="${esc(slug)}" autocapitalize="off" autocomplete="off" spellcheck="false" dir="ltr"><span data-slug-state></span></div><span class="help" dir="auto">${esc(w.yourPage)} <b dir="ltr" data-slug-url style="color:var(--ink);font-weight:600">diradeals.com/${esc(slug)}</b></span><span class="help">${esc(w.addrHelp)}</span></div>${S.inviteSlug && slug === S.inviteSlug ? `<span class="invres">${esc(S.lang === 'he' ? 'שמרנו לכם את השם הזה מההזמנה' : 'Reserved for you from your invite')}</span>` : ''}
-  ${edit ? `<div class="divider" style="margin:6px -16px"></div><div class="ptitle" style="padding:0"><h2 style="font-size:19px;font-weight:700;color:var(--ink)">${esc(w.myPageH)}</h2><p>${esc(w.myPageP)}</p></div>
+  ${edit ? `${esClose}${esOpen('page', S.lang === 'he' ? 'ביו ושפות' : 'Bio and languages', (S.me?.bio_en || S.me?.bio_he ? 0 : 1) + ((S.me?.languages || []).length ? 0 : 1))}
   <label class="fld"><span class="lbl">${esc(w.aboutEn)}</span><textarea class="inp" name="bio_en" rows="4" dir="ltr" maxlength="600" placeholder="${esc(S.lang === 'en' ? w.aboutPh : '')}">${esc(v('bio_en'))}</textarea></label>
   <label class="fld"><span class="lbl">${esc(w.aboutHe)}</span><textarea class="inp" name="bio_he" rows="4" dir="rtl" maxlength="600" placeholder="${esc(S.lang === 'he' ? w.aboutPh : '')}">${esc(v('bio_he'))}</textarea><span class="help">${esc(w.aboutHelp)}</span></label>
   <div class="fld"><span class="lbl">${esc(w.langsL)}</span><div class="langchips">${Object.entries(w.langNames).map(([k, n]) => `<label class="lchip"><input type="checkbox" name="lang_${k}" ${(D.languages ?? m.languages ?? []).includes(k) ? 'checked' : ''}><span>${esc(n)}</span></label>`).join('')}</div></div>
-  <label class="fld"><span class="lbl">${esc(w.waL)} <span class="opt">(${esc(w.optional)})</span></span><input class="inp" name="whatsapp" value="${esc(v('whatsapp'))}" type="tel" inputmode="tel" dir="ltr" placeholder="052-123-4567"><span class="help">${esc(w.waHelp)}</span></label>` : ''}
+  <label class="fld"><span class="lbl">${esc(w.waL)} <span class="opt">(${esc(w.optional)})</span></span><input class="inp" name="whatsapp" value="${esc(v('whatsapp'))}" type="tel" inputmode="tel" dir="ltr" placeholder="052-123-4567"><span class="help">${esc(w.waHelp)}</span></label>${esClose}` : ''}
   ${edit ? editExtras(w) : ''}
   <p class="err" data-err hidden></p>
   </form></main>
   <div class="bottombar"><div class="in"><button class="btn pri big full" data-a="save-details">${esc(edit ? w.save : w.create)}</button></div></div>`;
 }
+// Edit profile in collapsible sections (Yossi 28 Dec): each shows what's missing; a "+ Bio" etc. opens its section.
+function esOpen(id, title, miss) {
+  const he = S.lang === 'he';
+  const st = miss ? `<span class="es-st es-miss">${esc(he ? `${miss} חסרים` : `${miss} missing`)}</span>` : `<span class="es-st es-ok">\u2713</span>`;
+  return `<details class="esec" data-sec="${id}" ${S.edOpen === id ? 'open' : ''}><summary><b>${esc(title)}</b>${st}<span class="es-chev">${I('<path d="M6 9l6 6 6-6"/>', 18)}</span></summary><div class="esec-b">`;
+}
+const esClose = '</div></details>';
 // Everything about the agent's page in one place (Yossi 28 Dec): About you and Website and socials live on the Edit page
 // (they used to be separate sheets). Missing items get a small amber "Not added" next to their label.
 function editExtras(w) {
@@ -441,13 +449,14 @@ function editExtras(w) {
   const iv = (S.videos || []).find(v => v.kind === 'about'), live = (S.listings || []).filter(x => !x.is_draft && x.publish !== false && x.status === 'active').length;
   const go = `<span class="pgo">${he ? '‹' : '›'}</span>`;
   const row = (act, title, val, warn) => `<button type="button" class="mi prow" data-a="${act}"><b class="prt1">${esc(title)}</b><span class="pval${warn ? ' pwarn' : ''}">${esc(val)}</span>${go}</button>`;
-  return `${H('sec-about', he ? 'קצת עליכם' : 'About you', he ? 'מופיע בעמוד שלכם, בפורמט שגוגל ועוזרי AI יודעים לצטט.' : 'Shown on your page, in a format Google and AI assistants can quote.')}
+  const aboutMiss = sp.length && qa.filter(Boolean).length >= 2 ? 0 : 1, socMiss = ['website', 'gbp'].filter(k => !(m[k] || '').trim()).length + (['instagram', 'facebook', 'youtube', 'tiktok', 'linkedin'].some(k => (m[k] || '').trim()) ? 0 : 1);
+  return `${esOpen('about', he ? 'קצת עליכם' : 'About you', aboutMiss)}<p class="help" style="margin:0">${esc(he ? 'מופיע בעמוד שלכם, בפורמט שגוגל ועוזרי AI יודעים לצטט.' : 'Shown on your page, in a format Google and AI assistants can quote.')}</p>
   <div class="fld"><span class="lbl">${esc(he ? 'התמחויות' : 'Specialties')}${sp.length ? '' : NA}</span><div class="chips abspec" style="margin-top:6px">${SPEC[L].map((c, i) => `<button type="button" class="chip" aria-pressed="${sp.includes(SPEC.en[i])}" data-a="ab-sp" data-v="${esc(SPEC.en[i])}">${esc(c)}</button>`).join('')}</div></div>
   ${QA[L].map((q, i) => `<label class="fld"><span class="lbl">${esc(q)}${(qa[i] || '').trim() ? '' : NA}</span><textarea class="inp" id="ab-q${i}" rows="2" maxlength="280" placeholder="${esc(he ? 'משפט או שניים, במילים שלכם' : 'A sentence or two, in your own words')}">${esc(qa[i] || '')}</textarea></label>`).join('')}
-  ${H('sec-soc', he ? 'אתר ורשתות' : 'Website and socials', he ? 'מופיעים כאייקונים בעמוד שלכם. השאירו ריק מה שלא רלוונטי.' : 'Shown as icons on your page. Leave out what you don\'t use.')}
+  ${esClose}${esOpen('soc', he ? 'אתר ורשתות' : 'Website and socials', socMiss)}<p class="help" style="margin:0">${esc(he ? 'מופיעים כאייקונים בעמוד שלכם. השאירו ריק מה שלא רלוונטי.' : 'Shown as icons on your page. Leave out what you don\'t use.')}</p>
   ${SOC.map(k => `<label class="fld"><span class="lbl">${esc(SL[k][0])}${(m[k] || '').trim() || k !== 'website' && k !== 'gbp' ? '' : NA}</span><input class="inp" id="soc-${k}" dir="ltr" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="${esc(SL[k][1])}" value="${esc(m[k] || '')}"></label>`).join('')}
-  ${H('sec-more', he ? 'עוד בעמוד שלכם' : 'More on your page', '')}
-  <div class="card plist">${row('p-intro', w.v_inRow, iv ? '\u2713' : (he ? 'לא נוסף' : 'Not added'), !iv)}${row('go-listings', he ? 'נכסים באתר' : 'Listings live', live >= 3 ? '\u2713' : (he ? `${live} מתוך 3` : `${live} of 3`), live < 3)}${row('lb-open', he ? 'קישור חזרה לעמוד שלכם' : 'Link back to your page', '')}</div>`;
+  ${esClose}${esOpen('more', he ? 'עוד בעמוד שלכם' : 'More on your page', (iv ? 0 : 1) + (live >= 3 ? 0 : 1))}
+  <div class="plist">${row('p-intro', w.v_inRow, iv ? '\u2713' : (he ? 'לא נוסף' : 'Not added'), !iv)}${row('go-listings', he ? 'נכסים באתר' : 'Listings live', live >= 3 ? '\u2713' : (he ? `${live} מתוך 3` : `${live} of 3`), live < 3)}${row('lb-open', he ? 'קישור חזרה לעמוד שלכם' : 'Link back to your page', '')}</div>${esClose}`;
 }
 function licField(w, v, req) {
   const m = S.me || {}, lic = String(v('license_no') || ''), ok = m.verified && m.license_no && lic === m.license_no && m.license_name, nf = S.licNF && S.licNF === lic;
@@ -762,7 +771,7 @@ const QA = { en: ['Which areas do you know best?', 'Who do you usually help?', '
 function strengthItems(m) {
   const he = S.lang === 'he', hasIntro = (S.videos || []).some(v => v.kind === 'about'), live = (S.listings || []).filter(x => !x.is_draft && x.publish !== false && x.status === 'active').length;
   return [
-    [!!m.headshot_url, he ? 'תמונה' : 'Photo', he ? 'פנים מוכרות בונות אמון, אצל קונים ובגוגל.' : 'A face builds trust with buyers and in search results.', 'edit-details'],
+    [!!m.headshot_url, he ? 'תמונה' : 'Photo', he ? 'פנים מוכרות בונות אמון, אצל קונים ובגוגל.' : 'A face builds trust with buyers and in search results.', 'edit-photo'],
     [!!(m.bio_en || m.bio_he), he ? 'ביו' : 'Bio', he ? 'טקסט שעוזרי AI יכולים לצטט כשהם מתארים אתכם.' : 'Text AI assistants can quote when they describe you.', 'edit-bio'],
     [!!(m.languages || []).length, he ? 'שפות' : 'Languages', he ? 'כך מוצאים אתכם כשמחפשים "סוכן דובר אנגלית".' : 'How people find you when they search "English-speaking agent".', 'edit-langs'],
     [!!(m.website || '').trim(), he ? 'אתר' : 'Website', he ? 'אומר לגוגל ול-AI שהעמוד והאתר הם של אותו אדם.' : 'Tells Google and AI that this page and your website are the same person.', 'edit-soc'],
@@ -832,8 +841,8 @@ function vProfile() {
   <b class="pnm2">${esc(m.name || '')}</b><span class="pof2">${esc(m.office || '')}</span></button>
   <span class="plrow"><button class="plink2" data-a="view-page" dir="ltr">diradeals.com/${esc(m.slug || '')}</button><button class="plsh" data-a="share-page" aria-label="${esc(he ? 'שיתוף העמוד' : 'Share page')}">${IC.share}</button></span></section>
   <section class="pgrp"><span class="sec-h">${esc(he ? 'העמוד שלכם' : 'Your page')}</span>
-  <div class="card pstrc"><button class="pstr" data-a="edit-details">${ring}<span class="pstr-t"><b>${esc(he ? 'עוצמת העמוד' : 'Page strength')}: ${esc(lv)}</b><small>${todo.length ? esc(he ? `${todo.length} דברים להוסיף` : `${todo.length} ${todo.length === 1 ? 'thing' : 'things'} to add`) : esc(he ? 'העמוד שלכם מלא.' : 'Your page is complete.')}</small></span>${go}</button>
-  ${todo.length ? `<div class="pstr-c">${todo.slice(0, 3).map(x => `<button class="btn ghost sm" data-a="${x[3]}">${IC.plus}${esc(x[1])}</button>`).join('')}${todo.length > 3 ? `<button class="btn ghost sm" data-a="edit-details">${esc(he ? `עוד ${todo.length - 3}` : `${todo.length - 3} more`)}</button>` : ''}</div>` : ''}</div></section>
+  ${todo.length ? `<details class="card pstrc" ${S.psOpen ? 'open' : ''} data-ps><summary class="pstr">${ring}<span class="pstr-t"><b>${esc(he ? 'עוצמת העמוד' : 'Page strength')}: ${esc(lv)}</b><small>${esc(he ? `${todo.length} דברים להוסיף` : `${todo.length} ${todo.length === 1 ? 'thing' : 'things'} to add`)}</small></span><span class="es-chev">${I('<path d="M6 9l6 6 6-6"/>', 18)}</span></summary>
+  <div class="pstr-c">${todo.map(x => `<button class="btn ghost sm" data-a="${x[3]}">${IC.plus}${esc(x[1])}</button>`).join('')}</div></details>` : `<button class="card pstrc pstr" data-a="edit-details">${ring}<span class="pstr-t"><b>${esc(he ? 'עוצמת העמוד' : 'Page strength')}: ${esc(lv)}</b><small>${esc(he ? 'העמוד שלכם מלא.' : 'Your page is complete.')}</small></span>${go}</button>`}</section>
   <section class="pgrp"><span class="sec-h">${esc(w.settingsH)}</span><div class="card plist">
   ${S.admin ? `<a class="mi prow" href="#/admin"><span class="pico">${I('<path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/>')}</span><b class="prt1">${esc(w.adminRow)}</b>${adminCount() ? `<span class="acount">${adminCount()}</span>` : ''}${go}</a>` : ''}
   ${prow('pl-sheet', I('<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>'), w.plH, plTxt)}
@@ -1771,7 +1780,7 @@ async function saveDetails() {
   const f = $('[data-form="details"]'), w = t(), err = $('[data-err]'), btn = $('[data-a="save-details"]');
   const v = k => (f.elements[k]?.value || '').trim();
   const name = v('name'), phone = v('phone'), office = v('office'), slug = v('slug').toLowerCase();
-  const fail = m => { err.textContent = m; err.hidden = false; err.scrollIntoView({ block: 'center' }); };
+  const fail = m => { document.querySelectorAll('details.esec').forEach(d => { d.open = true; }); err.textContent = m; err.hidden = false; err.scrollIntoView({ block: 'center' }); };
   if (!name) return fail(w.needName);
   if (phone.replace(/\D/g, '').length < 9) return fail(w.needPhone);
   if (!office) return fail(w.needOffice);
@@ -2037,12 +2046,13 @@ document.addEventListener('click', async e => {
     fill: () => fillAI(), rec: () => startRec(), 'rec-stop': () => stopRec(), 'dup-ok': () => { F.dupOk = true; render(); }, publish: () => publish(), dpublish: () => publish(),
     'logo-del': async () => { try { await db.updateMe(S.me.id, { logo_url: null }); S.me.logo_url = null; render(); } catch { toast(t().err); } },
     'crop-done': async () => { const b = await S.crop(); uploadHeadshot(b); },
-    'save-details': () => saveDetails(), 'edit-details': () => { S.detEdit = true; go('#/details'); },
+    'save-details': () => saveDetails(), 'edit-details': () => { S.detEdit = true; S.edOpen = null; go('#/details'); },
     // Open Your details at one field (Profile rows Bio / Languages).
-    'edit-bio': () => { S.detEdit = true; go('#/details'); setTimeout(() => { const el = document.querySelector('[name="bio_en"]'); el?.scrollIntoView({ block: 'center' }); el?.focus({ preventScroll: true }); }, 350); },
-    'edit-about': () => { S.detEdit = true; go('#/details'); setTimeout(() => document.getElementById('sec-about')?.scrollIntoView({ block: 'start' }), 350); },
-    'edit-soc': () => { S.detEdit = true; go('#/details'); setTimeout(() => document.getElementById('sec-soc')?.scrollIntoView({ block: 'start' }), 350); },
-    'edit-langs': () => { S.detEdit = true; go('#/details'); setTimeout(() => document.querySelector('.langchips')?.closest('.fld')?.scrollIntoView({ block: 'center' }), 350); }, 'view-page': () => window.open(`${CFG.site}/${S.lang}/agent/${S.me.slug}`, '_blank', 'noopener'),
+    'edit-bio': () => { S.detEdit = true; S.edOpen = 'page'; go('#/details'); setTimeout(() => { const d = document.querySelector('details.esec[data-sec="page"]'); d?.scrollIntoView({ block: 'start' }); document.querySelector('[name="bio_en"]')?.focus({ preventScroll: true }); }, 350); },
+    'edit-photo': () => { S.detEdit = true; S.edOpen = 'basics'; go('#/details'); },
+    'edit-about': () => { S.detEdit = true; S.edOpen = 'about'; go('#/details'); setTimeout(() => { const d = document.querySelector('details.esec[data-sec="about"]'); d?.scrollIntoView({ block: 'start' }); }, 350); },
+    'edit-soc': () => { S.detEdit = true; S.edOpen = 'soc'; go('#/details'); setTimeout(() => { const d = document.querySelector('details.esec[data-sec="soc"]'); d?.scrollIntoView({ block: 'start' }); }, 350); },
+    'edit-langs': () => { S.detEdit = true; S.edOpen = 'page'; go('#/details'); setTimeout(() => { const d = document.querySelector('details.esec[data-sec="page"]'); d?.scrollIntoView({ block: 'start' }); }, 350); }, 'view-page': () => window.open(`${CFG.site}/${S.lang}/agent/${S.me.slug}`, '_blank', 'noopener'),
     'copy-page': () => copy(pageUrl()),
     'share-page': async () => { const u = pageUrl(); if (navigator.share) { try { await navigator.share({ url: u }); } catch {} } else copy(u); },
     lang: () => { setLang(el.dataset.v); render(); }, signout: async () => { await db.signOut(); location.hash = ''; },
@@ -2166,4 +2176,4 @@ db.onAuth(s => onSession(s));
 db.session().then(s => onSession(s)).catch(() => onSession(null));
 window.__studio = { S, db, render }; // for tests
 // Remember whether the page strength card is open, so saving a sheet doesn't fold it again.
-document.addEventListener('toggle', e => { if (e.target?.matches?.('[data-ps]')) S.psOpen = e.target.open; }, true);
+document.addEventListener('toggle', e => { if (e.target?.matches?.('[data-ps]')) S.psOpen = e.target.open; if (e.target?.matches?.('details.esec')) { const id = e.target.dataset.sec; if (e.target.open) S.edOpen = id; else if (S.edOpen === id) S.edOpen = null; } }, true);
