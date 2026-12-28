@@ -922,3 +922,22 @@ header.top .row .wm{margin-inline-end:auto}
 .pshd2 b{font-size:16px;font-weight:600;color:var(--ink)}
 .pshd2 small{font-size:13.5px;color:var(--t3);line-height:1.35}
 .pval.pok{color:var(--green,#16A34A);font-weight:700;font-size:16px}
+
+button.pshd2{width:100%;border:0;border-bottom:1px solid var(--line);background:none;font:inherit;text-align:start;cursor:pointer}
+button.pshd2>span{flex:1}
+
+/* r20: details card on one row: photo (pencil badge = edit), name / office / page link, share icon */
+.pid{display:flex !important;flex-direction:row !important;align-items:center !important;gap:14px !important;padding:16px !important}
+.pava{position:relative;flex:none;border:0;background:none;padding:0;cursor:pointer}
+.pava i{position:absolute;bottom:-2px;inset-inline-end:-2px;width:24px;height:24px;border-radius:50%;background:#fff;border:1px solid var(--line);color:var(--ink);display:flex;align-items:center;justify-content:center}
+.pava i svg{width:12px;height:12px}
+.pid .pidt{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.pid .pnm{border:0;background:none;padding:0;font:inherit;font-size:17px;font-weight:600;color:var(--ink);text-align:start;cursor:pointer}
+.pid .pidt>span{font-size:14px;color:var(--t3)}
+.pid .plink{padding:0 !important;margin-top:3px !important;font-size:14px !important;align-self:flex-start}
+.pid .picb{align-self:center}
+/* strength header: text takes the room, chevron at the end */
+.pshd2>span:not(.pgo){flex:1 1 auto;min-width:0}
+.pshd2 .pgo{margin-inline-start:auto}
+.pid .plink,.pid .plink span{color:var(--blue) !important}
+.pid .plink{font-size:13.5px !important;max-width:100%}
