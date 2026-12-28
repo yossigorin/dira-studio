@@ -941,3 +941,14 @@ button.pshd2>span{flex:1}
 .pshd2 .pgo{margin-inline-start:auto}
 .pid .plink,.pid .plink span{color:var(--blue) !important}
 .pid .plink{font-size:13.5px !important;max-width:100%}
+
+/* r21: profile header without a box, centred like a profile page */
+.pid2{display:flex;flex-direction:column;align-items:center;text-align:center;padding:6px 0 8px}
+.pid2 .ava{margin-bottom:12px}
+.pnm2{font-size:20px;font-weight:600;color:var(--ink);letter-spacing:-.01em}
+.pof2{font-size:15px;color:var(--t3);margin-top:2px}
+.plink2{border:0;background:none;padding:0;margin-top:4px;font:inherit;font-size:15px;font-weight:500;color:var(--blue);cursor:pointer}
+.pbt2{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;margin-top:18px}
+.pbt2 button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;border:0;border-radius:12px;background:#F1F0EE;font:inherit;font-size:15px;font-weight:600;color:var(--ink);cursor:pointer}
+.pbt2 button svg{width:17px;height:17px}
+.pbt2 button:hover{background:#E9E7E4}
