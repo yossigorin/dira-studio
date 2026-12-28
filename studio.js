@@ -334,6 +334,8 @@ function ago(iso) {
 }
 const listingUrl = x => `${CFG.site}/${S.lang}/listing/${x.slug}`;
 const pageUrl = () => `${CFG.site}/${S.me?.slug || ''}`;
+// Links shared from Studio say where they were shared, so Dira Deals can show agents which channel brought buyers.
+const utm = (u, src) => u + (u.includes('?') ? '&' : '?') + 'utm_source=' + src;
 function toast(msg, ms = 2600, act) { document.querySelectorAll('.toast').forEach(x => x.remove()); const el = document.createElement('div'); el.className = 'toast'; el.setAttribute('role', 'status'); el.textContent = msg; if (act) { const b = document.createElement('button'); b.textContent = act.label; b.onclick = () => { el.remove(); act.fn(); }; el.appendChild(b); ms = Math.max(ms, 5000); } document.body.appendChild(el); setTimeout(() => { el.classList.add('out'); setTimeout(() => el.remove(), 180); }, ms); }
 async function copy(txt) { try { await navigator.clipboard.writeText(txt); } catch { const a = document.createElement('textarea'); a.value = txt; document.body.appendChild(a); a.select(); document.execCommand('copy'); a.remove(); } toast(t().copied); }
 const isDone = me => !!(me && me.name && me.phone && me.office && (me.verified || S.admin));
@@ -1680,7 +1682,7 @@ function artLive(x) {
   const LI = '<svg width="20" height="20" viewBox="0 0 24 24" fill="#0A66C2" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.6c0-1.3 0-3-1.9-3s-2.1 1.4-2.1 2.9V21H9z"/></svg>';
   const FB = '<svg width="20" height="20" viewBox="0 0 24 24" fill="#1877F2" aria-hidden="true"><path d="M24 12a12 12 0 1 0-13.9 11.9v-8.4H7.1V12h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 .9-2 1.9V12h3.4l-.5 3.5h-2.9v8.4A12 12 0 0 0 24 12z"/></svg>';
   const WA = '<svg width="20" height="20" viewBox="0 0 24 24" fill="#1FA855" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 13.6c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.1z"/></svg>';
-  S.artShare = { x, u, li: 'https://www.linkedin.com/sharing/share-offsite/?url=' + e_(u), fb: 'https://www.facebook.com/sharer/sharer.php?u=' + e_(u), wa: 'https://wa.me/?text=' + e_(x.title + '\n' + u) };
+  S.artShare = { x, u, li: 'https://www.linkedin.com/sharing/share-offsite/?url=' + e_(utm(u, 'linkedin')), fb: 'https://www.facebook.com/sharer/sharer.php?u=' + e_(utm(u, 'facebook')), wa: 'https://wa.me/?text=' + e_(x.title + '\n' + utm(u, 'whatsapp')) };
   sheet(`<div class="artlive"><span class="artlive-i">${IC.check}</span><h2>${esc(a.liveT)}</h2><p>${esc(a.liveP)}</p>${S.launched === false ? `<p class="artimpn">${esc(a.prevNote)}</p>` : ''}<div class="artprev">${x.cover_url ? `<img src="${esc(x.cover_url)}" alt="">` : ''}<div><b dir="auto">${esc(x.title)}</b><small dir="ltr">${esc(u.replace(/^https?:\/\//, ''))}</small></div></div>
   <div class="artshg">${b(LI, a.shLi, 'art-sh-li')}${b(FB, a.shFb, 'art-sh-fb')}${b(WA, a.shWa, 'art-sh-wa')}${b(IC.post, a.shIg, 'art-sh-ig')}</div>
   <div class="grid2" style="gap:8px"><button class="btn ghost" data-a="art-sh-copy">${IC.copy}${esc(a.shCopy)}</button><a class="btn ghost" href="${esc(u)}" target="_blank" rel="noopener">${IC.eye}${esc(a.view)}</a></div></div>`);
@@ -1711,10 +1713,10 @@ async function artOnClick(el) {
   if (k === 'art-sh-li') return window.open(SH.li, '_blank', 'noopener');
   if (k === 'art-sh-fb') return window.open(SH.fb, '_blank', 'noopener');
   if (k === 'art-sh-wa') return window.open(SH.wa, '_blank', 'noopener');
-  if (k === 'art-sh-copy') { await copy(SH.u); return toast(a.copied); }
+  if (k === 'art-sh-copy') { await copy(utm(SH.u, 'share')); return toast(a.copied); }
   if (k === 'art-sh-ig') {
     try { const blob = await artIgImage(SH.x), file = new File([blob], 'dira-article.jpg', { type: 'image/jpeg' });
-      if (navigator.canShare?.({ files: [file] })) { try { await navigator.share({ files: [file], text: SH.x.title + ' ' + SH.u }); } catch {} }
+      if (navigator.canShare?.({ files: [file] })) { try { await navigator.share({ files: [file], text: SH.x.title + ' ' + utm(SH.u, 'instagram') }); } catch {} }
       else { const u = URL.createObjectURL(blob), l = document.createElement('a'); l.href = u; l.download = 'dira-article.jpg'; l.click(); setTimeout(() => URL.revokeObjectURL(u), 4000); }
       copy(SH.x.title + '\n' + SH.u);
     } catch (e) { console.error(e); toast(t().err); }
@@ -1863,7 +1865,7 @@ function vLiveSheet(v, blob) {
   sheet(`<div style="display:flex;flex-direction:column;gap:12px;padding:4px 4px 8px"><h2 style="font-size:20px;font-weight:700;color:var(--ink)">${esc(v.on_page ? w.v_live : w.saved)}</h2><p style="font-size:15px;line-height:1.5;color:var(--t2)">${esc(!isPro(S.me) ? (v.kind === 'about' ? (S.lang === 'he' ? 'הסרטון בעמוד שלכם עכשיו. עם פרו הוא מופיע גם בדף הבית.' : 'It is on your page now. With Pro it also plays on the Dira Deals home page.') : (S.lang === 'he' ? 'נשמר באפליקציה. עם פרו הוא מופיע בעמוד הנכס ב-Dira Deals.' : 'Saved in your app. With Pro it shows on the listing page on Dira Deals.')) : v.home_status === 'review' ? w.v_liveH : v.on_page ? w.v_liveP : w.v_apps)}</p><button class="btn pri full" style="min-height:52px" data-a="v-share" data-id="${v.id}">${IC.share}${esc(w.v_share)}</button><button class="btn soft full" style="min-height:48px" data-a="close-sheet">${esc(w.done)}</button></div>`);
 }
 async function vShare(id) {
-  const v = S.videos.find(x => x.id === id); if (!v) return; const u = `${CFG.site}/${S.lang}/agent/${S.me.slug}?v=${v.id}`;
+  const v = S.videos.find(x => x.id === id); if (!v) return; const u = utm(`${CFG.site}/${S.lang}/agent/${S.me.slug}?v=${v.id}`, 'share');
   try {
     let blob = S.vShare?.v?.id === id ? S.vShare.blob : null;
     if (!blob && navigator.canShare) { const r = await fetch(v.url); blob = await r.blob(); }
@@ -2314,7 +2316,7 @@ document.addEventListener('click', async e => {
     'hm-ask': () => { const w = t(); sheet(`<h2 style="font-size:20px;font-weight:600;margin:4px 2px 8px;color:var(--ink)">${esc(w.hm_q)}</h2><p class="help" style="font-size:15px;margin:0 2px 16px">${esc(w.hm_p)}</p><div style="display:flex;flex-direction:column;gap:10px"><button class="btn pri big full" data-a="hm-on">${esc(w.hm_yes)}</button><button class="btn soft full" style="min-height:50px" data-a="close-sheet">${esc(w.cancel)}</button></div>`); },
     'hm-on': async () => { closeSheet(); try { await db.updateMe(S.me.id, { hidden: true }); S.me.hidden = true; render(); toast(t().hm_okOn); } catch (e) { console.error(e); toast(t().err); } },
     'hm-off': async () => { closeSheet(); try { await db.updateMe(S.me.id, { hidden: false }); S.me.hidden = false; render(); toast(t().hm_okOff); } catch (e) { console.error(e); toast(t().err); } }, 'm-del-yes': () => delListing(id),
-    view: () => openSite(S.listings.find(l => l.id === id)), copy: () => copy(listingUrl(S.listings.find(l => l.id === id))),
+    view: () => openSite(S.listings.find(l => l.id === id)), copy: () => copy(utm(listingUrl(S.listings.find(l => l.id === id)), 'share')),
     drafts: () => go('#/drafts'),
     'imp-create': () => importCreate(),
     'add-menu': () => { const w = t(); sheet(`<h2 style="font-size:20px;font-weight:700;margin:4px 4px 12px">${esc(w.i_addH)}</h2><div style="display:flex;flex-direction:column;gap:10px"><a class="card opt" href="#/add">${IC.plus}<span><b>${esc(w.add_one)}</b><small>${esc(w.add_oneP)}</small></span></a><a class="card opt" href="#/import">${I('<rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M4 9h16M4 15h16M10 3v18"/>', 22)}<span><b>${esc(w.add_sheet)}</b><small>${esc(w.add_sheetP)}</small></span></a></div>`); },
@@ -2359,9 +2361,9 @@ document.addEventListener('click', async e => {
     'edit-about': () => { S.detEdit = true; S.edOpen = 'about'; go('#/details'); setTimeout(() => { const d = document.querySelector('details.esec[data-sec="about"]'); d?.scrollIntoView({ block: 'start' }); }, 350); },
     'edit-soc': () => { S.detEdit = true; S.edOpen = 'soc'; go('#/details'); setTimeout(() => { const d = document.querySelector('details.esec[data-sec="soc"]'); d?.scrollIntoView({ block: 'start' }); }, 350); },
     'edit-langs': () => { S.detEdit = true; S.edOpen = 'page'; go('#/details'); setTimeout(() => { const d = document.querySelector('details.esec[data-sec="page"]'); d?.scrollIntoView({ block: 'start' }); }, 350); }, 'view-page': () => window.open(`${CFG.site}/${S.lang}/agent/${S.me.slug}`, '_blank', 'noopener'),
-    'copy-page': () => copy(pageUrl()),
+    'copy-page': () => copy(utm(pageUrl(), 'share')),
     
-    'share-page': async () => { const u = pageUrl(); if (navigator.share) { try { await navigator.share({ url: u }); } catch {} } else copy(u); },
+    'share-page': async () => { const u = utm(pageUrl(), 'share'); if (navigator.share) { try { await navigator.share({ url: u }); } catch {} } else copy(u); },
     lang: () => { setLang(el.dataset.v); render(); }, signout: async () => { await db.signOut(); location.hash = ''; },
     google: async () => { try { await db.google(); } catch { toast(t().err); } },
     resend: async () => { try { await db.sendLink(S.sent); toast(t().sent_h); } catch { toast(t().err); } }, 'other-email': () => { S.sent = null; render(); },
