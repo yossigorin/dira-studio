@@ -1031,3 +1031,35 @@ form[data-form=details]:has(.esec){gap:12px !important}
 .pid3-t .plrow{margin-top:2px;gap:4px;max-width:100%}
 .pid3-t .plink2{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .pid3-t .plsh{flex:none;width:32px;height:32px}
+
+/* My videos r28 */
+.vempty{padding:20px;display:flex;flex-direction:column;gap:6px}
+.vempty b{font-size:17px;font-weight:600;color:var(--ink)}
+.vempty p{margin:0;font-size:15px;line-height:1.45;color:var(--t3)}
+.vebtn{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.vebtn .btn{min-height:46px;gap:8px}
+.vrow{width:100%;gap:14px;padding:12px 16px !important;border:0;background:none;font:inherit;text-align:start;cursor:pointer;align-items:center}
+.plist>.vrow+.vrow{border-top:1px solid var(--line)}
+.vrth{position:relative;width:56px;height:56px;border-radius:10px;overflow:hidden;background:#F1F0EE;flex:none;display:flex;align-items:center;justify-content:center}
+.vrth img{width:100%;height:100%;object-fit:cover}
+.vrpl{position:absolute;inset:auto auto 5px 5px;width:20px;height:20px;border-radius:999px;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center}
+[dir=rtl] .vrpl{inset:auto 5px 5px auto}
+.vplus{background:#EEF3FF;color:var(--blue)}
+.vrt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.vrt b{font-size:17px;font-weight:500;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vrt small{font-size:14px;color:var(--t3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vrt .vst{font-size:14px;color:var(--t3)}
+.vadd .vrt b{color:var(--blue)}
+.adstat{display:flex;justify-content:flex-end;margin-bottom:-6px}
+
+/* Admin r28: one card per group, hairline dividers, no floating chips */
+.adst{gap:1px !important;background:var(--line);border:1px solid var(--line2);border-radius:14px;overflow:hidden;box-shadow:var(--sh)}
+.adst div{border:0 !important;border-radius:0 !important;background:#fff;padding:14px 16px !important}
+.asec{gap:0 !important}
+.asec .ush{margin:22px 4px 4px !important}
+.asec .help{margin:0 4px 10px !important;font-size:14px !important;line-height:1.45}
+.asec>.aitem{border-radius:0;box-shadow:none;margin-top:-1px;padding:16px !important}
+.asec>.aitem:first-of-type{border-top-left-radius:14px;border-top-right-radius:14px;margin-top:0}
+.asec>.aitem:last-of-type{border-bottom-left-radius:14px;border-bottom-right-radius:14px;box-shadow:var(--sh)}
+.adtodo>.adsh{margin:8px 4px 0}
+.ucard .ukind{text-transform:none !important;letter-spacing:0 !important;font-size:14px !important}
