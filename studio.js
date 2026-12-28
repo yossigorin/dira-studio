@@ -1472,23 +1472,23 @@ function artList() {
   ];
 }
 const artW = () => S.lang === 'he' ? {
-  h: 'מאמרים', why: 'כל מאמר הוא עוד עמוד עם השם שלכם שגוגל ועוזרי AI יכולים למצוא.', write: 'כתיבת מאמר', pub: 'פורסם', draft: 'טיוטה', views: n => `${n} צפיות`,
-  emptyT: 'כתבו מאמרים לעמוד שלכם', emptyP: 'מדריכי שכונות, מחירים עכשיו, טיפים לעולים. אתם נותנים את הנקודות, ה-AI כותב טיוטה.',
-  newH: 'מאמר חדש', topic: 'על מה המאמר?', topicPh: 'לדוגמה: קונים בנופי השמש', ideas: ['מדריך שכונה', 'מחירים עכשיו', 'טיפים לעולים', 'שכירות עם ילדים'],
-  notes: 'הנקודות שלכם', notesPh: 'נקודות גולמיות זה בסדר. מחירים, רחובות, בתי ספר, מה קונים שואלים אתכם. אפשר ללחוץ על המיקרופון במקלדת ולדבר במקום להקליד.',
-  aiLine: 'ה-AI כותב טיוטה מלאה מהנקודות שלכם: כותרת, פתיחה, כותרות משנה ושאלות נפוצות. אתם בודקים לפני שמשהו עולה.', go: 'כתבו לי טיוטה', self: 'או כתבו בעצמכם',
-  edH: 'עריכת מאמר', aiDone: 'ה-AI כתב את הטיוטה מהנקודות שלכם. קראו אותה ותעשו אותה שלכם.', cover: 'החלפת תמונה', titlePh: 'כותרת', sum: 'תקציר קצר', sumHint: 'מופיע בגוגל ומתחת לכותרת.',
+  h: 'מאמרים', why: 'כל מאמר הוא עוד עמוד עם השם שלכם. ככל שתפרסמו יותר, יהיה לגוגל ולעוזרי AI קל יותר למצוא אתכם ולהציע אתכם לקונים.', write: 'כתיבת מאמר', pub: 'פורסם', draft: 'טיוטה', views: n => `${n} צפיות`,
+  emptyT: 'כתבו מאמרים לעמוד שלכם', emptyP: 'מדריכי שכונות, מחירי שוק, טיפים לעולים. אתם נותנים את הנקודות, ה-AI כותב טיוטה.',
+  newH: 'מאמר חדש', topic: 'נושא', topicHint: 'ה-AI כותב את הכותרת בשבילכם.', topicPh: 'לדוגמה: קונים בנופי השמש', ideasL: 'רעיונות', ideas: ['מדריך שכונה', 'מחירי שוק', 'טיפים לעולים', 'שכירות עם ילדים'],
+  notes: 'מה אתם רוצים להגיד?', notesHint: 'נקודות גולמיות זה בסדר: מחירים, רחובות, בתי ספר, מה קונים שואלים אתכם. אפשר ללחוץ על המיקרופון במקלדת ולדבר במקום להקליד.', notesPh: 'הנקודות שלכם',
+  aiLine: 'ה-AI כותב טיוטה מלאה מהנקודות שלכם: הכותרת, הפתיחה, כותרות המשנה ושאלות נפוצות. אתם בודקים לפני שמשהו עולה.', go: 'כתבו לי טיוטה', self: 'או כתבו בעצמכם',
+  edH: 'עריכת מאמר', newEd: 'כתיבת מאמר', addCover: 'הוספת תמונת שער', coverReq: 'חובה', fromL: 'תמונה מהנכסים שלי', upPh: 'העלאת תמונה', sugT: 'הצעת כותרת', startPh: 'התחילו לכתוב כאן…', asksSelf: ['הצעת כותרת', 'הוספת כותרות משנה', 'תיקון איות ודקדוק'], aiDone: 'ה-AI כתב את הטיוטה מהנקודות שלכם. קראו אותה ותעשו אותה שלכם.', cover: 'החלפת תמונה', titlePh: 'כותרת', sum: 'תקציר קצר', sumHint: 'מופיע בגוגל ומתחת לכותרת.',
   tools: ['כותרת משנה', 'פסקה', 'רשימה'], ask: 'בקשו מה-AI', asks: ['לקצר', 'להוסיף שאלות נפוצות', 'לתרגם לאנגלית'], save: 'שמירת טיוטה', publish: 'פרסום',
   ready: 'לפני הפרסום', chk: ['כותרת ברורה', 'יותר מ-400 מילים', 'פרטים מקומיים: מחירים ורחובות', 'תמונת שער'], onPage: 'כך זה ייראה בעמוד שלכם', min: n => `${n} דק׳ קריאה`,
   impT: 'כבר כתבתם מאמר?', impP: 'הדביקו אותו או העלו קובץ Word או PDF.', impH: 'הבאת מאמר שכבר כתבתם', impPaste: 'הדביקו כאן את הטקסט', impPh: 'למשל מאמר שפרסמתם בלינקדאין או בפייסבוק', impFile: 'העלאת קובץ Word או PDF', impNote: 'קישורים מלינקדאין ופייסבוק לא נפתחים אצלנו, אז העתיקו את הטקסט והדביקו כאן.', impAi: 'ה-AI מסדר כותרת, כותרות משנה ותקציר, בלי לשנות את מה שכתבתם.', impGo: 'הבאת המאמר',
   liveT: 'המאמר עלה לאוויר', liveP: 'הוא נמצא בעמוד שלכם ב-Dira Deals. שתפו אותו כדי שיותר אנשים יקראו.', shLi: 'לינקדאין', shFb: 'פייסבוק', shWa: 'וואטסאפ', shIg: 'פוסט לאינסטגרם', shCopy: 'העתקת קישור', view: 'צפייה במאמר',
 } : {
-  h: 'Articles', why: 'Every article is another page with your name on it that Google and AI assistants can find.', write: 'Write an article', pub: 'Published', draft: 'Draft', views: n => `${n} views`,
-  emptyT: 'Write articles for your page', emptyP: 'Neighbourhood guides, prices right now, tips for olim. You give the points, AI writes the draft.',
-  newH: 'New article', topic: "What's it about?", topicPh: 'e.g. Buying in Nofei HaShemesh', ideas: ['A neighbourhood guide', 'Prices right now', 'Tips for olim', 'Renting with kids'],
-  notes: 'Your notes', notesPh: 'Rough notes are fine. Prices, streets, schools, what buyers ask you. Tap the mic on your keyboard to talk instead of typing.',
-  aiLine: 'AI writes a full draft from your notes: title, intro, subheadings and a short FAQ. You check it before anything goes live.', go: 'Write my draft', self: 'Or write it yourself',
-  edH: 'Edit article', aiDone: 'AI wrote this draft from your notes. Read it through and make it yours.', cover: 'Change photo', titlePh: 'Title', sum: 'Short summary', sumHint: 'Shows on Google and under the title.',
+  h: 'Articles', why: 'Every article is another page with your name on it. The more you publish, the easier it is for Google and AI assistants to find you and suggest you to buyers.', write: 'Write an article', pub: 'Published', draft: 'Draft', views: n => `${n} views`,
+  emptyT: 'Write articles for your page', emptyP: 'Neighbourhood guides, market prices, tips for olim. You give the points, AI writes the draft.',
+  newH: 'New article', topic: 'Topic', topicHint: 'AI writes the title for you.', topicPh: 'e.g. Buying in Nofei HaShemesh', ideasL: 'Ideas', ideas: ['A neighbourhood guide', 'Market prices', 'Tips for olim', 'Renting with kids'],
+  notes: 'What do you want to say?', notesHint: 'Rough points are fine: prices, streets, schools, what buyers ask you. Tap the mic on your keyboard to talk instead of typing.', notesPh: 'Your points',
+  aiLine: 'AI writes a full draft from your points: the title, intro, subheadings and a short FAQ. You check it before anything goes live.', go: 'Write my draft', self: 'Or write it yourself',
+  edH: 'Edit article', newEd: 'Write an article', addCover: 'Add a cover photo', coverReq: 'Required', fromL: 'Use a photo from my listings', upPh: 'Upload a photo', sugT: 'Suggest a title', startPh: 'Start writing here…', asksSelf: ['Suggest a title', 'Add subheadings', 'Fix spelling and grammar'], aiDone: 'AI wrote this draft from your notes. Read it through and make it yours.', cover: 'Change photo', titlePh: 'Title', sum: 'Short summary', sumHint: 'Shows on Google and under the title.',
   tools: ['Subheading', 'Paragraph', 'List'], ask: 'Ask AI to', asks: ['Make it shorter', 'Add a FAQ', 'Translate to Hebrew'], save: 'Save draft', publish: 'Publish',
   ready: 'Before you publish', chk: ['A clear title', 'More than 400 words', 'Local facts: prices and streets', 'A cover photo'], onPage: 'How it shows on your page', min: n => `${n} min read`,
   impT: 'Already wrote one?', impP: 'Paste it in, or upload a Word or PDF file.', impH: 'Bring in an article', impPaste: 'Paste the text here', impPh: 'For example, an article you posted on LinkedIn or Facebook', impFile: 'Upload a Word or PDF file', impNote: "Links from LinkedIn and Facebook can't be opened from here, so copy the text and paste it in.", impAi: 'AI adds a title, subheadings and a summary, without changing what you wrote.', impGo: 'Bring it in',
@@ -1508,22 +1508,23 @@ function vANew() {
   const topic = he ? 'קונים בנופי השמש' : 'Buying in Nofei HaShemesh';
   const notes = he ? '4 חדרים בערך 2.6-2.9 מיליון. דירות גן למעלה בטווח. נחל דולב שקט וקרוב לבית הספר החדש, נחל לכיש דירות גדולות, נחל שורק אוטובוסים לירושלים. לבדוק ארנונה, ועד בית, ממ״ד רשום. עולים: חלון מס רכישה. הרבה גינות לילדים.' : '4 rooms about 2.6-2.9M. garden apts top of range. Nahal Dolev quiet, near new school. Nahal Lachish bigger apts. Nahal Sorek buses to Jlm. check arnona, vaad, safe room registered. olim: purchase tax window. lots of parks for kids';
   return backHeader(a.newH, '#/articles') + `<main class="artm" style="padding-bottom:150px">
-  <label class="fl"><span class="artlab">${esc(a.topic)}</span><input class="inp" value="${esc(topic)}" placeholder="${esc(a.topicPh)}"></label>
-  <div class="artideas">${a.ideas.map(x => `<button class="chip">${esc(x)}</button>`).join('')}</div>
-  <label class="fl"><span class="artlab">${esc(a.notes)}</span><div class="aibox"><textarea class="inp artnotes" rows="7" placeholder="${esc(a.notesPh)}">${esc(notes)}</textarea><span class="artmic">${IC.mic}</span></div></label>
+  <label class="fl"><span class="artlab">${esc(a.topic)}</span><input class="inp" value="${esc(topic)}" placeholder="${esc(a.topicPh)}"><small class="arthint">${esc(a.topicHint)}</small></label>
+  <div class="artideas"><span class="artideas-l">${esc(a.ideasL)}</span>${a.ideas.map(x => `<button class="chip">${esc(x)}</button>`).join('')}</div>
+  <label class="fl"><span class="artlab">${esc(a.notes)}</span><small class="arthint" style="margin:-2px 0 10px">${esc(a.notesHint)}</small><div class="aibox"><textarea class="inp artnotes" rows="7" placeholder="${esc(a.notesPh)}">${esc(notes)}</textarea><span class="artmic">${IC.mic}</span></div></label>
   <p class="artai">${IC.ai}<span>${esc(a.aiLine)}</span></p>
-  <a class="artself" href="#/aedit/A3">${esc(a.self)}</a>
+  <a class="artself" href="#/aedit/new">${esc(a.self)}</a>
   <button class="card artimp" data-a="art-imp"><span class="artimp-i">${I('<path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 17v3h16v-3"/>', 22)}</span><span class="artimp-t"><b>${esc(a.impT)}</b><small>${esc(a.impP)}</small></span><span class="pgo">${he ? '‹' : '›'}</span></button>
   </main><div class="bottombar"><div class="in"><a class="btn pri big full" href="#/aedit/A1?ai">${IC.ai}${esc(a.go)}</a></div></div>`;
 }
 function vAEdit(id) {
+  if (id === 'new') return vABlank();
   const a = artW(), he = S.lang === 'he', x = artList().find(y => y.id === id) || artList()[0], fresh = location.hash.includes('?ai') || id === 'A1';
   const sum = he ? 'כמה עולה דירת 4 חדרים בנופי השמש, על אילו רחובות קונים שואלים ומה לבדוק לפני שמגישים הצעה.' : 'What a 4-room apartment in Nofei HaShemesh costs, which streets buyers ask for and what to check before you make an offer.';
   const prev = `<div class="artprev"><img src="${esc(x.cover)}" alt=""><div><b>${esc(x.title)}</b><small>${esc(a.min(x.min))}</small></div></div>`;
   return backHeader(a.edH, '#/articles') + `<main class="artm aedm" style="padding-bottom:150px"><div class="aed-main">
   ${fresh ? `<div class="aidone"><span class="aidone-i">${IC.check}</span><div class="aidone-b"><b>${esc(a.aiDone)}</b></div></div>` : ''}
   <div class="artcover"><img src="${esc(x.cover)}" alt=""><button class="btn ghost sm">${IC.img}${esc(a.cover)}</button></div>
-  <textarea class="arttitle" rows="2" placeholder="${esc(a.titlePh)}">${esc(x.title)}</textarea>
+  <textarea class="arttitle" rows="2" placeholder="${esc(a.titlePh)}">${esc(x.title)}</textarea><button class="artsug">${IC.ai}${esc(a.sugT)}</button>
   <label class="fl"><span class="artlab">${esc(a.sum)}</span><textarea class="inp" rows="2">${esc(sum)}</textarea><small class="arthint">${esc(a.sumHint)}</small></label>
   <div class="arttools">${a.tools.map((t_, i) => `<button class="chip">${['<b>H</b>', '¶', '•'][i]} ${esc(t_)}</button>`).join('')}</div>
   <div class="abody" contenteditable="true">${ART_BODY[he ? 'he' : 'en']}</div>
@@ -1532,6 +1533,19 @@ function vAEdit(id) {
   <div class="card aedcard"><b class="aedh">${esc(a.onPage)}</b>${prev}</div>
   <div class="aedbtns"><button class="btn ghost">${esc(a.save)}</button><button class="btn pri" data-a="art-pub">${esc(a.publish)}</button></div></aside>
   </main><div class="bottombar aedbar"><div class="in" style="display:grid;grid-template-columns:1fr 1.6fr;gap:10px"><button class="btn ghost" style="min-height:52px">${esc(a.save)}</button><button class="btn pri" style="min-height:52px" data-a="art-pub">${esc(a.publish)}</button></div></div>`;
+}
+function vABlank() {
+  const a = artW();
+  return backHeader(a.newEd, '#/anew') + `<main class="artm aedm" style="padding-bottom:150px"><div class="aed-main">
+  <div class="artcover artcover-e"><span class="artce-i">${IC.img}</span><b>${esc(a.addCover)} <span class="artreq">${esc(a.coverReq)}</span></b><div class="artce-b"><button class="btn ghost sm">${esc(a.upPh)}</button><button class="btn ghost sm">${esc(a.fromL)}</button></div></div>
+  <textarea class="arttitle" rows="1" placeholder="${esc(a.titlePh)}"></textarea><button class="artsug">${IC.ai}${esc(a.sugT)}</button>
+  <label class="fl"><span class="artlab">${esc(a.sum)}</span><textarea class="inp" rows="2"></textarea><small class="arthint">${esc(a.sumHint)}</small></label>
+  <div class="arttools">${a.tools.map((t_, i) => `<button class="chip">${['<b>H</b>', '¶', '•'][i]} ${esc(t_)}</button>`).join('')}</div>
+  <div class="abody abody-e" contenteditable="true" data-ph="${esc(a.startPh)}"></div>
+  <div class="artask"><span>${IC.ai}${esc(a.ask)}</span>${a.asksSelf.map(t_ => `<button class="chip">${esc(t_)}</button>`).join('')}</div>
+  </div><aside class="aed-side"><div class="card aedcard"><b class="aedh">${esc(a.ready)}</b>${a.chk.map(c => `<span class="aedchk off">${IC.check}${esc(c)}</span>`).join('')}</div>
+  <div class="aedbtns"><button class="btn ghost">${esc(a.save)}</button><button class="btn pri" disabled>${esc(a.publish)}</button></div></aside>
+  </main><div class="bottombar aedbar"><div class="in" style="display:grid;grid-template-columns:1fr 1.6fr;gap:10px"><button class="btn ghost" style="min-height:52px">${esc(a.save)}</button><button class="btn pri" style="min-height:52px" disabled>${esc(a.publish)}</button></div></div>`;
 }
 function artImp() {
   const a = artW();
