@@ -847,7 +847,7 @@ function vProfile() {
   <span class="plrow"><button class="plink2" data-a="view-page" dir="ltr">diradeals.com/${esc(m.slug || '')}</button><button class="plsh" data-a="share-page" aria-label="${esc(he ? 'שיתוף העמוד' : 'Share page')}">${IC.share}</button></span></span></section>
   <section class="pgrp"><span class="sec-h">${esc(he ? 'העמוד שלכם' : 'Your page')}</span>
   ${todo.length ? `<div class="card plist pgcard"><details class="pstrc" ${S.psOpen ? 'open' : ''} data-ps><summary class="pstr">${ring}<span class="pstr-t"><b>${esc(he ? 'עוצמת העמוד' : 'Page strength')}: ${esc(lv)}</b><small>${esc(he ? `${todo.length} דברים להוסיף` : `${todo.length} ${todo.length === 1 ? 'thing' : 'things'} to add`)}</small></span><span class="es-chev">${I('<path d="M6 9l6 6 6-6"/>', 18)}</span></summary>
-  <div class="pstr-c">${todo.map(x => `<button class="btn ghost sm" data-a="${x[3]}">${IC.plus}${esc(x[1])}</button>`).join('')}</div></details>` : `<div class="card plist pgcard"><div class="pstrc pstr">${ring}<span class="pstr-t"><b>${esc(he ? 'עוצמת העמוד' : 'Page strength')}: ${esc(lv)}</b><small>${esc(he ? 'העמוד שלכם מלא.' : 'Your page is complete.')}</small></span></div>`}  <button class="mi prow" data-a="edit-details"><span class="pico">${IC.edit}</span><b class="prt1">${esc(he ? 'עריכת פרופיל' : 'Edit profile')}</b>${go}</button></div></section>
+  <div class="pstr-c">${todo.map(x => `<button class="btn ghost sm" data-a="${x[3]}">${IC.plus}${esc(x[1])}</button>`).join('')}</div></details>` : `<div class="card plist pgcard"><div class="pstrc pstr">${ring}<span class="pstr-t"><b>${esc(he ? 'עוצמת העמוד' : 'Page strength')}: ${esc(lv)}</b><small>${esc(he ? 'העמוד שלכם מלא.' : 'Your page is complete.')}</small></span></div>`}  <button class="mi prow" data-a="edit-details"><span class="pico">${IC.edit}</span><b class="prt1">${esc(he ? 'עריכת פרופיל' : 'Edit profile')}</b>${go}</button><a class="mi prow" href="#/articles"><span class="pico">${I('<path d="M5 4h10l4 4v12H5z"/><path d="M14 4v5h5M8 13h8M8 17h5"/>')}</span><b class="prt1">${esc(he ? 'מאמרים' : 'Articles')}<span class="pro-t">PRO</span></b><span class="pval">${esc(he ? '2 פורסמו' : '2 published')}</span>${go}</a></div></section>
   <section class="pgrp"><span class="sec-h">${esc(w.settingsH)}</span><div class="card plist">
   ${S.admin ? `<a class="mi prow" href="#/admin"><span class="pico">${I('<path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/>')}</span><b class="prt1">${esc(w.adminRow)}</b>${adminCount() ? `<span class="acount">${adminCount()}</span>` : ''}${go}</a>` : ''}
   ${(() => { const b = bw(), ar = S.areas?.mode === 'all' || !S.areas?.hoods?.length ? b.areasAll : S.areas.hoods.map(hoodN).join(', '); return `<a class="mi prow" href="#/areas"><span class="pico">${I('<path d="M12 21s-7-6.1-7-11.5A7 7 0 0 1 19 9.5C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>')}</span><b class="prt1">${esc(b.areas)}</b><span class="pval">${esc(ar)}</span>${go}</a>`; })()}
@@ -1457,6 +1457,100 @@ function vAreas() {
   </section><button class="btn pri big full" data-a="ar-save" style="margin-top:4px">${esc(b.save)}</button></main>`;
 }
 
+/* ---------- Articles (MOCK 28 Dec, Pro): notes to draft on the phone, full editor on a computer ---------- */
+const ART_BODY = {
+  en: `<p>Nofei HaShemesh has become one of the first places young Anglo families look when they move to Beit Shemesh. Here is what buyers ask me most, with the numbers I see on the ground right now.</p><h2>What a 4-room apartment costs</h2><p>Most 4-room apartments I show here sell between ₪2.6 and ₪2.9 million. Ground floors with a garden sit at the top of that range, and anything with a sukkah balcony and a view of the hills goes fast.</p><h2>Which streets buyers ask for</h2><ul><li>Nahal Dolev: quiet, close to the park and the new school</li><li>Nahal Lachish: bigger apartments, a short walk to shuls</li><li>Nahal Sorek: easy bus access to Jerusalem</li></ul><h2>What to check before you make an offer</h2><p>Ask for the arnona bill, the va'ad bayit amount and whether the safe room is registered. If you're buying as olim, check your purchase tax window before you sign.</p><h2>Questions buyers ask</h2><p><b>Is it a good place for kids?</b> Yes. There are parks on almost every street and three schools within walking distance.</p>`,
+  he: `<p>נופי השמש הפכה לאחד המקומות הראשונים שמשפחות צעירות דוברות אנגלית בודקות כשהן עוברות לבית שמש. אלה השאלות שקונים שואלים אותי הכי הרבה, עם המספרים שאני רואה בשטח עכשיו.</p><h2>כמה עולה דירת 4 חדרים</h2><p>רוב דירות 4 החדרים שאני מראה כאן נמכרות בין 2.6 ל-2.9 מיליון ₪. דירות גן נמצאות בחלק העליון של הטווח, וכל דירה עם מרפסת סוכה ונוף להרים נחטפת מהר.</p><h2>על אילו רחובות קונים שואלים</h2><ul><li>נחל דולב: שקט, קרוב לפארק ולבית הספר החדש</li><li>נחל לכיש: דירות גדולות יותר, הליכה קצרה לבתי כנסת</li><li>נחל שורק: גישה נוחה לאוטובוסים לירושלים</li></ul><h2>מה לבדוק לפני שמגישים הצעה</h2><p>בקשו את חשבון הארנונה, את סכום ועד הבית ובדקו אם הממ״ד רשום. אם אתם קונים כעולים, בדקו את חלון מס הרכישה לפני החתימה.</p><h2>שאלות שקונים שואלים</h2><p><b>זה מקום טוב לילדים?</b> כן. יש גינות כמעט בכל רחוב ושלושה בתי ספר במרחק הליכה.</p>`,
+};
+function artList() {
+  if (S.articles) return S.articles;
+  const he = S.lang === 'he';
+  return [
+    { id: 'A1', st: 'pub', cover: '/mockimg/p3.jpg', title: he ? 'קונים בנופי השמש: כמה עולה דירת 4 חדרים עכשיו' : 'Buying in Nofei HaShemesh: what 4 rooms costs right now', date: he ? '22 בדצמבר' : '22 Dec', views: 214, min: 4 },
+    { id: 'A2', st: 'pub', cover: '/mockimg/p1.jpg', title: he ? 'מס רכישה לעולים, בשפה פשוטה' : 'Purchase tax for olim, in plain English', date: he ? '9 בדצמבר' : '9 Dec', views: 88, min: 5 },
+    { id: 'A3', st: 'draft', cover: '/mockimg/p4.jpg', title: he ? 'שכירות ברמב״ש א׳ עם ילדים: רחובות, בתי כנסת ובתי ספר' : 'Renting in RBS A with kids: streets, shuls and schools', date: '', views: 0, min: 3 },
+  ];
+}
+const artW = () => S.lang === 'he' ? {
+  h: 'מאמרים', why: 'כל מאמר הוא עוד עמוד עם השם שלכם שגוגל ועוזרי AI יכולים למצוא.', write: 'כתיבת מאמר', pub: 'פורסם', draft: 'טיוטה', views: n => `${n} צפיות`,
+  emptyT: 'כתבו מאמרים לעמוד שלכם', emptyP: 'מדריכי שכונות, מחירים עכשיו, טיפים לעולים. אתם נותנים את הנקודות, ה-AI כותב טיוטה.',
+  newH: 'מאמר חדש', topic: 'על מה המאמר?', topicPh: 'לדוגמה: קונים בנופי השמש', ideas: ['מדריך שכונה', 'מחירים עכשיו', 'טיפים לעולים', 'שכירות עם ילדים'],
+  notes: 'הנקודות שלכם', notesPh: 'נקודות גולמיות זה בסדר. מחירים, רחובות, בתי ספר, מה קונים שואלים אתכם. אפשר ללחוץ על המיקרופון במקלדת ולדבר במקום להקליד.',
+  aiLine: 'ה-AI כותב טיוטה מלאה מהנקודות שלכם: כותרת, פתיחה, כותרות משנה ושאלות נפוצות. אתם בודקים לפני שמשהו עולה.', go: 'כתבו לי טיוטה', self: 'או כתבו בעצמכם',
+  edH: 'עריכת מאמר', aiDone: 'ה-AI כתב את הטיוטה מהנקודות שלכם. קראו אותה ותעשו אותה שלכם.', cover: 'החלפת תמונה', titlePh: 'כותרת', sum: 'תקציר קצר', sumHint: 'מופיע בגוגל ומתחת לכותרת.',
+  tools: ['כותרת משנה', 'פסקה', 'רשימה'], ask: 'בקשו מה-AI', asks: ['לקצר', 'להוסיף שאלות נפוצות', 'לתרגם לאנגלית'], save: 'שמירת טיוטה', publish: 'פרסום',
+  ready: 'לפני הפרסום', chk: ['כותרת ברורה', 'יותר מ-400 מילים', 'פרטים מקומיים: מחירים ורחובות', 'תמונת שער'], onPage: 'כך זה ייראה בעמוד שלכם', min: n => `${n} דק׳ קריאה`,
+  impT: 'כבר כתבתם מאמר?', impP: 'הדביקו אותו או העלו קובץ Word או PDF.', impH: 'הבאת מאמר שכבר כתבתם', impPaste: 'הדביקו כאן את הטקסט', impPh: 'למשל מאמר שפרסמתם בלינקדאין או בפייסבוק', impFile: 'העלאת קובץ Word או PDF', impNote: 'קישורים מלינקדאין ופייסבוק לא נפתחים אצלנו, אז העתיקו את הטקסט והדביקו כאן.', impAi: 'ה-AI מסדר כותרת, כותרות משנה ותקציר, בלי לשנות את מה שכתבתם.', impGo: 'הבאת המאמר',
+  liveT: 'המאמר עלה לאוויר', liveP: 'הוא נמצא בעמוד שלכם ב-Dira Deals. שתפו אותו כדי שיותר אנשים יקראו.', shLi: 'לינקדאין', shFb: 'פייסבוק', shWa: 'וואטסאפ', shIg: 'פוסט לאינסטגרם', shCopy: 'העתקת קישור', view: 'צפייה במאמר',
+} : {
+  h: 'Articles', why: 'Every article is another page with your name on it that Google and AI assistants can find.', write: 'Write an article', pub: 'Published', draft: 'Draft', views: n => `${n} views`,
+  emptyT: 'Write articles for your page', emptyP: 'Neighbourhood guides, prices right now, tips for olim. You give the points, AI writes the draft.',
+  newH: 'New article', topic: "What's it about?", topicPh: 'e.g. Buying in Nofei HaShemesh', ideas: ['A neighbourhood guide', 'Prices right now', 'Tips for olim', 'Renting with kids'],
+  notes: 'Your notes', notesPh: 'Rough notes are fine. Prices, streets, schools, what buyers ask you. Tap the mic on your keyboard to talk instead of typing.',
+  aiLine: 'AI writes a full draft from your notes: title, intro, subheadings and a short FAQ. You check it before anything goes live.', go: 'Write my draft', self: 'Or write it yourself',
+  edH: 'Edit article', aiDone: 'AI wrote this draft from your notes. Read it through and make it yours.', cover: 'Change photo', titlePh: 'Title', sum: 'Short summary', sumHint: 'Shows on Google and under the title.',
+  tools: ['Subheading', 'Paragraph', 'List'], ask: 'Ask AI to', asks: ['Make it shorter', 'Add a FAQ', 'Translate to Hebrew'], save: 'Save draft', publish: 'Publish',
+  ready: 'Before you publish', chk: ['A clear title', 'More than 400 words', 'Local facts: prices and streets', 'A cover photo'], onPage: 'How it shows on your page', min: n => `${n} min read`,
+  impT: 'Already wrote one?', impP: 'Paste it in, or upload a Word or PDF file.', impH: 'Bring in an article', impPaste: 'Paste the text here', impPh: 'For example, an article you posted on LinkedIn or Facebook', impFile: 'Upload a Word or PDF file', impNote: "Links from LinkedIn and Facebook can't be opened from here, so copy the text and paste it in.", impAi: 'AI adds a title, subheadings and a summary, without changing what you wrote.', impGo: 'Bring it in',
+  liveT: 'Your article is live', liveP: "It's on your Dira Deals page. Share it so more people read it.", shLi: 'LinkedIn', shFb: 'Facebook', shWa: 'WhatsApp', shIg: 'Instagram post', shCopy: 'Copy link', view: 'View article',
+};
+function vArticles() {
+  const a = artW(), L = artList(), he = S.lang === 'he', go = `<span class="pgo">${he ? '‹' : '›'}</span>`;
+  const row = x => `<a class="mi prow arow" href="#/aedit/${x.id}"><img class="arthumb" src="${esc(x.cover)}" alt=""><span class="arow-t"><b>${esc(x.title)}</b><small>${x.st === 'pub' ? `${esc(a.pub)} · ${esc(x.date)} · ${esc(a.views(x.views))}` : `<span class="adraft">${esc(a.draft)}</span>`}</small></span>${go}</a>`;
+  return backHeader(a.h, '#/profile') + `<main class="artm">
+  ${L.length ? `<p class="artwhy">${IC.spark}<span>${esc(a.why)}</span></p>
+  <a class="btn pri full" href="#/anew">${IC.plus}${esc(a.write)}</a>
+  <div class="card plist">${L.map(row).join('')}</div>` : `<div class="card artempty"><span class="artempty-i">${I('<path d="M5 4h10l4 4v12H5z"/><path d="M14 4v5h5M8 13h8M8 17h5"/>', 26)}</span><b>${esc(a.emptyT)}</b><p>${esc(a.emptyP)}</p><a class="btn pri" href="#/anew">${IC.plus}${esc(a.write)}</a><small>${esc(a.why)}</small></div>`}
+  </main>`;
+}
+function vANew() {
+  const a = artW(), he = S.lang === 'he';
+  const topic = he ? 'קונים בנופי השמש' : 'Buying in Nofei HaShemesh';
+  const notes = he ? '4 חדרים בערך 2.6-2.9 מיליון. דירות גן למעלה בטווח. נחל דולב שקט וקרוב לבית הספר החדש, נחל לכיש דירות גדולות, נחל שורק אוטובוסים לירושלים. לבדוק ארנונה, ועד בית, ממ״ד רשום. עולים: חלון מס רכישה. הרבה גינות לילדים.' : '4 rooms about 2.6-2.9M. garden apts top of range. Nahal Dolev quiet, near new school. Nahal Lachish bigger apts. Nahal Sorek buses to Jlm. check arnona, vaad, safe room registered. olim: purchase tax window. lots of parks for kids';
+  return backHeader(a.newH, '#/articles') + `<main class="artm" style="padding-bottom:150px">
+  <label class="fl"><span class="artlab">${esc(a.topic)}</span><input class="inp" value="${esc(topic)}" placeholder="${esc(a.topicPh)}"></label>
+  <div class="artideas">${a.ideas.map(x => `<button class="chip">${esc(x)}</button>`).join('')}</div>
+  <label class="fl"><span class="artlab">${esc(a.notes)}</span><div class="aibox"><textarea class="inp artnotes" rows="7" placeholder="${esc(a.notesPh)}">${esc(notes)}</textarea><span class="artmic">${IC.mic}</span></div></label>
+  <p class="artai">${IC.ai}<span>${esc(a.aiLine)}</span></p>
+  <a class="artself" href="#/aedit/A3">${esc(a.self)}</a>
+  <button class="card artimp" data-a="art-imp"><span class="artimp-i">${I('<path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 17v3h16v-3"/>', 22)}</span><span class="artimp-t"><b>${esc(a.impT)}</b><small>${esc(a.impP)}</small></span><span class="pgo">${he ? '‹' : '›'}</span></button>
+  </main><div class="bottombar"><div class="in"><a class="btn pri big full" href="#/aedit/A1?ai">${IC.ai}${esc(a.go)}</a></div></div>`;
+}
+function vAEdit(id) {
+  const a = artW(), he = S.lang === 'he', x = artList().find(y => y.id === id) || artList()[0], fresh = location.hash.includes('?ai') || id === 'A1';
+  const sum = he ? 'כמה עולה דירת 4 חדרים בנופי השמש, על אילו רחובות קונים שואלים ומה לבדוק לפני שמגישים הצעה.' : 'What a 4-room apartment in Nofei HaShemesh costs, which streets buyers ask for and what to check before you make an offer.';
+  const prev = `<div class="artprev"><img src="${esc(x.cover)}" alt=""><div><b>${esc(x.title)}</b><small>${esc(a.min(x.min))}</small></div></div>`;
+  return backHeader(a.edH, '#/articles') + `<main class="artm aedm" style="padding-bottom:150px"><div class="aed-main">
+  ${fresh ? `<div class="aidone"><span class="aidone-i">${IC.check}</span><div class="aidone-b"><b>${esc(a.aiDone)}</b></div></div>` : ''}
+  <div class="artcover"><img src="${esc(x.cover)}" alt=""><button class="btn ghost sm">${IC.img}${esc(a.cover)}</button></div>
+  <textarea class="arttitle" rows="2" placeholder="${esc(a.titlePh)}">${esc(x.title)}</textarea>
+  <label class="fl"><span class="artlab">${esc(a.sum)}</span><textarea class="inp" rows="2">${esc(sum)}</textarea><small class="arthint">${esc(a.sumHint)}</small></label>
+  <div class="arttools">${a.tools.map((t_, i) => `<button class="chip">${['<b>H</b>', '¶', '•'][i]} ${esc(t_)}</button>`).join('')}</div>
+  <div class="abody" contenteditable="true">${ART_BODY[he ? 'he' : 'en']}</div>
+  <div class="artask"><span>${IC.ai}${esc(a.ask)}</span>${a.asks.map(t_ => `<button class="chip">${esc(t_)}</button>`).join('')}</div>
+  </div><aside class="aed-side"><div class="card aedcard"><b class="aedh">${esc(a.ready)}</b>${a.chk.map(c => `<span class="aedchk">${IC.check}${esc(c)}</span>`).join('')}</div>
+  <div class="card aedcard"><b class="aedh">${esc(a.onPage)}</b>${prev}</div>
+  <div class="aedbtns"><button class="btn ghost">${esc(a.save)}</button><button class="btn pri" data-a="art-pub">${esc(a.publish)}</button></div></aside>
+  </main><div class="bottombar aedbar"><div class="in" style="display:grid;grid-template-columns:1fr 1.6fr;gap:10px"><button class="btn ghost" style="min-height:52px">${esc(a.save)}</button><button class="btn pri" style="min-height:52px" data-a="art-pub">${esc(a.publish)}</button></div></div>`;
+}
+function artImp() {
+  const a = artW();
+  sheet(`<div class="artimps"><h2>${esc(a.impH)}</h2><label class="fl"><span class="artlab">${esc(a.impPaste)}</span><textarea class="inp" rows="6" placeholder="${esc(a.impPh)}"></textarea></label>
+  <button class="btn ghost full">${I('<path d="M12 15V3M7 8l5-5 5 5"/><path d="M4 17v3h16v-3"/>', 20)}${esc(a.impFile)}</button>
+  <p class="artimpn">${esc(a.impNote)}</p><p class="artai">${IC.ai}<span>${esc(a.impAi)}</span></p>
+  <a class="btn pri full" href="#/aedit/A2">${esc(a.impGo)}</a></div>`);
+}
+function artLive() {
+  const a = artW(), x = artList()[0];
+  const b = (ic, l, c = '') => `<button class="artsh${c}"><span class="artsh-i">${ic}</span>${esc(l)}</button>`;
+  const LI = '<svg width="20" height="20" viewBox="0 0 24 24" fill="#0A66C2" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.6c0-1.3 0-3-1.9-3s-2.1 1.4-2.1 2.9V21H9z"/></svg>';
+  const FB = '<svg width="20" height="20" viewBox="0 0 24 24" fill="#1877F2" aria-hidden="true"><path d="M24 12a12 12 0 1 0-13.9 11.9v-8.4H7.1V12h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 .9-2 1.9V12h3.4l-.5 3.5h-2.9v8.4A12 12 0 0 0 24 12z"/></svg>';
+  const WA = '<svg width="20" height="20" viewBox="0 0 24 24" fill="#1FA855" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 13.6c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.1z"/></svg>';
+  sheet(`<div class="artlive"><span class="artlive-i">${IC.check}</span><h2>${esc(a.liveT)}</h2><p>${esc(a.liveP)}</p>${`<div class="artprev"><img src="${esc(x.cover)}" alt=""><div><b>${esc(x.title)}</b><small dir="ltr">diradeals.com/rivka-cohen/…</small></div></div>`}
+  <div class="artshg">${b(LI, a.shLi)}${b(FB, a.shFb)}${b(WA, a.shWa)}${b(IC.post, a.shIg)}</div>
+  <div class="grid2" style="gap:8px"><button class="btn ghost">${IC.copy}${esc(a.shCopy)}</button><button class="btn ghost">${IC.eye}${esc(a.view)}</button></div></div>`);
+}
+
 function vVideos() {
   // My videos r28 (Yossi 28 Dec): no tall placeholder slots. Empty = one quiet card with two buttons; filled = a grouped list
   // of rows (square thumbnail, title, status, views), same look as Profile and Settings.
@@ -1666,7 +1760,7 @@ function confirmDel(id) { const w = t(); sheet(`<p style="font-size:17px;line-he
 /* ---------- render + routing ---------- */
 const app = () => $('#app');
 function setLang(l) { S.lang = l; document.documentElement.lang = l; document.documentElement.dir = l === 'he' ? 'rtl' : 'ltr'; try { localStorage.setItem('ds-lang', l); } catch {} }
-const DEPTH = { '': 0, listings: 0, posts: 0, videos: 0, buyers: 0, 'admin-agent': 2 };
+const DEPTH = { '': 0, listings: 0, posts: 0, videos: 0, buyers: 0, 'admin-agent': 2, articles: 1, anew: 2, aedit: 2 };
 // List photos fade in as they load instead of popping in.
 function fadeImgs() { app().querySelectorAll('img.ph, .pthumb img, .lcard > img').forEach(i => { if (i.complete || i.dataset.f) return; i.dataset.f = 1; i.classList.add('fade'); i.addEventListener('load', () => i.classList.add('ld'), { once: true }); i.addEventListener('error', () => i.classList.add('ld'), { once: true }); }); }
 // Add a listing: the 'below' cue shows only at the top of the page.
@@ -1704,6 +1798,9 @@ async function render() {
     case 'posts': html = vPosts(); break;
     case 'profile': html = vProfile(); break;
     case 'videos': html = vVideos(); break;
+    case 'articles': html = vArticles(); break;
+    case 'anew': html = vANew(); break;
+    case 'aedit': html = vAEdit((id || '').split('?')[0]); break;
     case 'buyers': if (!FAKE && Date.now() - (S.breqAt || 0) > 60000) { S.breqAt = Date.now(); loadBuyers(); } html = vBuyers(); break;
     case 'areas': html = vAreas(); break;
     case 'vnew': html = vVidForm(); break;
@@ -2072,6 +2169,7 @@ document.addEventListener('click', async e => {
     'edit-soc': () => { S.detEdit = true; S.edOpen = 'soc'; go('#/details'); setTimeout(() => { const d = document.querySelector('details.esec[data-sec="soc"]'); d?.scrollIntoView({ block: 'start' }); }, 350); },
     'edit-langs': () => { S.detEdit = true; S.edOpen = 'page'; go('#/details'); setTimeout(() => { const d = document.querySelector('details.esec[data-sec="page"]'); d?.scrollIntoView({ block: 'start' }); }, 350); }, 'view-page': () => window.open(`${CFG.site}/${S.lang}/agent/${S.me.slug}`, '_blank', 'noopener'),
     'copy-page': () => copy(pageUrl()),
+    'art-pub': () => artLive(), 'art-imp': () => artImp(),
     'share-page': async () => { const u = pageUrl(); if (navigator.share) { try { await navigator.share({ url: u }); } catch {} } else copy(u); },
     lang: () => { setLang(el.dataset.v); render(); }, signout: async () => { await db.signOut(); location.hash = ''; },
     google: async () => { try { await db.google(); } catch { toast(t().err); } },
