@@ -999,3 +999,10 @@ details[open]>summary .es-chev{transform:rotate(180deg)}
 .esec-b .chips{gap:8px}
 .esec-b .plist .prow{padding-inline:0 !important}
 form[data-form=details]:has(.esec){gap:12px !important}
+
+/* r25: Edit profile sections as one grouped list (WhatsApp settings style), no box per section */
+.esgroup{padding:0;overflow:hidden}
+.esgroup .esec{border:0;border-radius:0;box-shadow:none;background:none}
+.esgroup .esec+.esec{border-top:1px solid var(--line)}
+.esgroup .esec[open]>summary{background:#FAFAF9}
+.esgroup .esec-b{border-top:1px solid var(--line)}

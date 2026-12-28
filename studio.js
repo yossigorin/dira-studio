@@ -414,7 +414,7 @@ function vDetails(edit) {
   return `${edit ? backHeader(w.editDetails, '#/profile') : `<header class="top"><div class="row"><span class="wm" style="flex:1">${WM}</span></div></header>`}
   <main style="gap:14px">${edit ? '' : `<div class="ptitle"><h1>${esc(w.det_h)}</h1><p>${esc(w.det_p)}</p></div>`}
   <form data-form="details" style="display:flex;flex-direction:column;gap:14px" novalidate>
-  ${edit ? esOpen('basics', S.lang === 'he' ? 'פרטים בסיסיים' : 'Basics', S.me?.headshot_url ? 0 : 1) : ''}
+  ${edit ? '<div class="card esgroup">' + esOpen('basics', S.lang === 'he' ? 'פרטים בסיסיים' : 'Basics', S.me?.headshot_url ? 0 : 1) : ''}
   <div style="display:flex;align-items:center;gap:14px"><span class="ava" style="width:72px;height:72px;border:1.5px dashed #A8A29E;background:#fff">${m.headshot_url ? `<img src="${esc(m.headshot_url)}" alt="">` : IC.cam}</span><label class="btn soft" style="min-height:44px">${esc(m.headshot_url ? w.changePhoto : w.addPhoto)}<input type="file" accept="image/*" data-a="headshot" hidden></label></div>
   <label class="fld"><span class="lbl">${esc(w.name)}${req}</span><input class="inp" name="name" value="${esc(v('name'))}" autocomplete="name" required></label>
   <label class="fld"><span class="lbl">${esc(w.phone)}${req}</span><input class="inp" name="phone" value="${esc(v('phone'))}" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" placeholder="052-123-4567" required><span class="help">${esc(w.phoneHelp)}</span></label>
@@ -427,7 +427,7 @@ function vDetails(edit) {
   <label class="fld"><span class="lbl">${esc(w.aboutHe)}</span><textarea class="inp" name="bio_he" rows="4" dir="rtl" maxlength="600" placeholder="${esc(S.lang === 'he' ? w.aboutPh : '')}">${esc(v('bio_he'))}</textarea><span class="help">${esc(w.aboutHelp)}</span></label>
   <div class="fld"><span class="lbl">${esc(w.langsL)}</span><div class="langchips">${Object.entries(w.langNames).map(([k, n]) => `<label class="lchip"><input type="checkbox" name="lang_${k}" ${(D.languages ?? m.languages ?? []).includes(k) ? 'checked' : ''}><span>${esc(n)}</span></label>`).join('')}</div></div>
   <label class="fld"><span class="lbl">${esc(w.waL)} <span class="opt">(${esc(w.optional)})</span></span><input class="inp" name="whatsapp" value="${esc(v('whatsapp'))}" type="tel" inputmode="tel" dir="ltr" placeholder="052-123-4567"><span class="help">${esc(w.waHelp)}</span></label>${esClose}` : ''}
-  ${edit ? editExtras(w) : ''}
+  ${edit ? editExtras(w) + '</div>' : ''}
   <p class="err" data-err hidden></p>
   </form></main>
   <div class="bottombar"><div class="in"><button class="btn pri big full" data-a="save-details">${esc(edit ? w.save : w.create)}</button></div></div>`;
