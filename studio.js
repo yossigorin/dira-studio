@@ -1474,10 +1474,10 @@ function artList() {
 const artW = () => S.lang === 'he' ? {
   h: 'מאמרים', why: 'כל מאמר הוא עוד עמוד עם השם שלכם. ככל שתפרסמו יותר, יהיה לגוגל ולעוזרי AI קל יותר למצוא אתכם ולהציע אתכם לקונים.', write: 'כתיבת מאמר', pub: 'פורסם', draft: 'טיוטה', views: n => `${n} צפיות`,
   emptyT: 'כתבו מאמרים לעמוד שלכם', emptyP: 'מדריכי שכונות, מחירי שוק, טיפים לעולים. אתם נותנים את הנקודות, ה-AI כותב טיוטה.',
-  newH: 'מאמר חדש', topic: 'נושא', topicHint: 'ה-AI כותב את הכותרת בשבילכם.', topicPh: 'לדוגמה: קונים בנופי השמש', ideasL: 'רעיונות', ideas: ['מדריך שכונה', 'מחירי שוק', 'טיפים לעולים', 'שכירות עם ילדים'],
+  newH: 'מאמר חדש', topic: 'נושא', topicHint: 'ה-AI כותב את הכותרת, ואפשר תמיד לשנות אותה.', topicPh: 'לדוגמה: קונים בנופי השמש', ideasL: 'רעיונות', ideas: ['מדריך שכונה', 'מחירי שוק', 'טיפים לעולים', 'שכירות עם ילדים'],
   notes: 'מה אתם רוצים להגיד?', notesHint: 'נקודות גולמיות זה בסדר: מחירים, רחובות, בתי ספר, מה קונים שואלים אתכם. אפשר ללחוץ על המיקרופון במקלדת ולדבר במקום להקליד.', notesPh: 'הנקודות שלכם',
-  aiLine: 'ה-AI כותב טיוטה מלאה מהנקודות שלכם: הכותרת, הפתיחה, כותרות המשנה ושאלות נפוצות. אתם בודקים לפני שמשהו עולה.', go: 'כתבו לי טיוטה', self: 'או כתבו בעצמכם',
-  edH: 'עריכת מאמר', newEd: 'כתיבת מאמר', addCover: 'הוספת תמונת שער', coverReq: 'חובה', fromL: 'תמונה מהנכסים שלי', upPh: 'העלאת תמונה', sugT: 'הצעת כותרת', startPh: 'התחילו לכתוב כאן…', asksSelf: ['הצעת כותרת', 'הוספת כותרות משנה', 'תיקון איות ודקדוק'], aiDone: 'ה-AI כתב את הטיוטה מהנקודות שלכם. קראו אותה ותעשו אותה שלכם.', cover: 'החלפת תמונה', titlePh: 'כותרת', sum: 'תקציר קצר', sumHint: 'מופיע בגוגל ומתחת לכותרת.',
+  aiLine: 'ה-AI כותב טיוטה מלאה מהנקודות שלכם (כותרת, פתיחה, כותרות משנה ושאלות נפוצות) ובוחר תמונת שער מהנכסים שלכם. אפשר לשנות הכול לפני שזה עולה.', go: 'כתבו לי טיוטה', self: 'או כתבו בעצמכם',
+  edH: 'עריכת מאמר', newEd: 'כתיבת מאמר', addCover: 'הוספת תמונת שער', coverReq: 'חובה', fromL: 'מהנכסים שלי', upPh: 'העלאה', sugT: 'הצעה', aiMenu: 'בקשו מה-AI', aiAll: ['הצעת כותרת', 'הוספת כותרות משנה', 'תיקון איות ודקדוק', 'לקצר', 'להוסיף שאלות נפוצות', 'לתרגם לאנגלית'], subH: 'כותרת משנה', listB: 'רשימה', startPh: 'התחילו לכתוב כאן…', asksSelf: ['הצעת כותרת', 'הוספת כותרות משנה', 'תיקון איות ודקדוק'], aiDone: 'ה-AI כתב את הטיוטה מהנקודות שלכם. קראו אותה ותעשו אותה שלכם.', cover: 'החלפת תמונה', titlePh: 'כותרת', sum: 'תקציר קצר', sumHint: 'מופיע בגוגל ומתחת לכותרת.',
   tools: ['כותרת משנה', 'פסקה', 'רשימה'], ask: 'בקשו מה-AI', asks: ['לקצר', 'להוסיף שאלות נפוצות', 'לתרגם לאנגלית'], save: 'שמירת טיוטה', publish: 'פרסום',
   ready: 'לפני הפרסום', chk: ['כותרת ברורה', 'יותר מ-400 מילים', 'פרטים מקומיים: מחירים ורחובות', 'תמונת שער'], onPage: 'כך זה ייראה בעמוד שלכם', min: n => `${n} דק׳ קריאה`,
   impT: 'כבר כתבתם מאמר?', impP: 'הדביקו אותו או העלו קובץ Word או PDF.', impH: 'הבאת מאמר שכבר כתבתם', impPaste: 'הדביקו כאן את הטקסט', impPh: 'למשל מאמר שפרסמתם בלינקדאין או בפייסבוק', impFile: 'העלאת קובץ Word או PDF', impNote: 'קישורים מלינקדאין ופייסבוק לא נפתחים אצלנו, אז העתיקו את הטקסט והדביקו כאן.', impAi: 'ה-AI מסדר כותרת, כותרות משנה ותקציר, בלי לשנות את מה שכתבתם.', impGo: 'הבאת המאמר',
@@ -1485,20 +1485,23 @@ const artW = () => S.lang === 'he' ? {
 } : {
   h: 'Articles', why: 'Every article is another page with your name on it. The more you publish, the easier it is for Google and AI assistants to find you and suggest you to buyers.', write: 'Write an article', pub: 'Published', draft: 'Draft', views: n => `${n} views`,
   emptyT: 'Write articles for your page', emptyP: 'Neighbourhood guides, market prices, tips for olim. You give the points, AI writes the draft.',
-  newH: 'New article', topic: 'Topic', topicHint: 'AI writes the title for you.', topicPh: 'e.g. Buying in Nofei HaShemesh', ideasL: 'Ideas', ideas: ['A neighbourhood guide', 'Market prices', 'Tips for olim', 'Renting with kids'],
+  newH: 'New article', topic: 'Topic', topicHint: 'AI writes the title. You can always change it.', topicPh: 'e.g. Buying in Nofei HaShemesh', ideasL: 'Ideas', ideas: ['A neighbourhood guide', 'Market prices', 'Tips for olim', 'Renting with kids'],
   notes: 'What do you want to say?', notesHint: 'Rough points are fine: prices, streets, schools, what buyers ask you. Tap the mic on your keyboard to talk instead of typing.', notesPh: 'Your points',
-  aiLine: 'AI writes a full draft from your points: the title, intro, subheadings and a short FAQ. You check it before anything goes live.', go: 'Write my draft', self: 'Or write it yourself',
-  edH: 'Edit article', newEd: 'Write an article', addCover: 'Add a cover photo', coverReq: 'Required', fromL: 'Use a photo from my listings', upPh: 'Upload a photo', sugT: 'Suggest a title', startPh: 'Start writing here…', asksSelf: ['Suggest a title', 'Add subheadings', 'Fix spelling and grammar'], aiDone: 'AI wrote this draft from your notes. Read it through and make it yours.', cover: 'Change photo', titlePh: 'Title', sum: 'Short summary', sumHint: 'Shows on Google and under the title.',
+  aiLine: 'AI writes a full draft from your points (title, intro, subheadings and a short FAQ) and picks a cover photo from your listings. You can change anything before it goes live.', go: 'Write my draft', self: 'Or write it yourself',
+  edH: 'Edit article', newEd: 'Write an article', addCover: 'Add a cover photo', coverReq: 'Required', fromL: 'From my listings', upPh: 'Upload', sugT: 'Suggest', aiMenu: 'Ask AI', aiAll: ['Suggest a title', 'Add subheadings', 'Fix spelling and grammar', 'Make it shorter', 'Add a FAQ', 'Translate to Hebrew'], subH: 'Subheading', listB: 'List', startPh: 'Start writing here…', asksSelf: ['Suggest a title', 'Add subheadings', 'Fix spelling and grammar'], aiDone: 'AI wrote this draft from your notes. Read it through and make it yours.', cover: 'Change photo', titlePh: 'Title', sum: 'Short summary', sumHint: 'Shows on Google and under the title.',
   tools: ['Subheading', 'Paragraph', 'List'], ask: 'Ask AI to', asks: ['Make it shorter', 'Add a FAQ', 'Translate to Hebrew'], save: 'Save draft', publish: 'Publish',
   ready: 'Before you publish', chk: ['A clear title', 'More than 400 words', 'Local facts: prices and streets', 'A cover photo'], onPage: 'How it shows on your page', min: n => `${n} min read`,
   impT: 'Already wrote one?', impP: 'Paste it in, or upload a Word or PDF file.', impH: 'Bring in an article', impPaste: 'Paste the text here', impPh: 'For example, an article you posted on LinkedIn or Facebook', impFile: 'Upload a Word or PDF file', impNote: "Links from LinkedIn and Facebook can't be opened from here, so copy the text and paste it in.", impAi: 'AI adds a title, subheadings and a summary, without changing what you wrote.', impGo: 'Bring it in',
   liveT: 'Your article is live', liveP: "It's on your Dira Deals page. Share it so more people read it.", shLi: 'LinkedIn', shFb: 'Facebook', shWa: 'WhatsApp', shIg: 'Instagram post', shCopy: 'Copy link', view: 'View article',
 };
+const artBar = a => `<div class="arttools"><button class="atb"><b>H</b>${esc(a.subH)}</button><button class="atb">${I('<path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/>', 16)}${esc(a.listB)}</button><button class="aipill" data-a="art-ai">${IC.ai}${esc(a.aiMenu)}</button></div>`;
+const artTitle = (a, v) => `<div class="arttrow"><textarea class="arttitle" rows="${v ? 3 : 1}" placeholder="${esc(a.titlePh)}">${esc(v || '')}</textarea><button class="aipill sm">${IC.ai}${esc(a.sugT)}</button></div>`;
+function artAi() { const a = artW(); sheet(`<div class="artimps"><h2>${esc(a.aiMenu)}</h2><div class="aimenu">${a.aiAll.map(x => `<button class="aipill lg">${IC.ai}${esc(x)}</button>`).join('')}</div></div>`); }
 function vArticles() {
   const a = artW(), L = artList(), he = S.lang === 'he', go = `<span class="pgo">${he ? '‹' : '›'}</span>`;
   const row = x => `<a class="mi prow arow" href="#/aedit/${x.id}"><img class="arthumb" src="${esc(x.cover)}" alt=""><span class="arow-t"><b>${esc(x.title)}</b><small>${x.st === 'pub' ? `${esc(a.pub)} · ${esc(x.date)} · ${esc(a.views(x.views))}` : `<span class="adraft">${esc(a.draft)}</span>`}</small></span>${go}</a>`;
   return backHeader(a.h, '#/profile') + `<main class="artm">
-  ${L.length ? `<p class="artwhy">${IC.spark}<span>${esc(a.why)}</span></p>
+  ${L.length ? `<div class="artcall">${IC.ai}<span>${esc(a.why)}</span></div>
   <a class="btn pri full" href="#/anew">${IC.plus}${esc(a.write)}</a>
   <div class="card plist">${L.map(row).join('')}</div>` : `<div class="card artempty"><span class="artempty-i">${I('<path d="M5 4h10l4 4v12H5z"/><path d="M14 4v5h5M8 13h8M8 17h5"/>', 26)}</span><b>${esc(a.emptyT)}</b><p>${esc(a.emptyP)}</p><a class="btn pri" href="#/anew">${IC.plus}${esc(a.write)}</a><small>${esc(a.why)}</small></div>`}
   </main>`;
@@ -1524,11 +1527,10 @@ function vAEdit(id) {
   return backHeader(a.edH, '#/articles') + `<main class="artm aedm" style="padding-bottom:150px"><div class="aed-main">
   ${fresh ? `<div class="aidone"><span class="aidone-i">${IC.check}</span><div class="aidone-b"><b>${esc(a.aiDone)}</b></div></div>` : ''}
   <div class="artcover"><img src="${esc(x.cover)}" alt=""><button class="btn ghost sm">${IC.img}${esc(a.cover)}</button></div>
-  <textarea class="arttitle" rows="2" placeholder="${esc(a.titlePh)}">${esc(x.title)}</textarea><button class="artsug">${IC.ai}${esc(a.sugT)}</button>
+  ${artTitle(a, x.title)}
   <label class="fl"><span class="artlab">${esc(a.sum)}</span><textarea class="inp" rows="2">${esc(sum)}</textarea><small class="arthint">${esc(a.sumHint)}</small></label>
-  <div class="arttools">${a.tools.map((t_, i) => `<button class="chip">${['<b>H</b>', '¶', '•'][i]} ${esc(t_)}</button>`).join('')}</div>
+  ${artBar(a)}
   <div class="abody" contenteditable="true">${ART_BODY[he ? 'he' : 'en']}</div>
-  <div class="artask"><span>${IC.ai}${esc(a.ask)}</span>${a.asks.map(t_ => `<button class="chip">${esc(t_)}</button>`).join('')}</div>
   </div><aside class="aed-side"><div class="card aedcard"><b class="aedh">${esc(a.ready)}</b>${a.chk.map(c => `<span class="aedchk">${IC.check}${esc(c)}</span>`).join('')}</div>
   <div class="card aedcard"><b class="aedh">${esc(a.onPage)}</b>${prev}</div>
   <div class="aedbtns"><button class="btn ghost">${esc(a.save)}</button><button class="btn pri" data-a="art-pub">${esc(a.publish)}</button></div></aside>
@@ -1537,12 +1539,11 @@ function vAEdit(id) {
 function vABlank() {
   const a = artW();
   return backHeader(a.newEd, '#/anew') + `<main class="artm aedm" style="padding-bottom:150px"><div class="aed-main">
-  <div class="artcover artcover-e"><span class="artce-i">${IC.img}</span><b>${esc(a.addCover)} <span class="artreq">${esc(a.coverReq)}</span></b><div class="artce-b"><button class="btn ghost sm">${esc(a.upPh)}</button><button class="btn ghost sm">${esc(a.fromL)}</button></div></div>
-  <textarea class="arttitle" rows="1" placeholder="${esc(a.titlePh)}"></textarea><button class="artsug">${IC.ai}${esc(a.sugT)}</button>
+  <div class="artcover artcover-e"><span class="artce-i">${IC.img}</span><span class="artce-t"><b>${esc(a.addCover)}</b><small>${esc(a.coverReq)}</small></span><div class="artce-b"><button class="btn ghost sm">${I('<path d="M12 15V3M7 8l5-5 5 5"/><path d="M4 17v3h16v-3"/>', 18)}${esc(a.upPh)}</button><button class="btn ghost sm">${IC.home}${esc(a.fromL)}</button></div></div>
+  ${artTitle(a, '')}
   <label class="fl"><span class="artlab">${esc(a.sum)}</span><textarea class="inp" rows="2"></textarea><small class="arthint">${esc(a.sumHint)}</small></label>
-  <div class="arttools">${a.tools.map((t_, i) => `<button class="chip">${['<b>H</b>', '¶', '•'][i]} ${esc(t_)}</button>`).join('')}</div>
+  ${artBar(a)}
   <div class="abody abody-e" contenteditable="true" data-ph="${esc(a.startPh)}"></div>
-  <div class="artask"><span>${IC.ai}${esc(a.ask)}</span>${a.asksSelf.map(t_ => `<button class="chip">${esc(t_)}</button>`).join('')}</div>
   </div><aside class="aed-side"><div class="card aedcard"><b class="aedh">${esc(a.ready)}</b>${a.chk.map(c => `<span class="aedchk off">${IC.check}${esc(c)}</span>`).join('')}</div>
   <div class="aedbtns"><button class="btn ghost">${esc(a.save)}</button><button class="btn pri" disabled>${esc(a.publish)}</button></div></aside>
   </main><div class="bottombar aedbar"><div class="in" style="display:grid;grid-template-columns:1fr 1.6fr;gap:10px"><button class="btn ghost" style="min-height:52px">${esc(a.save)}</button><button class="btn pri" style="min-height:52px" disabled>${esc(a.publish)}</button></div></div>`;
@@ -2183,7 +2184,7 @@ document.addEventListener('click', async e => {
     'edit-soc': () => { S.detEdit = true; S.edOpen = 'soc'; go('#/details'); setTimeout(() => { const d = document.querySelector('details.esec[data-sec="soc"]'); d?.scrollIntoView({ block: 'start' }); }, 350); },
     'edit-langs': () => { S.detEdit = true; S.edOpen = 'page'; go('#/details'); setTimeout(() => { const d = document.querySelector('details.esec[data-sec="page"]'); d?.scrollIntoView({ block: 'start' }); }, 350); }, 'view-page': () => window.open(`${CFG.site}/${S.lang}/agent/${S.me.slug}`, '_blank', 'noopener'),
     'copy-page': () => copy(pageUrl()),
-    'art-pub': () => artLive(), 'art-imp': () => artImp(),
+    'art-pub': () => artLive(), 'art-imp': () => artImp(), 'art-ai': () => artAi(),
     'share-page': async () => { const u = pageUrl(); if (navigator.share) { try { await navigator.share({ url: u }); } catch {} } else copy(u); },
     lang: () => { setLang(el.dataset.v); render(); }, signout: async () => { await db.signOut(); location.hash = ''; },
     google: async () => { try { await db.google(); } catch { toast(t().err); } },
