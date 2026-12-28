@@ -1006,3 +1006,28 @@ form[data-form=details]:has(.esec){gap:12px !important}
 .esgroup .esec+.esec{border-top:1px solid var(--line)}
 .esgroup .esec[open]>summary{background:#FAFAF9}
 .esgroup .esec-b{border-top:1px solid var(--line)}
+
+/* r26 (28 Dec): one type system across tabs, matching Profile.
+   Section labels: 15px semibold grey, sentence case, no icon tiles. List rows: plain 22px icon, 17px title, 15px grey line. */
+.adwkh,.psh,.asec .ush{font-size:15px !important;font-weight:600 !important;color:var(--t3) !important;text-transform:none !important;letter-spacing:0 !important}
+.adsh{font-size:15px;font-weight:600;color:var(--t3)}
+.vsh h2{font-size:15px;font-weight:600;color:var(--t3)}
+.vsi{display:none}
+.vsh{padding-inline-start:4px}
+.adri{width:24px;height:24px;background:none;color:#57534E;border-radius:0}
+.adri svg{width:20px;height:20px}
+.adrow{min-height:56px;padding:10px 16px !important}
+.adrt b{font-size:17px;font-weight:400}
+.adrt small{font-size:15px}
+
+/* r27: profile header as a compact horizontal row (photo, name, office, link + share) */
+.pid3{flex-direction:row;align-items:center;text-align:start;gap:16px;padding:0 4px 4px}
+.pid3a{flex-direction:row;align-items:center;gap:16px;flex:none}
+.pid3a .ava{width:72px !important;height:72px !important;margin:0}
+.pid3a .pnm2,.pid3a .pof2{display:none}
+.pid3-t{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:1px}
+.pid3-t .pnm2{display:block;font-size:20px;background:none;border:0;padding:0;font:inherit;font-size:20px;font-weight:600;color:var(--ink);cursor:pointer;text-align:start}
+.pid3-t .pof2{display:block;margin:0}
+.pid3-t .plrow{margin-top:2px;gap:4px;max-width:100%}
+.pid3-t .plink2{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.pid3-t .plsh{flex:none;width:32px;height:32px}
