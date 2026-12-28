@@ -1094,3 +1094,15 @@ form[data-form=details]:has(.esec){gap:12px !important}
 .drth img{width:100%;height:100%;object-fit:cover}
 /* Posts grid: more room between the post image and its caption */
 .pthumb{gap:2px}.pthumb .im{margin-bottom:10px}.pgrid{gap:22px 14px}
+.pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.pthumb{min-width:0}
+
+/* QA 28 Dec: Latin addresses on Hebrew screens stay right-aligned but cut off at their end */
+html[dir=rtl] [dir=auto]{text-align:right}
+/* Listing card address: at most two lines */
+.lrow .addr{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden !important}
+/* Sheet rows: regular weight like Profile rows */
+.sheet .mi{font-weight:400}
+@media (min-width:1100px){
+  html.dsb[data-r=admin] .app,html.dsb[data-r=admin-agent] .app,html.dsb[data-r=areas] .app,html.dsb[data-r=drafts] .app{max-width:640px}
+  html.dsb[data-r=videos] .vhas{max-width:560px}
+}
