@@ -239,6 +239,7 @@ const real = {
   async insertArticle(row) { const { data, error } = await sb.from('articles').insert(row).select('*').single(); if (error) throw error; return data; },
   async updateArticle(id, f) { const { data, error } = await sb.from('articles').update(f).eq('id', id).select('*').single(); if (error) throw error; return data; },
   async removeArticle(id) { const { error } = await sb.from('articles').delete().eq('id', id); if (error) throw error; },
+  async adminSetMyPlan(plan) { const { error } = await sb.rpc('admin_set_my_plan', { p: plan }); if (error) throw error; },
   async uploadVideo(path, blob) { const { error } = await sb.storage.from('videos').upload(path, blob, { contentType: blob.type || 'video/mp4', upsert: false }); if (error) throw error; return sb.storage.from('videos').getPublicUrl(path).data.publicUrl; },
   async unloadVideo(paths) { if (paths.length) await sb.storage.from('videos').remove(paths); },
   async isAdmin(uid) { const { data } = await sb.from('admins').select('user_id').eq('user_id', uid).maybeSingle(); return !!data; },
@@ -292,6 +293,7 @@ const fake = (() => {
     async insertArticle(row) { const now = new Date().toISOString(); const v = { id: 'a-' + uid(), views: 0, created_at: now, updated_at: now, published_at: row.status === 'published' ? now : null, ...row }; (D.articles ||= []).unshift(v); persist(); return { ...v }; },
     async updateArticle(id, f) { const v = D.articles.find(q => q.id === id); const now = new Date().toISOString(); Object.assign(v, f, { updated_at: now }); if (v.status === 'published' && !v.published_at) v.published_at = now; persist(); return { ...v }; },
     async removeArticle(id) { D.articles = (D.articles || []).filter(v => v.id !== id); persist(); },
+    async adminSetMyPlan(plan) { if (D.agent) D.agent.plan = plan; persist(); },
     async uploadVideo(_p, blob) { return URL.createObjectURL(blob); }, async unloadVideo() {},
     async isAdmin() { return !!window.__admin; }, async reviewQueue() { return (D.videos || []).filter(v => v.home_status === 'review').map(v => ({ ...v, agents: { name: D.agent?.name } })); },
     async review(id, ok) { const v = D.videos.find(q => q.id === id); v.home_status = ok ? 'approved' : 'rejected'; persist(); },
@@ -858,6 +860,7 @@ function vProfile() {
   <div class="pstr-c">${todo.map(x => `<button class="btn ghost sm" data-a="${x[3]}">${IC.plus}${esc(x[1])}</button>`).join('')}</div></details>` : `<div class="card plist pgcard"><div class="pstrc pstr">${ring}<span class="pstr-t"><b>${esc(he ? 'עוצמת העמוד' : 'Page strength')}: ${esc(lv)}</b><small>${esc(he ? 'העמוד שלכם מלא.' : 'Your page is complete.')}</small></span></div>`}  <button class="mi prow" data-a="edit-details"><span class="pico">${IC.edit}</span><b class="prt1">${esc(he ? 'עריכת פרופיל' : 'Edit profile')}</b>${go}</button><a class="mi prow" href="#/articles"><span class="pico">${I('<path d="M5 4h10l4 4v12H5z"/><path d="M14 4v5h5M8 13h8M8 17h5"/>')}</span><b class="prt1">${esc(he ? 'מאמרים' : 'Articles')}${isPro(S.me) ? '' : '<span class="pro-t">PRO</span>'}</b>${(() => { const n = (S.arts || []).filter(x => x.status === 'published').length; return n ? `<span class="pval">${esc(he ? `${n} פורסמו` : `${n} published`)}</span>` : ''; })()}${go}</a></div></section>
   <section class="pgrp"><span class="sec-h">${esc(w.settingsH)}</span><div class="card plist">
   ${S.admin ? `<a class="mi prow" href="#/admin"><span class="pico">${I('<path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/>')}</span><b class="prt1">${esc(w.adminRow)}</b>${adminCount() ? `<span class="acount">${adminCount()}</span>` : ''}${go}</a>` : ''}
+  ${S.admin && !S.actAs ? `<div class="mi prow" style="cursor:default"><span class="pico">${I('<path d="M12 3l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.8z"/>')}</span><span class="prt1 prt2"><b>${esc(he ? 'חשבון פרו' : 'Pro plan')}</b><small>${esc(he ? 'כבו כדי לבדוק את הסטודיו והעמוד שלכם כמו סוכן בחינם.' : 'Switch off to test Studio and your page as a free agent.')}</small></span><button class="sw" role="switch" aria-checked="${isPro(m)}" aria-label="${esc(he ? 'חשבון פרו' : 'Pro plan')}" data-a="adm-pro"><i></i></button></div>` : ''}
   ${(() => { const b = bw(), ar = S.areas?.mode === 'all' || !S.areas?.hoods?.length ? b.areasAll : S.areas.hoods.map(hoodN).join(', '); return `<a class="mi prow" href="#/areas"><span class="pico">${I('<path d="M12 21s-7-6.1-7-11.5A7 7 0 0 1 19 9.5C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>')}</span><b class="prt1">${esc(b.areas)}</b><span class="pval">${esc(ar)}</span>${go}</a>`; })()}
   ${prow('pl-sheet', I('<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>'), w.plH, plTxt)}
   <div class="mi prow" style="cursor:default"><span class="pico">${I('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>')}</span><b class="prt1">${esc(he ? 'שפת האפליקציה' : 'App language')}</b><div class="seg" style="grid-template-columns:1fr 1fr;width:150px"><button aria-pressed="${S.lang === 'en'}" data-a="lang" data-v="en">English</button><button aria-pressed="${he}" data-a="lang" data-v="he">עברית</button></div></div>
@@ -1717,6 +1720,7 @@ async function artOnClick(el) {
     } catch (e) { console.error(e); toast(t().err); }
   }
 }
+document.addEventListener('click', async e => { const b = e.target.closest('[data-a="adm-pro"]'); if (!b || !S.admin) return; e.preventDefault(); const to = isPro(S.me) ? 'free' : 'member'; try { await db.adminSetMyPlan(to); S.me.plan = to; S.me.plan_until = null; render(); toast(S.lang === 'he' ? (to === 'member' ? 'חזרתם לפרו' : 'עכשיו אתם סוכן בחינם') : (to === 'member' ? 'Back on Pro' : 'You are now a free agent')); } catch (err) { console.error(err); toast(t().err); } });
 document.addEventListener('click', e => { const el = e.target.closest('[data-a^="art-"]'); if (!el || el.disabled) return; e.preventDefault(); artOnClick(el); });
 document.addEventListener('input', e => {
   const k = e.target.dataset?.art; if (!k) return;
