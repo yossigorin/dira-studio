@@ -1633,10 +1633,18 @@ function sheetAboveKeyboard() {
 window.visualViewport?.addEventListener('resize', sheetAboveKeyboard); window.visualViewport?.addEventListener('scroll', sheetAboveKeyboard);
 // swipe a sheet down to close it
 let shDrag = null, noClickUntil = 0;
-document.addEventListener('pointerdown', e => { const sh = e.target.closest('.sheet'); if (!sh || e.target.closest('input,[data-crop]') || sh.scrollTop > 0) return; shDrag = { sh, y: e.clientY, dy: 0, id: e.pointerId }; });
-document.addEventListener('pointermove', e => { const d = shDrag; if (!d || e.pointerId !== d.id) return; d.dy = Math.max(0, e.clientY - d.y); if (d.dy > 6) { d.moved = true; d.sh.style.transition = 'none'; d.sh.style.transform = `translateY(${d.dy}px)`; } });
-const shEnd = () => { const d = shDrag; shDrag = null; if (!d || !d.moved) return; if (d.dy > 90) { d.sh.style.transition = 'transform .18s'; d.sh.style.transform = 'translateY(110%)'; setTimeout(closeSheet, 170); } else { d.sh.style.transition = 'transform .18s'; d.sh.style.transform = ''; } noClickUntil = Date.now() + 350; };
-document.addEventListener('pointerup', shEnd); document.addEventListener('pointercancel', shEnd);
+// Phones use touch events: with pointer events iOS takes over the vertical pan and cancels the drag, so swipe-down never worked.
+// The drag starts only when the sheet is scrolled to the top and the finger moves down; then we stop the page from scrolling.
+const shStart = (sh, y, target) => { if (!sh || target.closest('input,textarea,select,[data-crop],input[type=range]') || sh.scrollTop > 0 || matchMedia('(min-width:1100px)').matches && document.documentElement.classList.contains('dsb')) return; shDrag = { sh, y, dy: 0 }; };
+const shMove = (y, ev) => { const d = shDrag; if (!d) return; const dy = y - d.y; if (!d.moved && (dy < 0 || d.sh.scrollTop > 0)) { shDrag = null; return; } d.dy = Math.max(0, dy); if (d.dy > 6) { d.moved = true; ev?.cancelable && ev.preventDefault(); d.sh.style.transition = 'none'; d.sh.style.transform = `translateY(${d.dy}px)`; const bg = document.querySelector('.sheet-bg'); if (bg) bg.style.opacity = String(Math.max(.2, 1 - d.dy / 400)); } };
+const shEnd = () => { const d = shDrag; shDrag = null; if (!d || !d.moved) return; const bg = document.querySelector('.sheet-bg'); if (d.dy > 90) { d.sh.style.transition = 'transform .2s ease-out'; d.sh.style.transform = 'translateY(110%)'; if (bg) { bg.style.transition = 'opacity .2s'; bg.style.opacity = '0'; } setTimeout(closeSheet, 190); } else { d.sh.style.transition = 'transform .2s ease-out'; d.sh.style.transform = ''; if (bg) bg.style.opacity = ''; } noClickUntil = Date.now() + 350; };
+document.addEventListener('touchstart', e => shStart(e.target.closest?.('.sheet'), e.touches[0].clientY, e.target), { passive: true });
+document.addEventListener('touchmove', e => { if (shDrag) shMove(e.touches[0].clientY, e); }, { passive: false });
+document.addEventListener('touchend', shEnd); document.addEventListener('touchcancel', shEnd);
+// Mouse (computers in phone layout): same gesture with pointer events.
+document.addEventListener('pointerdown', e => { if (e.pointerType === 'mouse') shStart(e.target.closest('.sheet'), e.clientY, e.target); });
+document.addEventListener('pointermove', e => { if (e.pointerType === 'mouse' && shDrag) shMove(e.clientY); });
+document.addEventListener('pointerup', e => { if (e.pointerType === 'mouse') shEnd(); });
 function menu(id) {
   const w = t(), x = S.listings.find(l => l.id === id); if (!x) return;
   const sold = x.status !== 'active';
