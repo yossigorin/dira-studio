@@ -742,8 +742,8 @@ function strengthItems(m) {
   const he = S.lang === 'he', hasIntro = (S.videos || []).some(v => v.kind === 'about'), live = (S.listings || []).filter(x => !x.is_draft && x.publish !== false && x.status === 'active').length;
   return [
     [!!m.headshot_url, he ? 'תמונה' : 'Photo', he ? 'פנים מוכרות בונות אמון, אצל קונים ובגוגל.' : 'A face builds trust with buyers and in search results.', 'edit-details'],
-    [!!(m.bio_en || m.bio_he), he ? 'ביו' : 'Bio', he ? 'טקסט שעוזרי AI יכולים לצטט כשהם מתארים אתכם.' : 'Text AI assistants can quote when they describe you.', 'edit-details'],
-    [!!(m.languages || []).length, he ? 'שפות' : 'Languages', he ? 'כך מוצאים אתכם כשמחפשים "סוכן דובר אנגלית".' : 'How people find you when they search "English-speaking agent".', 'edit-details'],
+    [!!(m.bio_en || m.bio_he), he ? 'ביו' : 'Bio', he ? 'טקסט שעוזרי AI יכולים לצטט כשהם מתארים אתכם.' : 'Text AI assistants can quote when they describe you.', 'edit-bio'],
+    [!!(m.languages || []).length, he ? 'שפות' : 'Languages', he ? 'כך מוצאים אתכם כשמחפשים "סוכן דובר אנגלית".' : 'How people find you when they search "English-speaking agent".', 'edit-langs'],
     [!!(m.website || '').trim(), he ? 'קישור לאתר שלכם' : 'Link to your website', he ? 'אומר לגוגל ול-AI שהעמוד והאתר הם של אותו אדם.' : 'Tells Google and AI that this page and your website are the same person.', 'soc-open'],
     [['instagram', 'facebook', 'youtube', 'tiktok', 'linkedin'].some(k => (m[k] || '').trim()), he ? 'רשתות חברתיות' : 'Social links', he ? 'עוד מקומות שמאשרים שזה אתם.' : 'More places that confirm it\'s you.', 'soc-open'],
     [!!(m.gbp || '').trim(), he ? 'פרופיל עסק בגוגל' : 'Google Business Profile', he ? 'חשוב במיוחד לחיפוש מקומי ולתשובות ה-AI של גוגל.' : 'Especially important for local search and Google\'s AI answers.', 'soc-open'],
@@ -806,10 +806,11 @@ function vProfile() {
   <section class="pid2"><span class="ava" style="width:84px;height:84px">${m.headshot_url ? `<img src="${esc(m.headshot_url)}" alt="">` : IC.user}</span>
   <b class="pnm2">${esc(m.name || '')}</b><span class="pof2">${esc(m.office || '')}</span>
   <button class="plink2" data-a="view-page" dir="ltr">diradeals.com/${esc(m.slug || '')}</button>
-  <div class="pbt2"><button data-a="edit-details">${IC.edit}${esc(he ? 'עריכת פרטים' : 'Edit details')}</button><button data-a="share-page">${IC.share}${esc(he ? 'שיתוף העמוד' : 'Share page')}</button></div></section>
+  <div class="pbt2"><button data-a="edit-details">${IC.edit}${esc(he ? 'עריכת פרופיל' : 'Edit profile')}</button><button data-a="share-page">${IC.share}${esc(he ? 'שיתוף העמוד' : 'Share page')}</button></div></section>
   <section class="pgrp"><span class="sec-h">${esc(he ? 'העמוד שלכם' : 'Your page')}</span><div class="card plist">
   ${nx ? `<button class="mi pshd2" data-a="${nx[3]}">` : '<div class="pshd2">'}<svg class="psring" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="24" fill="none" stroke="#EEF0F4" stroke-width="6"/><circle cx="28" cy="28" r="24" fill="none" stroke="url(#psg)" stroke-width="6" stroke-linecap="round" stroke-dasharray="${2 * Math.PI * 24}" stroke-dashoffset="${2 * Math.PI * 24 * (1 - pct / 100)}" transform="rotate(-90 28 28)"/><defs><linearGradient id="psg" x1="0" x2="1"><stop offset="0" stop-color="#1A66FF"/><stop offset="1" stop-color="#7C3AED"/></linearGradient></defs><text x="28" y="32.5" text-anchor="middle" font-size="13" font-weight="700" fill="#1C1917">${pct}%</text></svg><span><b>${esc(he ? 'עוצמת העמוד' : 'Page strength')}: ${esc(lv)}</b><small>${nx ? esc((he ? 'הבא: ' : 'Next: ') + nx[1]) : esc(he ? 'העמוד שלכם מלא.' : 'Your page is complete.')}</small></span>${nx ? `${go}</button>` : '</div>'}
-  ${prow('edit-details', I('<circle cx="12" cy="8" r="4"/><path d="M4 21c1.2-4 4.4-6 8-6s6.8 2 8 6"/>'), he ? 'תמונה, ביו ושפות' : 'Photo, bio and languages', st(basicsLeft ? (he ? `${basicsLeft} חסרים` : `${basicsLeft} missing`) : ''), '', !!basicsLeft)}
+  ${prow('edit-bio', I('<path d="M4 6h16M4 10h16M4 14h10M4 18h7"/>'), he ? 'ביו' : 'Bio', st(it[1][0] ? '' : NA), '', !it[1][0])}
+  ${prow('edit-langs', I('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>'), he ? 'שפות' : 'Languages', it[2][0] ? (m.languages || []).map(k => w.langNames[k] || k).join(', ') : NA, '', !it[2][0])}
   ${prow('ab-open', I('<path d="M4 5h16v11H8l-4 4z"/><path d="M8 9h8M8 12h5"/>'), he ? 'קצת עליכם' : 'About you', st(aboutOk ? '' : (sp.length || qn ? (he ? `${qn} מתוך 3 תשובות` : `${qn} of 3 answers`) : NA)), '', !aboutOk)}
   ${prow('soc-open', I('<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/>'), he ? 'אתר ורשתות' : 'Website and socials', st(linksLeft === 3 ? NA : linksLeft ? (he ? `${linksLeft} חסרים` : `${linksLeft} missing`) : ''), '', !!linksLeft)}
   ${prow('p-intro', IC.vcam, w.v_inRow, st(iv ? '' : NA), '', !iv)}
@@ -2009,7 +2010,10 @@ document.addEventListener('click', async e => {
     fill: () => fillAI(), rec: () => startRec(), 'rec-stop': () => stopRec(), 'dup-ok': () => { F.dupOk = true; render(); }, publish: () => publish(), dpublish: () => publish(),
     'logo-del': async () => { try { await db.updateMe(S.me.id, { logo_url: null }); S.me.logo_url = null; render(); } catch { toast(t().err); } },
     'crop-done': async () => { const b = await S.crop(); uploadHeadshot(b); },
-    'save-details': () => saveDetails(), 'edit-details': () => { S.detEdit = true; go('#/details'); }, 'view-page': () => window.open(`${CFG.site}/${S.lang}/agent/${S.me.slug}`, '_blank', 'noopener'),
+    'save-details': () => saveDetails(), 'edit-details': () => { S.detEdit = true; go('#/details'); },
+    // Open Your details at one field (Profile rows Bio / Languages).
+    'edit-bio': () => { S.detEdit = true; go('#/details'); setTimeout(() => { const el = document.querySelector('[name="bio_en"]'); el?.scrollIntoView({ block: 'center' }); el?.focus({ preventScroll: true }); }, 350); },
+    'edit-langs': () => { S.detEdit = true; go('#/details'); setTimeout(() => document.querySelector('.langchips')?.closest('.fld')?.scrollIntoView({ block: 'center' }), 350); }, 'view-page': () => window.open(`${CFG.site}/${S.lang}/agent/${S.me.slug}`, '_blank', 'noopener'),
     'copy-page': () => copy(pageUrl()),
     'share-page': async () => { const u = pageUrl(); if (navigator.share) { try { await navigator.share({ url: u }); } catch {} } else copy(u); },
     lang: () => { setLang(el.dataset.v); render(); }, signout: async () => { await db.signOut(); location.hash = ''; },
