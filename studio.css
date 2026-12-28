@@ -911,3 +911,6 @@ html[dir=rtl] .pid .plink{padding:0 68px 0 0}
 .picb.pri{color:var(--blue) !important}
 .picb svg{width:22px;height:22px}
 .picb:hover{background:#F5F5F4 !important}
+
+/* Header: logo at the start, avatar at the end (the Dira Deals link moved to the sidebar only) */
+header.top .row .wm{margin-inline-end:auto}
