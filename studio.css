@@ -1106,3 +1106,18 @@ html[dir=rtl] [dir=auto]{text-align:right}
   html.dsb[data-r=admin] .app,html.dsb[data-r=admin-agent] .app,html.dsb[data-r=areas] .app,html.dsb[data-r=drafts] .app{max-width:640px}
   html.dsb[data-r=videos] .vhas{max-width:560px}
 }
+
+/* ===== Brand touches (mock 28 Dec) ===== */
+/* 1. Logo font for page titles, names and prices */
+.ptitle h1,.pnm2,.crow .pr,main .price,.pstr-t b,.vempty b,.bempty h2,.dwm{font-family:'Bricolage Grotesque',Heebo,Figtree,sans-serif}
+.ptitle h1{font-weight:700;letter-spacing:-0.035em}
+.crow .pr{font-size:17px;letter-spacing:-0.01em}
+/* 2. D mark as the loading mark (big spinners) and on empty states */
+.spin:not(.sm){width:40px;height:48px;border:0;border-radius:0;background:linear-gradient(100deg,#1A66FF 0 35%,#9DBBFF 50%,#1A66FF 65%) 0 0/300% 100%;-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%2218%2010%2090%20110%22%3E%3Cpath%20fill-rule%3D%22evenodd%22%20d%3D%22M20%2012H60A46%2046%200%200%201%2060%20104H38L20%20118ZM40%2034H58A24%2024%200%200%201%2058%2082H40Z%22/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%2218%2010%2090%20110%22%3E%3Cpath%20fill-rule%3D%22evenodd%22%20d%3D%22M20%2012H60A46%2046%200%200%201%2060%20104H38L20%20118ZM40%2034H58A24%2024%200%200%201%2058%2082H40Z%22/%3E%3C/svg%3E") center/contain no-repeat;animation:dsweep 1.3s ease-in-out infinite}
+@keyframes dsweep{from{background-position:100% 0}to{background-position:-50% 0}}
+.dmk{display:block;width:44px;height:53px;background:#DCE6FF;-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%2218%2010%2090%20110%22%3E%3Cpath%20fill-rule%3D%22evenodd%22%20d%3D%22M20%2012H60A46%2046%200%200%201%2060%20104H38L20%20118ZM40%2034H58A24%2024%200%200%201%2058%2082H40Z%22/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%2218%2010%2090%20110%22%3E%3Cpath%20fill-rule%3D%22evenodd%22%20d%3D%22M20%2012H60A46%2046%200%200%201%2060%20104H38L20%20118ZM40%2034H58A24%2024%200%200%201%2058%2082H40Z%22/%3E%3C/svg%3E") center/contain no-repeat}
+/* 3. Sunset accent (from the Dira Deals hero) for special moments: Pro, page strength, live */
+:root{--sunset:linear-gradient(120deg,#FF9F5A 0%,#F2637E 55%,#A855C7 100%)}
+.pro-t{background:var(--sunset) !important;color:#fff !important;border:0 !important}
+main .price{letter-spacing:-0.015em}
+.ptitle h1{font-stretch:88%}
