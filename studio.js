@@ -847,6 +847,7 @@ function vProfile() {
   <div class="pstr-c">${todo.map(x => `<button class="btn ghost sm" data-a="${x[3]}">${IC.plus}${esc(x[1])}</button>`).join('')}</div></details>` : `<div class="card plist pgcard"><div class="pstrc pstr">${ring}<span class="pstr-t"><b>${esc(he ? 'עוצמת העמוד' : 'Page strength')}: ${esc(lv)}</b><small>${esc(he ? 'העמוד שלכם מלא.' : 'Your page is complete.')}</small></span></div>`}  <button class="mi prow" data-a="edit-details"><span class="pico">${IC.edit}</span><b class="prt1">${esc(he ? 'עריכת פרופיל' : 'Edit profile')}</b>${go}</button></div></section>
   <section class="pgrp"><span class="sec-h">${esc(w.settingsH)}</span><div class="card plist">
   ${S.admin ? `<a class="mi prow" href="#/admin"><span class="pico">${I('<path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/>')}</span><b class="prt1">${esc(w.adminRow)}</b>${adminCount() ? `<span class="acount">${adminCount()}</span>` : ''}${go}</a>` : ''}
+  ${(() => { const b = bw(), ar = S.areas?.mode === 'all' || !S.areas?.hoods?.length ? b.areasAll : S.areas.hoods.map(hoodN).join(', '); return `<a class="mi prow" href="#/areas"><span class="pico">${I('<path d="M12 21s-7-6.1-7-11.5A7 7 0 0 1 19 9.5C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>')}</span><b class="prt1">${esc(b.areas)}</b><span class="pval">${esc(ar)}</span>${go}</a>`; })()}
   ${prow('pl-sheet', I('<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>'), w.plH, plTxt)}
   <div class="mi prow" style="cursor:default"><span class="pico">${I('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>')}</span><b class="prt1">${esc(he ? 'שפת האפליקציה' : 'App language')}</b><div class="seg" style="grid-template-columns:1fr 1fr;width:150px"><button aria-pressed="${S.lang === 'en'}" data-a="lang" data-v="en">English</button><button aria-pressed="${he}" data-a="lang" data-v="he">עברית</button></div></div>
   <div class="mi prow" style="cursor:default"><span class="pico">${I('<path d="M3 3l18 18"/><path d="M10.6 5.1A10 10 0 0 1 12 5c5 0 9 4.5 10 7-.4 1-1.2 2.3-2.4 3.5M6.6 6.6C4.4 8 2.8 10.1 2 12c1 2.5 5 7 10 7 1.8 0 3.4-.6 4.8-1.4"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/>')}</span><b class="prt1">${esc(w.hm_h)}</b><button class="sw" role="switch" aria-checked="${!!m.hidden}" aria-label="${esc(w.hm_h)}" data-a="${m.hidden ? 'hm-off' : 'hm-ask'}"><i></i></button></div>
@@ -1415,9 +1416,8 @@ function vBuyers() {
   const chip = (k, l) => `<button class="chip" aria-pressed="${f === k}" data-a="b-f" data-v="${k}">${esc(l)}</button>`;
   const ar = S.areas.mode === 'all' ? b.areasAll : S.areas.hoods.map(hoodN).join(', ');
   return header() + `<main><div class="ptitle"><h1>${esc(b.h)}</h1>${b.p ? `<p>${esc(b.p)}</p>` : ''}</div>
-  <p class="bareas">${I('<path d="M12 21s-7-6.1-7-11.5A7 7 0 0 1 19 9.5C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>', 18)}<span>${esc(b.areas)}: <b>${esc(ar)}</b></span><a href="#/areas">${esc(b.change)}</a></p>
   ${R.length ? `<div class="chips scroll">${chip('all', b.all + ' ' + R.length)}${chip('new', b.fNew + ' ' + n('new'))}${chip('sent', b.fSent + ' ' + n('sent'))}${chip('int', b.fInt + ' ' + n('int'))}</div>` : ''}
-  ${R.length ? `<div class="breqs">${L.length ? L.map(reqCard).join('') : `<p class="help" style="text-align:center;padding:16px 0">${esc(b.empty)}</p>`}</div>` : `<div class="bempty">${I('<circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3 2.8-4.8 5.5-4.8s4.9 1.8 5.5 4.8"/><path d="M15.5 5.2a3 3 0 0 1 0 5.6M17.5 14.6c1.6.6 2.7 2.2 3 4.4"/>', 30)}<h2>${esc(b.emH)}</h2><p>${esc(b.emP)}</p></div>`}</main>` + nav(3);
+  ${R.length ? `<div class="breqs">${L.length ? L.map(reqCard).join('') : `<p class="help" style="text-align:center;padding:16px 0">${esc(b.empty)}</p>`}</div>` : `<div class="bempty">${IC.buyers}<h2>${esc(b.emH)}</h2></div>`}</main>` + nav(3);
 }
 // A home fits a buyer search when the deal matches, it is in one of their neighbourhoods, its rooms are in their range
 // and its price is at most 10% over their budget. Same rule as private.home_fits in the database (agent_send_homes checks it).
@@ -1446,7 +1446,7 @@ function bSendSheet(id) {
 }
 function vAreas() {
   const b = bw(), A = S.areas, hs = S.hoods.filter(h => h.city_id === 1);
-  return backHeader(b.arH, '#/buyers') + `<main><div class="ptitle"><p>${esc(b.arP)}</p></div>
+  return backHeader(b.arH, '#/profile') + `<main><div class="ptitle"><p>${esc(b.arP)}</p></div>
   <section class="card" style="padding:16px;display:flex;flex-direction:column;gap:14px">
   <div><span class="sec-h">${esc(b.city)}</span><div class="inp" style="margin-top:6px;display:flex;align-items:center;min-height:48px;padding:0 12px;border:1px solid var(--line);border-radius:10px;font-size:16px;color:var(--ink)">${esc(pn(S.cities[0]))}</div></div>
   <div class="seg" style="grid-template-columns:1fr 1fr"><button aria-pressed="${A.mode === 'all'}" data-a="ar-mode" data-v="all">${esc(b.arAll)}</button><button aria-pressed="${A.mode === 'some'}" data-a="ar-mode" data-v="some">${esc(b.arSome)}</button></div>
@@ -2044,7 +2044,7 @@ document.addEventListener('click', async e => {
       try { await db.sendHomes(r.n, sel, note, S.actAs || undefined); } catch (e) { console.error(e); el.disabled = false; toast(/full/.test(e.message) ? bw().full : t().err); return; }
       if (FAKE) { r.st = 'sent'; r.homes = [...(r.homes || []), ...sel]; r.sent = r.homes.length; r.sentAgo = 'h2'; } else await loadBuyers();
       closeSheet(); render(); toast(bw().sentT); },
-    'ar-mode': () => { S.areas.mode = el.dataset.v; render(); }, 'ar-hood': () => { const H = S.areas.hoods, v = +id, i = H.indexOf(v); i >= 0 ? H.splice(i, 1) : H.push(v); render(); }, 'ar-save': async () => { const h = S.areas.mode === 'all' ? [] : [...S.areas.hoods]; try { await db.setAreas(h, S.actAs || undefined); S.me.req_hoods = h; } catch (e) { console.error(e); toast(t().err); return; } go('#/buyers'); toast(bw().saved); loadBuyers(); },
+    'ar-mode': () => { S.areas.mode = el.dataset.v; render(); }, 'ar-hood': () => { const H = S.areas.hoods, v = +id, i = H.indexOf(v); i >= 0 ? H.splice(i, 1) : H.push(v); render(); }, 'ar-save': async () => { const h = S.areas.mode === 'all' ? [] : [...S.areas.hoods]; try { await db.setAreas(h, S.actAs || undefined); S.me.req_hoods = h; } catch (e) { console.error(e); toast(t().err); return; } go('#/profile'); toast(bw().saved); loadBuyers(); },
     deal: () => { F.deal = el.dataset.v; render(); F.is_draft ? scheduleSave() : (F.dirty = true); },
     'md-open': () => { F.mdOpen = true; render(); },
     'md-close': () => { F.mdOpen = false; render(); },
