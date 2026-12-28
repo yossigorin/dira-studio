@@ -1085,3 +1085,4 @@ form[data-form=details]:has(.esec){gap:12px !important}
 @media (min-width:1100px){.vgrid2{grid-template-columns:repeat(4,1fr)}}
 .vtpl svg{fill:#fff;stroke:none;color:#fff}.vtpl{background:rgba(28,25,23,.55);backdrop-filter:blur(4px)}
 .pgcard{padding:0;overflow:hidden}.pgcard>.pstrc{border:0;box-shadow:none;border-radius:0;background:none}.pgcard>.prow{border-top:1px solid var(--line) !important}
+.pgcard>.prow,.plist>.prow{border-radius:0 !important}
