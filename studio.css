@@ -1178,3 +1178,7 @@ main.artm{display:flex;flex-direction:column;gap:16px}
 .adset.adpro{flex-direction:row;align-items:center;gap:16px}.adpro>div{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
 .artself{background:none;border:0;padding:4px 0;font:inherit;font-size:15px;font-weight:600;color:var(--blue);cursor:pointer;box-shadow:none}
 .artimp{background:none;border:0;border-top:1px solid #EEEDEB;border-radius:0;box-shadow:none;padding:16px 0 4px}
+/* Empty states with the D mark sit in the middle of the free space (Yossi 28 Dec) */
+main:has(>.bempty){display:flex;flex-direction:column;min-height:calc(100dvh - 64px - 84px - env(safe-area-inset-bottom))}
+main:has(>.bempty)>.bempty{flex:1;justify-content:center;margin:0 auto;padding-bottom:48px}
+@media (min-width:1100px){main:has(>.bempty){min-height:calc(100dvh - 80px)}}
