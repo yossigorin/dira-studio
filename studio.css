@@ -952,3 +952,4 @@ button.pshd2>span{flex:1}
 .pbt2 button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;border:0;border-radius:12px;background:#F1F0EE;font:inherit;font-size:15px;font-weight:600;color:var(--ink);cursor:pointer}
 .pbt2 button svg{width:17px;height:17px}
 .pbt2 button:hover{background:#E9E7E4}
+button.pshd2>span.pgo,.pshd2 .pgo{flex:none;margin-inline-start:auto}
