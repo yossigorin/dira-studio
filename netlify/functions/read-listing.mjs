@@ -235,6 +235,45 @@ async function translateFields(fields, to) {
   return { fields: o };
 }
 
+// Articles (Pro): draft from the agent's points, bring in an existing article, titles and edits.
+const ART_HTML = 'Return the article body as simple HTML using only <p>, <h2>, <h3>, <ul>, <li> and <b>. No <h1>, no title inside the body, no inline styles, no links.';
+const ART_RULES = 'Write as the agent, in the first person, like a knowledgeable local professional talking to a buyer. Plain, warm, specific. Short paragraphs. Use only the facts the agent gave; never invent prices, numbers, names, schools, streets or claims. If a fact is missing, leave it out. No phone numbers, no emojis, no exclamation marks, no hype words (amazing, stunning, dream). Do not mention AI.';
+const artSchema = { type: 'object', additionalProperties: false, required: ['title', 'summary', 'slug', 'html'], properties: { title: { type: 'string' }, summary: { type: 'string' }, slug: { type: 'string' }, html: { type: 'string' } } };
+const cleanSlug = x => String(x || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60);
+const artOut = o => ({ title: String(o.title || '').slice(0, 120), summary: String(o.summary || '').slice(0, 300), slug: cleanSlug(o.slug), html: String(o.html || '').slice(0, 50000) });
+async function articleAI(b) {
+  const L = LANGS[b.lang] || 'English', kind = b.kind;
+  const seo = `The article will be read by home buyers on Google and by AI assistants, so: a clear specific title (max 70 characters) that says what the reader learns; a summary of one or two sentences (max 160 characters); 2-5 <h2> subheadings that are real questions or topics buyers search for; a short "Questions buyers ask" section at the end with 2-3 <h3> questions and short answers, only if the facts allow. The slug is a short English URL slug (lowercase words joined by hyphens, max 6 words), even when the article is in Hebrew.`;
+  if (kind === 'draft') {
+    const topic = String(b.topic || '').slice(0, 200), notes = String(b.notes || '').slice(0, 6000);
+    if (!topic && !notes) throw Object.assign(new Error('empty'), { code: 'empty' });
+    return artOut(await chatJSON(`You write articles for an Israeli real estate agent's page on Dira Deals, in ${L}. ${ART_RULES} ${seo} Length: 350 to 700 words, depending on how much the agent gave you. ${ART_HTML}`,
+      `Topic: ${topic}\nThe agent's points:\n${notes}`, artSchema, 'article'));
+  }
+  if (kind === 'import') {
+    const text = String(b.text || '').slice(0, 30000);
+    if (text.trim().length < 40) throw Object.assign(new Error('empty'), { code: 'empty' });
+    return artOut(await chatJSON(`You prepare an article the agent already wrote for their page on Dira Deals. Keep the agent's own words and order: do not rewrite, shorten or add facts. Only: fix obvious typos, split it into paragraphs, add <h2> subheadings where the topic changes (if there are none), turn obvious lists into <ul>, remove hashtags, emojis and "like/comment/follow" lines, and write a title (max 70 characters, keep the agent's title if there is one), a summary (max 160 characters) and an English URL slug. Write the title and summary in the article's own language. ${ART_HTML}`,
+      text, artSchema, 'article'));
+  }
+  if (kind === 'title') {
+    const o = await chatJSON(`Suggest 3 different titles, in ${L}, for this real estate article on an agent's page. Each max 70 characters, specific, says what the reader learns, the kind of words buyers search for. No clickbait, no exclamation marks, no quotes around them.`,
+      `Current title: ${String(b.title || '').slice(0, 200)}\nArticle:\n${String(b.html || '').replace(/<[^>]+>/g, ' ').slice(0, 8000)}`,
+      { type: 'object', additionalProperties: false, required: ['options'], properties: { options: { type: 'array', items: { type: 'string' } } } }, 'titles');
+    return { options: (o.options || []).map(x => String(x).trim().slice(0, 90)).filter(Boolean).slice(0, 3) };
+  }
+  const ACTS = {
+    subheadings: 'Add clear <h2> subheadings where the topic changes. Do not change any other words.',
+    fix: 'Fix spelling, grammar and punctuation only. Keep the agent\'s words, tone and structure.',
+    shorter: 'Make it about 30% shorter by cutting repetition and filler. Keep every fact and the structure.',
+    faq: 'Add a short "Questions buyers ask" section at the end (an <h2>, then 2-3 <h3> questions with short answers) using only facts already in the article. If there already is one, improve it. Keep the rest exactly as it is.',
+    translate: `Translate the whole article, title and summary into ${b.to === 'he' ? 'Hebrew' : 'English'}, natural for Israeli real estate. Write street and neighbourhood names the way people write them in that language.`,
+  };
+  if (!ACTS[kind]) throw Object.assign(new Error('bad kind'), { code: 'empty' });
+  return artOut(await chatJSON(`You edit a real estate article on an Israeli agent's page. ${ACTS[kind]} ${ART_RULES} ${ART_HTML} Return the title, summary and slug too (unchanged unless translating; the slug stays English).`,
+    `Title: ${String(b.title || '').slice(0, 200)}\nSummary: ${String(b.summary || '').slice(0, 400)}\nArticle HTML:\n${String(b.html || '').slice(0, 30000)}`, artSchema, 'article'));
+}
+
 async function proxyImage(url) {
   let u; try { u = new URL(url); } catch { return new Response('bad', { status: 400 }); }
   if (!/^https?:$/.test(u.protocol) || /^(localhost|127\.|10\.|192\.168\.|169\.254\.|0\.)/.test(u.hostname)) return new Response('bad', { status: 400 });
@@ -264,6 +303,7 @@ export default async (req) => {
     if (b.mode === 'suggest') { if (!L) return err('empty'); return out(await suggestLines(L, b.lang)); }
     if (b.mode === 'translate') return out(await translateFields(b.fields, b.to));
     if (b.mode === 'namecheck') return out(await nameCheck(b.typed, b.official));
+    if (b.mode === 'article') return out(await articleAI(b));
     const images = Array.isArray(b.images) ? b.images.filter(u => typeof u === 'string' && u.startsWith('data:image/')).slice(0, 5) : [];
     let text = (b.text || '').slice(0, 14000), imgs = null, source = (b.image || images.length) ? 'shot' : 'text';
     if (b.url) { const p = await readPage(b.url); text = p.text; imgs = p.imgs; source = 'link'; }

@@ -235,6 +235,10 @@ const real = {
   async insertVideo(row) { const { data, error } = await sb.from('videos').insert(row).select('*').single(); if (error) throw error; return data; },
   async updateVideo(id, f) { const { data, error } = await sb.from('videos').update(f).eq('id', id).select('*').single(); if (error) throw error; return data; },
   async removeVideo(id) { const { error } = await sb.from('videos').delete().eq('id', id); if (error) throw error; },
+  async articles(uid) { const { data, error } = await sb.from('articles').select('*').eq('agent_id', uid).order('updated_at', { ascending: false }); if (error) throw error; return data; },
+  async insertArticle(row) { const { data, error } = await sb.from('articles').insert(row).select('*').single(); if (error) throw error; return data; },
+  async updateArticle(id, f) { const { data, error } = await sb.from('articles').update(f).eq('id', id).select('*').single(); if (error) throw error; return data; },
+  async removeArticle(id) { const { error } = await sb.from('articles').delete().eq('id', id); if (error) throw error; },
   async uploadVideo(path, blob) { const { error } = await sb.storage.from('videos').upload(path, blob, { contentType: blob.type || 'video/mp4', upsert: false }); if (error) throw error; return sb.storage.from('videos').getPublicUrl(path).data.publicUrl; },
   async unloadVideo(paths) { if (paths.length) await sb.storage.from('videos').remove(paths); },
   async isAdmin(uid) { const { data } = await sb.from('admins').select('user_id').eq('user_id', uid).maybeSingle(); return !!data; },
@@ -284,6 +288,10 @@ const fake = (() => {
     async insertVideo(row) { const now = new Date().toISOString(); const v = { id: 'v-' + uid(), views: 0, created_at: now, updated_at: now, ...row }; if (!['none', 'review'].includes(v.home_status)) v.home_status = 'review'; (D.videos ||= []).unshift(v); persist(); return { ...v }; },
     async updateVideo(id, f) { const v = D.videos.find(q => q.id === id); Object.assign(v, f, { updated_at: new Date().toISOString() }); persist(); return { ...v }; },
     async removeVideo(id) { D.videos = D.videos.filter(v => v.id !== id); persist(); },
+    async articles() { return (D.articles || []).map(v => ({ ...v })); },
+    async insertArticle(row) { const now = new Date().toISOString(); const v = { id: 'a-' + uid(), views: 0, created_at: now, updated_at: now, published_at: row.status === 'published' ? now : null, ...row }; (D.articles ||= []).unshift(v); persist(); return { ...v }; },
+    async updateArticle(id, f) { const v = D.articles.find(q => q.id === id); const now = new Date().toISOString(); Object.assign(v, f, { updated_at: now }); if (v.status === 'published' && !v.published_at) v.published_at = now; persist(); return { ...v }; },
+    async removeArticle(id) { D.articles = (D.articles || []).filter(v => v.id !== id); persist(); },
     async uploadVideo(_p, blob) { return URL.createObjectURL(blob); }, async unloadVideo() {},
     async isAdmin() { return !!window.__admin; }, async reviewQueue() { return (D.videos || []).filter(v => v.home_status === 'review').map(v => ({ ...v, agents: { name: D.agent?.name } })); },
     async review(id, ok) { const v = D.videos.find(q => q.id === id); v.home_status = ok ? 'approved' : 'rejected'; persist(); },
@@ -847,7 +855,7 @@ function vProfile() {
   <span class="plrow"><button class="plink2" data-a="view-page" dir="ltr">diradeals.com/${esc(m.slug || '')}</button><button class="plsh" data-a="share-page" aria-label="${esc(he ? 'שיתוף העמוד' : 'Share page')}">${IC.share}</button></span></span></section>
   <section class="pgrp"><span class="sec-h">${esc(he ? 'העמוד שלכם' : 'Your page')}</span>
   ${todo.length ? `<div class="card plist pgcard"><details class="pstrc" ${S.psOpen ? 'open' : ''} data-ps><summary class="pstr">${ring}<span class="pstr-t"><b>${esc(he ? 'עוצמת העמוד' : 'Page strength')}: ${esc(lv)}</b><small>${esc(he ? `${todo.length} דברים להוסיף` : `${todo.length} ${todo.length === 1 ? 'thing' : 'things'} to add`)}</small></span><span class="es-chev">${I('<path d="M6 9l6 6 6-6"/>', 18)}</span></summary>
-  <div class="pstr-c">${todo.map(x => `<button class="btn ghost sm" data-a="${x[3]}">${IC.plus}${esc(x[1])}</button>`).join('')}</div></details>` : `<div class="card plist pgcard"><div class="pstrc pstr">${ring}<span class="pstr-t"><b>${esc(he ? 'עוצמת העמוד' : 'Page strength')}: ${esc(lv)}</b><small>${esc(he ? 'העמוד שלכם מלא.' : 'Your page is complete.')}</small></span></div>`}  <button class="mi prow" data-a="edit-details"><span class="pico">${IC.edit}</span><b class="prt1">${esc(he ? 'עריכת פרופיל' : 'Edit profile')}</b>${go}</button><a class="mi prow" href="#/articles"><span class="pico">${I('<path d="M5 4h10l4 4v12H5z"/><path d="M14 4v5h5M8 13h8M8 17h5"/>')}</span><b class="prt1">${esc(he ? 'מאמרים' : 'Articles')}<span class="pro-t">PRO</span></b><span class="pval">${esc(he ? '2 פורסמו' : '2 published')}</span>${go}</a></div></section>
+  <div class="pstr-c">${todo.map(x => `<button class="btn ghost sm" data-a="${x[3]}">${IC.plus}${esc(x[1])}</button>`).join('')}</div></details>` : `<div class="card plist pgcard"><div class="pstrc pstr">${ring}<span class="pstr-t"><b>${esc(he ? 'עוצמת העמוד' : 'Page strength')}: ${esc(lv)}</b><small>${esc(he ? 'העמוד שלכם מלא.' : 'Your page is complete.')}</small></span></div>`}  <button class="mi prow" data-a="edit-details"><span class="pico">${IC.edit}</span><b class="prt1">${esc(he ? 'עריכת פרופיל' : 'Edit profile')}</b>${go}</button><a class="mi prow" href="#/articles"><span class="pico">${I('<path d="M5 4h10l4 4v12H5z"/><path d="M14 4v5h5M8 13h8M8 17h5"/>')}</span><b class="prt1">${esc(he ? 'מאמרים' : 'Articles')}${isPro(S.me) ? '' : '<span class="pro-t">PRO</span>'}</b>${(() => { const n = (S.arts || []).filter(x => x.status === 'published').length; return n ? `<span class="pval">${esc(he ? `${n} פורסמו` : `${n} published`)}</span>` : ''; })()}${go}</a></div></section>
   <section class="pgrp"><span class="sec-h">${esc(w.settingsH)}</span><div class="card plist">
   ${S.admin ? `<a class="mi prow" href="#/admin"><span class="pico">${I('<path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/>')}</span><b class="prt1">${esc(w.adminRow)}</b>${adminCount() ? `<span class="acount">${adminCount()}</span>` : ''}${go}</a>` : ''}
   ${(() => { const b = bw(), ar = S.areas?.mode === 'all' || !S.areas?.hoods?.length ? b.areasAll : S.areas.hoods.map(hoodN).join(', '); return `<a class="mi prow" href="#/areas"><span class="pico">${I('<path d="M12 21s-7-6.1-7-11.5A7 7 0 0 1 19 9.5C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>')}</span><b class="prt1">${esc(b.areas)}</b><span class="pval">${esc(ar)}</span>${go}</a>`; })()}
@@ -1457,114 +1465,276 @@ function vAreas() {
   </section><button class="btn pri big full" data-a="ar-save" style="margin-top:4px">${esc(b.save)}</button></main>`;
 }
 
-/* ---------- Articles (MOCK 28 Dec, Pro): notes to draft on the phone, full editor on a computer ---------- */
-const ART_BODY = {
-  en: `<p>Nofei HaShemesh has become one of the first places young Anglo families look when they move to Beit Shemesh. Here is what buyers ask me most, with the numbers I see on the ground right now.</p><h2>What a 4-room apartment costs</h2><p>Most 4-room apartments I show here sell between ₪2.6 and ₪2.9 million. Ground floors with a garden sit at the top of that range, and anything with a sukkah balcony and a view of the hills goes fast.</p><h2>Which streets buyers ask for</h2><ul><li>Nahal Dolev: quiet, close to the park and the new school</li><li>Nahal Lachish: bigger apartments, a short walk to shuls</li><li>Nahal Sorek: easy bus access to Jerusalem</li></ul><h2>What to check before you make an offer</h2><p>Ask for the arnona bill, the va'ad bayit amount and whether the safe room is registered. If you're buying as olim, check your purchase tax window before you sign.</p><h2>Questions buyers ask</h2><p><b>Is it a good place for kids?</b> Yes. There are parks on almost every street and three schools within walking distance.</p>`,
-  he: `<p>נופי השמש הפכה לאחד המקומות הראשונים שמשפחות צעירות דוברות אנגלית בודקות כשהן עוברות לבית שמש. אלה השאלות שקונים שואלים אותי הכי הרבה, עם המספרים שאני רואה בשטח עכשיו.</p><h2>כמה עולה דירת 4 חדרים</h2><p>רוב דירות 4 החדרים שאני מראה כאן נמכרות בין 2.6 ל-2.9 מיליון ₪. דירות גן נמצאות בחלק העליון של הטווח, וכל דירה עם מרפסת סוכה ונוף להרים נחטפת מהר.</p><h2>על אילו רחובות קונים שואלים</h2><ul><li>נחל דולב: שקט, קרוב לפארק ולבית הספר החדש</li><li>נחל לכיש: דירות גדולות יותר, הליכה קצרה לבתי כנסת</li><li>נחל שורק: גישה נוחה לאוטובוסים לירושלים</li></ul><h2>מה לבדוק לפני שמגישים הצעה</h2><p>בקשו את חשבון הארנונה, את סכום ועד הבית ובדקו אם הממ״ד רשום. אם אתם קונים כעולים, בדקו את חלון מס הרכישה לפני החתימה.</p><h2>שאלות שקונים שואלים</h2><p><b>זה מקום טוב לילדים?</b> כן. יש גינות כמעט בכל רחוב ושלושה בתי ספר במרחק הליכה.</p>`,
-};
-function artList() {
-  if (S.articles) return S.articles;
-  const he = S.lang === 'he';
-  return [
-    { id: 'A1', st: 'pub', cover: '/mockimg/p3.jpg', title: he ? 'קונים בנופי השמש: כמה עולה דירת 4 חדרים עכשיו' : 'Buying in Nofei HaShemesh: what 4 rooms costs right now', date: he ? '22 בדצמבר' : '22 Dec', views: 214, min: 4 },
-    { id: 'A2', st: 'pub', cover: '/mockimg/p1.jpg', title: he ? 'מס רכישה לעולים, בשפה פשוטה' : 'Purchase tax for olim, in plain English', date: he ? '9 בדצמבר' : '9 Dec', views: 88, min: 5 },
-    { id: 'A3', st: 'draft', cover: '/mockimg/p4.jpg', title: he ? 'שכירות ברמב״ש א׳ עם ילדים: רחובות, בתי כנסת ובתי ספר' : 'Renting in RBS A with kids: streets, shuls and schools', date: '', views: 0, min: 3 },
-  ];
-}
+/* ---------- Articles (Pro, built 28 Dec): notes to draft, bring one in, write it yourself, publish and share ---------- */
 const artW = () => S.lang === 'he' ? {
   h: 'מאמרים', why: 'כל מאמר הוא עוד עמוד עם השם שלכם. ככל שתפרסמו יותר, יהיה לגוגל ולעוזרי AI קל יותר למצוא אתכם ולהציע אתכם לקונים.', write: 'כתיבת מאמר', pub: 'פורסם', draft: 'טיוטה', views: n => `${n} צפיות`,
   emptyT: 'כתבו מאמרים לעמוד שלכם', emptyP: 'מדריכי שכונות, מחירי שוק, טיפים לעולים. אתם נותנים את הנקודות, ה-AI כותב טיוטה.',
+  proT: 'מאמרים הם חלק מפרו', proP: 'סוכנים מייסדים מקבלים פרו בחינם בשלושת החודשים הראשונים אחרי ההשקה.',
   newH: 'מאמר חדש', topic: 'נושא', topicHint: 'ה-AI כותב את הכותרת, ואפשר תמיד לשנות אותה.', topicPh: 'לדוגמה: קונים בנופי השמש', ideasL: 'רעיונות', ideas: ['מדריך שכונה', 'מחירי שוק', 'טיפים לעולים', 'שכירות עם ילדים'],
   notes: 'מה אתם רוצים להגיד?', notesHint: 'נקודות גולמיות זה בסדר: מחירים, רחובות, בתי ספר, מה קונים שואלים אתכם. אפשר ללחוץ על המיקרופון במקלדת ולדבר במקום להקליד.', notesPh: 'הנקודות שלכם',
-  aiLine: 'ה-AI כותב טיוטה מלאה מהנקודות שלכם (כותרת, פתיחה, כותרות משנה ושאלות נפוצות) ובוחר תמונת שער מהנכסים שלכם. אפשר לשנות הכול לפני שזה עולה.', go: 'כתבו לי טיוטה', self: 'או כתבו בעצמכם',
-  edH: 'עריכת מאמר', newEd: 'כתיבת מאמר', addCover: 'הוספת תמונת שער', coverReq: 'חובה', fromL: 'מהנכסים שלי', upPh: 'העלאה', sugT: 'הצעה', aiMenu: 'בקשו מה-AI', aiAll: ['הצעת כותרת', 'הוספת כותרות משנה', 'תיקון איות ודקדוק', 'לקצר', 'להוסיף שאלות נפוצות', 'לתרגם לאנגלית'], subH: 'כותרת משנה', listB: 'רשימה', startPh: 'התחילו לכתוב כאן…', asksSelf: ['הצעת כותרת', 'הוספת כותרות משנה', 'תיקון איות ודקדוק'], aiDone: 'ה-AI כתב את הטיוטה מהנקודות שלכם. קראו אותה ותעשו אותה שלכם.', cover: 'החלפת תמונה', titlePh: 'כותרת', sum: 'תקציר קצר', sumHint: 'מופיע בגוגל ומתחת לכותרת.',
-  tools: ['כותרת משנה', 'פסקה', 'רשימה'], ask: 'בקשו מה-AI', asks: ['לקצר', 'להוסיף שאלות נפוצות', 'לתרגם לאנגלית'], save: 'שמירת טיוטה', publish: 'פרסום',
-  ready: 'לפני הפרסום', chk: ['כותרת ברורה', 'יותר מ-400 מילים', 'פרטים מקומיים: מחירים ורחובות', 'תמונת שער'], onPage: 'כך זה ייראה בעמוד שלכם', min: n => `${n} דק׳ קריאה`,
-  impT: 'כבר כתבתם מאמר?', impP: 'הדביקו אותו או העלו קובץ Word או PDF.', impH: 'הבאת מאמר שכבר כתבתם', impPaste: 'הדביקו כאן את הטקסט', impPh: 'למשל מאמר שפרסמתם בלינקדאין או בפייסבוק', impFile: 'העלאת קובץ Word או PDF', impNote: 'קישורים מלינקדאין ופייסבוק לא נפתחים אצלנו, אז העתיקו את הטקסט והדביקו כאן.', impAi: 'ה-AI מסדר כותרת, כותרות משנה ותקציר, בלי לשנות את מה שכתבתם.', impGo: 'הבאת המאמר',
-  liveT: 'המאמר עלה לאוויר', liveP: 'הוא נמצא בעמוד שלכם ב-Dira Deals. שתפו אותו כדי שיותר אנשים יקראו.', shLi: 'לינקדאין', shFb: 'פייסבוק', shWa: 'וואטסאפ', shIg: 'פוסט לאינסטגרם', shCopy: 'העתקת קישור', view: 'צפייה במאמר',
+  aiLine: 'ה-AI כותב טיוטה מלאה מהנקודות שלכם (כותרת, פתיחה, כותרות משנה ושאלות נפוצות) ובוחר תמונת שער מהנכסים שלכם. אפשר לשנות הכול לפני שזה עולה.', go: 'כתבו לי טיוטה', self: 'או כתבו בעצמכם', writing: 'כותבים את הטיוטה…', needNotes: 'כתבו נושא או כמה נקודות קודם.',
+  impT: 'כבר כתבתם מאמר?', impP: 'הדביקו אותו או העלו קובץ Word או PDF.', impH: 'הבאת מאמר שכבר כתבתם', impPaste: 'הדביקו כאן את הטקסט', impPh: 'למשל מאמר שפרסמתם בלינקדאין או בפייסבוק', impFile: 'העלאת קובץ Word או PDF', impNote: 'קישורים מלינקדאין ופייסבוק לא נפתחים אצלנו, אז העתיקו את הטקסט והדביקו כאן.', impAi: 'ה-AI מסדר כותרת, כותרות משנה ותקציר, בלי לשנות את מה שכתבתם.', impGo: 'הבאת המאמר', impRead: 'קוראים את הקובץ…', impBad: 'לא הצלחנו לקרוא את הקובץ. נסו להעתיק את הטקסט ולהדביק.', impShort: 'הדביקו את המאמר קודם.',
+  edH: 'עריכת מאמר', newEd: 'כתיבת מאמר', aiDone: 'ה-AI כתב את הטיוטה מהנקודות שלכם. קראו אותה ותעשו אותה שלכם.', impDone: 'הבאנו את המאמר שלכם. בדקו אותו לפני הפרסום.', cover: 'החלפת תמונה', addCover: 'הוספת תמונת שער', coverReq: 'חובה', fromL: 'מהנכסים שלי', upPh: 'העלאה', coverH: 'תמונה מהנכסים שלכם', noPhotos: 'עוד אין תמונות בנכסים שלכם.',
+  titlePh: 'כותרת', sugT: 'הצעה', titlesH: 'כותרות מוצעות', sum: 'תקציר קצר', sumHint: 'מופיע בגוגל ומתחת לכותרת.', startPh: 'התחילו לכתוב כאן…', subH: 'כותרת משנה', listB: 'רשימה', aiMenu: 'בקשו מה-AI', aiBusy: 'ה-AI עובד…', aiErr: 'ה-AI לא זמין כרגע. נסו שוב בעוד דקה.',
+  aiAll: [['title', 'הצעת כותרת'], ['subheadings', 'הוספת כותרות משנה'], ['fix', 'תיקון איות ודקדוק'], ['shorter', 'לקצר'], ['faq', 'להוסיף שאלות נפוצות'], ['translate', 'לתרגם לאנגלית']],
+  save: 'שמירת טיוטה', saveCh: 'שמירת שינויים', publish: 'פרסום', unpub: 'העברה לטיוטות', saved: 'נשמר', del: 'מחיקת המאמר', delQ: 'למחוק את המאמר?', delP: 'הוא יירד מהעמוד שלכם ולא יהיה אפשר לשחזר אותו.', delYes: 'מחיקה', cancel: 'ביטול',
+  ready: 'לפני הפרסום', chk: ['כותרת', 'תמונת שער', 'תקציר קצר', 'לפחות 150 מילים'], onPage: 'כך זה ייראה בעמוד שלכם', min: n => `${n} דק׳ קריאה`, missing: 'חסר: ',
+  liveT: 'המאמר עלה לאוויר', liveP: 'הוא נמצא בעמוד שלכם ב-Dira Deals. שתפו אותו כדי שיותר אנשים יקראו.', shLi: 'לינקדאין', shFb: 'פייסבוק', shWa: 'וואטסאפ', shIg: 'פוסט לאינסטגרם', shCopy: 'העתקת קישור', copied: 'הקישור הועתק', view: 'צפייה במאמר',
+  prevNote: 'Dira Deals עוד לא עלה לאוויר, אז רק מי שיש לו את הקישור יכול לראות את המאמר.',
 } : {
   h: 'Articles', why: 'Every article is another page with your name on it. The more you publish, the easier it is for Google and AI assistants to find you and suggest you to buyers.', write: 'Write an article', pub: 'Published', draft: 'Draft', views: n => `${n} views`,
   emptyT: 'Write articles for your page', emptyP: 'Neighbourhood guides, market prices, tips for olim. You give the points, AI writes the draft.',
+  proT: 'Articles are part of Pro', proP: 'Founding agents get Pro free for the first 3 months after launch.',
   newH: 'New article', topic: 'Topic', topicHint: 'AI writes the title. You can always change it.', topicPh: 'e.g. Buying in Nofei HaShemesh', ideasL: 'Ideas', ideas: ['A neighbourhood guide', 'Market prices', 'Tips for olim', 'Renting with kids'],
   notes: 'What do you want to say?', notesHint: 'Rough points are fine: prices, streets, schools, what buyers ask you. Tap the mic on your keyboard to talk instead of typing.', notesPh: 'Your points',
-  aiLine: 'AI writes a full draft from your points (title, intro, subheadings and a short FAQ) and picks a cover photo from your listings. You can change anything before it goes live.', go: 'Write my draft', self: 'Or write it yourself',
-  edH: 'Edit article', newEd: 'Write an article', addCover: 'Add a cover photo', coverReq: 'Required', fromL: 'From my listings', upPh: 'Upload', sugT: 'Suggest', aiMenu: 'Ask AI', aiAll: ['Suggest a title', 'Add subheadings', 'Fix spelling and grammar', 'Make it shorter', 'Add a FAQ', 'Translate to Hebrew'], subH: 'Subheading', listB: 'List', startPh: 'Start writing here…', asksSelf: ['Suggest a title', 'Add subheadings', 'Fix spelling and grammar'], aiDone: 'AI wrote this draft from your notes. Read it through and make it yours.', cover: 'Change photo', titlePh: 'Title', sum: 'Short summary', sumHint: 'Shows on Google and under the title.',
-  tools: ['Subheading', 'Paragraph', 'List'], ask: 'Ask AI to', asks: ['Make it shorter', 'Add a FAQ', 'Translate to Hebrew'], save: 'Save draft', publish: 'Publish',
-  ready: 'Before you publish', chk: ['A clear title', 'More than 400 words', 'Local facts: prices and streets', 'A cover photo'], onPage: 'How it shows on your page', min: n => `${n} min read`,
-  impT: 'Already wrote one?', impP: 'Paste it in, or upload a Word or PDF file.', impH: 'Bring in an article', impPaste: 'Paste the text here', impPh: 'For example, an article you posted on LinkedIn or Facebook', impFile: 'Upload a Word or PDF file', impNote: "Links from LinkedIn and Facebook can't be opened from here, so copy the text and paste it in.", impAi: 'AI adds a title, subheadings and a summary, without changing what you wrote.', impGo: 'Bring it in',
-  liveT: 'Your article is live', liveP: "It's on your Dira Deals page. Share it so more people read it.", shLi: 'LinkedIn', shFb: 'Facebook', shWa: 'WhatsApp', shIg: 'Instagram post', shCopy: 'Copy link', view: 'View article',
+  aiLine: 'AI writes a full draft from your points (title, intro, subheadings and a short FAQ) and picks a cover photo from your listings. You can change anything before it goes live.', go: 'Write my draft', self: 'Or write it yourself', writing: 'Writing your draft…', needNotes: 'Add a topic or a few points first.',
+  impT: 'Already wrote one?', impP: 'Paste it in, or upload a Word or PDF file.', impH: 'Bring in an article', impPaste: 'Paste the text here', impPh: 'For example, an article you posted on LinkedIn or Facebook', impFile: 'Upload a Word or PDF file', impNote: "Links from LinkedIn and Facebook can't be opened from here, so copy the text and paste it in.", impAi: 'AI adds a title, subheadings and a summary, without changing what you wrote.', impGo: 'Bring it in', impRead: 'Reading the file…', impBad: "We couldn't read that file. Try copying the text and pasting it in.", impShort: 'Paste the article first.',
+  edH: 'Edit article', newEd: 'Write an article', aiDone: 'AI wrote this draft from your points. Read it through and make it yours.', impDone: 'We brought in your article. Check it before you publish.', cover: 'Change photo', addCover: 'Add a cover photo', coverReq: 'Required', fromL: 'From my listings', upPh: 'Upload', coverH: 'A photo from your listings', noPhotos: 'Your listings have no photos yet.',
+  titlePh: 'Title', sugT: 'Suggest', titlesH: 'Suggested titles', sum: 'Short summary', sumHint: 'Shows on Google and under the title.', startPh: 'Start writing here…', subH: 'Subheading', listB: 'List', aiMenu: 'Ask AI', aiBusy: 'AI is working…', aiErr: "AI isn't available right now. Try again in a minute.",
+  aiAll: [['title', 'Suggest a title'], ['subheadings', 'Add subheadings'], ['fix', 'Fix spelling and grammar'], ['shorter', 'Make it shorter'], ['faq', 'Add a FAQ'], ['translate', 'Translate to Hebrew']],
+  save: 'Save draft', saveCh: 'Save changes', publish: 'Publish', unpub: 'Move to drafts', saved: 'Saved', del: 'Delete article', delQ: 'Delete this article?', delP: "It comes off your page and can't be brought back.", delYes: 'Delete', cancel: 'Cancel',
+  ready: 'Before you publish', chk: ['A title', 'A cover photo', 'A short summary', 'At least 150 words'], onPage: 'How it shows on your page', min: n => `${n} min read`, missing: 'Missing: ',
+  liveT: 'Your article is live', liveP: "It's on your Dira Deals page. Share it so more people read it.", shLi: 'LinkedIn', shFb: 'Facebook', shWa: 'WhatsApp', shIg: 'Instagram post', shCopy: 'Copy link', copied: 'Link copied', view: 'View article',
+  prevNote: "Dira Deals isn't public yet, so only people with the link can see your article.",
 };
-const artBar = a => `<div class="arttools"><button class="atb"><b>H</b>${esc(a.subH)}</button><button class="atb">${I('<path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/>', 16)}${esc(a.listB)}</button><button class="aipill" data-a="art-ai">${IC.ai}${esc(a.aiMenu)}</button></div>`;
-const artTitle = (a, v) => `<div class="arttrow"><textarea class="arttitle" rows="${v ? 3 : 1}" placeholder="${esc(a.titlePh)}">${esc(v || '')}</textarea><button class="aipill sm">${IC.ai}${esc(a.sugT)}</button></div>`;
-function artAi() { const a = artW(); sheet(`<div class="artimps"><h2>${esc(a.aiMenu)}</h2><div class="aimenu">${a.aiAll.map(x => `<button class="aipill lg">${IC.ai}${esc(x)}</button>`).join('')}</div></div>`); }
+const artText = h => String(h || '').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ');
+const artWords = h => artText(h).split(/\s+/).filter(Boolean).length;
+const artMin = h => Math.max(1, Math.round(artWords(h) / 200));
+const artSlugOf = t_ => String(t_ || '').toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').split('-').slice(0, 8).join('-').slice(0, 60);
+const artUrl = x => `${CFG.site}/${x.lang || S.lang}/agent/${S.me?.slug || ''}/${x.slug}`;
+const artDate = iso => iso ? new Date(iso).toLocaleDateString(S.lang === 'he' ? 'he-IL' : 'en-GB', { day: 'numeric', month: 'short' }) : '';
+const isHe = s_ => /[\u0590-\u05FF]/.test(s_ || '');
+// Only simple article markup survives: headings, paragraphs, lists, bold and italics.
+function artClean(html) {
+  const tpl = document.createElement('template'); tpl.innerHTML = String(html || '');
+  const OK = { P: 'p', H2: 'h2', H3: 'h3', UL: 'ul', OL: 'ol', LI: 'li', B: 'b', STRONG: 'b', I: 'i', EM: 'i', BR: 'br', BLOCKQUOTE: 'blockquote', H1: 'h2', H4: 'h3', DIV: 'p' };
+  const walk = (n) => { let out = ''; n.childNodes.forEach(c => { if (c.nodeType === 3) { out += c.textContent.replace(/[&<>]/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[m])); return; } if (c.nodeType !== 1) return; const t_ = OK[c.tagName]; const inner = walk(c); if (!t_) { out += inner; return; } if (t_ === 'br') { out += '<br>'; return; } if (!inner.trim() && t_ !== 'li') return; out += `<${t_}>${inner}</${t_}>`; }); return out; };
+  let h = walk(tpl.content).replace(/<p>\s*<\/p>/g, '');
+  if (h && !/^\s*<(p|h2|h3|ul|ol|blockquote)/.test(h)) h = h.split(/(?:<br>\s*){2,}/).map(x => `<p>${x}</p>`).join('');
+  return h.slice(0, 55000);
+}
+const textToHtml = txt => String(txt || '').trim().split(/\n\s*\n/).map(p => `<p>${p.replace(/[&<>]/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[m])).replace(/\n/g, '<br>')}</p>`).join('');
+function artPhotos() { const seen = new Set(), out = []; (S.listings || []).filter(l => !l.is_draft).forEach(l => (l.photos || []).slice(0, 4).forEach(u => { if (u && !seen.has(u)) { seen.add(u); out.push({ u, hood: hoodName(l) }); } })); return out; }
+function artCoverPick(text) { const P = artPhotos(), tx = (text || '').toLowerCase(); return (P.find(p => p.hood && tx.includes(p.hood.toLowerCase())) || P[0])?.u || null; }
+const artTodo = A => { const w = artW(); return [[!!A.title.trim(), w.chk[0]], [!!A.cover, w.chk[1]], [!!A.summary.trim(), w.chk[2]], [artWords(A.body) >= 150, w.chk[3]]]; };
+
 function vArticles() {
-  const a = artW(), L = artList(), he = S.lang === 'he', go = `<span class="pgo">${he ? '‹' : '›'}</span>`;
-  const row = x => `<a class="mi prow arow" href="#/aedit/${x.id}"><img class="arthumb" src="${esc(x.cover)}" alt=""><span class="arow-t"><b>${esc(x.title)}</b><small>${x.st === 'pub' ? `${esc(a.pub)} · ${esc(x.date)} · ${esc(a.views(x.views))}` : `<span class="adraft">${esc(a.draft)}</span>`}</small></span>${go}</a>`;
+  const a = artW(), he = S.lang === 'he', go = `<span class="pgo">${he ? '‹' : '›'}</span>`, L = S.arts || [];
+  const row = x => `<a class="mi prow arow" href="#/aedit/${x.id}">${x.cover_url ? `<img class="arthumb" src="${esc(x.cover_url)}" alt="">` : `<span class="arthumb artnoimg">${I('<path d="M5 4h10l4 4v12H5z"/>', 20)}</span>`}<span class="arow-t"><b dir="auto">${esc(x.title || (he ? 'ללא כותרת' : 'Untitled'))}</b><small>${x.status === 'published' ? `${esc(a.pub)} · ${esc(artDate(x.published_at))} · ${esc(a.views(x.views || 0))}` : `<span class="adraft">${esc(a.draft)}</span>`}</small></span>${go}</a>`;
+  if (!isPro(S.me)) return backHeader(a.h, '#/profile') + `<main class="artm"><div class="artcall">${IC.ai}<span>${esc(a.why)}</span></div><div class="card artempty"><span class="artempty-i">${I('<path d="M5 4h10l4 4v12H5z"/><path d="M14 4v5h5M8 13h8M8 17h5"/>', 26)}</span><b>${esc(a.proT)} <span class="pro-t">PRO</span></b><p>${esc(a.proP)}</p></div></main>`;
   return backHeader(a.h, '#/profile') + `<main class="artm">
-  ${L.length ? `<div class="artcall">${IC.ai}<span>${esc(a.why)}</span></div>
-  <a class="btn pri full" href="#/anew">${IC.plus}${esc(a.write)}</a>
-  <div class="card plist">${L.map(row).join('')}</div>` : `<div class="card artempty"><span class="artempty-i">${I('<path d="M5 4h10l4 4v12H5z"/><path d="M14 4v5h5M8 13h8M8 17h5"/>', 26)}</span><b>${esc(a.emptyT)}</b><p>${esc(a.emptyP)}</p><a class="btn pri" href="#/anew">${IC.plus}${esc(a.write)}</a><small>${esc(a.why)}</small></div>`}
+  <div class="artcall">${IC.ai}<span>${esc(a.why)}</span></div>
+  ${L.length ? `<button class="btn pri full" data-a="art-new">${IC.plus}${esc(a.write)}</button><div class="card plist">${L.map(row).join('')}</div>`
+    : `<div class="card artempty"><span class="artempty-i">${I('<path d="M5 4h10l4 4v12H5z"/><path d="M14 4v5h5M8 13h8M8 17h5"/>', 26)}</span><b>${esc(a.emptyT)}</b><p>${esc(a.emptyP)}</p><button class="btn pri" data-a="art-new">${IC.plus}${esc(a.write)}</button></div>`}
   </main>`;
 }
 function vANew() {
-  const a = artW(), he = S.lang === 'he';
-  const topic = he ? 'קונים בנופי השמש' : 'Buying in Nofei HaShemesh';
-  const notes = he ? '4 חדרים בערך 2.6-2.9 מיליון. דירות גן למעלה בטווח. נחל דולב שקט וקרוב לבית הספר החדש, נחל לכיש דירות גדולות, נחל שורק אוטובוסים לירושלים. לבדוק ארנונה, ועד בית, ממ״ד רשום. עולים: חלון מס רכישה. הרבה גינות לילדים.' : '4 rooms about 2.6-2.9M. garden apts top of range. Nahal Dolev quiet, near new school. Nahal Lachish bigger apts. Nahal Sorek buses to Jlm. check arnona, vaad, safe room registered. olim: purchase tax window. lots of parks for kids';
+  const a = artW(), he = S.lang === 'he', N = S.an ||= { topic: '', notes: '' };
   return backHeader(a.newH, '#/articles') + `<main class="artm" style="padding-bottom:150px">
-  <label class="fl"><span class="artlab">${esc(a.topic)}</span><input class="inp" value="${esc(topic)}" placeholder="${esc(a.topicPh)}"><small class="arthint">${esc(a.topicHint)}</small></label>
-  <div class="artideas"><span class="artideas-l">${esc(a.ideasL)}</span>${a.ideas.map(x => `<button class="chip">${esc(x)}</button>`).join('')}</div>
-  <label class="fl"><span class="artlab">${esc(a.notes)}</span><small class="arthint" style="margin:-2px 0 10px">${esc(a.notesHint)}</small><div class="aibox"><textarea class="inp artnotes" rows="7" placeholder="${esc(a.notesPh)}">${esc(notes)}</textarea><span class="artmic">${IC.mic}</span></div></label>
+  <label class="fl"><span class="artlab">${esc(a.topic)}</span><input class="inp" data-art="topic" value="${esc(N.topic)}" placeholder="${esc(a.topicPh)}" maxlength="200" dir="auto"><small class="arthint">${esc(a.topicHint)}</small></label>
+  <div class="artideas"><span class="artideas-l">${esc(a.ideasL)}</span>${a.ideas.map(x => `<button class="chip" data-a="art-idea" data-v="${esc(x)}">${esc(x)}</button>`).join('')}</div>
+  <label class="fl"><span class="artlab">${esc(a.notes)}</span><small class="arthint" style="margin:-2px 0 10px">${esc(a.notesHint)}</small><div class="aibox"><textarea class="inp artnotes" data-art="notes" rows="7" placeholder="${esc(a.notesPh)}" maxlength="6000" dir="auto">${esc(N.notes)}</textarea><span class="artmic">${IC.mic}</span></div></label>
   <p class="artai">${IC.ai}<span>${esc(a.aiLine)}</span></p>
-  <a class="artself" href="#/aedit/new">${esc(a.self)}</a>
+  <button class="artself" data-a="art-self">${esc(a.self)}</button>
   <button class="card artimp" data-a="art-imp"><span class="artimp-i">${I('<path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 17v3h16v-3"/>', 22)}</span><span class="artimp-t"><b>${esc(a.impT)}</b><small>${esc(a.impP)}</small></span><span class="pgo">${he ? '‹' : '›'}</span></button>
-  </main><div class="bottombar"><div class="in"><a class="btn pri big full" href="#/aedit/A1?ai">${IC.ai}${esc(a.go)}</a></div></div>`;
+  </main><div class="bottombar"><div class="in"><button class="btn pri big full" data-a="art-draft" ${S.artBusy ? 'disabled' : ''}>${S.artBusy === 'draft' ? `<span class="spin sm"></span>${esc(a.writing)}` : `${IC.ai}${esc(a.go)}`}</button></div></div>`;
 }
+const artBar = a => `<div class="arttools"><button class="atb" data-a="art-h2"><b>H</b>${esc(a.subH)}</button><button class="atb" data-a="art-ul">${I('<path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/>', 16)}${esc(a.listB)}</button><button class="aipill" data-a="art-ai" ${S.artBusy ? 'disabled' : ''}>${S.artBusy && S.artBusy !== 'draft' ? '<span class="spin sm"></span>' : IC.ai}${esc(S.artBusy && S.artBusy !== 'draft' ? a.aiBusy : a.aiMenu)}</button></div>`;
 function vAEdit(id) {
-  if (id === 'new') return vABlank();
-  const a = artW(), he = S.lang === 'he', x = artList().find(y => y.id === id) || artList()[0], fresh = location.hash.includes('?ai') || id === 'A1';
-  const sum = he ? 'כמה עולה דירת 4 חדרים בנופי השמש, על אילו רחובות קונים שואלים ומה לבדוק לפני שמגישים הצעה.' : 'What a 4-room apartment in Nofei HaShemesh costs, which streets buyers ask for and what to check before you make an offer.';
-  const prev = `<div class="artprev"><img src="${esc(x.cover)}" alt=""><div><b>${esc(x.title)}</b><small>${esc(a.min(x.min))}</small></div></div>`;
-  return backHeader(a.edH, '#/articles') + `<main class="artm aedm" style="padding-bottom:150px"><div class="aed-main">
-  ${fresh ? `<div class="aidone"><span class="aidone-i">${IC.check}</span><div class="aidone-b"><b>${esc(a.aiDone)}</b></div></div>` : ''}
-  <div class="artcover"><img src="${esc(x.cover)}" alt=""><button class="btn ghost sm">${IC.img}${esc(a.cover)}</button></div>
-  ${artTitle(a, x.title)}
-  <label class="fl"><span class="artlab">${esc(a.sum)}</span><textarea class="inp" rows="2">${esc(sum)}</textarea><small class="arthint">${esc(a.sumHint)}</small></label>
+  const a = artW(), he = S.lang === 'he';
+  if (id !== 'd') { const x = (S.arts || []).find(y => y.id === id); if (!x) { setTimeout(() => go('#/articles')); return ''; } if (!S.ad || S.ad.id !== id) S.ad = { id, title: x.title, summary: x.summary, body: x.body_html, cover: x.cover_url, lang: x.lang, status: x.status, slug: x.slug }; }
+  else if (!S.ad) { setTimeout(() => go('#/articles')); return ''; }
+  const A = S.ad, todo = artTodo(A), ok = todo.every(x => x[0]), pub = A.status === 'published', adir = (A.lang || S.lang) === 'he' ? 'rtl' : 'ltr';
+  const cover = A.cover ? `<div class="artcover"><img src="${esc(A.cover)}" alt=""><button class="btn ghost sm" data-a="art-cover">${IC.img}${esc(a.cover)}</button></div>`
+    : `<div class="artcover artcover-e"><span class="artce-i">${IC.img}</span><span class="artce-t"><b>${esc(a.addCover)}</b><small>${esc(a.coverReq)}</small></span><div class="artce-b"><label class="btn ghost sm">${I('<path d="M12 15V3M7 8l5-5 5 5"/><path d="M4 17v3h16v-3"/>', 18)}${esc(a.upPh)}<input type="file" accept="image/*" data-art="cover-file" hidden></label><button class="btn ghost sm" data-a="art-fromL">${IC.home}${esc(a.fromL)}</button></div></div>`;
+  const prev = `<div class="artprev">${A.cover ? `<img src="${esc(A.cover)}" alt="">` : ''}<div><b dir="auto">${esc(A.title || a.titlePh)}</b><small>${esc(a.min(artMin(A.body)))}</small></div></div>`;
+  const notice = A.fresh ? `<div class="aidone"><span class="aidone-i">${IC.check}</span><div class="aidone-b"><b>${esc(A.fresh === 'import' ? a.impDone : a.aiDone)}</b></div></div>` : '';
+  const btnA = pub ? `<button class="btn ghost" data-a="art-unpub">${esc(a.unpub)}</button><button class="btn pri" data-a="art-save">${esc(a.saveCh)}</button>` : `<button class="btn ghost" data-a="art-save">${esc(a.save)}</button><button class="btn pri" data-a="art-pub" ${ok ? '' : 'aria-disabled="true"'}>${esc(a.publish)}</button>`;
+  return backHeader(id === 'd' || !A.title ? a.newEd : a.edH, '#/articles') + `<main class="artm aedm" style="padding-bottom:150px"><div class="aed-main">
+  ${notice}${cover}
+  <div class="arttrow"><textarea class="arttitle" data-art="title" rows="1" placeholder="${esc(a.titlePh)}" maxlength="120" dir="${adir}">${esc(A.title)}</textarea><button class="aipill sm" data-a="art-titles" ${S.artBusy ? 'disabled' : ''}>${IC.ai}${esc(a.sugT)}</button></div>
+  <label class="fl"><span class="artlab">${esc(a.sum)}</span><textarea class="inp" data-art="summary" rows="2" maxlength="300" dir="${adir}">${esc(A.summary)}</textarea><small class="arthint">${esc(a.sumHint)}</small></label>
   ${artBar(a)}
-  <div class="abody" contenteditable="true">${ART_BODY[he ? 'he' : 'en']}</div>
-  </div><aside class="aed-side"><div class="card aedcard"><b class="aedh">${esc(a.ready)}</b>${a.chk.map(c => `<span class="aedchk">${IC.check}${esc(c)}</span>`).join('')}</div>
+  <div class="abody${A.body ? '' : ' abody-e'}" contenteditable="true" data-art="body" dir="${adir}" data-ph="${esc(a.startPh)}">${A.body || ''}</div>
+  ${A.id ? `<button class="artdel" data-a="art-del">${IC.trash}${esc(a.del)}</button>` : ''}
+  </div><aside class="aed-side"><div class="card aedcard"><b class="aedh">${esc(a.ready)}</b>${todo.map(([d, l]) => `<span class="aedchk${d ? '' : ' off'}">${IC.check}${esc(l)}</span>`).join('')}</div>
   <div class="card aedcard"><b class="aedh">${esc(a.onPage)}</b>${prev}</div>
-  <div class="aedbtns"><button class="btn ghost">${esc(a.save)}</button><button class="btn pri" data-a="art-pub">${esc(a.publish)}</button></div></aside>
-  </main><div class="bottombar aedbar"><div class="in" style="display:grid;grid-template-columns:1fr 1.6fr;gap:10px"><button class="btn ghost" style="min-height:52px">${esc(a.save)}</button><button class="btn pri" style="min-height:52px" data-a="art-pub">${esc(a.publish)}</button></div></div>`;
+  <div class="aedbtns">${btnA}</div></aside>
+  </main><div class="bottombar aedbar"><div class="in" style="display:grid;grid-template-columns:1fr 1.6fr;gap:10px">${btnA.replace(/class="btn (ghost|pri)"/g, 'class="btn $1" style="min-height:52px"')}</div></div>`;
 }
-function vABlank() {
-  const a = artW();
-  return backHeader(a.newEd, '#/anew') + `<main class="artm aedm" style="padding-bottom:150px"><div class="aed-main">
-  <div class="artcover artcover-e"><span class="artce-i">${IC.img}</span><span class="artce-t"><b>${esc(a.addCover)}</b><small>${esc(a.coverReq)}</small></span><div class="artce-b"><button class="btn ghost sm">${I('<path d="M12 15V3M7 8l5-5 5 5"/><path d="M4 17v3h16v-3"/>', 18)}${esc(a.upPh)}</button><button class="btn ghost sm">${IC.home}${esc(a.fromL)}</button></div></div>
-  ${artTitle(a, '')}
-  <label class="fl"><span class="artlab">${esc(a.sum)}</span><textarea class="inp" rows="2"></textarea><small class="arthint">${esc(a.sumHint)}</small></label>
-  ${artBar(a)}
-  <div class="abody abody-e" contenteditable="true" data-ph="${esc(a.startPh)}"></div>
-  </div><aside class="aed-side"><div class="card aedcard"><b class="aedh">${esc(a.ready)}</b>${a.chk.map(c => `<span class="aedchk off">${IC.check}${esc(c)}</span>`).join('')}</div>
-  <div class="aedbtns"><button class="btn ghost">${esc(a.save)}</button><button class="btn pri" disabled>${esc(a.publish)}</button></div></aside>
-  </main><div class="bottombar aedbar"><div class="in" style="display:grid;grid-template-columns:1fr 1.6fr;gap:10px"><button class="btn ghost" style="min-height:52px">${esc(a.save)}</button><button class="btn pri" style="min-height:52px" disabled>${esc(a.publish)}</button></div></div>`;
+// Keep S.ad in step with what the agent types (no re-render, so the cursor stays put).
+function artSync() {
+  const A = S.ad; if (!A) return; const q = s_ => document.querySelector(`[data-art="${s_}"]`);
+  if (q('title')) A.title = q('title').value; if (q('summary')) A.summary = q('summary').value; if (q('body')) A.body = q('body').innerHTML;
+}
+function artLiveChk() {
+  const A = S.ad; if (!A) return; const todo = artTodo(A);
+  document.querySelectorAll('.aedchk').forEach((el, i) => el.classList.toggle('off', !todo[i][0]));
+  document.querySelectorAll('[data-a="art-pub"]').forEach(b => todo.every(x => x[0]) ? b.removeAttribute('aria-disabled') : b.setAttribute('aria-disabled', 'true'));
+  const pb = document.querySelector('.artprev b'); if (pb) pb.textContent = A.title || artW().titlePh;
+  const ab = document.querySelector('.abody'); if (ab) ab.classList.toggle('abody-e', !ab.textContent.trim());
+}
+function artGrow(el) { if (el?.classList.contains('arttitle')) { el.style.height = 'auto'; el.style.height = el.scrollHeight + 'px'; } }
+async function artSave(status) {
+  artSync(); const A = S.ad, a = artW(); if (!A) return;
+  const lang = A.lang || (isHe(A.title + A.body) ? 'he' : 'en');
+  if (status === 'published') { const miss = artTodo(A).filter(x => !x[0]).map(x => x[1]); if (miss.length) return toast(a.missing + miss.join(', ')); }
+  let slug = A.slug || artSlugOf(A.aiSlug || A.title) || 'article-' + rid().slice(0, 6);
+  const taken = new Set((S.arts || []).filter(x => x.id !== A.id).map(x => x.slug)); let base = slug, n = 2; while (taken.has(slug)) slug = `${base}-${n++}`;
+  const row = { title: A.title.trim().slice(0, 120), summary: A.summary.trim().slice(0, 300), body_html: artClean(A.body), cover_url: A.cover || null, lang, status: status || A.status || 'draft', slug };
+  try {
+    let x;
+    if (A.id) x = await db.updateArticle(A.id, row); else x = await db.insertArticle({ ...row, agent_id: S.me.id });
+    S.arts = [x, ...(S.arts || []).filter(y => y.id !== x.id)];
+    S.ad = { id: x.id, title: x.title, summary: x.summary, body: x.body_html, cover: x.cover_url, lang: x.lang, status: x.status, slug: x.slug };
+    if (location.hash !== '#/aedit/' + x.id) history.replaceState(null, '', '#/aedit/' + x.id);
+    if (row.status === 'published' && status === 'published') { render(); artLive(x); } else { render(); toast(a.saved); }
+  } catch (e) { console.error(e); toast(t().err); }
+}
+async function artAI(body) { return ai({ mode: 'article', ...body }); }
+async function artDraft() {
+  const a = artW(), N = S.an || {}; if (!(N.topic || '').trim() && !(N.notes || '').trim()) return toast(a.needNotes);
+  S.artBusy = 'draft'; render();
+  try {
+    const o = await artAI({ kind: 'draft', topic: N.topic, notes: N.notes });
+    S.ad = { title: o.title, summary: o.summary, body: artClean(o.html), cover: artCoverPick(N.topic + ' ' + N.notes), lang: isHe(o.title + o.html) ? 'he' : 'en', status: 'draft', aiSlug: o.slug, fresh: 'ai' };
+    S.an = null; S.artBusy = null; go('#/aedit/d');
+  } catch (e) { console.error(e); S.artBusy = null; render(); toast(a.aiErr); }
+}
+let mammothP, pdfP;
+const loadMammoth = () => mammothP ||= new Promise((ok, no) => { const sc = document.createElement('script'); sc.src = 'vendor/mammoth.browser.min.js'; sc.onload = () => ok(window.mammoth); sc.onerror = no; document.head.appendChild(sc); });
+const loadPdf = () => pdfP ||= import('./vendor/pdf.min.mjs').then(m => { m.GlobalWorkerOptions.workerSrc = 'vendor/pdf.worker.min.mjs'; return m; });
+async function artReadFile(f) {
+  const name = (f.name || '').toLowerCase(), buf = await f.arrayBuffer();
+  if (name.endsWith('.docx')) { const m = await loadMammoth(); const r = await m.convertToHtml({ arrayBuffer: buf }); return { html: artClean(r.value), text: artText(r.value) }; }
+  if (name.endsWith('.pdf')) { const p = await loadPdf(); const doc = await p.getDocument({ data: buf }).promise; let txt = ''; for (let i = 1; i <= Math.min(doc.numPages, 30); i++) { const pg = await doc.getPage(i); const c = await pg.getTextContent(); let last = null; c.items.forEach(it => { if (last && Math.abs(it.transform[5] - last) > 14) txt += '\n'; if (last && Math.abs(it.transform[5] - last) > 22) txt += '\n'; txt += it.str + (it.hasEOL ? '\n' : ' '); last = it.transform[5]; }); txt += '\n\n'; } return { text: txt.replace(/[ \t]+\n/g, '\n').trim() }; }
+  if (name.endsWith('.txt') || f.type.startsWith('text/')) { const txt = new TextDecoder().decode(buf); return { text: txt }; }
+  throw new Error('type');
 }
 function artImp() {
   const a = artW();
-  sheet(`<div class="artimps"><h2>${esc(a.impH)}</h2><label class="fl"><span class="artlab">${esc(a.impPaste)}</span><textarea class="inp" rows="6" placeholder="${esc(a.impPh)}"></textarea></label>
-  <button class="btn ghost full">${I('<path d="M12 15V3M7 8l5-5 5 5"/><path d="M4 17v3h16v-3"/>', 20)}${esc(a.impFile)}</button>
+  sheet(`<div class="artimps"><h2>${esc(a.impH)}</h2><label class="fl"><span class="artlab">${esc(a.impPaste)}</span><textarea class="inp" data-art="imp" rows="6" placeholder="${esc(a.impPh)}" dir="auto"></textarea></label>
+  <label class="btn ghost full">${I('<path d="M12 15V3M7 8l5-5 5 5"/><path d="M4 17v3h16v-3"/>', 20)}<span data-impfile>${esc(a.impFile)}</span><input type="file" accept=".docx,.pdf,.txt,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain" data-art="imp-file" hidden></label>
   <p class="artimpn">${esc(a.impNote)}</p><p class="artai">${IC.ai}<span>${esc(a.impAi)}</span></p>
-  <a class="btn pri full" href="#/aedit/A2">${esc(a.impGo)}</a></div>`);
+  <button class="btn pri full" data-a="art-impgo">${esc(a.impGo)}</button></div>`);
 }
-function artLive() {
-  const a = artW(), x = artList()[0];
-  const b = (ic, l, c = '') => `<button class="artsh${c}"><span class="artsh-i">${ic}</span>${esc(l)}</button>`;
+async function artImpGo() {
+  const a = artW(), ta = document.querySelector('[data-art="imp"]'), txt = (ta?.value || '').trim();
+  if (txt.length < 40) return toast(a.impShort);
+  const b = document.querySelector('[data-a="art-impgo"]'); if (b) { b.disabled = true; b.innerHTML = `<span class="spin sm"></span>${esc(a.aiBusy)}`; }
+  try {
+    const o = await artAI({ kind: 'import', text: txt });
+    S.ad = { title: o.title, summary: o.summary, body: artClean(o.html), cover: artCoverPick(txt), lang: isHe(txt) ? 'he' : 'en', status: 'draft', aiSlug: o.slug, fresh: 'import' };
+  } catch (e) { console.error(e); S.ad = { title: '', summary: '', body: textToHtml(txt), cover: artCoverPick(txt), lang: isHe(txt) ? 'he' : 'en', status: 'draft', fresh: 'import' }; }
+  closeSheet(); go('#/aedit/d');
+}
+function artFromL() {
+  const a = artW(), P = artPhotos();
+  sheet(`<div class="artimps"><h2>${esc(a.coverH)}</h2>${P.length ? `<div class="artpick">${P.slice(0, 30).map(p => `<button data-a="art-pickc" data-v="${esc(p.u)}"><img src="${esc(p.u)}" alt="" loading="lazy"></button>`).join('')}</div>` : `<p class="artimpn">${esc(a.noPhotos)}</p>`}</div>`);
+}
+function artCoverSheet() {
+  const a = artW();
+  sheet(`<div class="artimps"><h2>${esc(a.cover)}</h2><label class="btn ghost full">${I('<path d="M12 15V3M7 8l5-5 5 5"/><path d="M4 17v3h16v-3"/>', 20)}${esc(a.upPh)}<input type="file" accept="image/*" data-art="cover-file" hidden></label><button class="btn ghost full" data-a="art-fromL">${IC.home}${esc(a.fromL)}</button></div>`);
+}
+async function artUploadCover(f) {
+  try { toast(artW().aiBusy.replace('AI', '').trim() || '…', 1500); const b = await resize(f, 1600), url = await db.upload(`${S.me.id}/articles/${rid()}.jpg`, b); artSync(); S.ad.cover = url; closeSheet(); render(); } catch (e) { console.error(e); toast(t().err); }
+}
+function artAiMenu() { const a = artW(); sheet(`<div class="artimps"><h2>${esc(a.aiMenu)}</h2><div class="aimenu">${a.aiAll.map(([k, l]) => `<button class="aipill lg" data-a="art-act" data-v="${k}">${IC.ai}${esc(l)}</button>`).join('')}</div></div>`); }
+async function artTitles() {
+  artSync(); const a = artW(), A = S.ad; if (!artText(A.body).trim() && !A.title.trim()) return toast(a.needNotes);
+  S.artBusy = 'title'; closeSheet(); render();
+  try { const o = await artAI({ kind: 'title', title: A.title, html: A.body, lang: A.lang || S.lang }); S.artBusy = null; render();
+    sheet(`<div class="artimps"><h2>${esc(a.titlesH)}</h2><div class="titlepick">${(o.options || []).map(x => `<button data-a="art-usetitle" data-v="${esc(x)}" dir="auto">${esc(x)}</button>`).join('')}</div></div>`);
+  } catch (e) { console.error(e); S.artBusy = null; render(); toast(a.aiErr); }
+}
+async function artAct(kind) {
+  if (kind === 'title') return artTitles();
+  artSync(); const a = artW(), A = S.ad; if (!artText(A.body).trim()) return toast(a.needNotes);
+  const to = (A.lang || S.lang) === 'he' ? 'en' : 'he';
+  S.artBusy = kind; closeSheet(); render();
+  try {
+    const o = await artAI({ kind, title: A.title, summary: A.summary, html: A.body, to, lang: A.lang || S.lang });
+    A.body = artClean(o.html) || A.body; if (kind === 'translate') { A.title = o.title || A.title; A.summary = o.summary || A.summary; A.lang = to; }
+    S.artBusy = null; render();
+  } catch (e) { console.error(e); S.artBusy = null; render(); toast(a.aiErr); }
+}
+async function artIgImage(x) {
+  const W = 1080, H = 1350, c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d');
+  g.fillStyle = '#fff'; g.fillRect(0, 0, W, H);
+  const img = x.cover_url ? await new Promise(r => { const i = new Image(); i.crossOrigin = 'anonymous'; i.onload = () => r(i); i.onerror = () => r(null); i.src = x.cover_url; }) : null;
+  const ph = 760; if (img) { const s_ = Math.max(W / img.naturalWidth, ph / img.naturalHeight), iw = img.naturalWidth * s_, ih = img.naturalHeight * s_; g.drawImage(img, (W - iw) / 2, (ph - ih) / 2, iw, ih); } else { g.fillStyle = '#F1F0EE'; g.fillRect(0, 0, W, ph); }
+  const rtl = x.lang === 'he'; g.direction = rtl ? 'rtl' : 'ltr'; g.textAlign = rtl ? 'right' : 'left'; const X = rtl ? W - 72 : 72;
+  g.fillStyle = '#1A66FF'; g.font = '600 34px Figtree, Heebo, sans-serif'; g.fillText(rtl ? 'מאמר חדש' : 'NEW ARTICLE', X, ph + 84);
+  g.fillStyle = '#1C1917'; g.font = '700 64px Figtree, Heebo, sans-serif';
+  const words = (x.title || '').split(' '), lines = []; let ln = ''; words.forEach(w => { const tst = ln ? ln + ' ' + w : w; if (g.measureText(tst).width > W - 144 && ln) { lines.push(ln); ln = w; } else ln = tst; }); if (ln) lines.push(ln);
+  lines.slice(0, 4).forEach((l, i) => g.fillText(l, X, ph + 170 + i * 78));
+  g.fillStyle = '#57534E'; g.font = '500 34px Figtree, Heebo, sans-serif'; g.fillText(`${S.me?.name || ''} · diradeals.com/${S.me?.slug || ''}`, X, H - 70);
+  return await new Promise(r => c.toBlob(r, 'image/jpeg', 0.9));
+}
+function artLive(x) {
+  const a = artW(), u = artUrl(x), e_ = encodeURIComponent;
+  const b = (ic, l, act) => `<button class="artsh" data-a="${act}"><span class="artsh-i">${ic}</span>${esc(l)}</button>`;
   const LI = '<svg width="20" height="20" viewBox="0 0 24 24" fill="#0A66C2" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.6c0-1.3 0-3-1.9-3s-2.1 1.4-2.1 2.9V21H9z"/></svg>';
   const FB = '<svg width="20" height="20" viewBox="0 0 24 24" fill="#1877F2" aria-hidden="true"><path d="M24 12a12 12 0 1 0-13.9 11.9v-8.4H7.1V12h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 .9-2 1.9V12h3.4l-.5 3.5h-2.9v8.4A12 12 0 0 0 24 12z"/></svg>';
   const WA = '<svg width="20" height="20" viewBox="0 0 24 24" fill="#1FA855" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 13.6c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.1z"/></svg>';
-  sheet(`<div class="artlive"><span class="artlive-i">${IC.check}</span><h2>${esc(a.liveT)}</h2><p>${esc(a.liveP)}</p>${`<div class="artprev"><img src="${esc(x.cover)}" alt=""><div><b>${esc(x.title)}</b><small dir="ltr">diradeals.com/rivka-cohen/…</small></div></div>`}
-  <div class="artshg">${b(LI, a.shLi)}${b(FB, a.shFb)}${b(WA, a.shWa)}${b(IC.post, a.shIg)}</div>
-  <div class="grid2" style="gap:8px"><button class="btn ghost">${IC.copy}${esc(a.shCopy)}</button><button class="btn ghost">${IC.eye}${esc(a.view)}</button></div></div>`);
+  S.artShare = { x, u, li: 'https://www.linkedin.com/sharing/share-offsite/?url=' + e_(u), fb: 'https://www.facebook.com/sharer/sharer.php?u=' + e_(u), wa: 'https://wa.me/?text=' + e_(x.title + '\n' + u) };
+  sheet(`<div class="artlive"><span class="artlive-i">${IC.check}</span><h2>${esc(a.liveT)}</h2><p>${esc(a.liveP)}</p>${S.launched === false ? `<p class="artimpn">${esc(a.prevNote)}</p>` : ''}<div class="artprev">${x.cover_url ? `<img src="${esc(x.cover_url)}" alt="">` : ''}<div><b dir="auto">${esc(x.title)}</b><small dir="ltr">${esc(u.replace(/^https?:\/\//, ''))}</small></div></div>
+  <div class="artshg">${b(LI, a.shLi, 'art-sh-li')}${b(FB, a.shFb, 'art-sh-fb')}${b(WA, a.shWa, 'art-sh-wa')}${b(IC.post, a.shIg, 'art-sh-ig')}</div>
+  <div class="grid2" style="gap:8px"><button class="btn ghost" data-a="art-sh-copy">${IC.copy}${esc(a.shCopy)}</button><a class="btn ghost" href="${esc(u)}" target="_blank" rel="noopener">${IC.eye}${esc(a.view)}</a></div></div>`);
 }
+function artDel() { const a = artW(); sheet(`<div class="artimps"><h2>${esc(a.delQ)}</h2><p class="artimpn">${esc(a.delP)}</p><div class="grid2"><button class="btn ghost" data-a="close-sheet">${esc(a.cancel)}</button><button class="btn danger" data-a="art-delyes">${esc(a.delYes)}</button></div></div>`); }
+async function artOnClick(el) {
+  const k = el.dataset.a, a = artW();
+  if (k === 'art-new') { S.an = null; S.ad = null; return go('#/anew'); }
+  if (k === 'art-idea') { const i = document.querySelector('[data-art="topic"]'); if (i) { i.value = el.dataset.v; (S.an ||= {}).topic = el.dataset.v; i.focus(); } return; }
+  if (k === 'art-self') { S.ad = { title: '', summary: '', body: '', cover: null, lang: S.lang, status: 'draft' }; return go('#/aedit/d'); }
+  if (k === 'art-draft') return artDraft();
+  if (k === 'art-imp') return artImp();
+  if (k === 'art-impgo') return artImpGo();
+  if (k === 'art-h2' || k === 'art-ul') { const ab = document.querySelector('.abody'); if (!ab) return; ab.focus(); if (k === 'art-ul') document.execCommand('insertUnorderedList'); else { const cur = document.queryCommandValue('formatBlock').toLowerCase(); document.execCommand('formatBlock', false, cur === 'h2' ? 'p' : 'h2'); } artSync(); artLiveChk(); return; }
+  if (k === 'art-ai') { artSync(); return artAiMenu(); }
+  if (k === 'art-act') return artAct(el.dataset.v);
+  if (k === 'art-titles') return artTitles();
+  if (k === 'art-usetitle') { artSync(); S.ad.title = el.dataset.v; closeSheet(); return render(); }
+  if (k === 'art-cover') { artSync(); return artCoverSheet(); }
+  if (k === 'art-fromL') { artSync(); return artFromL(); }
+  if (k === 'art-pickc') { S.ad.cover = el.dataset.v; closeSheet(); return render(); }
+  if (k === 'art-save') return artSave(S.ad?.status || 'draft');
+  if (k === 'art-pub') return artSave('published');
+  if (k === 'art-unpub') return artSave('draft');
+  if (k === 'art-del') { artSync(); return artDel(); }
+  if (k === 'art-delyes') { try { await db.removeArticle(S.ad.id); S.arts = (S.arts || []).filter(x => x.id !== S.ad.id); S.ad = null; closeSheet(); go('#/articles'); } catch (e) { console.error(e); toast(t().err); } return; }
+  const SH = S.artShare; if (!SH) return;
+  if (k === 'art-sh-li') return window.open(SH.li, '_blank', 'noopener');
+  if (k === 'art-sh-fb') return window.open(SH.fb, '_blank', 'noopener');
+  if (k === 'art-sh-wa') return window.open(SH.wa, '_blank', 'noopener');
+  if (k === 'art-sh-copy') { await copy(SH.u); return toast(a.copied); }
+  if (k === 'art-sh-ig') {
+    try { const blob = await artIgImage(SH.x), file = new File([blob], 'dira-article.jpg', { type: 'image/jpeg' });
+      if (navigator.canShare?.({ files: [file] })) { try { await navigator.share({ files: [file], text: SH.x.title + ' ' + SH.u }); } catch {} }
+      else { const u = URL.createObjectURL(blob), l = document.createElement('a'); l.href = u; l.download = 'dira-article.jpg'; l.click(); setTimeout(() => URL.revokeObjectURL(u), 4000); }
+      copy(SH.x.title + '\n' + SH.u);
+    } catch (e) { console.error(e); toast(t().err); }
+  }
+}
+document.addEventListener('click', e => { const el = e.target.closest('[data-a^="art-"]'); if (!el || el.disabled) return; e.preventDefault(); artOnClick(el); });
+document.addEventListener('input', e => {
+  const k = e.target.dataset?.art; if (!k) return;
+  if (k === 'topic' || k === 'notes') { (S.an ||= { topic: '', notes: '' })[k] = e.target.value; return; }
+  if (['title', 'summary', 'body'].includes(k)) { artSync(); artGrow(e.target); artLiveChk(); }
+});
+document.addEventListener('change', async e => {
+  const k = e.target.dataset?.art, f = e.target.files?.[0]; if (!k || !f) return; e.target.value = '';
+  if (k === 'cover-file') return artUploadCover(f);
+  if (k === 'imp-file') { const a = artW(), lab = document.querySelector('[data-impfile]'); if (lab) lab.textContent = a.impRead;
+    try { const r = await artReadFile(f), ta = document.querySelector('[data-art="imp"]'); if (ta) ta.value = (r.text || '').trim(); if (lab) lab.textContent = f.name; if (!(r.text || '').trim()) toast(a.impBad); } catch (err) { console.error(err); if (lab) lab.textContent = a.impFile; toast(a.impBad); } }
+});
+// Paste keeps only simple formatting (no fonts or colours from Word or websites).
+document.addEventListener('paste', e => {
+  const ab = e.target.closest?.('.abody'); if (!ab) return; e.preventDefault();
+  const html = e.clipboardData.getData('text/html'), txt = e.clipboardData.getData('text/plain');
+  document.execCommand('insertHTML', false, html ? artClean(html) : textToHtml(txt)); artSync(); artLiveChk();
+});
 
 function vVideos() {
   // My videos r28 (Yossi 28 Dec): no tall placeholder slots. Empty = one quiet card with two buttons; filled = a grouped list
@@ -1828,6 +1998,7 @@ async function render() {
   document.documentElement.classList.toggle('dform', r === 'add' || r === 'edit'); document.documentElement.dataset.r = r || 'listings';
   dSide(r);
   app().innerHTML = html;
+  if (r === 'aedit') document.querySelectorAll('.arttitle').forEach(artGrow);
   if (moved) {
     // Motion (Yossi 21 Dec): going deeper slides in from the side, going back slides the other way, switching tabs fades.
     const d = DEPTH[r] ?? (r ? 1 : 0), pd = S.lastDepth ?? d; S.lastDepth = d;
@@ -1873,6 +2044,7 @@ async function loadAll(as) {
   S.me = me; if (pl) { S.cities = pl.cities; S.hoods = pl.hoods; } S.listings = ls;
   try { S.posts = await db.posts(uid); } catch (e) { console.error(e); S.posts = []; }
   try { S.videos = await db.videos(uid); } catch (e) { console.error(e); S.videos = []; }
+  try { S.arts = await db.articles(uid); } catch (e) { console.error(e); S.arts = []; }
   try { S.admin = await db.isAdmin(self); S.queue = S.admin ? await db.reviewQueue() : []; } catch { S.admin = false; S.queue = []; }
   if (as && !S.admin) return loadAll();
   if (S.admin) { try { S.aq = await db.adminQueue(); } catch (e) { console.error(e); S.aq = null; } try { S.ar = await db.adminRequests(); } catch (e) { console.error(e); S.ar = null; } }
@@ -2184,7 +2356,7 @@ document.addEventListener('click', async e => {
     'edit-soc': () => { S.detEdit = true; S.edOpen = 'soc'; go('#/details'); setTimeout(() => { const d = document.querySelector('details.esec[data-sec="soc"]'); d?.scrollIntoView({ block: 'start' }); }, 350); },
     'edit-langs': () => { S.detEdit = true; S.edOpen = 'page'; go('#/details'); setTimeout(() => { const d = document.querySelector('details.esec[data-sec="page"]'); d?.scrollIntoView({ block: 'start' }); }, 350); }, 'view-page': () => window.open(`${CFG.site}/${S.lang}/agent/${S.me.slug}`, '_blank', 'noopener'),
     'copy-page': () => copy(pageUrl()),
-    'art-pub': () => artLive(), 'art-imp': () => artImp(), 'art-ai': () => artAi(),
+    
     'share-page': async () => { const u = pageUrl(); if (navigator.share) { try { await navigator.share({ url: u }); } catch {} } else copy(u); },
     lang: () => { setLang(el.dataset.v); render(); }, signout: async () => { await db.signOut(); location.hash = ''; },
     google: async () => { try { await db.google(); } catch { toast(t().err); } },
