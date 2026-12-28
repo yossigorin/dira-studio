@@ -299,6 +299,8 @@ const fake = (() => {
 })();
 const db = FAKE ? fake : real;
 
+// Pro = paid plan still running (same rule as the website's isMember).
+const isPro = (m) => !!m && m.plan === 'member' && (!m.plan_until || new Date(m.plan_until).getTime() > Date.now());
 async function ai(body) {
   if (FAKE && window.__aiFake) return window.__aiFake(body);
   const r = await fetch(CFG.ai, { method: 'POST', headers: { 'content-type': 'application/json', authorization: 'Bearer ' + (await db.token()) }, body: JSON.stringify({ ...body, lang: S.lang }) });
@@ -1304,6 +1306,10 @@ const VMAX = 60, VBYTES = 48 * 1024 * 1024;
 const fmtDur = s => { s = Math.max(0, Math.round(s || 0)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
 function vStatus(v) {
   const w = t();
+  const pro = isPro(S.me);
+  // Free agents: intro shows only on their own page; listing videos stay in the app until they're Pro.
+  if (!pro && v.kind === 'about') return v.on_page ? [w.v_stC, '#1A66FF'] : [w.v_stOff, '#A8A29E'];
+  if (!pro && (v.on_listing || v.on_page)) return [S.lang === 'he' ? 'באפליקציה · עם פרו בעמוד הנכס' : 'In your app · on the listing page with Pro', '#A8A29E'];
   if (v.kind === 'about') { if (!v.on_page) return [w.v_stOff, '#A8A29E']; if (v.home_status === 'approved') return [w.v_stA, '#16A34A']; if (v.home_status === 'review') return [w.v_stIntroR, '#D97706']; if (v.home_status === 'rejected') return [w.v_stR, '#1A66FF']; return [w.v_stC, '#1A66FF']; }
   return v.on_listing || v.on_page ? [w.v_stL, '#1A66FF'] : [w.v_stApp, '#A8A29E'];
 }
@@ -1441,7 +1447,9 @@ function vVidForm(id) {
   if (!id && !S.vd) { setTimeout(() => go('#/videos')); return ''; }
   const D = S.vf ||= ed ? { id, kind: ed.kind, listing_id: ed.listing_id || '', title: ed.title || '', lang: ed.lang || S.lang, show: ed.kind === 'about' || ed.on_listing || ed.on_page } : { lang: S.lang, kind: S.vKind || (S.videos.some(v => v.kind === 'about') ? 'listing' : 'about'), listing_id: '', title: w.v_hiMe((S.me?.name || '').split(' ')[0] || ''), show: true, auto: true };
   const src = ed ? ed.url : S.vd.url, poster = ed ? ed.poster_url : S.vd.poster, x = S.listings.find(l => l.id === D.listing_id);
-  const radio = (on, v, ic, h, sub) => `<button class="vradio" aria-pressed="${on}" data-a="vf-show" data-v="${v}"><span class="rd"></span><span style="display:flex;flex-direction:column;gap:2px;text-align:start"><b>${ic}${esc(h)}</b><small>${esc(sub)}</small></span></button>`;
+  // Listing videos show on Dira Deals only for Pro agents (Yossi 28 Dec). Free agents can still pick it; it shows once they're Pro.
+  const pro = isPro(S.me), proTag = `<span class="pro-t">${esc(w.proT)}</span>`;
+  const radio = (on, v, ic, h, sub, tag = '') => `<button class="vradio" aria-pressed="${on}" data-a="vf-show" data-v="${v}"><span class="rd"></span><span style="display:flex;flex-direction:column;gap:2px;text-align:start"><b>${ic}${esc(h)}${tag}</b><small>${esc(sub)}</small></span></button>`;
   const pickRow = x ? `<button class="prow sel" data-a="vf-pick">${x.main_photo_url || x.photos?.[0] ? `<img src="${esc(x.main_photo_url || x.photos[0])}" alt="">` : `<span class="noph">${IC.img}</span>`}<span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;text-align:start"><b>${esc(addrLine(x))}</b><small>${esc(metaLine(x))}</small></span><span style="color:var(--t3)">▾</span></button>` : `<button class="btn ghost full" style="min-height:52px" data-a="vf-pick">${IC.home}${esc(w.v_pick)}</button>`;
   return backHeader(ed ? w.v_edit : w.v_new, '#/videos') + `<main style="padding-bottom:170px">
   <div style="display:flex;justify-content:center"><video class="vprev" src="${esc(src)}" ${poster ? `poster="${esc(poster)}"` : ''} controls playsinline preload="metadata"></video></div>
@@ -1450,7 +1458,7 @@ function vVidForm(id) {
   ${D.kind === 'listing' ? pickRow : `<p class="help" style="margin:0">${esc(w.v_intro)}</p>`}
   <label class="fld"><span class="lbl">${esc(w.v_title)}</span><input class="inp" data-a="vf-title" maxlength="70" value="${esc(D.title)}"></label>
   <div class="fld"><span class="lbl">${esc(w.v_lang)}</span><div class="seg" style="grid-template-columns:1fr 1fr 1fr">${[['en', w.v_langs[0]], ['he', w.v_langs[1]], ['both', w.v_langs[2]]].map(([k, l]) => `<button aria-pressed="${D.lang === k}" data-a="vf-lang" data-v="${k}">${esc(l)}</button>`).join('')}</div><p class="help" style="margin:0">${esc(w.v_langP)}</p></div></section>
-  ${D.kind === 'listing' ? `<section class="card" style="padding:16px;display:flex;flex-direction:column;gap:10px"><span class="lbl" style="font-size:15px">${esc(w.v_show)}</span>${radio(D.show, '1', IC.globe, w.v_onL, w.v_onLs)}${radio(!D.show, '0', IC.lock, w.v_app, w.v_apps)}</section>` : ''}
+  ${D.kind === 'listing' ? `<section class="card" style="padding:16px;display:flex;flex-direction:column;gap:10px"><span class="lbl" style="font-size:15px">${esc(w.v_show)}</span>${pro ? radio(D.show, '1', IC.globe, w.v_onL, w.v_onLs) : radio(D.show, '1', IC.globe, w.v_onL, S.lang === 'he' ? 'מופיע ב-Dira Deals עם פרו. עד אז הוא נשמר באפליקציה.' : 'Shows on Dira Deals with Pro. Until then it stays in your app.', proTag)}${radio(!D.show, '0', IC.lock, w.v_app, w.v_apps)}</section>` : ''}
   <p class="help center" style="margin:0">${esc(w.v_shareAll)}</p>
   ${ed ? `<button class="btn soft full" style="min-height:48px;color:var(--red)" data-a="v-del" data-id="${ed.id}">${IC.trash}${esc(w.v_del)}</button>` : ''}
   </main><div class="vbar"><button class="btn pri full" style="min-height:54px;font-size:17px" data-a="vf-save">${esc(ed ? w.v_saveCh : w.v_save)}</button></div>`;
@@ -1536,7 +1544,7 @@ async function vfSave() {
 }
 function vLiveSheet(v, blob) {
   const w = t(); S.vShare = blob ? { v, blob } : { v };
-  sheet(`<div style="display:flex;flex-direction:column;gap:12px;padding:4px 4px 8px"><h2 style="font-size:20px;font-weight:700;color:var(--ink)">${esc(v.on_page ? w.v_live : w.saved)}</h2><p style="font-size:15px;line-height:1.5;color:var(--t2)">${esc(v.home_status === 'review' ? w.v_liveH : v.on_page ? w.v_liveP : w.v_apps)}</p><button class="btn pri full" style="min-height:52px" data-a="v-share" data-id="${v.id}">${IC.share}${esc(w.v_share)}</button><button class="btn soft full" style="min-height:48px" data-a="close-sheet">${esc(w.done)}</button></div>`);
+  sheet(`<div style="display:flex;flex-direction:column;gap:12px;padding:4px 4px 8px"><h2 style="font-size:20px;font-weight:700;color:var(--ink)">${esc(v.on_page ? w.v_live : w.saved)}</h2><p style="font-size:15px;line-height:1.5;color:var(--t2)">${esc(!isPro(S.me) ? (v.kind === 'about' ? (S.lang === 'he' ? 'הסרטון בעמוד שלכם עכשיו. עם פרו הוא מופיע גם בדף הבית.' : 'It is on your page now. With Pro it also plays on the Dira Deals home page.') : (S.lang === 'he' ? 'נשמר באפליקציה. עם פרו הוא מופיע בעמוד הנכס ב-Dira Deals.' : 'Saved in your app. With Pro it shows on the listing page on Dira Deals.')) : v.home_status === 'review' ? w.v_liveH : v.on_page ? w.v_liveP : w.v_apps)}</p><button class="btn pri full" style="min-height:52px" data-a="v-share" data-id="${v.id}">${IC.share}${esc(w.v_share)}</button><button class="btn soft full" style="min-height:48px" data-a="close-sheet">${esc(w.done)}</button></div>`);
 }
 async function vShare(id) {
   const v = S.videos.find(x => x.id === id); if (!v) return; const u = `${CFG.site}/${S.lang}/agent/${S.me.slug}?v=${v.id}`;
