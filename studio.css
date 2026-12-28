@@ -914,3 +914,11 @@ html[dir=rtl] .pid .plink{padding:0 68px 0 0}
 
 /* Header: logo at the start, avatar at the end (the Dira Deals link moved to the sidebar only) */
 header.top .row .wm{margin-inline-end:auto}
+
+/* r19: page strength lives at the top of the Your page card; each row shows a check or what's missing */
+.pshd2{display:flex;align-items:center;gap:14px;padding:16px;border-bottom:1px solid var(--line)}
+.pshd2 .psring{width:52px;height:52px;flex:none}
+.pshd2 span{display:flex;flex-direction:column;gap:2px;min-width:0}
+.pshd2 b{font-size:16px;font-weight:600;color:var(--ink)}
+.pshd2 small{font-size:13.5px;color:var(--t3);line-height:1.35}
+.pval.pok{color:var(--green,#16A34A);font-weight:700;font-size:16px}

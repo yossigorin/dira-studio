@@ -752,6 +752,7 @@ function strengthItems(m) {
     [live >= 3, he ? '3 נכסים לפחות באתר' : 'At least 3 listings live', he ? 'כל נכס הוא עוד עמוד עם השם שלכם.' : 'Every listing is one more page with your name.', 'go-listings'],
   ];
 }
+function strengthPct(m) { const it = strengthItems(m); return Math.round(it.filter(x => x[0]).length / it.length * 100); }
 function strengthCard(m) {
   const he = S.lang === 'he', it = strengthItems(m), done = it.filter(x => x[0]).length, pct = Math.round(done / it.length * 100);
   const lv = pct < 40 ? (he ? 'בסיסי' : 'Basic') : pct < 70 ? (he ? 'טוב' : 'Good') : pct < 100 ? (he ? 'חזק' : 'Strong') : (he ? 'מלא' : 'Complete');
@@ -793,18 +794,24 @@ function linkSheet() {
 function vProfile() {
   const w = t(), m = S.me || {}, he = S.lang === 'he', go = `<span class="pgo">${he ? '‹' : '›'}</span>`;
   // One row style for everything that opens a sheet: icon, title, one short status line.
-  const prow = (act, icon, title, val, extra = '', warn = false) => `<button class="mi prow" data-a="${act}"${extra}><span class="pico">${icon}</span><b class="prt1">${esc(title)}</b>${val ? `<span class="pval${warn ? ' pwarn' : ''}">${esc(val)}</span>` : ''}${go}</button>`;
+  const prow = (act, icon, title, val, extra = '', warn = false) => `<button class="mi prow" data-a="${act}"${extra}><span class="pico">${icon}</span><b class="prt1">${esc(title)}</b>${val ? `<span class="pval${warn ? ' pwarn' : val === '\u2713' ? ' pok' : ''}">${esc(val)}</span>` : ''}${go}</button>`;
+  const it = strengthItems(m), pct = strengthPct(m), lv = pct < 40 ? (he ? 'בסיסי' : 'Basic') : pct < 70 ? (he ? 'טוב' : 'Good') : pct < 100 ? (he ? 'חזק' : 'Strong') : (he ? 'מלא' : 'Complete');
+  const NA = he ? 'לא נוסף' : 'Not added', DONE = '\u2713', st = (x) => x || DONE;
+  const basicsLeft = [it[0], it[1], it[2]].filter(x => !x[0]).length, linksLeft = [it[3], it[4], it[5]].filter(x => !x[0]).length, aboutOk = it[6][0];
+  const live = (S.listings || []).filter(x => !x.is_draft && x.publish !== false && x.status === 'active').length;
   const iv = (S.videos || []).find(v => v.kind === 'about'), nSoc = SOC.filter(k => (m[k] || '').trim()).length, sp = m.specialties || [], qn = (m.qa || []).filter(Boolean).length;
   const plk = m.post_link || 'dd', plTxt = plk === 'web' ? (he ? 'האתר שלי' : 'My website') : plk === 'none' ? (he ? 'בלי' : 'None') : (he ? 'עמוד Dira Deals' : 'Dira Deals page');
   return header() + `<main><div class="ptitle"><h1>${esc(w.prof_h)}</h1></div>
   <section class="card pid"><div class="pidtop"><span class="ava" style="width:56px;height:56px">${m.headshot_url ? `<img src="${esc(m.headshot_url)}" alt="">` : IC.user}</span><div class="pidt"><b>${esc(m.name || '')}</b><span>${esc(m.office || '')}</span></div>
   <div class="pacts"><button class="picb" data-a="edit-details" aria-label="${esc(w.edit)}">${IC.edit}</button><button class="picb pri" data-a="share-page" aria-label="${esc(w.share)}">${IC.share}</button></div></div>
   <button class="plink" data-a="view-page"><span dir="ltr">diradeals.com/${esc(m.slug || '')}</span><i aria-hidden="true">${he ? '↖' : '↗'}</i></button></section>
-  ${strengthCard(m)}
   <section class="pgrp"><span class="sec-h">${esc(he ? 'העמוד שלכם' : 'Your page')}</span><div class="card plist">
-  ${prow('p-intro', IC.vcam, w.v_inRow, iv ? vStatus(iv)[0] : (he ? 'לא נוסף' : 'Not added'), '', !iv)}
-  ${prow('ab-open', I('<path d="M4 5h16v11H8l-4 4z"/><path d="M8 9h8M8 12h5"/>'), he ? 'קצת עליכם' : 'About you', sp.length || qn ? (he ? `${qn} מתוך 3 תשובות` : `${qn} of 3 answers`) : (he ? 'לא נוסף' : 'Not added'), '', !(sp.length || qn))}
-  ${prow('soc-open', I('<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/>'), he ? 'אתר ורשתות' : 'Website and social links', nSoc ? String(nSoc) : (he ? 'לא נוסף' : 'Not added'), '', !nSoc)}
+  <div class="pshd2"><svg class="psring" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="24" fill="none" stroke="#EEF0F4" stroke-width="6"/><circle cx="28" cy="28" r="24" fill="none" stroke="url(#psg)" stroke-width="6" stroke-linecap="round" stroke-dasharray="${2 * Math.PI * 24}" stroke-dashoffset="${2 * Math.PI * 24 * (1 - pct / 100)}" transform="rotate(-90 28 28)"/><defs><linearGradient id="psg" x1="0" x2="1"><stop offset="0" stop-color="#1A66FF"/><stop offset="1" stop-color="#7C3AED"/></linearGradient></defs><text x="28" y="32.5" text-anchor="middle" font-size="13" font-weight="700" fill="#1C1917">${pct}%</text></svg><span><b>${esc(he ? 'עוצמת העמוד' : 'Page strength')}: ${esc(lv)}</b><small>${esc(he ? 'עמוד מלא עוזר לקונים, לגוגל ול-AI להכיר אתכם.' : 'A full page helps buyers, Google and AI get to know you.')}</small></span></div>
+  ${prow('edit-details', I('<circle cx="12" cy="8" r="4"/><path d="M4 21c1.2-4 4.4-6 8-6s6.8 2 8 6"/>'), he ? 'תמונה, ביו ושפות' : 'Photo, bio and languages', st(basicsLeft ? (he ? `${basicsLeft} חסרים` : `${basicsLeft} missing`) : ''), '', !!basicsLeft)}
+  ${prow('ab-open', I('<path d="M4 5h16v11H8l-4 4z"/><path d="M8 9h8M8 12h5"/>'), he ? 'קצת עליכם' : 'About you', st(aboutOk ? '' : (sp.length || qn ? (he ? `${qn} מתוך 3 תשובות` : `${qn} of 3 answers`) : NA)), '', !aboutOk)}
+  ${prow('soc-open', I('<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/>'), he ? 'אתר ורשתות' : 'Website and socials', st(linksLeft === 3 ? NA : linksLeft ? (he ? `${linksLeft} חסרים` : `${linksLeft} missing`) : ''), '', !!linksLeft)}
+  ${prow('p-intro', IC.vcam, w.v_inRow, st(iv ? '' : NA), '', !iv)}
+  ${prow('go-listings', I('<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>'), he ? 'נכסים באתר' : 'Listings live', st(live >= 3 ? '' : (he ? `${live} מתוך 3` : `${live} of 3`)), '', live < 3)}
   ${prow('lb-open', IC.link, he ? 'קישור חזרה לעמוד שלכם' : 'Link back to your page', '')}
   </div></section>
 
