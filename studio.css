@@ -953,3 +953,33 @@ button.pshd2>span{flex:1}
 .pbt2 button svg{width:17px;height:17px}
 .pbt2 button:hover{background:#E9E7E4}
 button.pshd2>span.pgo,.pshd2 .pgo{flex:none;margin-inline-start:auto}
+
+/* Profile r23 (28 Dec): simpler page, bigger settings-style rows like WhatsApp */
+.pid3{display:flex;flex-direction:column;align-items:center;text-align:center;padding:4px 0 6px}
+.pid3a{display:flex;flex-direction:column;align-items:center;border:0;background:none;font:inherit;cursor:pointer;padding:0}
+.pid3a .ava{margin-bottom:12px}
+.plrow{display:inline-flex;align-items:center;gap:6px;margin-top:4px}
+.plrow .plink2{margin-top:0}
+.plsh{width:36px;height:36px;border:0;background:none;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;color:var(--blue);cursor:pointer}
+.plsh svg{width:19px;height:19px}.plsh:hover{background:#EEF3FF}
+.pstr{display:flex;align-items:center;gap:14px;width:100%;padding:16px;font:inherit;text-align:start;cursor:pointer}
+.pstr .psring{width:56px;height:56px;flex:none}
+.pstr-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.pstr-t b{font-size:17px;font-weight:600;color:var(--ink)}
+.pstr-t small{font-size:15px;color:var(--t3);line-height:1.4}
+.pstr-t em{font-style:normal;color:#B45309}
+.pstr .pgo{flex:none}
+.sec-h{font-size:15px;font-weight:600;color:var(--t3);padding-inline-start:4px}
+.prt1{font-size:17px;font-weight:400}
+.pval{font-size:16px}
+.prow{min-height:56px}
+.fmiss{font-size:13px;font-weight:600;color:#B45309;margin-inline-start:8px}
+a.prow{text-decoration:none;color:var(--ink)}
+
+/* Page strength like Google Business Profile: score, one line, then action chips for what's missing */
+.pstrc{padding:0;overflow:hidden}
+.pstrc .pstr{border:0;background:none}
+.pstr-c{display:flex;flex-wrap:wrap;gap:8px;padding:0 16px 16px}
+.pstr-c .btn{border-radius:999px;gap:6px;font-weight:500;color:var(--ink)}
+.pstr-c .btn svg{width:16px;height:16px;color:var(--blue)}
+.plist>.mi{border-top:0}
