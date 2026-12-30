@@ -1182,3 +1182,6 @@ main.artm{display:flex;flex-direction:column;gap:16px}
 main:has(>.bempty){display:flex;flex-direction:column;min-height:calc(100dvh - 64px - 84px - env(safe-area-inset-bottom))}
 main:has(>.bempty)>.bempty{flex:1;justify-content:center;margin:0 auto;padding-bottom:48px}
 @media (min-width:1100px){main:has(>.bempty){min-height:calc(100dvh - 80px)}}
+
+/* Owner listings to approve (31 Dec) */
+.ownl{display:flex;gap:6px;overflow-x:auto}.ownl img{width:92px;height:70px;border-radius:8px;object-fit:cover;display:block}
