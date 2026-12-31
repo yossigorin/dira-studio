@@ -436,18 +436,19 @@ function ddSwitch(btn, cur, studioHref, dealsHref, he) {
     + item('deals', dealsHref, '#1C1917', 'Dira Deals', he ? 'אתר הנכסים' : 'The listings website')
     + item('studio', studioHref, '#1A66FF', 'Dira Studio', he ? 'הנכסים, הפוסטים והלידים שלכם' : 'Your listings, posts and leads'); // fixed order, Dira Deals first (1 Jan)
   document.body.appendChild(m);
-  var r = btn.getBoundingClientRect(); m.style.top = Math.round(r.bottom + 8) + 'px';
+  var r = (btn.closest('.swwrap') || btn).getBoundingClientRect(); m.style.top = Math.round(r.bottom + 8) + 'px';
   var mw = m.offsetWidth, x = he ? r.right - mw : r.left; x = Math.min(Math.max(12, x), innerWidth - mw - 12); m.style.left = Math.round(x) + 'px';
   btn.setAttribute('aria-expanded', 'true');
   var close = function () { m.remove(); btn.setAttribute('aria-expanded', 'false'); document.removeEventListener('click', away, true); document.removeEventListener('keydown', esc); removeEventListener('scroll', close); removeEventListener('resize', close); };
   var away = function (e) { if (!m.contains(e.target) && !btn.contains(e.target)) close(); };
   var esc = function (e) { if (e.key === 'Escape') { close(); btn.focus(); } };
-  m.addEventListener('click', function (e) { var a = e.target.closest('a'); if (a && a.classList.contains('on')) { e.preventDefault(); } close(); });
+  m.addEventListener('click', function () { close(); }); // the ticked app also goes to its home page
   setTimeout(function () { document.addEventListener('click', away, true); document.addEventListener('keydown', esc); addEventListener('scroll', close, { passive: true }); addEventListener('resize', close); }, 0);
   var f = m.querySelector('.swa:not(.on)'); if (f && btn.matches(':focus-visible')) f.focus();
 }
 const SWCHEV = '<svg class="swchev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
-const swBtn = (cls) => `<button type="button" class="${cls} wmsw" data-sw aria-haspopup="menu" aria-expanded="false" aria-label="${S.lang === 'he' ? 'Dira Studio, מעבר בין Studio לאתר' : 'Dira Studio, switch between Studio and the website'}">${WM}${SWCHEV}</button>`;
+// Logo = home link; the arrow beside it opens the switcher (1 Jan: Yossi lost the way home when the whole logo opened the menu).
+const swBtn = (cls) => `<span class="swwrap ${cls}w"><a class="${cls}" href="#/listings" aria-label="Dira Studio">${WM}</a><button type="button" class="swbtn" data-sw aria-haspopup="menu" aria-expanded="false" aria-label="${S.lang === 'he' ? 'מעבר בין Dira Deals ל-Dira Studio' : 'Switch between Dira Deals and Dira Studio'}">${SWCHEV}</button></span>`;
 const header = () => actBar() + `<header class="top"><div class="row">${swBtn('wm')}<a class="ava${location.hash.startsWith('#/profile') && false ? ' on' : ''}${adminCount() ? ' dot' : ''}" href="#/profile" aria-label="${esc(t().profile)}" ${location.hash.startsWith('#/profile') ? 'aria-current="page"' : ''}>${S.me?.headshot_url ? `<img src="${esc(S.me.headshot_url)}" alt="">` : IC.user}${adminCount() ? '<i class="adot" aria-hidden="true"></i>' : ''}</a></div></header>${S.me?.suspended ? `<div class="suspbar">${esc(t().suspNote)}</div>` : ''}${proBar()}`;
 const adminCount = () => S.admin && S.aq ? (S.aq.flags || []).length + (S.aq.reports || []).length + (S.aq.owners || []).length + (S.ar?.unanswered || []).length + (S.ar?.mail_fails || []).length + (S.queue || []).length : 0;
 const NAVB = /[?&]navb\b/.test(location.search);
