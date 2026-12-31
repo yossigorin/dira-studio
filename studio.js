@@ -55,7 +55,7 @@ const W = {
     v_prep: 'Preparing your video…', v_upping: 'Uploading…', v_live: 'Your video is live', v_liveP: 'It is on your Dira Deals page now.', v_liveH: 'It is on your page now. The home page shows it after a quick check.',
     v_share: 'Share video', v_watch: 'Watch', v_editD: 'Edit details', v_del: 'Delete video', v_delQ: 'Delete this video? It comes off Dira Deals too.', v_hiMe: n => `Hi, I'm ${n}`,
     v_rev: 'Waiting for your review', v_revP: 'Home page requests from agents.', v_ok: 'Approve', v_no: 'Not now', v_flip: 'Flip camera', v_stop: 'Stop', v_start: 'Start recording', v_retake: 'Retake',
-    m_search: 'Search address or neighborhood', m_attn: 'Needs attention', m_noPh: 'No photos yet', m_noPost: d => `No post in ${d} days`, m_noPostEver: 'No post yet', m_none: 'Nothing matches. Try another search.',
+    m_search: 'Search address or neighborhood', m_attn: 'Needs attention', m_noPh: 'No photos yet', m_noPost: d => `No post in ${d} days`, m_noPostEver: 'You haven\'t posted this yet', m_none: 'Nothing matches. Try another search.',
     my_h: 'My listings', my_p: 'Your homes on Dira Deals. Buyers find them and contact you directly.', addShort: 'Add', last7: 'Last 7 days', add: 'Add a listing', week: 'Your stats · last 7 days', views: 'Views', calls: 'Calls', wa: 'WhatsApp',
     nListings: n => n === 1 ? '1 listing' : n + ' listings', allAreas: 'All areas', newest: 'Newest first', oldest: 'Oldest first', priceHi: 'Highest price', priceLo: 'Lowest price',
     m_hide: 'Hide from Dira Deals', m_hideSub: 'It stays here, but new posts need it on Dira Deals. Show it again any time.', m_show: 'Show on Dira Deals', m_showSub: 'It goes back on the site as it was.', tagHidden: 'Hidden', hidOk: 'Hidden from Dira Deals', shownOk: 'Showing on Dira Deals again', hm_h: 'Hide me from Dira Deals', hm_p: 'Your listings, your page and your videos come off the site, and you can\'t make new posts while hidden. Switch it off any time and everything comes back as it was.', hm_stOff: 'You are showing on Dira Deals', hm_stOn: 'You are hidden from Dira Deals', hm_q: 'Hide you from Dira Deals?', hm_yes: 'Hide me', hm_on: 'You are hidden from Dira Deals. Your listings and page are not showing.', hm_back: 'Show me again', hm_okOn: 'You are hidden from Dira Deals', hm_okOff: 'You are back on Dira Deals', hm_menu: 'Hidden: you are hidden from Dira Deals', hm_menuSub: 'Tap to show yourself and your listings again.', all: 'All', forSale: 'For sale', forRent: 'For rent', sold: 'Sold', rented: 'Rented', published: 'Published', draft: 'Draft',
@@ -123,7 +123,7 @@ const W = {
     v_prep: 'מכינים את הסרטון…', v_upping: 'מעלים…', v_live: 'הסרטון באוויר', v_liveP: 'הוא כבר בעמוד שלכם ב-Dira Deals.', v_liveH: 'הוא כבר בעמוד שלכם. דף הבית יציג אותו אחרי בדיקה קצרה.',
     v_share: 'שיתוף הסרטון', v_watch: 'צפייה', v_editD: 'עריכת פרטים', v_del: 'מחיקת הסרטון', v_delQ: 'למחוק את הסרטון? הוא יוסר גם מ-Dira Deals.', v_hiMe: n => `היי, אני ${n}`,
     v_rev: 'ממתינים לבדיקה שלך', v_revP: 'בקשות של מתווכים להופיע בדף הבית.', v_ok: 'אישור', v_no: 'לא עכשיו', v_flip: 'החלפת מצלמה', v_stop: 'עצירה', v_start: 'התחלת צילום', v_retake: 'צילום מחדש',
-    m_search: 'חיפוש כתובת או שכונה', m_attn: 'דורשים טיפול', m_noPh: 'עדיין אין תמונות', m_noPost: d => `אין פוסט כבר ${d} יום`, m_noPostEver: 'עדיין אין פוסט', m_none: 'לא נמצא. נסו חיפוש אחר.',
+    m_search: 'חיפוש כתובת או שכונה', m_attn: 'דורשים טיפול', m_noPh: 'עדיין אין תמונות', m_noPost: d => `אין פוסט כבר ${d} יום`, m_noPostEver: 'עוד לא פרסמתם פוסט לנכס הזה', m_none: 'לא נמצא. נסו חיפוש אחר.',
     my_h: 'הנכסים שלי', my_p: 'הנכסים שלכם ב-Dira Deals. קונים מוצאים אותם ופונים אליכם ישירות.', addShort: 'הוספה', last7: '7 ימים אחרונים', add: 'הוספת נכס', week: 'הנתונים שלכם · 7 הימים האחרונים', views: 'צפיות', calls: 'שיחות', wa: 'וואטסאפ',
     nListings: n => n === 1 ? 'נכס אחד' : n + ' נכסים', allAreas: 'כל האזורים', newest: 'החדשים קודם', oldest: 'הישנים קודם', priceHi: 'המחיר הגבוה', priceLo: 'המחיר הנמוך',
     m_hide: 'הסתרה מ-Dira Deals', m_hideSub: 'הנכס נשאר כאן, אבל פוסטים חדשים דורשים שיופיע ב-Dira Deals. אפשר להציג שוב בכל זמן.', m_show: 'הצגה ב-Dira Deals', m_showSub: 'הנכס חוזר לאתר כמו שהיה.', tagHidden: 'מוסתר', hidOk: 'הוסתר מ-Dira Deals', shownOk: 'מוצג שוב ב-Dira Deals', hm_h: 'להסתיר אותי מ-Dira Deals', hm_p: 'הנכסים, העמוד והסרטונים שלכם יורדים מהאתר, ובזמן ההסתרה אי אפשר ליצור פוסטים חדשים. מכבים את המתג בכל זמן, והכל חוזר כמו שהיה.', hm_stOff: 'אתם מוצגים ב-Dira Deals', hm_stOn: 'אתם מוסתרים מ-Dira Deals', hm_q: 'להסתיר אתכם מ-Dira Deals?', hm_yes: 'הסתרה', hm_on: 'אתם מוסתרים מ-Dira Deals. הנכסים והעמוד שלכם לא מוצגים.', hm_back: 'החזרה לאתר', hm_okOn: 'אתם מוסתרים מ-Dira Deals', hm_okOff: 'חזרתם ל-Dira Deals', hm_menu: 'מוסתר: אתם מוסתרים מ-Dira Deals', hm_menuSub: 'לחצו כדי להחזיר אתכם ואת הנכסים לאתר.', all: 'הכל', forSale: 'למכירה', forRent: 'להשכרה', sold: 'נמכר', rented: 'הושכר', published: 'פורסם', draft: 'טיוטה',
@@ -522,7 +522,7 @@ function todayCards(live) {
   const out = [];
   if (nb) out.push(tile(nb, he ? (nb === 1 ? 'ליד חדש של קונה' : 'לידים חדשים של קונים') : (nb === 1 ? 'New buyer lead' : 'New buyer leads'), 'data-a="go-buyers"'));
   if (ns) out.push(tile(ns, he ? (ns === 1 ? 'ליד חדש של מוכר' : 'לידים חדשים של מוכרים') : (ns === 1 ? 'New seller lead' : 'New seller leads'), 'data-a="go-sellers"'));
-  if (np) out.push(tile(np, he ? (np === 1 ? 'נכס צריך פוסט חדש' : 'נכסים צריכים פוסט חדש') : (np === 1 ? 'Listing needs a new post' : 'Listings need a new post'), 'data-a="go-attn"'));
+  if (np) out.push(tile(np, he ? (np === 1 ? 'נכס בלי פוסט' : 'נכסים בלי פוסט') : (np === 1 ? 'Listing not posted yet' : 'Listings not posted yet'), 'data-a="go-attn"'));
   if (nph) out.push(tile(nph, he ? (nph === 1 ? 'נכס צריך תמונות' : 'נכסים צריכים תמונות') : (nph === 1 ? 'Listing needs photos' : 'Listings need photos'), 'data-a="go-attn"'));
   return out.length ? `<div class="stts">${out.join('')}</div>` : '';
 }
@@ -557,12 +557,11 @@ function vListings() {
   ${many ? `<div class="crows" style="display:flex;flex-direction:column">${L.map(x => crow(x)).join('')}</div>` : `<div class="lrows" style="display:flex;flex-direction:column;gap:10px">${L.map(x => rowCard(x, st.per[x.id])).join('')}</div>`}</main>` + nav(0);
 }
 // What needs the agent's attention on an active listing: no photos, or no post for two weeks.
+// What needs the agent's attention on an active listing: no photos, or never posted on social (Yossi 31 Dec 22:15: no "days since" rule).
 function attnOf(x) {
   const w = t(); if (x.status !== 'active') return '';
   if (!(x.photos || []).length) return w.m_noPh;
-  const ps = (S.posts || []).filter(p => p.listing_id === x.id).map(p => new Date(p.updated_at || p.created_at).getTime());
-  const last = ps.length ? Math.max(...ps) : new Date(x.published_at || x.created_at).getTime(), d = Math.floor((Date.now() - last) / 864e5);
-  return d >= 14 ? w.m_noPost(d) : '';
+  return (S.posts || []).some(p => p.listing_id === x.id) ? '' : w.m_noPostEver;
 }
 function crow(x) {
   const w = t(), sold = x.status !== 'active', warn = attnOf(x), ph = x.main_photo_url || x.photos?.[0];
