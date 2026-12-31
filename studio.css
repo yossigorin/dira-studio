@@ -1313,3 +1313,11 @@ html,body{background:#F1F0EE}
 .top,.nav{background:#fff}
 .card,.fcard,.stt{box-shadow:none;border-color:#ECEAE6}
 .card.plan.on{box-shadow:none}
+
+/* 31 Dec: full-width dividers between drafts; Drafts row uses a plain icon like the Profile rows */
+.plist>.drow+.drow{border-top:1px solid #ECEAE6}
+.drico{display:flex;color:#57534E;flex:none;width:24px;justify-content:center}
+.drrow .prow{gap:14px;padding:14px 16px !important}
+/* 31 Dec: area and sort pickers on My listings are quiet text with a small chevron, not white boxes */
+main label.btn.sm:has(select){background:transparent !important;border:0 !important;box-shadow:none !important;min-height:32px;padding:0 4px !important;font-size:15px;font-weight:500;color:#57534E;gap:4px}
+main label.btn.sm:has(select) svg{width:15px;height:15px}
