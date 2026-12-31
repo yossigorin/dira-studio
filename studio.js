@@ -966,7 +966,7 @@ function vAdmin() {
 const AW_SVG = '<svg width="18" height="19" viewBox="0 0 28 30" aria-hidden="true"><path d="M14 2.8 23.6 6.2v7.2c0 6.6-4.1 11.5-9.6 14.4C8.5 24.9 4.4 20 4.4 13.4V6.2z" fill="#E9A408"/><path d="M14 8.9l1.75 3.55 3.92.57-2.84 2.77.67 3.9L14 17.85l-3.5 1.84.67-3.9-2.84-2.77 3.92-.57z" fill="#fff"/></svg>';
 const PRO_LEN = he => he ? [['1w', 'שבוע'], ['2w', 'שבועיים'], ['1m', 'חודש'], ['2m', 'חודשיים'], ['3m', '3 חודשים'], ['6m', '6 חודשים'], ['1y', 'שנה'], ['none', 'בלי תאריך סיום']]
   : [['1w', '1 week'], ['2w', '2 weeks'], ['1m', '1 month'], ['2m', '2 months'], ['3m', '3 months'], ['6m', '6 months'], ['1y', '1 year'], ['none', 'No end date']];
-function proUntil(v) { const d = new Date(); if (v === '1w') d.setDate(d.getDate() + 7); else if (v === '2w') d.setDate(d.getDate() + 14); else if (v === '1y') d.setFullYear(d.getFullYear() + 1); else d.setMonth(d.getMonth() + parseInt(v)); return d; }
+function proUntil(v) { const d = new Date(); if (v === '1w') d.setDate(d.getDate() + 7); else if (v === '2w') d.setDate(d.getDate() + 14); else if (v === '1y') d.setFullYear(d.getFullYear() + 1); else { const day = d.getDate(); d.setDate(1); d.setMonth(d.getMonth() + parseInt(v)); d.setDate(Math.min(day, new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate())); } return d; }
 function vAdminAgent(id) {
   const w = t(), d = S.aAgent?.agent?.id === id ? S.aAgent : null;
   if (!d) { db.adminAgent(id).then(r => { S.aAgent = r; render(); }).catch(e => { console.error(e); toast(w.err); }); return backHeader(w.adminH, '#/admin') + `<main></main>` + nav(-1); }
