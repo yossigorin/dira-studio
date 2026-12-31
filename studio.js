@@ -1467,33 +1467,32 @@ function planSheet() {
   sheet(`<h2 style="font-size:22px;font-weight:700;margin:2px 2px 4px;color:var(--ink)">${esc(he ? 'מה כלול בפרו' : "What's in Pro")}</h2>${end ? `<p class="help" style="margin:0 2px 10px">${esc(he ? `פתוח לכם בחינם עד ${fmtDay(end)}.` : `Open to you free until ${fmtDay(end)}.`)}</p>` : ''}<ul class="prolist">${PRO_LIST().map(([a, b]) => `<li>${I('<path d="M20 6 9 17l-5-5"/>', 18)}<span><b>${esc(a)}</b><small>${esc(b)}</small></span></li>`).join('')}</ul><button class="btn soft full" style="min-height:48px;margin-top:6px" data-a="close-sheet">${esc(t().done)}</button>`);
 }
 const SAMPLE_SELL = [
-  { id: 's1', st: 'new', deal: 'sale', type: 'flat', rooms: 4, sqm: 105, floor: 2, street: 'Nahal Dolev', hood: 1, price: 2350000, photo: 'mockimg/p1.jpg', listed: 12, asked: { en: '2 hours ago', he: 'לפני שעתיים' }, off: 1,
-    note: { en: 'We need help with the price and the viewings.', he: 'צריכים עזרה עם המחיר והביקורים.' } },
-  { id: 's2', st: 'offered', deal: 'sale', type: 'cottage', rooms: 6, sqm: 190, floor: null, street: 'Nahal Lachish', hood: 4, price: 3950000, photo: 'mockimg/p4.jpg', listed: 30, asked: { en: 'Yesterday', he: 'אתמול' }, off: 3, mine: { en: '1 hour ago', he: 'לפני שעה' } },
+  { id: 's1', st: 'new', deal: 'sale', type: 'flat', rooms: 4, sqm: 105, floor: 2, street: 'Nahal Dolev', hood: 1, price: 2350000, photo: 'mockimg/p1.jpg', listed: 12, asked: { en: '2 hours ago', he: 'לפני שעתיים' }, off: 1 },
+  { id: 's2', st: 'offered', kind: 'buyer', deal: 'sale', type: 'cottage', rooms: 6, sqm: 190, floor: null, street: 'Nahal Lachish', hood: 4, price: 3950000, photo: 'mockimg/p4.jpg', listed: 30, asked: { en: 'Yesterday', he: 'אתמול' }, off: 3, mine: { en: '1 hour ago', he: 'לפני שעה' } },
   { id: 's3', st: 'chosen', deal: 'sale', type: 'flat', rooms: 3, sqm: 78, floor: 1, street: 'Nahal Sorek', hood: 1, price: 1890000, photo: 'mockimg/p7.jpg', listed: 21, asked: { en: '3 days ago', he: 'לפני 3 ימים' }, off: 2, who: { en: 'Sarah', he: 'שרה' }, phone: '052-555-0134' }
 ];
 S.sell = FAKE ? SAMPLE_SELL : []; S.lt = 'b';
 const SW = () => S.lang === 'he' ? {
-  buyers: 'קונים', sellers: 'מוכרים', byOwner: 'ע״י הבעלים', listed: n => `באתר ${n} ימים`, asked: a => `ביקשו סוכן ${a}`, offered: (n, m) => `${n} מתוך ${m} סוכנים הציעו עזרה`, offer: 'הצעת עזרה',
-  mine: a => `הצעתם עזרה ${a}`, waitOwner: 'מחכים שבעלי הנכס יבחרו.', chosenH: nm => `${nm} בחרה בכם`, chosenP: 'עכשיו יש לכם את הפרטים אחד של השני. כדאי ליצור קשר היום.',
-  emH: 'עוד אין בעלי נכסים שמבקשים עזרה', emP: 'כשבעל נכס באזורים שלכם יבקש סוכן, זה יופיע כאן ונשלח לכם מייל.',
-  lockH: 'לידים של מוכרים הם חלק מפרו', lockP: 'בעלי נכסים באזורים שלכם שמבקשים סוכן שיעזור להם למכור. אתם מציעים עזרה, הם בוחרים סוכן.', lockN: n => n === 1 ? 'בעל נכס אחד באזורים שלכם ביקש עזרה החודש.' : `${n} בעלי נכסים באזורים שלכם ביקשו עזרה החודש.`, lockL: 'מה כלול בפרו',
-  oH: 'הצעת עזרה', oNote: 'הודעה קצרה לבעלי הנכס', oPh: 'לדוגמה: מכרתי 3 דירות ברחוב הזה השנה, ואשמח לעזור לכם עם המחיר.', oHelp: 'בעלי הנכס רואים את השם, התמונה, המשרד וההודעה שלכם. אם יבחרו בכם, תקבלו את מספר הטלפון שלהם.', oGo: 'שליחת ההצעה', oSent: 'נשלח. נעדכן אתכם אם בעלי הנכס יבחרו בכם.',
-  newCard: (n, h) => n === 1 ? `מוכר חדש ב${h}` : `${n} מוכרים חדשים באזורים שלכם`
+  buyers: 'קונים', sellers: 'מוכרים', byOwner: 'פתוחים לסוכנים', listed: n => `באתר ${n} ימים`, asked: a => a, offered: (n, m) => `${n} מתוך ${m} סוכנים פנו`, offer: 'יצירת קשר',
+  mine: a => `פניתם ${a}`, waitOwner: 'בעלי הנכס יחליטו אם לענות.', chosenH: nm => `${nm} ענתה לכם`, chosenP: 'עכשיו יש לכם את הפרטים אחד של השני. כדאי ליצור קשר היום.',
+  emH: 'עוד אין בעלי נכסים שפתוחים לסוכנים', emP: 'כשבעל נכס באזורים שלכם יסמן שהוא פתוח לשמוע מסוכנים, זה יופיע כאן ונשלח לכם מייל.',
+  lockH: 'לידים של מוכרים הם חלק מפרו', lockP: 'בעלי נכסים שמוכרים לבד באזורים שלכם ופתוחים לשמוע מסוכנים. יש לכם קונה, או שאתם יכולים לעזור? פונים אליהם, והם מחליטים אם לענות.', lockN: n => n === 1 ? 'בעל נכס אחד באזורים שלכם פתוח לסוכנים.' : `${n} בעלי נכסים באזורים שלכם פתוחים לסוכנים.`, lockL: 'מה כלול בפרו',
+  oH: 'יצירת קשר עם בעלי הנכס', oWhy: 'למה אתם פונים?', oBuyer: 'יש לי קונה לנכס הזה', oHelp2: 'אני יכול/ה לעזור למכור', oNote: 'הודעה קצרה', oPh: 'לדוגמה: יש לי משפחה שמחפשת בדיוק 4 חדרים באזור, ואשמח להראות להם את הנכס.', oHelp: 'בעלי הנכס רואים את השם, התמונה, המשרד וההודעה שלכם. אם יענו לכם, תקבלו את מספר הטלפון שלהם.', oGo: 'שליחה', oSent: 'נשלח. נעדכן אתכם אם בעלי הנכס יענו.', kBuyer: 'יש לי קונה', kHelp: 'אני יכול/ה לעזור למכור',
+  newCard: (n, h) => n === 1 ? `בעל נכס ב${h} פתוח לסוכנים` : `${n} בעלי נכסים חדשים פתוחים לסוכנים`
 } : {
-  buyers: 'Buyers', sellers: 'Sellers', byOwner: 'By the owner', listed: n => `Listed ${n} days ago`, asked: a => `Asked for an agent ${a.toLowerCase()}`, offered: (n, m) => `${n} of ${m} agents offered to help`, offer: 'Offer to help',
-  mine: a => `You offered to help ${a.toLowerCase()}`, waitOwner: 'Waiting for the owner to choose.', chosenH: nm => `${nm} chose you`, chosenP: "You now have each other's details. Reach out today.",
-  emH: 'No homeowners asking for help yet', emP: 'When a homeowner in your areas asks for an agent, it shows up here and we email you.',
-  lockH: 'Seller leads are part of Pro', lockP: 'Homeowners in your areas who want an agent to help them sell. You offer to help, they choose an agent.', lockN: n => n === 1 ? '1 homeowner in your areas asked for help this month.' : `${n} homeowners in your areas asked for help this month.`, lockL: 'See what Pro includes',
-  oH: 'Offer to help', oNote: 'A short note to the owner', oPh: 'e.g. I sold 3 homes on this street this year and would be glad to help with the price.', oHelp: 'The owner sees your name, photo, office and note. If they choose you, you get their phone number.', oGo: 'Send offer', oSent: "Sent. We'll tell you if the owner chooses you.",
-  newCard: (n, h) => n === 1 ? `New seller in ${h}` : `${n} new sellers in your areas`
+  buyers: 'Buyers', sellers: 'Sellers', byOwner: 'Open to agents', listed: n => `Listed ${n} days ago`, asked: a => a, offered: (n, m) => `${n} of ${m} agents got in touch`, offer: 'Get in touch',
+  mine: a => `You got in touch ${a.toLowerCase()}`, waitOwner: 'The owner decides whether to reply.', chosenH: nm => `${nm} replied to you`, chosenP: "You now have each other's details. Reach out today.",
+  emH: 'No homeowners open to agents yet', emP: 'When a homeowner in your areas says they are open to hearing from agents, it shows up here and we email you.',
+  lockH: 'Seller leads are part of Pro', lockP: 'Homeowners selling on their own in your areas who are open to hearing from agents. Have a buyer, or can you help? Get in touch, and they decide whether to reply.', lockN: n => n === 1 ? '1 homeowner in your areas is open to agents.' : `${n} homeowners in your areas are open to agents.`, lockL: 'See what Pro includes',
+  oH: 'Get in touch with the owner', oWhy: 'Why are you getting in touch?', oBuyer: 'I have a buyer for this home', oHelp2: 'I can help you sell', oNote: 'A short note', oPh: 'e.g. I have a family looking for exactly 4 rooms in this area and would like to show them your home.', oHelp: 'The owner sees your name, photo, office and note. If they reply, you get their phone number.', oGo: 'Send', oSent: "Sent. We'll tell you if the owner replies.", kBuyer: 'I have a buyer', kHelp: 'I can help sell',
+  newCard: (n, h) => n === 1 ? `Homeowner in ${h} open to agents` : `${n} new homeowners open to agents`
 };
 function sellCard(r) {
   const b = SW(), L = S.lang === 'he' ? 'he' : 'en', w = t();
   const meta = [r.rooms ? (S.lang === 'he' ? `${r.rooms} חדרים` : `${r.rooms} rooms`) : '', r.sqm ? `${r.sqm} m²` : '', r.floor != null ? (S.lang === 'he' ? `קומה ${r.floor}` : `Floor ${r.floor}`) : ''].filter(Boolean).join(' · ');
   const waNum = String(r.phone || '').replace(/\D/g, '').replace(/^0/, '972');
   const foot = r.st === 'chosen' ? `<div class="bint"><div class="bint-h">${I('<path d="M20 6 9 17l-5-5"/>', 18)}<b>${esc(b.chosenH(r.who[L]))}</b></div><p>${esc(b.chosenP)}</p><div class="bint-c"><span class="bph" dir="ltr">${esc(r.phone)}</span><span style="display:flex;gap:8px"><a class="btn sm bwa" href="https://wa.me/${waNum}" target="_blank" rel="noopener">${esc(bw().wa)}</a><a class="btn ghost sm" href="tel:${esc(r.phone.replace(/[^\d+]/g, ''))}">${esc(bw().call)}</a></span></div></div>`
-    : r.st === 'offered' ? `<div class="bfoot"><span class="bsent">${I('<path d="M20 6 9 17l-5-5"/>', 16)}${esc(b.mine(r.mine[L]))}</span><span class="help" style="font-size:14px">${esc(b.waitOwner)}</span></div>`
+    : r.st === 'offered' ? `<div class="bfoot"><span class="bsent">${I('<path d="M20 6 9 17l-5-5"/>', 16)}${esc(b.mine(r.mine[L]))} · ${esc(r.kind === 'help' ? b.kHelp : b.kBuyer)}</span><span class="help" style="font-size:14px">${esc(b.waitOwner)}</span></div>`
     : `<div class="bfoot row"><span class="help" style="font-size:14px">${esc(b.offered(r.off, 5))}</span><button class="btn pri sm" data-a="s-offer" data-id="${r.id}">${esc(b.offer)}</button></div>`;
   return `<article class="card breq scard${r.st === 'new' ? ' isnew' : ''}">
     <div class="bh"><span class="spill sown">${esc(b.byOwner)}</span>${r.st === 'new' ? `<span class="spill new">${esc(bw().isNew)}</span>` : ''}<span class="bago">${esc(b.asked(r.asked[L]))}</span></div>
@@ -1503,6 +1502,7 @@ function sellCard(r) {
 function sellOfferSheet(id) {
   const b = SW(), r = S.sell.find(x => x.id === id); if (!r) return;
   sheet(`<h2 style="font-size:20px;font-weight:700;margin:2px 2px 8px;color:var(--ink)">${esc(b.oH)}</h2><div class="shome" style="margin:0 2px 10px"><img src="${esc(r.photo)}" alt=""><span><b class="price" dir="ltr">${esc(fmtIls(r.price))}</b><span class="saddr">${esc(r.street)}, ${esc(hoodN(r.hood) || '')}</span></span></div>
+  <span class="sec-h" style="margin:2px 2px 0">${esc(b.oWhy)}</span><div class="propt" style="margin:6px 0 12px">${[['buyer', b.oBuyer], ['help', b.oHelp2]].map(([v, l], i) => `<label class="radio"><input type="radio" name="skind" value="${v}" ${i ? '' : 'checked'}><span><b>${esc(l)}</b></span></label>`).join('')}</div>
   <label class="fl"><span class="sec-h">${esc(b.oNote)}</span><textarea class="inp" id="snote" rows="3" maxlength="300" placeholder="${esc(b.oPh)}" style="width:100%;padding:10px 12px;font:inherit;font-size:16px;border-radius:10px;border:1px solid var(--line);margin-top:6px;resize:none"></textarea></label>
   <button class="btn pri big full" style="margin-top:10px" data-a="s-go" data-id="${r.id}">${esc(b.oGo)}</button><p class="help center" style="font-size:14px;margin:4px 8px">${esc(b.oHelp)}</p>`);
 }
@@ -2423,7 +2423,7 @@ document.addEventListener('click', async e => {
     'ad-remind': async () => { try { await db.adminReqAct('remind', +id); S.ar = await db.adminRequests() ?? S.ar; render(); toast(S.lang === 'he' ? 'התזכורת נשלחה' : 'Reminder sent'); } catch (e) { console.error(e); toast(t().err); } },
     'ad-mdis': async () => { try { await db.adminReqAct('dismiss_mail', +id); if (S.ar) S.ar.mail_fails = (S.ar.mail_fails || []).filter(m => m.id !== +id); render(); } catch (e) { console.error(e); toast(t().err); } },
     'l-tab': () => { S.lt = el.dataset.v; render(); }, 'go-sellers': () => { S.lt = 's'; go('#/buyers'); }, 'plan-sheet': () => planSheet(),
-    's-offer': () => sellOfferSheet(id), 's-go': () => { const r = S.sell.find(x => x.id === id); if (r) { r.st = 'offered'; r.off = (r.off || 0) + 1; r.mine = { en: 'Just now', he: 'עכשיו' }; } closeSheet(); render(); toast(SW().oSent); },
+    's-offer': () => sellOfferSheet(id), 's-go': () => { const r = S.sell.find(x => x.id === id); if (r) { r.st = 'offered'; r.kind = (document.querySelector('input[name=skind]:checked') || {}).value || 'buyer'; r.off = (r.off || 0) + 1; r.mine = { en: 'Just now', he: 'עכשיו' }; } closeSheet(); render(); toast(SW().oSent); },
     'ad-pro': () => { const he = S.lang === 'he', a = S.aAgent?.agent || {}, d3 = new Date(); d3.setMonth(d3.getMonth() + 3); const iso = x => x.toISOString().slice(0, 10), cur = a.plan === 'member' && a.plan_until ? a.plan_until.slice(0, 10) : iso(d3);
       sheet(`<h2 style="font-size:20px;font-weight:700;margin:2px 2px 4px;color:var(--ink)">${esc(he ? 'מתן פרו ל' + (a.name || '') : 'Give Pro to ' + (a.name || ''))}</h2><p class="help" style="margin:0 2px 12px">${esc(he ? 'בחרו עד מתי. אפשר תמיד להאריך או להסיר.' : 'Choose until when. You can always extend it or remove it.')}</p>
       <div class="propt">${[['3', he ? '3 חודשים' : '3 months', fmtDay(iso(d3))], ['date', he ? 'עד תאריך' : 'Until a date', ''], ['none', he ? 'בלי תאריך סיום' : 'No end date', he ? 'עד שתסירו' : 'Until you remove it']].map(([v, l, sub], i) => `<label class="radio"><input type="radio" name="prop" value="${v}" ${i === (a.plan === 'member' && a.plan_until ? 1 : 0) ? 'checked' : ''}><span><b>${esc(l)}</b>${sub ? `<small>${esc(sub)}</small>` : ''}</span></label>`).join('')}
