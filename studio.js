@@ -1548,7 +1548,7 @@ function vBuyers() {
   const desc = t2 => `<p class="ldesc">${esc(t2)}</p>`;
   if (S.lt === 's') return header() + `<main><div class="ptitle"><h1>${esc(b.h)}</h1></div>${lt}${desc(he0 ? 'בעלי נכסים באזורים שלכם שפתוחים לסוכן. פנו אליהם כדי לעזור להם למכור.' : 'Homeowners in your areas who are open to an agent. Get in touch to help them sell.')}${vSellers()}</main>` + nav(3);
   return header() + `<main><div class="ptitle"><h1>${esc(b.h)}</h1></div>${lt}${desc(he0 ? 'קונים באזורים שלכם שמחפשים נכס. שלחו להם נכסים שלכם שמתאימים.' : 'Buyers in your areas looking for a home. Send them your listings that match.')}
-  ${fx ? `<div class="bforbar"><span>${esc(he0 ? 'מתאימים לנכס: ' : 'Matching ')}<bdi>${esc(addrLine(fx))}</bdi></span><button data-a="b-for-x" aria-label="${esc(he0 ? 'ניקוי' : 'Clear')}">${I('<path d="M18 6 6 18M6 6l12 12"/>', 16)}</button></div>` : ''}
+  ${fx ? `<div class="bforbar"><span>${esc(he0 ? 'קונים שמחפשים נכס כמו ' : 'Buyers looking for a home like ')}<bdi>${esc(addrLine(fx))}</bdi></span><button data-a="b-for-x">${esc(he0 ? 'הצגת כולם' : 'Show all')}</button></div>` : ''}
   ${R.length && !fx ? `<div class="chips scroll">${chip('all', b.all + ' ' + R.length)}${chip('new', b.fNew + ' ' + n('new'))}${chip('sent', b.fSent + ' ' + n('sent'))}${chip('int', b.fInt + ' ' + n('int'))}</div>` : ''}
   ${R.length ? `<div class="breqs">${L.length ? L.map(reqCard).join('') : `<p class="help" style="text-align:center;padding:16px 0">${esc(b.empty)}</p>`}</div>` : `<div class="bempty"><span class="dmk"></span><h2>${esc(b.emH)}</h2></div>`}</main>` + nav(3);
 }
@@ -2062,12 +2062,12 @@ function menu(id) {
   const sold = x.status !== 'active';
   sheet(`<div style="display:flex;align-items:center;gap:14px;padding:6px 6px 14px;border-bottom:1px solid #F0EEEA">${x.photos?.[0] ? `<img src="${esc(x.photos[0])}" alt="" style="width:96px;height:72px;border-radius:10px;object-fit:cover;flex:none">` : ''}<div style="display:flex;flex-direction:column;gap:3px;min-width:0"><b class="price" style="font-size:20px">${esc(fmtPrice(x))}</b><span class="addr" dir="auto">${esc(addrLine(x))}</span><span class="meta">${esc(metaLine(x))}</span></div></div>
   <button class="mi" data-a="m-edit" data-id="${id}">${IC.edit}${esc(w.m_edit)}</button>
-  <a class="mi" href="#/post/${id}" data-a="close-sheet-go">${IC.post}<span>${esc(w.m_post)}<small>${esc(w.m_postSub)}</small></span></a>
-  ${(() => { const m = bFor(x), he = S.lang === 'he'; return m.length ? `<button class="mi" data-a="b-for" data-id="${id}">${IC.users || IC.eye}<span>${esc(he ? `קונים שמחפשים נכס כזה (${m.length})` : `Buyers looking for this (${m.length})`)}<small>${esc(he ? 'בקשות Dira Match באזורים שלכם שמתאימות לנכס' : 'Dira Match requests in your areas that match this home')}</small></span></button>` : ''; })()}
+  <a class="mi" href="#/post/${id}" data-a="close-sheet-go">${IC.post}<span>${esc(w.m_post)}</span></a>
+  ${(() => { const m = bFor(x), he = S.lang === 'he'; return m.length ? `<button class="mi" data-a="b-for" data-id="${id}">${IC.users || IC.eye}<span>${esc(he ? `קונים שמחפשים נכס כזה (${m.length})` : `Buyers looking for this (${m.length})`)}</span></button>` : ''; })()}
   <button class="mi" data-a="view" data-id="${id}">${IC.eye}${esc(w.m_view)}</button>
   <button class="mi" data-a="copy" data-id="${id}">${IC.link}${esc(w.m_copy)}</button>
   ${sold ? `<button class="mi" data-a="m-status" data-id="${id}">${IC.undo}<span>${esc(x.deal === 'rent' ? w.m_activeRent : w.m_activeSale)}<small>${esc(x.deal === 'rent' ? w.m_activeSubRent : w.m_activeSub)}</small></span></button>` : `<button class="mi" data-a="m-status" data-id="${id}">${IC.check}${esc(x.deal === 'rent' ? w.m_rented : w.m_sold)}</button>`}
-  ${S.me?.hidden ? `<button class="mi" data-a="hm-off">${IC.eyeOff}<span>${esc(w.hm_menu)}<small>${esc(w.hm_menuSub)}</small></span></button>` : x.publish === false ? `<button class="mi" data-a="m-show" data-id="${id}">${IC.eye}<span>${esc(w.m_show)}<small>${esc(w.m_showSub)}</small></span></button>` : `<button class="mi" data-a="m-hide" data-id="${id}">${IC.eyeOff}<span>${esc(w.m_hide)}<small>${esc(w.m_hideSub)}</small></span></button>`}
+  ${S.me?.hidden ? `<button class="mi" data-a="hm-off">${IC.eyeOff}<span>${esc(w.hm_menu)}<small>${esc(w.hm_menuSub)}</small></span></button>` : x.publish === false ? `<button class="mi" data-a="m-show" data-id="${id}">${IC.eye}<span>${esc(w.m_show)}<small>${esc(w.m_showSub)}</small></span></button>` : `<button class="mi" data-a="m-hide" data-id="${id}">${IC.eyeOff}<span>${esc(w.m_hide)}</span></button>`}
   <button class="mi danger" data-a="m-del" data-id="${id}">${IC.trash}${esc(w.m_del)}</button>
 `);
 }

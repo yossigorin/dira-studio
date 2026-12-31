@@ -1303,3 +1303,5 @@ b,strong{font-weight:600}
 .stt b{font-size:28px;font-weight:600;line-height:1;color:var(--ink)}
 .stt span{font-size:14px;line-height:1.3;color:#57534E}
 @media (max-width:420px){.stts:has(.stt:nth-child(4)){grid-template-columns:1fr 1fr}}
+.bforbar{background:#F1F0EE;border-color:#ECEAE6;color:var(--ink)}
+.bforbar button{font:inherit;font-size:15px;font-weight:500;color:#1A66FF;white-space:nowrap}
