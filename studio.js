@@ -1854,10 +1854,11 @@ function vVideos() {
   const tile = (v, title, sub) => { const [st, c] = vStatus(v); return `<button class="vg2" data-a="v-menu" data-id="${v.id}"><span class="vtile">${v.poster_url ? `<img src="${esc(v.poster_url)}" alt="">` : ''}${play}</span><b dir="auto">${esc(title)}</b><span class="vst"><span class="dot" style="background:${c}"></span>${esc(sub || st)} · ${esc(w.v_views(v.views || 0))}</span></button>`; };
   const homeTitle = v => { const x = S.listings.find(l => l.id === v.listing_id); return x ? addrLine(x) : (v.title || w.v_noL); };
   return header() + `<main class="vpage"><div class="ptitle"><h1>${esc(w.v_h)}</h1></div>
-  <section class="vsec"><h2 class="vh2">${esc(w.v_inH)}</h2>
-  <div class="vgrid2">${intro ? tile(intro, intro.title || w.v_inH) + `<div class="vnote-c"><button class="vlink" data-a="v-rec-intro">${esc(he ? 'צילום סרטון חדש' : 'Record a new one')}</button></div>` : addTile('v-rec-intro', true) + `<div class="vnote-c">${info(w.v_inAddP)}</div>`}</div></section>
+  <section class="vsec"><h2 class="vh2">${esc(w.v_inH)}</h2>${info(w.v_inAddP)}
+  <div class="vgrid2">${intro ? tile(intro, intro.title || w.v_inH) : addTile('v-rec-intro', true)}</div></section>
   <section class="vsec"><h2 class="vh2">${esc(w.v_homeH)}${homes.length ? ` <span class="vcnt">${homes.length}</span>` : ''}</h2>
-  <div class="vgrid2">${addTile('v-rec', false)}${homes.length ? homes.map(v => tile(v, homeTitle(v))).join('') : `<div class="vnote-c">${info(w.v_homeAddP)}</div>`}</div></section>
+  ${info(w.v_homeAddP)}
+  <div class="vgrid2">${addTile('v-rec', false)}${homes.map(v => tile(v, homeTitle(v))).join('')}</div></section>
   </main>` + nav(2);
 }
 function vVidForm(id) {
@@ -1977,7 +1978,7 @@ async function vShare(id) {
 }
 function vMenu(id) {
   const w = t(), v = S.videos.find(x => x.id === id); if (!v) return;
-  sheet(`<div class="menu"><button class="mi" data-a="v-watch" data-url="${esc(v.url)}">${IC.play.replace('#fff', 'currentColor')}<span>${esc(w.v_watch)}</span></button><button class="mi" data-a="v-share" data-id="${id}">${IC.share}<span>${esc(w.v_share)}</span></button><button class="mi" data-a="v-edit" data-id="${id}">${IC.edit}<span>${esc(w.v_editD)}</span></button><button class="mi" data-a="v-del" data-id="${id}" style="color:var(--red)">${IC.trash}<span>${esc(w.v_del)}</span></button></div>`);
+  sheet(`<div class="menu">${v.kind === 'about' ? `<button class="mi" data-a="v-rec-intro">${IC.vcam}<span>${esc(S.lang === 'he' ? 'צילום היכרות חדשה' : 'Record a new intro')}</span></button>` : ''}<button class="mi" data-a="v-watch" data-url="${esc(v.url)}">${IC.play.replace('#fff', 'currentColor')}<span>${esc(w.v_watch)}</span></button><button class="mi" data-a="v-share" data-id="${id}">${IC.share}<span>${esc(w.v_share)}</span></button><button class="mi" data-a="v-edit" data-id="${id}">${IC.edit}<span>${esc(w.v_editD)}</span></button><button class="mi" data-a="v-del" data-id="${id}" style="color:var(--red)">${IC.trash}<span>${esc(w.v_del)}</span></button></div>`);
 }
 function vWatch(url) {
   closeSheet(); const el = document.createElement('div'); el.className = 'vrec'; el.innerHTML = `<video class="cam" src="${esc(url)}" playsinline controls autoplay></video><div class="rtop"><button class="rbtn" data-a="w-x" aria-label="Close">${IC.close}</button></div>`; document.body.appendChild(el); document.body.style.overflow = 'hidden';
@@ -2485,7 +2486,7 @@ document.addEventListener('click', async e => {
     google: async () => { try { await db.google(); } catch { toast(t().err); } },
     resend: async () => { try { await db.sendLink(S.sent); toast(t().sent_h); } catch { toast(t().err); } }, 'other-email': () => { S.sent = null; render(); },
     post: () => {},
-    'v-rec': () => { S.vKind = null; recOpen(); }, 'v-rec-intro': () => { S.vKind = 'about'; recOpen(); }, 'p-intro': () => { const iv = S.videos.find(v => v.kind === 'about'); if (iv) { S.vf = null; go('#/vedit/' + iv.id); } else { S.vKind = 'about'; recOpen(); } }, 'rec-x': () => recClose(), 'rec-go': () => recToggle(), 'rec-flip': () => { if (R?.mr?.state === 'recording') return; recOpen(R?.facing === 'user' ? 'environment' : 'user'); },
+    'v-rec': () => { S.vKind = null; recOpen(); }, 'v-rec-intro': () => { closeSheet(); S.vKind = 'about'; recOpen(); }, 'p-intro': () => { const iv = S.videos.find(v => v.kind === 'about'); if (iv) { S.vf = null; go('#/vedit/' + iv.id); } else { S.vKind = 'about'; recOpen(); } }, 'rec-x': () => recClose(), 'rec-go': () => recToggle(), 'rec-flip': () => { if (R?.mr?.state === 'recording') return; recOpen(R?.facing === 'user' ? 'environment' : 'user'); },
     'w-x': () => { document.querySelectorAll('.vrec').forEach(x => x.remove()); document.body.style.overflow = ''; },
     'v-menu': () => vMenu(id), 'v-watch': () => vWatch(el.dataset.url), 'v-share': () => { closeSheet(); vShare(id); },
     'v-edit': () => { closeSheet(); S.vf = null; go('#/vedit/' + id); },
