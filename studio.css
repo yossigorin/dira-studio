@@ -1256,3 +1256,13 @@ html[data-r=add] body,html[data-r=edit] body,html[data-r=details] body,html[data
 @media (min-width:760px){.fcard{padding:28px 34px 30px}}
 html[data-r=details] form[data-form=details]{background:#fff;border:1px solid #ECEAE6;border-radius:18px;padding:20px 18px 22px;gap:22px !important}
 @media (min-width:760px){html[data-r=details] form[data-form=details]{padding:28px 34px 30px}}
+
+.lbl,.card .lbl,.fld .lbl,.artlab{font-size:16px;font-weight:600;color:#44403C}
+html[data-r=areas] .card .sec-h,html[data-r=areas] .fcard .sec-h{font-size:16px;font-weight:600;color:#44403C}
+.aibox{border-color:#D6D3D1}
+.aibox:focus-within{border-color:var(--ink);box-shadow:none}
+input[type=checkbox],input[type=radio]{accent-color:var(--ink)}
+.btn.soft{background:#fff;border:1px solid #D6D3D1;color:var(--ink);font-weight:500}
+.btn.soft:hover{background:#FAFAF9}
+.fcard .artideas{flex-wrap:wrap;overflow:visible}
+.artideas .chip{min-height:44px;font-size:16px;border-radius:10px}

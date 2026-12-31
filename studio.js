@@ -1638,9 +1638,10 @@ function vArticles() {
 function vANew() {
   const a = artW(), he = S.lang === 'he', N = S.an ||= { topic: '', notes: '' };
   return backHeader(a.newH, '#/articles') + `<main class="artm" style="padding-bottom:150px">
-  <label class="fl"><span class="artlab">${esc(a.topic)}</span><input class="inp" data-art="topic" value="${esc(N.topic)}" placeholder="${esc(a.topicPh)}" maxlength="200" dir="auto"><small class="arthint">${esc(a.topicHint)}</small></label>
+  <section class="fcard"><label class="fl"><span class="artlab">${esc(a.topic)}</span><input class="inp" data-art="topic" value="${esc(N.topic)}" placeholder="${esc(a.topicPh)}" maxlength="200" dir="auto"><small class="arthint">${esc(a.topicHint)}</small></label>
   <div class="artideas"><span class="artideas-l">${esc(a.ideasL)}</span>${a.ideas.map(x => `<button class="chip" data-a="art-idea" data-v="${esc(x)}">${esc(x)}</button>`).join('')}</div>
   <label class="fl"><span class="artlab">${esc(a.notes)}</span><small class="arthint" style="margin:-2px 0 10px">${esc(a.notesHint)}</small><div class="aibox"><textarea class="inp artnotes" data-art="notes" rows="7" placeholder="${esc(a.notesPh)}" maxlength="6000" dir="auto">${esc(N.notes)}</textarea><span class="artmic">${IC.mic}</span></div></label>
+  </section>
   <p class="artai">${IC.ai}<span>${esc(a.aiLine)}</span></p>
   <button class="artself" data-a="art-self">${esc(a.self)}</button>
   <button class="artimp" data-a="art-imp"><span class="artimp-i">${I('<path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 17v3h16v-3"/>', 22)}</span><span class="artimp-t"><b>${esc(a.impT)}</b><small>${esc(a.impP)}</small></span><span class="pgo">${he ? '‹' : '›'}</span></button>
