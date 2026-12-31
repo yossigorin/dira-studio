@@ -1225,12 +1225,8 @@ main:has(>.bempty)>.bempty{flex:1;justify-content:center;margin:0 auto;padding-b
 .vpage .vsec{margin-top:28px}
 .vh2{font-size:22px;font-weight:600;color:var(--ink);margin:0 0 14px;display:flex;align-items:center;gap:8px}
 .vcnt{font-size:15px;font-weight:500;color:var(--t3)}
-.vadd{position:relative;aspect-ratio:3/4;border:1.5px dashed #A8A29E;border-radius:12px;background:#fff;margin-bottom:4px}
-.vadd-r{position:absolute;inset:0;border:0;background:none;font:inherit;color:var(--t3);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font-size:15px;font-weight:600;cursor:pointer;border-radius:12px}
-.vadd-r:hover{background:#FAFAF9}
-.vadd-u{position:absolute;bottom:10px;inset-inline-end:10px;width:40px;height:40px;border-radius:10px;border:1px solid #E7E5E4;background:#fff;color:var(--t2,#57534E);display:flex;align-items:center;justify-content:center;cursor:pointer}
-.vadd-u:hover{background:#F5F5F4}
-.vadd-u input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.vadd{aspect-ratio:3/4;width:100%;border:1.5px dashed #A8A29E;border-radius:12px;background:#fff;color:var(--t3);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font:inherit;font-size:14px;font-weight:600;cursor:pointer;padding:0;margin-bottom:4px}
+.vadd:hover{background:#FAFAF9;border-color:#78716C;color:var(--ink)}
 .vnote-c{display:flex;flex-direction:column;gap:10px;padding-top:4px}
 .vnote{margin:0;font-size:15.5px;line-height:1.45;color:var(--t3)}
 .vlink{align-self:flex-start;border:0;background:none;padding:0;font:inherit;font-size:15px;font-weight:500;color:#1A66FF;cursor:pointer}

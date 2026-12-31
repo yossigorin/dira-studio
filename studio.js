@@ -1849,16 +1849,16 @@ function vVideos() {
   // (same as the photo add tile): tap to record, small icon to upload. Bigger section titles, no card boxes, no + Add link.
   const w = t(), V = S.videos, intro = V.find(v => v.kind === 'about'), homes = V.filter(v => v.kind !== 'about'), he = S.lang === 'he';
   const play = `<span class="vtpl">${I('<path d="M8 5.5v13l11-6.5z"/>', 18, 'fill="#fff" stroke="none"')}</span>`;
-  const addTile = (rec, intro1) => `<div class="vadd"><button class="vadd-r" data-a="${rec}">${I('<rect x="2.5" y="6" width="13" height="12" rx="2.5"/><path d="m15.5 10.5 6-3.5v10l-6-3.5"/>', 26)}<span>${esc(he ? 'צילום' : 'Record')}</span></button><label class="vadd-u" aria-label="${esc(w.v_inUpl)}">${I('<path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/>', 18)}<input type="file" accept="video/*" data-a="v-file"${intro1 ? ' data-intro="1"' : ''}></label></div>`;
+  const addTile = (intro1) => `<button class="vadd" data-a="v-add"${intro1 ? ' data-intro="1"' : ''}>${I('<path d="M12 5v14M5 12h14"/>', 24)}<span>${esc(intro1 ? (he ? 'הוספת היכרות' : 'Add intro') : (he ? 'הוספת סרטון' : 'Add video'))}</span></button>`;
   const info = (txt) => `<p class="vnote">${esc(txt)}</p>`;
   const tile = (v, title, sub) => { const [st, c] = vStatus(v); return `<button class="vg2" data-a="v-menu" data-id="${v.id}"><span class="vtile">${v.poster_url ? `<img src="${esc(v.poster_url)}" alt="">` : ''}${play}</span><b dir="auto">${esc(title)}</b><span class="vst"><span class="dot" style="background:${c}"></span>${esc(sub || st)} · ${esc(w.v_views(v.views || 0))}</span></button>`; };
   const homeTitle = v => { const x = S.listings.find(l => l.id === v.listing_id); return x ? addrLine(x) : (v.title || w.v_noL); };
   return header() + `<main class="vpage"><div class="ptitle"><h1>${esc(w.v_h)}</h1></div>
   <section class="vsec"><h2 class="vh2">${esc(w.v_inH)}</h2>${info(w.v_inAddP)}
-  <div class="vgrid2">${intro ? tile(intro, intro.title || w.v_inH) : addTile('v-rec-intro', true)}</div></section>
+  <div class="vgrid2">${intro ? tile(intro, intro.title || w.v_inH) : addTile(true)}</div></section>
   <section class="vsec"><h2 class="vh2">${esc(w.v_homeH)}${homes.length ? ` <span class="vcnt">${homes.length}</span>` : ''}</h2>
   ${info(w.v_homeAddP)}
-  <div class="vgrid2">${addTile('v-rec', false)}${homes.map(v => tile(v, homeTitle(v))).join('')}</div></section>
+  <div class="vgrid2">${addTile(false)}${homes.map(v => tile(v, homeTitle(v))).join('')}</div></section>
   </main>` + nav(2);
 }
 function vVidForm(id) {
@@ -1975,6 +1975,10 @@ async function vShare(id) {
     if (navigator.share) { await navigator.share({ title: v.title || '', url: u }); return; }
   } catch (e) { if (e?.name === 'AbortError') return; console.error(e); }
   copy(u); toast(t().copied || 'Link copied');
+}
+function vAddSheet(intro1) {
+  const he = S.lang === 'he';
+  sheet(`<div class="menu"><button class="mi" data-a="${intro1 ? 'v-rec-intro' : 'v-rec'}">${IC.vcam}<span>${esc(he ? 'צילום סרטון' : 'Record a video')}</span></button><label class="mi" style="position:relative;cursor:pointer">${I('<path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/>', 20)}<span>${esc(he ? 'בחירה מהטלפון' : 'Choose from your phone')}</span><input type="file" accept="video/*" data-a="v-file"${intro1 ? ' data-intro="1"' : ''} style="position:absolute;inset:0;opacity:0;cursor:pointer"></label></div>`);
 }
 function vMenu(id) {
   const w = t(), v = S.videos.find(x => x.id === id); if (!v) return;
@@ -2486,7 +2490,7 @@ document.addEventListener('click', async e => {
     google: async () => { try { await db.google(); } catch { toast(t().err); } },
     resend: async () => { try { await db.sendLink(S.sent); toast(t().sent_h); } catch { toast(t().err); } }, 'other-email': () => { S.sent = null; render(); },
     post: () => {},
-    'v-rec': () => { S.vKind = null; recOpen(); }, 'v-rec-intro': () => { closeSheet(); S.vKind = 'about'; recOpen(); }, 'p-intro': () => { const iv = S.videos.find(v => v.kind === 'about'); if (iv) { S.vf = null; go('#/vedit/' + iv.id); } else { S.vKind = 'about'; recOpen(); } }, 'rec-x': () => recClose(), 'rec-go': () => recToggle(), 'rec-flip': () => { if (R?.mr?.state === 'recording') return; recOpen(R?.facing === 'user' ? 'environment' : 'user'); },
+    'v-add': () => vAddSheet(!!el.dataset.intro), 'v-rec': () => { closeSheet(); S.vKind = null; recOpen(); }, 'v-rec-intro': () => { closeSheet(); S.vKind = 'about'; recOpen(); }, 'p-intro': () => { const iv = S.videos.find(v => v.kind === 'about'); if (iv) { S.vf = null; go('#/vedit/' + iv.id); } else { S.vKind = 'about'; recOpen(); } }, 'rec-x': () => recClose(), 'rec-go': () => recToggle(), 'rec-flip': () => { if (R?.mr?.state === 'recording') return; recOpen(R?.facing === 'user' ? 'environment' : 'user'); },
     'w-x': () => { document.querySelectorAll('.vrec').forEach(x => x.remove()); document.body.style.overflow = ''; },
     'v-menu': () => vMenu(id), 'v-watch': () => vWatch(el.dataset.url), 'v-share': () => { closeSheet(); vShare(id); },
     'v-edit': () => { closeSheet(); S.vf = null; go('#/vedit/' + id); },
@@ -2569,7 +2573,7 @@ document.addEventListener('input', e => {
 document.addEventListener('change', async e => {
   { const el = e.target, a = el.dataset?.a;
     if (a === 'fv-file' && el.files[0]) { const f = el.files[0]; el.value = ''; S.vTarget = 'form'; return takeVideo(f, 0); }
-    if (a === 'v-file' && el.files[0]) { const f = el.files[0]; el.value = ''; if (!R) S.vKind = el.dataset.intro ? 'about' : null; recClose(true); return takeVideo(f, 0); }
+    if (a === 'v-file' && el.files[0]) { const f = el.files[0]; el.value = ''; if (!R) S.vKind = el.dataset.intro ? 'about' : null; recClose(true); closeSheet(); return takeVideo(f, 0); }
     if (a === 'vf-chk' && S.vf) { S.vf[el.dataset.k] = el.checked; return; }
     if (a === 'vf-listing' && S.vf) { S.vf.listing_id = el.value; el.classList.remove('bad'); const x = S.listings.find(l => l.id === el.value); if (S.vf.auto && x) { S.vf.title = addrLine(x); render(); } return; }
     if (a === 'p-bg-custom') { S.post.P.bg = el.value; return render(); }
