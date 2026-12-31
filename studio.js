@@ -208,7 +208,34 @@ const WM = `<span class="dwmx" dir="ltr"><span class="dwm"><svg class="dwm-d" vi
 const GOOGLE_G = `<img src="google-g.webp" alt="" width="20" height="20" aria-hidden="true" style="height:auto" />`; // Yossi's official G (31 Dec), same as diradeals.com
 
 /* ---------- data layer ---------- */
-const sb = FAKE ? null : createClient(CFG.url, CFG.key, { auth: { persistSession: true, detectSessionInUrl: true, flowType: 'pkce' } });
+/* One sign-in for diradeals.com and Studio (31 Dec): the login lives in cookies on .diradeals.com that both
+   addresses read, split across dd-auth.0, dd-auth.1 ... (about 4 KB per cookie). Same code as the website's
+   src/lib/sharedAuth.ts. Anywhere else (localhost, ?fake) it stays in localStorage. */
+const AUTH_KEY = 'dd-auth', OLD_AUTH = ['sb-onvjkrdalprfjamoezsd-auth-token', 'dd-auth'];
+const sharedStore = (() => {
+  const on = () => /(^|\.)diradeals\.com$/.test(location.hostname), DOM = '; domain=.diradeals.com; path=/; secure; samesite=lax', CH = 3400;
+  const rd = n => { const m = document.cookie.split('; ').find(c => c.startsWith(n + '=')); return m ? m.slice(n.length + 1) : null; };
+  const wr = (n, v) => { document.cookie = `${n}=${v === null ? '' : v}${DOM}; max-age=${v === null ? 0 : 34560000}`; };
+  const clear = (k, from = 0) => { for (let i = from; i < 12; i++) if (rd(`${k}.${i}`) !== null) wr(`${k}.${i}`, null); };
+  const st = {
+    getItem(k) {
+      if (!on()) { try { return localStorage.getItem(k); } catch { return null; } }
+      let out = '', i = 0, p; while ((p = rd(`${k}.${i}`)) !== null) { out += p; i++; }
+      if (out) { try { return decodeURIComponent(out); } catch { return null; } }
+      if (k === AUTH_KEY) for (const o of OLD_AUTH) { try { const v = localStorage.getItem(o); if (v) { st.setItem(k, v); localStorage.removeItem(o); return v; } } catch {} } // keep people signed in through the change
+      return null;
+    },
+    setItem(k, v) {
+      if (!on()) { try { localStorage.setItem(k, v); } catch {} return; }
+      const e = encodeURIComponent(v), parts = [];
+      for (let at = 0; at < e.length;) { let end = Math.min(at + CH, e.length); const pc = e.lastIndexOf('%', end - 1); if (pc > end - 3 && end < e.length) end = pc; parts.push(e.slice(at, end)); at = end; }
+      parts.forEach((p, i) => wr(`${k}.${i}`, p)); clear(k, parts.length);
+    },
+    removeItem(k) { if (!on()) { try { localStorage.removeItem(k); } catch {} return; } clear(k); if (k === AUTH_KEY) { try { OLD_AUTH.forEach(o => localStorage.removeItem(o)); } catch {} } },
+  };
+  return st;
+})();
+const sb = FAKE ? null : createClient(CFG.url, CFG.key, { auth: { persistSession: true, detectSessionInUrl: true, flowType: 'pkce', storageKey: AUTH_KEY, storage: sharedStore } });
 
 const real = {
   async session() { const { data } = await sb.auth.getSession(); return data.session; },
@@ -216,8 +243,9 @@ const real = {
   async sendLink(email) { const { error } = await sb.auth.signInWithOtp({ email, options: { emailRedirectTo: location.origin + location.pathname } }); if (error) throw error; },
   async verifyCode(email, token) { const { error } = await sb.auth.verifyOtp({ email, token, type: 'email' }); if (error) throw error; },
   async google() { const { error } = await sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.origin + location.pathname } }); if (error) throw error; },
-  async signOut() { await sb.auth.signOut(); },
-  async me(uid) { const { data, error } = await sb.from('agents').select('id,slug,name,phone,whatsapp,office,license_no,license_name,license_city,suspended,post_link,website,instagram,facebook,youtube,tiktok,linkedin,headshot_url,logo_url,plan,plan_until,verified,bio_en,bio_he,languages,hidden,req_hoods,gbp,specialties,qa').eq('id', uid).single(); if (error) throw error; return data; },
+  async signOut() { await sb.auth.signOut({ scope: 'local' }); }, // signs out of the website too (shared login)
+  async becomeAgent() { const { error } = await sb.rpc('become_agent'); if (error) throw error; },
+  async me(uid) { const { data, error } = await sb.from('agents').select('id,slug,name,phone,whatsapp,office,license_no,license_name,license_city,suspended,post_link,website,instagram,facebook,youtube,tiktok,linkedin,headshot_url,logo_url,plan,plan_until,account_type,verified,bio_en,bio_he,languages,hidden,req_hoods,gbp,specialties,qa').eq('id', uid).single(); if (error) throw error; return data; },
   async updateMe(uid, f) { const { error } = await sb.from('agents').update(f).eq('id', uid); if (error) throw error; },
   async slugAvailable(s) { const { data, error } = await sb.rpc('slug_available', { s }); if (error) throw error; return data; },
   async claimSlug(s) { const { data, error } = await sb.rpc('claim_slug', { s }); if (error) throw error; return data; },
@@ -277,7 +305,7 @@ const fake = (() => {
     async sendLink(email) { D.pending = email; persist(); },
     async verifyCode(email, token) { if (token !== '123456') throw new Error('bad code'); D.user = { id: 'u-' + uid(), email }; D.agent = { id: D.user.id, slug: uid(), name: null, phone: null, office: null, license_no: null, headshot_url: null, plan: 'free', verified: false }; persist(); subs.forEach(f => f(sess())); },
     async google() { throw new Error('off'); }, async signOut() { D.user = null; persist(); subs.forEach(f => f(null)); },
-    async me() { return { ...D.agent }; }, async updateMe(_u, f) { Object.assign(D.agent, f); persist(); },
+    async me() { return { ...D.agent }; }, async becomeAgent() { D.agent.account_type = 'agent'; persist(); }, async updateMe(_u, f) { Object.assign(D.agent, f); persist(); },
     async slugAvailable(s) { return /^[a-z0-9]([a-z0-9-]{1,28})[a-z0-9]$/.test(s) && !D.slugs.includes(s); }, async claimSlug(s) { if (!(await this.slugAvailable(s))) throw new Error('taken'); D.agent.slug = s; persist(); return s; },
     async places() { return { cities: [{ id: 1, slug: 'beit-shemesh', name_en: 'Beit Shemesh', name_he: 'בית שמש', sort: 1 }, { id: 2, slug: 'jerusalem', name_en: 'Jerusalem', name_he: 'ירושלים', sort: 2 }], hoods: [{ id: 1, city_id: 1, slug: 'rbs-a', name_en: 'RBS A', name_he: 'רמב״ש א׳', sort: 1 }, { id: 2, city_id: 1, slug: 'rbs-b', name_en: 'RBS B', name_he: 'רמב״ש ב׳', sort: 2 }, { id: 4, city_id: 1, slug: 'sheinfeld', name_en: 'Sheinfeld', name_he: 'שיינפלד', sort: 3 }, { id: 5, city_id: 1, slug: 'mishkafayim', name_en: 'Mishkafayim', name_he: 'משקפיים', sort: 4 }, { id: 6, city_id: 1, slug: 'neve-shamir', name_en: 'Neve Shamir', name_he: 'נווה שמיר', sort: 5 }, { id: 7, city_id: 1, slug: 'rbs-gimel', name_en: 'RBS Gimel', name_he: 'רמב״ש ג׳', sort: 6 }, { id: 3, city_id: 2, slug: 'baka', name_en: 'Baka', name_he: 'בקעה', sort: 1 }] }; },
     async listings() { return D.listings.map(x => ({ ...x })).sort((a, b) => b.updated_at.localeCompare(a.updated_at)); },
@@ -423,6 +451,22 @@ function vSignup() {
   ${CFG.email || !CFG.google ? `<input class="inp" type="email" name="email" autocomplete="email" required placeholder="${esc(w.emailPh)}" dir="ltr" aria-label="${esc(w.emailPh)}">
   <button class="btn ${CFG.google ? 'soft' : 'pri'} big" type="submit">${IC.mail}${esc(w.sendLink)}</button>` : ''}
   <p class="help center">${esc(CFG.email || !CFG.google ? w.nopw : w.gnote)}</p><p class="small center" style="line-height:1.45">${esc(w.terms).replace(/(Terms|לתנאי השימוש)/, '<a href="terms.html" target="_blank" style="color:inherit;display:inline-block;padding:14px 2px;margin:-14px -2px">$1</a>').replace(/(Privacy policy|למדיניות הפרטיות)/, '<a href="privacy.html" target="_blank" style="color:inherit;display:inline-block;padding:14px 2px;margin:-14px -2px">$1</a>')}</p></form></main>`;
+}
+
+/* Shared login (31 Dec): a homeowner or buyer signed in on diradeals.com who opens Studio. Studio is for agents,
+   so say who they're signed in as and let them go back, switch account, or set up Studio as an agent. */
+const isSiteUser = m => !!m && (m.account_type === 'owner' || m.account_type === 'buyer');
+function vSiteUser() {
+  const he = S.lang === 'he', em = S.session?.user?.email || '';
+  const who = S.me.account_type === 'owner' ? (he ? 'בעלי נכס' : 'a homeowner') : (he ? 'מחפשי דירה' : 'a home buyer');
+  return `<main style="padding:28px 24px 28px;gap:0">
+  <div style="display:flex;justify-content:center"><span class="wm" style="flex:none;font-size:20px">${WM}</span></div>
+  <div class="ptitle center" style="margin-top:56px;gap:10px"><h1>${esc(he ? 'Dira Studio מיועד לסוכני נדל"ן' : 'Dira Studio is for real estate agents')}</h1>
+  <p>${esc(he ? `נכנסת לחשבון ${who} עם` : `You're signed in as ${who} with`)} <bdi dir="ltr">${esc(em)}</bdi></p></div>
+  <div style="display:flex;flex-direction:column;gap:12px;margin-top:auto;padding-top:28px">
+  <a class="btn pri big" href="${CFG.site}/${S.lang}/account">${esc(he ? 'לחשבון שלי ב-Dira Deals' : 'Go to my Dira Deals account')}</a>
+  <button class="btn soft big" data-a="become-agent">${esc(he ? 'אני סוכן/ת, להקים את Studio' : "I'm an agent, set up Studio")}</button>
+  <button class="link center" data-a="signout" style="padding:12px">${esc(he ? 'כניסה עם חשבון אחר' : 'Use another account')}</button></div></main>`;
 }
 
 function vDetails(edit) {
@@ -2108,6 +2152,7 @@ async function render() {
   const h = location.hash || '#/listings', [, r, id, extra] = h.split('/');
   if (!S.session) { app().innerHTML = vSignup(); return; }
   if (!S.loaded) { app().innerHTML = '<div class="loading"><span class="spin"></span></div>'; return; }
+  if (isSiteUser(S.me) && !S.actAs) { app().innerHTML = vSiteUser(); return; }
   if (!isDone(S.me) && r !== 'details') { location.replace('#/details'); return; }
   let html;
   switch (r) {
@@ -2194,7 +2239,7 @@ async function loadAll(as) {
   S.events = await db.events(ls.filter(x => !x.is_draft).map(x => x.id));
   const rh = S.me.req_hoods || []; S.areas = { mode: rh.length ? 'some' : 'all', hoods: [...rh] };
   loadBuyers();
-  if (!as) ownerCookie(self);
+  if (!as) ownerCookie(isSiteUser(S.me) ? null : self);
   S.loaded = true;
 }
 async function onSession(s) {
@@ -2516,6 +2561,7 @@ document.addEventListener('click', async e => {
     
     'share-page': async () => { const u = utm(pageUrl(), 'share'); if (navigator.share) { try { await navigator.share({ url: u }); } catch {} } else copy(u); },
     lang: () => { setLang(el.dataset.v); render(); }, signout: async () => { await db.signOut(); location.hash = ''; },
+    'become-agent': async () => { el.disabled = true; try { await db.becomeAgent(); S.me.account_type = 'agent'; ownerCookie(S.session.user.id); location.replace('#/details'); render(); } catch (e) { console.error(e); el.disabled = false; toast(t().err); } },
     google: async () => { try { await db.google(); } catch { toast(t().err); } },
     resend: async () => { try { await db.sendLink(S.sent); toast(t().sent_h); } catch { toast(t().err); } }, 'other-email': () => { S.sent = null; render(); },
     post: () => {},
