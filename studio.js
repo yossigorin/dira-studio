@@ -393,12 +393,12 @@ const rid = () => Math.random().toString(36).slice(2, 10) + Date.now().toString(
 
 /* ---------- shell ---------- */
 const actBar = () => S.actAs ? `<div class="actbar" role="status"><span>${esc(S.lang === 'he' ? 'עובדים בתור' : 'Working as')} <b>${esc(S.me?.name || '')}</b></span><button data-a="act-exit">${esc(S.lang === 'he' ? 'חזרה לחשבון שלי' : 'Back to my account')}</button></div>` : '';
-const header = () => actBar() + `<header class="top"><div class="row"><a class="wm" href="#/listings" aria-label="Dira Studio">${WM}</a><a class="ava${location.hash.startsWith('#/profile') && false ? ' on' : ''}${adminCount() ? ' dot' : ''}" href="#/profile" aria-label="${esc(t().profile)}" ${location.hash.startsWith('#/profile') ? 'aria-current="page"' : ''}>${S.me?.headshot_url ? `<img src="${esc(S.me.headshot_url)}" alt="">` : IC.user}${adminCount() ? '<i class="adot" aria-hidden="true"></i>' : ''}</a></div></header>${S.me?.suspended ? `<div class="suspbar">${esc(t().suspNote)}</div>` : ''}`;
+const header = () => actBar() + `<header class="top"><div class="row"><a class="wm" href="#/listings" aria-label="Dira Studio">${WM}</a><a class="ava${location.hash.startsWith('#/profile') && false ? ' on' : ''}${adminCount() ? ' dot' : ''}" href="#/profile" aria-label="${esc(t().profile)}" ${location.hash.startsWith('#/profile') ? 'aria-current="page"' : ''}>${S.me?.headshot_url ? `<img src="${esc(S.me.headshot_url)}" alt="">` : IC.user}${adminCount() ? '<i class="adot" aria-hidden="true"></i>' : ''}</a></div></header>${S.me?.suspended ? `<div class="suspbar">${esc(t().suspNote)}</div>` : ''}${proBar()}`;
 const adminCount = () => S.admin && S.aq ? (S.aq.flags || []).length + (S.aq.reports || []).length + (S.aq.owners || []).length + (S.ar?.unanswered || []).length + (S.ar?.mail_fails || []).length + (S.queue || []).length : 0;
 const NAVB = /[?&]navb\b/.test(location.search);
 const backHeaderA = (title, act, v) => `<header class="top"><div class="row back"><button class="iconbtn" data-a="${act}" data-v="${v}" aria-label="Back">${IC.back}</button><h1>${esc(title)}</h1></div></header>`;
 const backHeader = (title, to = '#/listings') => `<header class="top"><div class="row back"><a class="iconbtn" href="${to}" aria-label="Back">${IC.back}</a><h1>${esc(title)}</h1></div></header>`;
-function nav(i) { const w = t(), it = [['#/listings', IC.home], ['#/posts', IC.posts], ['#/videos', IC.vid], ['#/buyers', IC.buyers]], lb = [...w.tabs, bw().tab], nb = (S.breq || []).filter(r => r.st === 'new').length; if (NAVB) return ''; return `<button class="fab" data-a="create" aria-label="${esc(w.c_h)}">${I('<path d="M12 5v14M5 12h14"/>', 28)}</button><nav class="nav"><div class="in">${it.map(([h, ic], k) => `<a href="${h}" ${k === i ? 'aria-current="page"' : ''}><span class="nvi">${ic}${k === 3 && nb ? `<i class="nbadge">${nb}</i>` : ''}</span>${esc(lb[k])}</a>`).join('')}</div></nav>`; }
+function nav(i) { const w = t(), it = [['#/listings', IC.home], ['#/posts', IC.posts], ['#/videos', IC.vid], ['#/buyers', IC.buyers]], lb = [...w.tabs, bw().tab], nb = (S.breq || []).filter(r => r.st === 'new').length + (isPro(S.me) ? (S.sell || []).filter(r => r.st === 'new').length : 0); if (NAVB) return ''; return `<button class="fab" data-a="create" aria-label="${esc(w.c_h)}">${I('<path d="M12 5v14M5 12h14"/>', 28)}</button><nav class="nav"><div class="in">${it.map(([h, ic], k) => `<a href="${h}" ${k === i ? 'aria-current="page"' : ''}><span class="nvi">${ic}${k === 3 && nb ? `<i class="nbadge">${nb}</i>` : ''}</span>${esc(lb[k])}</a>`).join('')}</div></nav>`; }
 function topSwitch(i) { if (!NAVB || i < 0) return ''; const w = t(); return `<div class="seg topsw" style="grid-template-columns:1fr 1fr">${[['#/listings', w.tabs[0]], ['#/posts', w.tabs[1]]].map(([h, l], k) => `<a href="${h}" aria-pressed="${k === i}">${esc(l)}</a>`).join('')}</div>`; }
 const TAGP = '<svg class="tp" viewBox="0 0 12 22" aria-hidden="true"><path d="M12.5 0H10a3 3 0 0 0-2.2 1L1 9.6a2.2 2.2 0 0 0 0 2.8L7.8 21a3 3 0 0 0 2.2 1h2.5z" fill="var(--tb)"/></svg>';
 const tag = (cls, txt) => `<span class="tag ${cls}"><span class="tb">${esc(txt)}</span></span>`;
@@ -512,6 +512,8 @@ function todayCards(live) {
   const go = I('<path d="M9 6l6 6-6 6"/>', 18);
   const he = S.lang === 'he', nb = (S.breq || []).filter(r => r.st === 'new').length, na = live.filter(x => !!attnOf(x)).length, out = [];
   if (nb) out.push(`<a class="today" href="#/buyers">${IC.buyers}<span>${esc(he ? (nb === 1 ? 'בקשת קונה חדשה באזורים שלכם' : nb + ' בקשות קונים חדשות באזורים שלכם') : (nb === 1 ? '1 new buyer request in your areas' : nb + ' new buyer requests in your areas'))}</span>${go}</a>`);
+  const ns = isPro(S.me) ? (S.sell || []).filter(r => r.st === 'new') : [];
+  if (ns.length) out.push(`<button class="today" data-a="go-sellers">${IC.home}<span>${esc(SW().newCard(ns.length, hoodN(ns[0].hood) || ''))}</span>${go}</button>`);
   if (na) out.push(`<button class="today" data-a="go-attn">${IC.warn}<span>${esc(he ? (na === 1 ? 'נכס אחד צריך תשומת לב' : na + ' נכסים צריכים תשומת לב') : (na === 1 ? '1 listing needs attention' : na + ' listings need attention'))}</span>${go}</button>`);
   return out.length ? `<div class="todays">${out.join('')}</div>` : '';
 }
@@ -859,6 +861,7 @@ function vProfile() {
 </button>
   <span class="pid3-t"><button class="pnm2" data-a="edit-details">${esc(m.name || '')}</button><span class="pof2">${esc(m.office || '')}</span>
   <span class="plrow"><button class="plink2" data-a="view-page" dir="ltr">diradeals.com/${esc(m.slug || '')}</button><button class="plsh" data-a="share-page" aria-label="${esc(he ? 'שיתוף העמוד' : 'Share page')}">${IC.share}</button></span></span></section>
+  ${planCard()}
   <section class="pgrp"><span class="sec-h">${esc(he ? 'העמוד שלכם' : 'Your page')}</span>
   ${todo.length ? `<div class="card plist pgcard"><details class="pstrc" ${S.psOpen ? 'open' : ''} data-ps><summary class="pstr">${ring}<span class="pstr-t"><b>${esc(he ? 'עוצמת העמוד' : 'Page strength')}: ${esc(lv)}</b><small>${esc(he ? `${todo.length} דברים להוסיף` : `${todo.length} ${todo.length === 1 ? 'thing' : 'things'} to add`)}</small></span><span class="es-chev">${I('<path d="M6 9l6 6 6-6"/>', 18)}</span></summary>
   <div class="pstr-c">${todo.map(x => `<button class="btn ghost sm" data-a="${x[3]}">${IC.plus}${esc(x[1])}</button>`).join('')}</div></details>` : `<div class="card plist pgcard"><div class="pstrc pstr">${ring}<span class="pstr-t"><b>${esc(he ? 'עוצמת העמוד' : 'Page strength')}: ${esc(lv)}</b><small>${esc(he ? 'העמוד שלכם מלא.' : 'Your page is complete.')}</small></span></div>`}  <button class="mi prow" data-a="edit-details"><span class="pico">${IC.edit}</span><b class="prt1">${esc(he ? 'עריכת פרופיל' : 'Edit profile')}</b>${go}</button><a class="mi prow" href="#/articles"><span class="pico">${I('<path d="M5 4h10l4 4v12H5z"/><path d="M14 4v5h5M8 13h8M8 17h5"/>')}</span><b class="prt1">${esc(he ? 'מאמרים' : 'Articles')}${isPro(S.me) ? '' : '<span class="pro-t">PRO</span>'}</b>${(() => { const n = (S.arts || []).filter(x => x.status === 'published').length; return n ? `<span class="pval">${esc(he ? `${n} פורסמו` : `${n} published`)}</span>` : ''; })()}${go}</a></div></section>
@@ -964,6 +967,8 @@ function vAdminAgent(id) {
   <p style="margin:0;font-size:14px;color:var(--t2)">${a.verified ? `${esc(w.licensed)} · <span dir="ltr">${esc(a.license_no || '')}</span> · <bdi dir="rtl">${esc(a.license_name || '')}</bdi>` : esc(w.notLicensed)}</p>${contactRow(a)}
   <button class="btn pri" data-a="act-as" data-id="${a.id}">${IC.user}${esc(S.lang === 'he' ? 'עבודה בתור הסוכן' : 'Work as this agent')}</button><span class="help">${esc(S.lang === 'he' ? 'פותח את ה-Studio של הסוכן כדי להוסיף ולערוך נכסים בשבילו. כל מה שתעשו יופיע בחשבון שלו.' : 'Opens their Studio so you can add and edit listings for them. Everything you do shows up in their account.')}</span>
   ${aw}
+  ${(() => { const pro = a.plan === 'member' && (!a.plan_until || new Date(a.plan_until).getTime() > Date.now()); const st = pro ? (a.plan_until ? (he ? `פרו עד ${fmtDay(a.plan_until)}` : `Pro until ${fmtDay(a.plan_until)}`) : (he ? 'פרו, בלי תאריך סיום' : 'Pro, no end date')) : (he ? 'בחינם' : 'Free');
+    return `<section class="card aitem adplan"><div class="plan-h">${pro ? '<span class="pro-t">PRO</span>' : ''}<b>${esc(he ? 'תוכנית' : 'Plan')}: ${esc(st)}</b></div><div class="grid2" style="gap:8px">${pro ? `<button class="btn ghost" data-a="ad-pro" data-id="${a.id}">${esc(he ? 'שינוי תאריך' : 'Change end date')}</button><button class="btn ghost bad-t" data-a="ad-pro-off" data-id="${a.id}">${esc(he ? 'הסרת פרו' : 'Remove Pro')}</button>` : `<button class="btn pri" data-a="ad-pro" data-id="${a.id}" style="grid-column:1/-1">${esc(he ? 'מתן פרו' : 'Give Pro')}</button>`}</div><span class="help">${esc(he ? 'פרו בחינם עם תאריך סיום מופיע לסוכן בראש Dira Studio. בסוף התאריך הוא חוזר לחינם.' : 'Free Pro with an end date shows at the top of their Dira Studio. On that date they go back to Free.')}</span></section>`; })()}
   ${a.suspended ? `<button class="btn ghost" data-a="ad-unsusp" data-id="${a.id}">${esc(w.unsuspend)}</button>` : `<button class="btn danger" data-a="ad-susp" data-id="${a.id}">${esc(w.suspend)}</button><span class="help">${esc(w.suspP)}</span>`}</section>
   <section class="asec"><span class="sec-h">${S.lang === 'he' ? 'נכסים' : 'Listings'} (${d.listings.length})</span><div class="card" style="overflow:hidden">${d.listings.map(l => `<div class="mi" style="padding:10px 14px;gap:12px;cursor:default">${l.photo ? `<img src="${esc(l.photo)}" alt="" style="width:48px;height:48px;border-radius:8px;object-fit:cover;flex:none">` : '<span style="width:48px;height:48px;border-radius:8px;background:var(--soft);flex:none"></span>'}<span style="flex:1;min-width:0;display:flex;flex-direction:column"><b style="font-size:15px">${esc([l.street, l.house_no].filter(Boolean).join(' ') || '—')}</b>${l.hidden ? `<span style="font-size:13px;color:#B91C1C">${esc(w.hiddenBy)}</span>` : ''}</span><button class="btn ${l.hidden ? 'ghost' : 'danger'} sm" data-a="ad-hide" data-id="${l.id}" data-v="${l.hidden ? '0' : '1'}">${esc(l.hidden ? w.showL : w.hideL)}</button></div>`).join('')}</div></section></main>` + nav(-1);
 }
@@ -1371,7 +1376,7 @@ function vStatus(v) {
 const vThumb = (v, extra = '') => `<span class="vth"${extra}>${v.poster_url ? `<img src="${esc(v.poster_url)}" alt="" loading="lazy">` : ''}<span class="sh"></span><span class="tm" dir="ltr">${fmtDur(v.duration_s)}</span><span class="pl">${IC.play}</span>${v.title ? `<span class="vt">${esc(v.title)}</span>` : ''}</span>`;
 /* ---------- Buyers: buyer requests from Dira Deals (database functions agent_requests / agent_send_homes / agent_set_areas) ---------- */
 const BWT = {
-  en: { tab: 'Buyers', h: 'Buyer requests', p: '', emH: 'No buyer requests yet', emP: "When a Dira Deals buyer is looking in your areas, it shows up here and we email you.",
+  en: { tab: 'Leads', h: 'Leads', p: '', emH: 'No buyer requests yet', emP: "When a Dira Deals buyer is looking in your areas, it shows up here and we email you.",
     areas: 'Your areas', areasAll: 'All of Beit Shemesh', change: 'Change', all: 'All', fNew: 'New', fSent: 'Sent', fInt: 'Interested',
     buyer: n => 'Buyer #' + n, toBuy: 'To buy', toRent: 'To rent', isNew: 'New', updated: 'Updated', rooms: (a, b) => b && b !== a ? `${a}–${b} rooms` : `${a}+ rooms`, upTo: p => 'up to ' + p, perMonth: '/month',
     move: { m3: 'Moving in the next 3 months', m6: 'Moving in 3–6 months', m12: 'Moving in 6–12 months', look: 'Just looking' },
@@ -1383,7 +1388,7 @@ const BWT = {
     sendHelp: 'The buyer sees these homes with your name, photo and office. You get their details if they\'re interested.', sendN: n => n === 1 ? 'Send 1 home' : `Send ${n} homes`, sendPick: 'Pick a home to send', sentT: 'Sent. We\'ll tell you if the buyer is interested.',
     arH: 'Your areas', arP: 'Requests in these areas come first and notify you. Your areas also show on your Dira Deals page.', city: 'City', arAll: 'All of Beit Shemesh', arSome: 'Neighbourhoods', arNote: 'Requests from the rest of Beit Shemesh still show, further down the list.', save: 'Save', saved: 'Saved',
     ago: { h2: '2 hours ago', h5: '5 hours ago', d1: 'Yesterday', d2: '2 days ago', d4: '4 days ago' } },
-  he: { tab: 'קונים', h: 'בקשות של קונים', p: '', emH: 'עוד אין בקשות של קונים', emP: 'כשקונה מ-Dira Deals יחפש באזורים שלכם, הבקשה תופיע כאן ונשלח לכם מייל.',
+  he: { tab: 'לידים', h: 'לידים', p: '', emH: 'עוד אין בקשות של קונים', emP: 'כשקונה מ-Dira Deals יחפש באזורים שלכם, הבקשה תופיע כאן ונשלח לכם מייל.',
     areas: 'האזורים שלכם', areasAll: 'כל בית שמש', change: 'שינוי', all: 'הכל', fNew: 'חדשים', fSent: 'נשלחו', fInt: 'מתעניינים',
     buyer: n => 'קונה #' + n, toBuy: 'לקנייה', toRent: 'לשכירות', isNew: 'חדש', updated: 'עודכן', rooms: (a, b) => b && b !== a ? `\u2066${a}–${b}\u2069 חדרים` : `\u2066${a}+\u2069 חדרים`, upTo: p => 'עד ' + p, perMonth: '/חודש',
     move: { m3: 'עוברים בשלושת החודשים הקרובים', m6: 'עוברים בעוד 3–6 חודשים', m12: 'עוברים בעוד 6–12 חודשים', look: 'רק מסתכלים' },
@@ -1438,13 +1443,84 @@ function reqCard(r) {
     ${r.note ? `<p class="bnote">${esc(typeof r.note === 'string' ? r.note : r.note[L])}</p>` : ''}
     ${foot}</article>`;
 }
+
+/* ---------- Plan (Pro with an end date) and seller leads. MOCK 31 Dec (Yossi 13:13-13:17): two plans only, Free and Pro.
+   Yossi gives Pro from Admin, with or without an end date. Seller leads are Pro. ---------- */
+const fmtDay = iso => new Date(iso).toLocaleDateString(S.lang === 'he' ? 'he-IL' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+const planEnd = m => isPro(m) && m.plan_until ? m.plan_until : null;
+const PRO_LIST = () => S.lang === 'he'
+  ? [['לידים של מוכרים', 'בעלי נכסים באזורים שלכם שמבקשים סוכן שיעזור להם למכור.'], ['תג PRO ומקום בשורת הסוכנים בדף הבית', 'הפנים שלכם בראש Dira Deals.'], ['ראשונים ב"מציאת סוכן"', 'מופיעים לפני סוכנים בחינם.'], ['כל התמונות בכל נכס', 'גלריה מלאה בעמוד הנכס.'], ['סרטוני נכסים ב-Dira Deals', 'בעמוד הנכס ועל הכרטיס.'], ['מאמרים בעמוד שלכם', 'עוזרים לגוגל ול-AI למצוא אתכם.'], ['Dira Match 24 שעות לפני', 'רואים בקשות של קונים לפני כולם.']]
+  : [['Seller leads', 'Homeowners in your areas who want an agent to help them sell.'], ['PRO badge and a spot in the home page agents row', 'Your face at the top of Dira Deals.'], ['First in Find an agent', 'Shown before free agents.'], ['Every photo on every listing', 'The full gallery on the listing page.'], ['Listing videos on Dira Deals', 'On the listing page and its card.'], ['Articles on your page', 'Help Google and AI find you.'], ['Dira Match 24 hours early', 'See buyer requests before everyone else.']];
+function proBar() {
+  const end = planEnd(S.me); if (!end || S.actAs) return '';
+  const he = S.lang === 'he';
+  return `<button class="probar" data-a="plan-sheet"><span class="pro-t">PRO</span><span>${esc(he ? `פרו בחינם עד ${fmtDay(end)}` : `Pro, free until ${fmtDay(end)}`)}</span>${I(he ? '<path d="M15 6l-6 6 6 6"/>' : '<path d="M9 6l6 6-6 6"/>', 16)}</button>`;
+}
+function planCard() {
+  const m = S.me || {}, he = S.lang === 'he', pro = isPro(m), end = planEnd(m);
+  const st = pro ? (end ? (he ? `פרו, בחינם עד ${fmtDay(end)}` : `Pro, free until ${fmtDay(end)}`) : (he ? 'פרו' : 'Pro')) : (he ? 'בחינם' : 'Free');
+  const sub = pro ? (end ? (he ? 'אחרי זה אפשר להישאר בפרו או לחזור לחינם. נעדכן אתכם לפני.' : "After that you can stay on Pro or go back to Free. We'll remind you before.") : (he ? 'כל תכונות הפרו פתוחות לכם.' : 'Every Pro feature is open to you.')) : (he ? 'הנכסים, העמוד, הפוסטים והסטוריז שלכם, בחינם.' : 'Your listings, page, posts and stories, free.');
+  return `<section class="pgrp"><span class="sec-h">${esc(he ? 'התוכנית שלכם' : 'Your plan')}</span><div class="card plan${pro ? ' on' : ''}"><div class="plan-h">${pro ? '<span class="pro-t">PRO</span>' : ''}<b>${esc(st)}</b></div><p>${esc(sub)}</p><button class="plan-l" data-a="plan-sheet">${esc(pro ? (he ? 'מה כלול בפרו' : "What's in Pro") : (he ? 'מה כלול בפרו' : 'See what Pro includes'))}</button></div></section>`;
+}
+function planSheet() {
+  const he = S.lang === 'he', end = planEnd(S.me);
+  sheet(`<h2 style="font-size:22px;font-weight:700;margin:2px 2px 4px;color:var(--ink)">${esc(he ? 'מה כלול בפרו' : "What's in Pro")}</h2>${end ? `<p class="help" style="margin:0 2px 10px">${esc(he ? `פתוח לכם בחינם עד ${fmtDay(end)}.` : `Open to you free until ${fmtDay(end)}.`)}</p>` : ''}<ul class="prolist">${PRO_LIST().map(([a, b]) => `<li>${I('<path d="M20 6 9 17l-5-5"/>', 18)}<span><b>${esc(a)}</b><small>${esc(b)}</small></span></li>`).join('')}</ul><button class="btn soft full" style="min-height:48px;margin-top:6px" data-a="close-sheet">${esc(t().done)}</button>`);
+}
+const SAMPLE_SELL = [
+  { id: 's1', st: 'new', deal: 'sale', type: 'flat', rooms: 4, sqm: 105, floor: 2, street: 'Nahal Dolev', hood: 1, price: 2350000, photo: 'mockimg/p1.jpg', listed: 12, asked: { en: '2 hours ago', he: 'לפני שעתיים' }, off: 1,
+    note: { en: 'We need help with the price and the viewings.', he: 'צריכים עזרה עם המחיר והביקורים.' } },
+  { id: 's2', st: 'offered', deal: 'sale', type: 'cottage', rooms: 6, sqm: 190, floor: null, street: 'Nahal Lachish', hood: 4, price: 3950000, photo: 'mockimg/p4.jpg', listed: 30, asked: { en: 'Yesterday', he: 'אתמול' }, off: 3, mine: { en: '1 hour ago', he: 'לפני שעה' } },
+  { id: 's3', st: 'chosen', deal: 'sale', type: 'flat', rooms: 3, sqm: 78, floor: 1, street: 'Nahal Sorek', hood: 1, price: 1890000, photo: 'mockimg/p7.jpg', listed: 21, asked: { en: '3 days ago', he: 'לפני 3 ימים' }, off: 2, who: { en: 'Sarah', he: 'שרה' }, phone: '052-555-0134' }
+];
+S.sell = FAKE ? SAMPLE_SELL : []; S.lt = 'b';
+const SW = () => S.lang === 'he' ? {
+  buyers: 'קונים', sellers: 'מוכרים', byOwner: 'ע״י הבעלים', listed: n => `באתר ${n} ימים`, asked: a => `ביקשו סוכן ${a}`, offered: (n, m) => `${n} מתוך ${m} סוכנים הציעו עזרה`, offer: 'הצעת עזרה',
+  mine: a => `הצעתם עזרה ${a}`, waitOwner: 'מחכים שבעלי הנכס יבחרו.', chosenH: nm => `${nm} בחרה בכם`, chosenP: 'עכשיו יש לכם את הפרטים אחד של השני. כדאי ליצור קשר היום.',
+  emH: 'עוד אין בעלי נכסים שמבקשים עזרה', emP: 'כשבעל נכס באזורים שלכם יבקש סוכן, זה יופיע כאן ונשלח לכם מייל.',
+  lockH: 'לידים של מוכרים הם חלק מפרו', lockP: 'בעלי נכסים באזורים שלכם שמבקשים סוכן שיעזור להם למכור. אתם מציעים עזרה, הם בוחרים סוכן.', lockN: n => n === 1 ? 'בעל נכס אחד באזורים שלכם ביקש עזרה החודש.' : `${n} בעלי נכסים באזורים שלכם ביקשו עזרה החודש.`, lockL: 'מה כלול בפרו',
+  oH: 'הצעת עזרה', oNote: 'הודעה קצרה לבעלי הנכס', oPh: 'לדוגמה: מכרתי 3 דירות ברחוב הזה השנה, ואשמח לעזור לכם עם המחיר.', oHelp: 'בעלי הנכס רואים את השם, התמונה, המשרד וההודעה שלכם. אם יבחרו בכם, תקבלו את מספר הטלפון שלהם.', oGo: 'שליחת ההצעה', oSent: 'נשלח. נעדכן אתכם אם בעלי הנכס יבחרו בכם.',
+  newCard: (n, h) => n === 1 ? `מוכר חדש ב${h}` : `${n} מוכרים חדשים באזורים שלכם`
+} : {
+  buyers: 'Buyers', sellers: 'Sellers', byOwner: 'By the owner', listed: n => `Listed ${n} days ago`, asked: a => `Asked for an agent ${a.toLowerCase()}`, offered: (n, m) => `${n} of ${m} agents offered to help`, offer: 'Offer to help',
+  mine: a => `You offered to help ${a.toLowerCase()}`, waitOwner: 'Waiting for the owner to choose.', chosenH: nm => `${nm} chose you`, chosenP: "You now have each other's details. Reach out today.",
+  emH: 'No homeowners asking for help yet', emP: 'When a homeowner in your areas asks for an agent, it shows up here and we email you.',
+  lockH: 'Seller leads are part of Pro', lockP: 'Homeowners in your areas who want an agent to help them sell. You offer to help, they choose an agent.', lockN: n => n === 1 ? '1 homeowner in your areas asked for help this month.' : `${n} homeowners in your areas asked for help this month.`, lockL: 'See what Pro includes',
+  oH: 'Offer to help', oNote: 'A short note to the owner', oPh: 'e.g. I sold 3 homes on this street this year and would be glad to help with the price.', oHelp: 'The owner sees your name, photo, office and note. If they choose you, you get their phone number.', oGo: 'Send offer', oSent: "Sent. We'll tell you if the owner chooses you.",
+  newCard: (n, h) => n === 1 ? `New seller in ${h}` : `${n} new sellers in your areas`
+};
+function sellCard(r) {
+  const b = SW(), L = S.lang === 'he' ? 'he' : 'en', w = t();
+  const meta = [r.rooms ? (S.lang === 'he' ? `${r.rooms} חדרים` : `${r.rooms} rooms`) : '', r.sqm ? `${r.sqm} m²` : '', r.floor != null ? (S.lang === 'he' ? `קומה ${r.floor}` : `Floor ${r.floor}`) : ''].filter(Boolean).join(' · ');
+  const waNum = String(r.phone || '').replace(/\D/g, '').replace(/^0/, '972');
+  const foot = r.st === 'chosen' ? `<div class="bint"><div class="bint-h">${I('<path d="M20 6 9 17l-5-5"/>', 18)}<b>${esc(b.chosenH(r.who[L]))}</b></div><p>${esc(b.chosenP)}</p><div class="bint-c"><span class="bph" dir="ltr">${esc(r.phone)}</span><span style="display:flex;gap:8px"><a class="btn sm bwa" href="https://wa.me/${waNum}" target="_blank" rel="noopener">${esc(bw().wa)}</a><a class="btn ghost sm" href="tel:${esc(r.phone.replace(/[^\d+]/g, ''))}">${esc(bw().call)}</a></span></div></div>`
+    : r.st === 'offered' ? `<div class="bfoot"><span class="bsent">${I('<path d="M20 6 9 17l-5-5"/>', 16)}${esc(b.mine(r.mine[L]))}</span><span class="help" style="font-size:14px">${esc(b.waitOwner)}</span></div>`
+    : `<div class="bfoot row"><span class="help" style="font-size:14px">${esc(b.offered(r.off, 5))}</span><button class="btn pri sm" data-a="s-offer" data-id="${r.id}">${esc(b.offer)}</button></div>`;
+  return `<article class="card breq scard${r.st === 'new' ? ' isnew' : ''}">
+    <div class="bh"><span class="spill sown">${esc(b.byOwner)}</span>${r.st === 'new' ? `<span class="spill new">${esc(bw().isNew)}</span>` : ''}<span class="bago">${esc(b.asked(r.asked[L]))}</span></div>
+    <div class="shome"><img src="${esc(r.photo)}" alt=""><span><b class="price" dir="ltr">${esc(fmtIls(r.price))}</b><span class="saddr">${esc(r.street)}, ${esc(hoodN(r.hood) || '')}</span><span class="smeta">${esc(meta)}</span><span class="smeta">${esc(b.listed(r.listed))}</span></span></div>
+    ${r.note ? `<p class="bnote">${esc(r.note[L])}</p>` : ''}${foot}</article>`;
+}
+function sellOfferSheet(id) {
+  const b = SW(), r = S.sell.find(x => x.id === id); if (!r) return;
+  sheet(`<h2 style="font-size:20px;font-weight:700;margin:2px 2px 8px;color:var(--ink)">${esc(b.oH)}</h2><div class="shome" style="margin:0 2px 10px"><img src="${esc(r.photo)}" alt=""><span><b class="price" dir="ltr">${esc(fmtIls(r.price))}</b><span class="saddr">${esc(r.street)}, ${esc(hoodN(r.hood) || '')}</span></span></div>
+  <label class="fl"><span class="sec-h">${esc(b.oNote)}</span><textarea class="inp" id="snote" rows="3" maxlength="300" placeholder="${esc(b.oPh)}" style="width:100%;padding:10px 12px;font:inherit;font-size:16px;border-radius:10px;border:1px solid var(--line);margin-top:6px;resize:none"></textarea></label>
+  <button class="btn pri big full" style="margin-top:10px" data-a="s-go" data-id="${r.id}">${esc(b.oGo)}</button><p class="help center" style="font-size:14px;margin:4px 8px">${esc(b.oHelp)}</p>`);
+}
+function vSellers() {
+  const b = SW(), R = S.sell || [];
+  if (!isPro(S.me)) return `<div class="card slock"><span class="slock-i">${IC.lock}</span><b>${esc(b.lockH)} <span class="pro-t">PRO</span></b><p>${esc(b.lockP)}</p>${R.length ? `<p class="slock-n">${esc(b.lockN(R.length))}</p>` : ''}<button class="plan-l" data-a="plan-sheet">${esc(b.lockL)}</button></div>`;
+  return R.length ? `<div class="breqs">${R.map(sellCard).join('')}</div>` : `<div class="bempty"><span class="dmk"></span><h2>${esc(b.emH)}</h2><p class="help">${esc(b.emP)}</p></div>`;
+}
 function vBuyers() {
   const b = bw(), R = S.breq, f = S.bf;
   const n = k => R.filter(r => r.st === k).length;
   const L = R.filter(r => f === 'all' || r.st === f);
   const chip = (k, l) => `<button class="chip" aria-pressed="${f === k}" data-a="b-f" data-v="${k}">${esc(l)}</button>`;
   const ar = S.areas.mode === 'all' ? b.areasAll : S.areas.hoods.map(hoodN).join(', ');
-  return header() + `<main><div class="ptitle"><h1>${esc(b.h)}</h1>${b.p ? `<p>${esc(b.p)}</p>` : ''}</div>
+  const sw = SW(), nS = (S.sell || []).filter(r => r.st === 'new').length, nB = n('new');
+  const lt = `<div class="ltabs" role="tablist"><button role="tab" aria-selected="${S.lt !== 's'}" data-a="l-tab" data-v="b">${esc(sw.buyers)}${nB ? `<i>${nB}</i>` : ''}</button><button role="tab" aria-selected="${S.lt === 's'}" data-a="l-tab" data-v="s">${esc(sw.sellers)}${nS && isPro(S.me) ? `<i>${nS}</i>` : ''}</button></div>`;
+  if (S.lt === 's') return header() + `<main><div class="ptitle"><h1>${esc(b.h)}</h1></div>${lt}${vSellers()}</main>` + nav(3);
+  return header() + `<main><div class="ptitle"><h1>${esc(b.h)}</h1>${b.p ? `<p>${esc(b.p)}</p>` : ''}</div>${lt}
   ${R.length ? `<div class="chips scroll">${chip('all', b.all + ' ' + R.length)}${chip('new', b.fNew + ' ' + n('new'))}${chip('sent', b.fSent + ' ' + n('sent'))}${chip('int', b.fInt + ' ' + n('int'))}</div>` : ''}
   ${R.length ? `<div class="breqs">${L.length ? L.map(reqCard).join('') : `<p class="help" style="text-align:center;padding:16px 0">${esc(b.empty)}</p>`}</div>` : `<div class="bempty"><span class="dmk"></span><h2>${esc(b.emH)}</h2></div>`}</main>` + nav(3);
 }
@@ -2346,6 +2422,16 @@ document.addEventListener('click', async e => {
       <button class="btn pri big full" style="margin-top:8px">${esc(he ? 'יצירת הזמנה' : 'Create invite')}</button>`); }, 'ad-af': () => { S.adAf = el.dataset.v; render(); },
     'ad-remind': async () => { try { await db.adminReqAct('remind', +id); S.ar = await db.adminRequests() ?? S.ar; render(); toast(S.lang === 'he' ? 'התזכורת נשלחה' : 'Reminder sent'); } catch (e) { console.error(e); toast(t().err); } },
     'ad-mdis': async () => { try { await db.adminReqAct('dismiss_mail', +id); if (S.ar) S.ar.mail_fails = (S.ar.mail_fails || []).filter(m => m.id !== +id); render(); } catch (e) { console.error(e); toast(t().err); } },
+    'l-tab': () => { S.lt = el.dataset.v; render(); }, 'go-sellers': () => { S.lt = 's'; go('#/buyers'); }, 'plan-sheet': () => planSheet(),
+    's-offer': () => sellOfferSheet(id), 's-go': () => { const r = S.sell.find(x => x.id === id); if (r) { r.st = 'offered'; r.off = (r.off || 0) + 1; r.mine = { en: 'Just now', he: 'עכשיו' }; } closeSheet(); render(); toast(SW().oSent); },
+    'ad-pro': () => { const he = S.lang === 'he', a = S.aAgent?.agent || {}, d3 = new Date(); d3.setMonth(d3.getMonth() + 3); const iso = x => x.toISOString().slice(0, 10), cur = a.plan === 'member' && a.plan_until ? a.plan_until.slice(0, 10) : iso(d3);
+      sheet(`<h2 style="font-size:20px;font-weight:700;margin:2px 2px 4px;color:var(--ink)">${esc(he ? 'מתן פרו ל' + (a.name || '') : 'Give Pro to ' + (a.name || ''))}</h2><p class="help" style="margin:0 2px 12px">${esc(he ? 'בחרו עד מתי. אפשר תמיד להאריך או להסיר.' : 'Choose until when. You can always extend it or remove it.')}</p>
+      <div class="propt">${[['3', he ? '3 חודשים' : '3 months', fmtDay(iso(d3))], ['date', he ? 'עד תאריך' : 'Until a date', ''], ['none', he ? 'בלי תאריך סיום' : 'No end date', he ? 'עד שתסירו' : 'Until you remove it']].map(([v, l, sub], i) => `<label class="radio"><input type="radio" name="prop" value="${v}" ${i === (a.plan === 'member' && a.plan_until ? 1 : 0) ? 'checked' : ''}><span><b>${esc(l)}</b>${sub ? `<small>${esc(sub)}</small>` : ''}</span></label>`).join('')}
+      <input class="inp" type="date" id="prodate" value="${cur}" style="min-height:48px;padding:0 12px;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:16px"></div>
+      <button class="btn pri big full" style="margin-top:12px" data-a="ad-pro-go">${esc(he ? 'שמירה' : 'Save')}</button>`); },
+    'ad-pro-go': () => { const a = S.aAgent?.agent; if (!a) return; const v = (document.querySelector('input[name=prop]:checked') || {}).value, d3 = new Date(); d3.setMonth(d3.getMonth() + 3);
+      a.plan = 'member'; a.plan_until = v === 'none' ? null : v === 'date' ? new Date(document.getElementById('prodate').value + 'T23:59:00').toISOString() : d3.toISOString(); closeSheet(); render(); toast(t().saved); },
+    'ad-pro-off': () => { const a = S.aAgent?.agent; if (!a) return; a.plan = 'free'; a.plan_until = null; render(); toast(t().saved); },
     'ad-sendas': () => { const he = S.lang === 'he', L = (S.aAgents || []).filter(a => a.listings && !a.suspended); sheet(`<h2 style="font-size:20px;font-weight:600;margin:2px 2px 4px;color:var(--ink)">${esc(he ? 'שליחת נכסים בתור סוכן' : 'Send homes as an agent')}</h2><p class="help" style="margin:0 2px 10px">${esc(he ? 'בחרו סוכן. Dira Studio ייפתח בחשבון שלו, בלשונית הקונים.' : "Pick an agent. Dira Studio opens in their account, on the Buyers tab.")}</p><div class="card" style="overflow:hidden">${L.map(a => `<button class="mi" data-a="ad-asgo" data-id="${a.id}" style="padding:12px 14px;gap:12px;width:100%;background:none;border:0;text-align:start">${miniAva(a)}<span style="flex:1;min-width:0;display:flex;flex-direction:column"><b style="font-size:16px">${esc(a.name || '')}</b><span style="font-size:14px;color:var(--t3)">${esc(a.office || '')}</span></span></button>`).join('') || `<div style="padding:14px;color:var(--t3)">${esc(he ? 'אין עדיין סוכנים עם נכסים' : 'No agents with listings yet')}</div>`}</div>`); },
     'ad-asgo': async () => { closeSheet(); S.loaded = false; render(); try { await loadAll(id); go('#/buyers'); toast((S.lang === 'he' ? 'עובדים בתור ' : 'Working as ') + (S.me.name || '')); } catch (e) { console.error(e); toast(t().err); await loadAll(); render(); } }, 'b-send': () => { S.bpick = null; bSendSheet(id); },
     'b-pick': () => { const P = S.bpick, i = P.sel.indexOf(id); if (i >= 0) P.sel.splice(i, 1); else P.sel.push(id); bSendSheet(P.id); },
