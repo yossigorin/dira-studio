@@ -1482,7 +1482,7 @@ function planCard() {
 }
 function planSheet() {
   const he = S.lang === 'he', end = planEnd(S.me);
-  sheet(`<div class="prosh"><h2>${esc(he ? 'מה כלול בפרו' : "What's in Pro")}</h2>${end ? `<p class="prosh-s">${esc(he ? `פתוח לכם בחינם עד ${fmtDay(end)}.` : `Open to you free until ${fmtDay(end)}.`)}</p>` : ''}<ul class="prolist">${PRO_LIST().map(([a, b]) => `<li>${I('<path d="M20 6 9 17l-5-5"/>', 18)}<span><b>${esc(a)}</b><small>${esc(b)}</small></span></li>`).join('')}</ul><button class="btn ghost full" data-a="close-sheet">${esc(t().done)}</button></div>`);
+  sheet(`<div class="prosh"><h2>${esc(he ? 'מה כלול בפרו' : "What's in Pro")}</h2>${end ? `<p class="prosh-s">${esc(he ? `פתוח לכם בחינם עד ${fmtDay(end)}.` : `Open to you free until ${fmtDay(end)}.`)}</p>` : ''}<ul class="prolist">${PRO_LIST().map(([a, b]) => `<li>${I('<path d="M20 6 9 17l-5-5"/>', 18)}<span><b>${esc(a)}</b><small>${esc(b)}</small></span></li>`).join('')}</ul></div>`);
 }
 const SAMPLE_SELL = [
   { id: 's1', st: 'new', deal: 'sale', type: 'flat', rooms: 4, sqm: 105, floor: 2, street: 'Nahal Dolev', hood: 1, price: 2350000, photo: 'mockimg/p1.jpg', listed: 12, asked: { en: '2 hours ago', he: 'לפני שעתיים' }, off: 1 },

@@ -1278,7 +1278,7 @@ input[type=checkbox],input[type=radio]{accent-color:var(--ink)}
 .plan-go{flex:none;color:#78716C;display:flex}
 .prosh h2{font-size:22px;font-weight:600;color:var(--ink);margin:2px 2px 4px}
 .prosh-s{margin:0 2px;font-size:15px;color:#57534E}
-.prosh .prolist{margin:14px 0 18px;gap:0}
+.prosh .prolist{margin:14px 0 4px;gap:0}
 .prosh .prolist li{gap:12px;padding:14px 2px;border-top:1px solid #ECEAE6}
 .prosh .prolist li:first-child{border-top:0}
 .prosh .prolist svg{color:#1A66FF;margin-top:1px}
