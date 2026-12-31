@@ -1845,20 +1845,19 @@ document.addEventListener('paste', e => {
 });
 
 function vVideos() {
-  // My videos r28 (Yossi 28 Dec): no tall placeholder slots. Empty = one quiet card with two buttons; filled = a grouped list
-  // of rows (square thumbnail, title, status, views), same look as Profile and Settings.
+  // My videos r31 (Yossi 31 Dec): both sections are the same 2-per-row grid of 3:4 tiles. An empty slot is the dashed add tile
+  // (same as the photo add tile): tap to record, small icon to upload. Bigger section titles, no card boxes, no + Add link.
   const w = t(), V = S.videos, intro = V.find(v => v.kind === 'about'), homes = V.filter(v => v.kind !== 'about'), he = S.lang === 'he';
-  const go = `<span class="pgo">${he ? '‹' : '›'}</span>`;
-  const thumb = v => `<span class="vrth">${v.poster_url ? `<img src="${esc(v.poster_url)}" alt="">` : ''}<span class="vrpl">${I('<path d="M8 5.5v13l11-6.5z"/>', 14, 'fill="#fff" stroke="none"')}</span></span>`;
-  const row = (v, title, sub) => { const [st, c] = vStatus(v); return `<button class="mi vrow" data-a="v-menu" data-id="${v.id}">${thumb(v)}<span class="vrt"><b dir="auto">${esc(title)}</b>${sub ? `<small>${esc(sub)}</small>` : ''}<span class="vst"><span class="dot" style="background:${c}"></span>${esc(st)} · ${esc(w.v_views(v.views || 0))}</span></span>${go}</button>`; };
-  const upl = (intro1) => `<label class="btn ghost" style="position:relative">${I('<path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/>', 18)}${esc(w.v_inUpl)}<input type="file" accept="video/*" data-a="v-file"${intro1 ? ' data-intro="1"' : ''} style="position:absolute;inset:0;opacity:0"></label>`;
-  const empty = (h, p, rec, recLbl, pri, intro1) => `<div class="card vempty vone"><p>${esc(p)}</p><div class="vebtn"><button class="btn ${pri ? 'pri' : 'ghost'}" data-a="${rec}">${IC.vcam}${esc(recLbl)}</button>${upl(intro1)}</div></div>`;
-  return header() + `<main><div class="ptitle"><h1>${esc(w.v_h)}</h1></div>
-  <section class="pgrp"><span class="sec-h">${esc(w.v_inH)}</span>
-  ${intro ? (() => { const [st, c] = vStatus(intro); return `<div class="card vempty vhas"><button class="vtile" data-a="v-menu" data-id="${intro.id}">${intro.poster_url ? `<img src="${esc(intro.poster_url)}" alt="">` : ''}<span class="vtpl">${I('<path d="M8 5.5v13l11-6.5z"/>', 18, 'fill="#fff" stroke="none"')}</span></button><div class="vhas-t"><b>${esc(intro.title || w.v_inH)}</b><span class="vst"><span class="dot" style="background:${c}"></span>${esc(st)}</span><span class="vst">${esc(w.v_views(intro.views || 0))}</span><div class="vebtn"><button class="btn ghost" data-a="v-share" data-id="${intro.id}">${IC.share}${esc(he ? 'שיתוף' : 'Share')}</button><button class="btn ghost" data-a="v-rec-intro">${IC.vcam}${esc(he ? 'החלפה' : 'Replace')}</button></div></div></div>`; })() : empty(w.v_inAddH, w.v_inAddP, 'v-rec-intro', (S.lang === 'he' ? 'צילום' : 'Record'), true, true)}</section>
-  <section class="pgrp"><div class="vsech"><span class="sec-h">${esc(w.v_homeH)}${homes.length ? ` · ${homes.length}` : ''}</span>${homes.length ? `<button class="vaddl" data-a="v-rec">${I('<path d="M12 5v14M5 12h14"/>', 16)}${esc(he ? 'הוספה' : 'Add')}</button>` : ''}</div>
-  ${homes.length ? `<div class="vgrid2">${homes.map(v => { const [st, c] = vStatus(v), x = S.listings.find(l => l.id === v.listing_id); return `<button class="vg2" data-a="v-menu" data-id="${v.id}"><span class="vtile">${v.poster_url ? `<img src="${esc(v.poster_url)}" alt="">` : ''}<span class="vtpl">${I('<path d="M8 5.5v13l11-6.5z"/>', 18, 'fill="#fff" stroke="none"')}</span></span><b dir="auto">${esc(x ? addrLine(x) : (v.title || w.v_noL))}</b><span class="vst"><span class="dot" style="background:${c}"></span>${esc(w.v_views(v.views || 0))}</span></button>`; }).join('')}</div>`
-    : empty(w.v_homeAddH, w.v_homeAddP, 'v-rec', (S.lang === 'he' ? 'צילום' : 'Record'), !!intro, false)}</section>
+  const play = `<span class="vtpl">${I('<path d="M8 5.5v13l11-6.5z"/>', 18, 'fill="#fff" stroke="none"')}</span>`;
+  const addTile = (rec, intro1) => `<div class="vadd"><button class="vadd-r" data-a="${rec}">${I('<rect x="2.5" y="6" width="13" height="12" rx="2.5"/><path d="m15.5 10.5 6-3.5v10l-6-3.5"/>', 26)}<span>${esc(he ? 'צילום' : 'Record')}</span></button><label class="vadd-u" aria-label="${esc(w.v_inUpl)}">${I('<path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/>', 18)}<input type="file" accept="video/*" data-a="v-file"${intro1 ? ' data-intro="1"' : ''}></label></div>`;
+  const info = (txt) => `<p class="vnote">${esc(txt)}</p>`;
+  const tile = (v, title, sub) => { const [st, c] = vStatus(v); return `<button class="vg2" data-a="v-menu" data-id="${v.id}"><span class="vtile">${v.poster_url ? `<img src="${esc(v.poster_url)}" alt="">` : ''}${play}</span><b dir="auto">${esc(title)}</b><span class="vst"><span class="dot" style="background:${c}"></span>${esc(sub || st)} · ${esc(w.v_views(v.views || 0))}</span></button>`; };
+  const homeTitle = v => { const x = S.listings.find(l => l.id === v.listing_id); return x ? addrLine(x) : (v.title || w.v_noL); };
+  return header() + `<main class="vpage"><div class="ptitle"><h1>${esc(w.v_h)}</h1></div>
+  <section class="vsec"><h2 class="vh2">${esc(w.v_inH)}</h2>
+  <div class="vgrid2">${intro ? tile(intro, intro.title || w.v_inH) + `<div class="vnote-c"><button class="vlink" data-a="v-rec-intro">${esc(he ? 'צילום סרטון חדש' : 'Record a new one')}</button></div>` : addTile('v-rec-intro', true) + `<div class="vnote-c">${info(w.v_inAddP)}</div>`}</div></section>
+  <section class="vsec"><h2 class="vh2">${esc(w.v_homeH)}${homes.length ? ` <span class="vcnt">${homes.length}</span>` : ''}</h2>
+  <div class="vgrid2">${addTile('v-rec', false)}${homes.length ? homes.map(v => tile(v, homeTitle(v))).join('') : `<div class="vnote-c">${info(w.v_homeAddP)}</div>`}</div></section>
   </main>` + nav(2);
 }
 function vVidForm(id) {
