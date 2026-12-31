@@ -17,6 +17,8 @@ const INVITE = new URLSearchParams(location.search).get('invite');
 try { if (new URLSearchParams(location.search).get('from') === 'site') sessionStorage.setItem('ds-from', 'site'); } catch {}
 const fromSite = () => { try { return sessionStorage.getItem('ds-from') === 'site'; } catch { return false; } };
 const clearFrom = () => { try { sessionStorage.removeItem('ds-from'); } catch {} };
+// Opened straight on "Add a listing" from diradeals.com (List a property > I'm an agent): the back arrow returns to the site (31 Dec).
+const SITE_BACK = (() => { try { const r = document.referrer; return location.hash.startsWith('#/add') && /^https:\/\/(www\.)?diradeals\.com\//.test(r) ? r : null; } catch { return null; } })();
 
 /* ---------- words ---------- */
 const W = {
@@ -687,12 +689,12 @@ function vForm() {
     const body = recording ? `<div class="recbar"><span class="dot"></span><span style="flex:none;display:flex;flex-direction:column;gap:2px"><span class="recl">${esc(w.listening)}</span><span class="tm" data-rectime>0:00</span></span><canvas data-wave width="300" height="68"></canvas></div><div class="grid2" style="gap:8px"><button class="btn soft" data-a="rec-cancel">${esc(w.cancelRec)}</button><button class="btn rec" data-a="rec-stop">${IC.check}${esc(w.stop)}</button></div>`
       : `<div class="aibox aig-box"><textarea data-f="aiText" rows="6" placeholder="${esc(G.ph)}" aria-label="${esc(G.h)}">${esc(F.aiText)}</textarea>
       <div class="aitools"><button class="aitool" data-a="rec" aria-label="${esc(w.record)}" title="${esc(w.record)}">${IC.mic}</button><button class="aisend" data-a="fill" aria-label="${esc(w.send)}" title="${esc(w.send)}" ${F.busy ? 'disabled' : ''}>${reading ? '<span class="spin" style="width:18px;height:18px;border-color:rgba(255,255,255,.4);border-top-color:#fff"></span>' : I('<path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/>', 20)}</button></div></div>${F.aiMsg ? `<p class="err" role="alert">${esc(F.aiMsg)}</p>` : ''}`;
-    return backHeader(F.forPost ? w.np_h : w.add_h, S.backTo || '#/listings') + `<main class="aig">
+    return backHeader(F.forPost ? w.np_h : w.add_h, (!F.forPost && SITE_BACK) || S.backTo || '#/listings') + `<main class="aig">
     ${F.forPost ? `<div class="npnote">${I('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>', 20)}<span>${esc(w.np_note)}</span></div>` : ''}
     <section class="aig-card"><div class="aig-h"><span class="aig-i">${IC.ai}</span><div><h2>${esc(G.h)}</h2><p>${esc(G.p)}</p></div></div>${body}</section>
     <div class="aig-or"><button class="aig-ml" data-a="manual">${esc(G.manual)}</button></div></main>`;
   }
-  return backHeader(F.forPost ? w.np_h : editing ? w.edit_h : w.add_h, S.backTo || '#/listings').replace('</h1>', `</h1><span class="savest" data-savestate aria-live="polite"></span>${editing ? `<span class="dlive">${esc(w.d_live)}</span><button class="btn ghost dact" data-a="view" data-id="${F.id}">${IC.out}${esc(w.view)}</button>` : ''}<button class="btn pri dact" data-a="dpublish" ${F.busy === 'pub' ? 'disabled' : ''}>${esc(editing ? w.saveChanges : w.publish)}</button>`) + `<aside class="dprev">${dPrev(F)}</aside><main style="gap:16px;padding-bottom:170px">
+  return backHeader(F.forPost ? w.np_h : editing ? w.edit_h : w.add_h, (!F.forPost && !editing && SITE_BACK) || S.backTo || '#/listings').replace('</h1>', `</h1><span class="savest" data-savestate aria-live="polite"></span>${editing ? `<span class="dlive">${esc(w.d_live)}</span><button class="btn ghost dact" data-a="view" data-id="${F.id}">${IC.out}${esc(w.view)}</button>` : ''}<button class="btn pri dact" data-a="dpublish" ${F.busy === 'pub' ? 'disabled' : ''}>${esc(editing ? w.saveChanges : w.publish)}</button>`) + `<aside class="dprev">${dPrev(F)}</aside><main style="gap:16px;padding-bottom:170px">
   ${F.forPost ? `<div class="npnote">${I('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>', 20)}<span>${esc(w.np_note)}</span></div>` : ''}
   ${editing ? '' : F.filled && !F.aiOpen ? `<div class="aidone"><span class="aidone-i">${IC.check}</span><div class="aidone-b"><b>${esc(S.lang === 'he' ? 'מילאנו את הטופס ממה שכתבתם' : 'We filled in the form from your text')}</b><p class="aidone-t">${esc(F.aiText || '')}</p><button data-a="ai-open">${esc(S.lang === 'he' ? 'עריכת הטקסט' : 'Edit text')}</button></div></div>` : `<section class="fcard aicard">${ai.replace(/<div class="divider"><\/div>\s*$/, '')}</section>`}
   <section class="fcard">${photos}</section>
