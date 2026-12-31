@@ -18,7 +18,7 @@ try { if (new URLSearchParams(location.search).get('from') === 'site') sessionSt
 const fromSite = () => { try { return sessionStorage.getItem('ds-from') === 'site'; } catch { return false; } };
 const clearFrom = () => { try { sessionStorage.removeItem('ds-from'); } catch {} };
 // Opened straight on "Add a listing" from diradeals.com (List a property > I'm an agent): the back arrow returns to the site (31 Dec).
-const SITE_BACK = (() => { try { const r = document.referrer; return location.hash.startsWith('#/add') && /^https:\/\/(www\.)?diradeals\.com\//.test(r) ? r : null; } catch { return null; } })();
+const SITE_BACK = (() => { try { const b = new URLSearchParams(location.search).get('back') || ''; if (!location.hash.startsWith('#/add')) return null; if (/^\/(en|he)\/[a-z\/-]*$/.test(b)) return 'https://diradeals.com' + b; return /^https:\/\/(www\.)?diradeals\.com\//.test(document.referrer) ? document.referrer : null; } catch { return null; } })();
 
 /* ---------- words ---------- */
 const W = {
