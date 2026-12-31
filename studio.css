@@ -1305,3 +1305,4 @@ b,strong{font-weight:600}
 @media (max-width:420px){.stts:has(.stt:nth-child(4)){grid-template-columns:1fr 1fr}}
 .bforbar{background:#F1F0EE;border-color:#ECEAE6;color:var(--ink)}
 .bforbar button{font:inherit;font-size:15px;font-weight:500;color:#1A66FF;white-space:nowrap}
+.drrow{text-decoration:none;color:inherit}.drrow .drth{color:#78716C}
