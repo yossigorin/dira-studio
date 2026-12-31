@@ -425,7 +425,30 @@ const rid = () => Math.random().toString(36).slice(2, 10) + Date.now().toString(
 
 /* ---------- shell ---------- */
 const actBar = () => S.actAs ? `<div class="actbar" role="status"><span>${esc(S.lang === 'he' ? 'עובדים בתור' : 'Working as')} <b>${esc(S.me?.name || '')}</b></span><button data-a="act-exit">${esc(S.lang === 'he' ? 'חזרה לחשבון שלי' : 'Back to my account')}</button></div>` : '';
-const header = () => actBar() + `<header class="top"><div class="row"><a class="wm" href="#/listings" aria-label="Dira Studio">${WM}</a><a class="ava${location.hash.startsWith('#/profile') && false ? ' on' : ''}${adminCount() ? ' dot' : ''}" href="#/profile" aria-label="${esc(t().profile)}" ${location.hash.startsWith('#/profile') ? 'aria-current="page"' : ''}>${S.me?.headshot_url ? `<img src="${esc(S.me.headshot_url)}" alt="">` : IC.user}${adminCount() ? '<i class="adot" aria-hidden="true"></i>' : ''}</a></div></header>${S.me?.suspended ? `<div class="suspbar">${esc(t().suspNote)}</div>` : ''}${proBar()}`;
+/* App switcher on the logo (31 Dec). Same code in studio.js and the website's Base.astro. */
+function ddSwitch(btn, cur, studioHref, dealsHref, he) {
+  var old = document.querySelector('.swm'); if (old) { old.remove(); btn.setAttribute('aria-expanded', 'false'); if (old.dataset.for === cur) return; }
+  var D = function (bg) { return '<span class="swi" style="background:' + bg + '"><svg width="16" height="20" viewBox="18 10 90 110" aria-hidden="true"><path fill-rule="evenodd" fill="#fff" d="M20 12H60A46 46 0 0 1 60 104H38L20 118ZM40 34H58A24 24 0 0 1 58 82H40Z"/></svg></span>'; };
+  var ck = '<svg class="swc" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>';
+  var item = function (k, href, bg, name, sub) { var on = k === cur; return '<a class="swa' + (on ? ' on' : '') + '" role="menuitem" href="' + href + '"' + (on ? ' aria-current="page"' : '') + '>' + D(bg) + '<span><b>' + name + '</b><small>' + sub + '</small></span>' + (on ? ck : '') + '</a>'; };
+  var m = document.createElement('div'); m.className = 'swm'; m.setAttribute('role', 'menu'); m.dataset.for = cur; m.dir = he ? 'rtl' : 'ltr';
+  m.innerHTML = '<p class="swl">' + (he ? 'מעבר אל' : 'Switch to') + '</p>'
+    + item('studio', studioHref, '#1A66FF', 'Dira Studio', he ? 'הנכסים, הפוסטים והלידים שלכם' : 'Your listings, posts and leads')
+    + item('deals', dealsHref, '#1C1917', 'Dira Deals', he ? 'אתר הנכסים' : 'The listings website');
+  document.body.appendChild(m);
+  var r = btn.getBoundingClientRect(); m.style.top = Math.round(r.bottom + 8) + 'px';
+  var mw = m.offsetWidth, x = he ? r.right - mw : r.left; x = Math.min(Math.max(12, x), innerWidth - mw - 12); m.style.left = Math.round(x) + 'px';
+  btn.setAttribute('aria-expanded', 'true');
+  var close = function () { m.remove(); btn.setAttribute('aria-expanded', 'false'); document.removeEventListener('click', away, true); document.removeEventListener('keydown', esc); removeEventListener('scroll', close); removeEventListener('resize', close); };
+  var away = function (e) { if (!m.contains(e.target) && !btn.contains(e.target)) close(); };
+  var esc = function (e) { if (e.key === 'Escape') { close(); btn.focus(); } };
+  m.addEventListener('click', function (e) { var a = e.target.closest('a'); if (a && a.classList.contains('on')) { e.preventDefault(); } close(); });
+  setTimeout(function () { document.addEventListener('click', away, true); document.addEventListener('keydown', esc); addEventListener('scroll', close, { passive: true }); addEventListener('resize', close); }, 0);
+  var f = m.querySelector('.swa:not(.on)'); if (f && btn.matches(':focus-visible')) f.focus();
+}
+const SWCHEV = '<svg class="swchev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+const swBtn = (cls) => `<button type="button" class="${cls} wmsw" data-sw aria-haspopup="menu" aria-expanded="false" aria-label="${S.lang === 'he' ? 'Dira Studio, מעבר בין Studio לאתר' : 'Dira Studio, switch between Studio and the website'}">${WM}${SWCHEV}</button>`;
+const header = () => actBar() + `<header class="top"><div class="row">${swBtn('wm')}<a class="ava${location.hash.startsWith('#/profile') && false ? ' on' : ''}${adminCount() ? ' dot' : ''}" href="#/profile" aria-label="${esc(t().profile)}" ${location.hash.startsWith('#/profile') ? 'aria-current="page"' : ''}>${S.me?.headshot_url ? `<img src="${esc(S.me.headshot_url)}" alt="">` : IC.user}${adminCount() ? '<i class="adot" aria-hidden="true"></i>' : ''}</a></div></header>${S.me?.suspended ? `<div class="suspbar">${esc(t().suspNote)}</div>` : ''}${proBar()}`;
 const adminCount = () => S.admin && S.aq ? (S.aq.flags || []).length + (S.aq.reports || []).length + (S.aq.owners || []).length + (S.ar?.unanswered || []).length + (S.ar?.mail_fails || []).length + (S.queue || []).length : 0;
 const NAVB = /[?&]navb\b/.test(location.search);
 const backHeaderA = (title, act, v) => `<header class="top"><div class="row back"><button class="iconbtn" data-a="${act}" data-v="${v}" aria-label="Back">${IC.back}</button><h1>${esc(title)}</h1></div></header>`;
@@ -2141,13 +2164,14 @@ function dSide(r) {
   const w = t(), cur = { listings: 0, '': 0, add: 0, edit: 0, live: 0, drafts: 0, import: 0, posts: 1, post: 1, videos: 2, vnew: 2, vedit: 2, buyers: 3, areas: 3, profile: 4, details: 4, admin: 4, 'admin-agent': 4 }[r || ''] ?? 0;
   const it = [['#/listings', IC.home, w.tabs[0]], ['#/posts', IC.posts, w.tabs[1]], ['#/videos', IC.vid, w.tabs[2]], ['#/buyers', IC.buyers, bw().tab], ['#/profile', IC.user, w.prof_h]];
   const m = S.me, ph = m.headshot_url;
-  el.innerHTML = `<a class="dbrand" href="#/listings">${WM}</a>
+  el.innerHTML = `${swBtn('dbrand')}
   <button class="btn pri full dnew" data-a="dcreate">${IC.plus}${esc(w.d_create)}</button>
   <nav>${it.map(([h, ic, l], k) => `<a href="${h}" ${k === cur ? 'aria-current="page"' : ''}>${ic}<span>${esc(l)}</span></a>`).join('')}</nav>
-  <span style="flex:1"></span><a class="dlink" href="${CFG.site}/${S.lang}" target="_blank" rel="noopener">${IC.out}<span>Dira Deals</span></a>
+  <span style="flex:1"></span>
   <a class="dme" href="#/profile">${ph ? `<img src="${esc(ph)}" alt="">` : `<span class="dini">${esc((m.name || '?').trim().charAt(0))}</span>`}<span><b>${esc(m.name || '')}</b><small>${esc(m.office || '')}</small></span></a>`;
 }
 async function render() {
+  document.querySelector('.swm')?.remove();
   closeSheet(); setLang(S.lang);
   const h = location.hash || '#/listings', [, r, id, extra] = h.split('/');
   if (!S.session) { app().innerHTML = vSignup(); return; }
@@ -2684,3 +2708,6 @@ db.session().then(s => onSession(s)).catch(() => onSession(null));
 window.__studio = { S, db, render }; // for tests
 // Remember whether the page strength card is open, so saving a sheet doesn't fold it again.
 document.addEventListener('toggle', e => { if (e.target?.matches?.('[data-ps]')) S.psOpen = e.target.open; if (e.target?.matches?.('details.esec')) { const id = e.target.dataset.sec; if (e.target.open) S.edOpen = id; else if (S.edOpen === id) S.edOpen = null; } }, true);
+
+// Logo switcher: Dira Studio <-> Dira Deals (31 Dec).
+document.addEventListener('click', e => { const b = e.target.closest('[data-sw]'); if (!b) return; e.preventDefault(); ddSwitch(b, 'studio', '#/listings', `${CFG.site}/${S.lang}/`, S.lang === 'he'); });
