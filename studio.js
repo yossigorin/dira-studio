@@ -1475,14 +1475,18 @@ const PRO_LIST = () => S.lang === 'he'
   ? [['לידים של מוכרים', 'בעלי נכסים באזורים שלכם שמבקשים סוכן שיעזור להם למכור.'], ['בקשות של קונים יממה לפני', 'רואים בקשות Dira Match לפני כולם.'], ['יותר חשיפה', 'תג PRO, מקום בשורת הסוכנים בדף הבית, וראשונים ב"מציאת סוכן".'], ['נכסים עשירים יותר', 'כל התמונות וסרטוני הנכסים שלכם ב-Dira Deals.'], ['מאמרים בעמוד שלכם', 'עוזרים לגוגל ול-AI למצוא אתכם.']]
   : [['Seller leads', 'Homeowners in your areas who want an agent to help them sell.'], ['Dira Match 24 hours early', 'See buyer requests before everyone else.'], ['More exposure', 'A PRO badge, a spot in the home page agents row, and first in Find an agent.'], ['Richer listings', 'Every photo and your listing videos on Dira Deals.'], ['Articles on your page', 'Help Google and AI find you.']];
 function proBar() {
-  const end = planEnd(S.me); if (!end || S.actAs) return '';
-  const he = S.lang === 'he';
-  return `<button class="probar" data-a="plan-sheet"><span class="pro-t">PRO</span><span>${esc(he ? `בחינם עד ${fmtDay(end)}` : `Free until ${fmtDay(end)}`)}</span>${I(he ? '<path d="M15 6l-6 6 6 6"/>' : '<path d="M9 6l6 6-6 6"/>', 16)}</button>`;
+  // 31 Dec (Yossi): green full-width strip under the header. Pro with an end date: on every page. Pro without one: on Profile only.
+  if (S.actAs || !isPro(S.me)) return '';
+  const end = planEnd(S.me), he = S.lang === 'he', onProfile = (location.hash || '').startsWith('#/profile');
+  if (!end && !onProfile) return '';
+  const txt = end ? (he ? `בחינם עד ${fmtDay(end)}` : `Free until ${fmtDay(end)}`) : (he ? 'כל תכונות הפרו פתוחות לכם' : 'Every Pro feature is open to you');
+  return `<button class="probar" data-a="plan-sheet"><span class="pro-t">PRO</span><span>${esc(txt)}</span>${I(he ? '<path d="M15 6l-6 6 6 6"/>' : '<path d="M9 6l6 6-6 6"/>', 16)}</button>`;
 }
 function planCard() {
   // 31 Dec (Yossi): no plain "Pro" next to the badge; the line sits beside it; the whole card opens What's in Pro (chevron).
   const m = S.me || {}, he = S.lang === 'he', pro = isPro(m), end = planEnd(m);
   const chev = I(he ? '<path d="M15 6l-6 6 6 6"/>' : '<path d="M9 6l6 6-6 6"/>', 18);
+  if (pro) return ''; // the green strip under the header shows the plan
   if (pro) {
     const line = end ? (he ? `בחינם עד ${fmtDay(end)}` : `Free until ${fmtDay(end)}`) : (he ? 'כל תכונות הפרו פתוחות לכם.' : 'Every Pro feature is open to you.');
     const sub = end ? (he ? 'אחרי זה אפשר להישאר בפרו או לחזור לחינם. נעדכן אתכם לפני.' : "After that you can stay on Pro or go back to Free. We'll remind you before.") : '';

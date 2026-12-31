@@ -1332,3 +1332,4 @@ main label.btn.sm:has(select) svg{width:15px;height:15px}
 html,body{background:#F7F6F4}
 html[data-r=add],html[data-r=edit],html[data-r=details],html[data-r=anew],html[data-r=aedit],html[data-r=areas],html[data-r=vnew],html[data-r=vedit],html[data-r=import]{background:#F7F6F4}
 html[data-r=add] body,html[data-r=edit] body,html[data-r=details] body,html[data-r=anew] body,html[data-r=aedit] body,html[data-r=areas] body,html[data-r=vnew] body,html[data-r=vedit] body,html[data-r=import] body{background:#F7F6F4}
+.probar{padding:7px 16px;font-size:14.5px;font-weight:500}
