@@ -1306,3 +1306,10 @@ b,strong{font-weight:600}
 .bforbar{background:#F1F0EE;border-color:#ECEAE6;color:var(--ink)}
 .bforbar button{font:inherit;font-size:15px;font-weight:500;color:#1A66FF;white-space:nowrap}
 .drrow{text-decoration:none;color:inherit}.drrow .drth{color:#78716C}
+
+/* 31 Dec (Yossi 22:28): the whole app sits on the warm grey #F1F0EE (same as the forms and the agents landing page);
+   header and bottom bar stay white; cards are white with a thin border and no shadow; the green Pro box is flat. */
+html,body{background:#F1F0EE}
+.top,.nav{background:#fff}
+.card,.fcard,.stt{box-shadow:none;border-color:#ECEAE6}
+.card.plan.on{box-shadow:none}
