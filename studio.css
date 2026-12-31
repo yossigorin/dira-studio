@@ -1321,3 +1321,14 @@ html,body{background:#F1F0EE}
 /* 31 Dec: area and sort pickers on My listings are quiet text with a small chevron, not white boxes */
 main label.btn.sm:has(select){background:transparent !important;border:0 !important;box-shadow:none !important;min-height:32px;padding:0 4px !important;font-size:15px;font-weight:500;color:#57534E;gap:4px}
 main label.btn.sm:has(select) svg{width:15px;height:15px}
+/* 31 Dec: Give Pro lengths as a 2-column grid, selected = blue edge like every choice */
+.propt{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.propt .radio{padding:12px;border-color:#D6D3D1;border-radius:10px}
+.propt .radio:has(input:checked){border-color:#1A66FF;background:#EEF3FF}
+.propt .radio:last-child{grid-column:1/-1}
+.propt .radio b{font-weight:500}
+.propt .radio small{display:block;font-size:13px;color:#78716C;margin-top:2px}
+/* 31 Dec (Yossi 22:45): Studio page background one step lighter (#F7F6F4), same amount of white cards */
+html,body{background:#F7F6F4}
+html[data-r=add],html[data-r=edit],html[data-r=details],html[data-r=anew],html[data-r=aedit],html[data-r=areas],html[data-r=vnew],html[data-r=vedit],html[data-r=import]{background:#F7F6F4}
+html[data-r=add] body,html[data-r=edit] body,html[data-r=details] body,html[data-r=anew] body,html[data-r=aedit] body,html[data-r=areas] body,html[data-r=vnew] body,html[data-r=vedit] body,html[data-r=import] body{background:#F7F6F4}
