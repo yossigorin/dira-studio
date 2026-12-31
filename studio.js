@@ -2079,7 +2079,10 @@ async function loadAll(as) {
 }
 async function onSession(s) {
   const had = S.session?.user?.id; S.session = s;
-  if (!s) { ownerCookie(null); S.loaded = false; S.me = null; S.listings = []; render(); return; }
+  if (!s) { ownerCookie(null); S.loaded = false; S.me = null; S.listings = []; render();
+    // "Continue with Google" on diradeals.com/login (agent chosen): start Google right away, once (31 Dec).
+    try { if (new URLSearchParams(location.search).get('signin') === 'google' && !sessionStorage.getItem('ds-autog')) { sessionStorage.setItem('ds-autog', '1'); db.google().catch(() => {}); } } catch {}
+    return; }
   if (had === s.user.id && S.loaded) return;
   S.loaded = false; render();
   try { await loadAll(); } catch (e) { console.error(e); toast(t().err); }
