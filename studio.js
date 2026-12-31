@@ -1462,22 +1462,27 @@ function reqCard(r) {
 const fmtDay = iso => new Date(iso).toLocaleDateString(S.lang === 'he' ? 'he-IL' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 const planEnd = m => isPro(m) && m.plan_until ? m.plan_until : null;
 const PRO_LIST = () => S.lang === 'he'
-  ? [['לידים של מוכרים', 'בעלי נכסים באזורים שלכם שמבקשים סוכן שיעזור להם למכור.'], ['תג PRO ומקום בשורת הסוכנים בדף הבית', 'הפנים שלכם בראש Dira Deals.'], ['ראשונים ב"מציאת סוכן"', 'מופיעים לפני סוכנים בחינם.'], ['כל התמונות בכל נכס', 'גלריה מלאה בעמוד הנכס.'], ['סרטוני נכסים ב-Dira Deals', 'בעמוד הנכס ועל הכרטיס.'], ['מאמרים בעמוד שלכם', 'עוזרים לגוגל ול-AI למצוא אתכם.'], ['Dira Match 24 שעות לפני', 'רואים בקשות של קונים לפני כולם.']]
-  : [['Seller leads', 'Homeowners in your areas who want an agent to help them sell.'], ['PRO badge and a spot in the home page agents row', 'Your face at the top of Dira Deals.'], ['First in Find an agent', 'Shown before free agents.'], ['Every photo on every listing', 'The full gallery on the listing page.'], ['Listing videos on Dira Deals', 'On the listing page and its card.'], ['Articles on your page', 'Help Google and AI find you.'], ['Dira Match 24 hours early', 'See buyer requests before everyone else.']];
+  ? [['לידים של מוכרים', 'בעלי נכסים באזורים שלכם שמבקשים סוכן שיעזור להם למכור.'], ['בקשות של קונים יממה לפני', 'רואים בקשות Dira Match לפני כולם.'], ['יותר חשיפה', 'תג PRO, מקום בשורת הסוכנים בדף הבית, וראשונים ב"מציאת סוכן".'], ['נכסים עשירים יותר', 'כל התמונות וסרטוני הנכסים שלכם ב-Dira Deals.'], ['מאמרים בעמוד שלכם', 'עוזרים לגוגל ול-AI למצוא אתכם.']]
+  : [['Seller leads', 'Homeowners in your areas who want an agent to help them sell.'], ['Dira Match 24 hours early', 'See buyer requests before everyone else.'], ['More exposure', 'A PRO badge, a spot in the home page agents row, and first in Find an agent.'], ['Richer listings', 'Every photo and your listing videos on Dira Deals.'], ['Articles on your page', 'Help Google and AI find you.']];
 function proBar() {
   const end = planEnd(S.me); if (!end || S.actAs) return '';
   const he = S.lang === 'he';
   return `<button class="probar" data-a="plan-sheet"><span class="pro-t">PRO</span><span>${esc(he ? `בחינם עד ${fmtDay(end)}` : `Free until ${fmtDay(end)}`)}</span>${I(he ? '<path d="M15 6l-6 6 6 6"/>' : '<path d="M9 6l6 6-6 6"/>', 16)}</button>`;
 }
 function planCard() {
+  // 31 Dec (Yossi): no plain "Pro" next to the badge; the line sits beside it; the whole card opens What's in Pro (chevron).
   const m = S.me || {}, he = S.lang === 'he', pro = isPro(m), end = planEnd(m);
-  const st = pro ? (end ? (he ? `פרו, בחינם עד ${fmtDay(end)}` : `Pro, free until ${fmtDay(end)}`) : (he ? 'פרו' : 'Pro')) : (he ? 'בחינם' : 'Free');
-  const sub = pro ? (end ? (he ? 'אחרי זה אפשר להישאר בפרו או לחזור לחינם. נעדכן אתכם לפני.' : "After that you can stay on Pro or go back to Free. We'll remind you before.") : (he ? 'כל תכונות הפרו פתוחות לכם.' : 'Every Pro feature is open to you.')) : (he ? 'הנכסים, העמוד, הפוסטים והסטוריז שלכם, בחינם.' : 'Your listings, page, posts and stories, free.');
-  return `<section class="pgrp"><span class="sec-h">${esc(he ? 'התוכנית שלכם' : 'Your plan')}</span><div class="card plan${pro ? ' on' : ''}"><div class="plan-h">${pro ? '<span class="pro-t">PRO</span>' : ''}<b>${esc(st)}</b></div><p>${esc(sub)}</p><button class="plan-l" data-a="plan-sheet">${esc(pro ? (he ? 'מה כלול בפרו' : "What's in Pro") : (he ? 'מה כלול בפרו' : 'See what Pro includes'))}</button></div></section>`;
+  const chev = I(he ? '<path d="M15 6l-6 6 6 6"/>' : '<path d="M9 6l6 6-6 6"/>', 18);
+  if (pro) {
+    const line = end ? (he ? `בחינם עד ${fmtDay(end)}` : `Free until ${fmtDay(end)}`) : (he ? 'כל תכונות הפרו פתוחות לכם.' : 'Every Pro feature is open to you.');
+    const sub = end ? (he ? 'אחרי זה אפשר להישאר בפרו או לחזור לחינם. נעדכן אתכם לפני.' : "After that you can stay on Pro or go back to Free. We'll remind you before.") : '';
+    return `<section class="pgrp"><span class="sec-h">${esc(he ? 'התוכנית שלכם' : 'Your plan')}</span><button class="card plan on plan-row" data-a="plan-sheet" aria-label="${esc(he ? 'מה כלול בפרו' : "What's in Pro")}"><span class="pro-t">PRO</span><span class="plan-tx"><b>${esc(line)}</b>${sub ? `<small>${esc(sub)}</small>` : ''}</span><span class="plan-go">${chev}</span></button></section>`;
+  }
+  return `<section class="pgrp"><span class="sec-h">${esc(he ? 'התוכנית שלכם' : 'Your plan')}</span><div class="card plan"><div class="plan-h"><b>${esc(he ? 'בחינם' : 'Free')}</b></div><p>${esc(he ? 'הנכסים, העמוד, הפוסטים והסטוריז שלכם, בחינם.' : 'Your listings, page, posts and stories, free.')}</p><button class="plan-l" data-a="plan-sheet">${esc(he ? 'מה כלול בפרו' : 'See what Pro includes')}</button></div></section>`;
 }
 function planSheet() {
   const he = S.lang === 'he', end = planEnd(S.me);
-  sheet(`<h2 style="font-size:22px;font-weight:700;margin:2px 2px 4px;color:var(--ink)">${esc(he ? 'מה כלול בפרו' : "What's in Pro")}</h2>${end ? `<p class="help" style="margin:0 2px 10px">${esc(he ? `פתוח לכם בחינם עד ${fmtDay(end)}.` : `Open to you free until ${fmtDay(end)}.`)}</p>` : ''}<ul class="prolist">${PRO_LIST().map(([a, b]) => `<li>${I('<path d="M20 6 9 17l-5-5"/>', 18)}<span><b>${esc(a)}</b><small>${esc(b)}</small></span></li>`).join('')}</ul><button class="btn soft full" style="min-height:48px;margin-top:6px" data-a="close-sheet">${esc(t().done)}</button>`);
+  sheet(`<div class="prosh"><h2>${esc(he ? 'מה כלול בפרו' : "What's in Pro")}</h2>${end ? `<p class="prosh-s">${esc(he ? `פתוח לכם בחינם עד ${fmtDay(end)}.` : `Open to you free until ${fmtDay(end)}.`)}</p>` : ''}<ul class="prolist">${PRO_LIST().map(([a, b]) => `<li>${I('<path d="M20 6 9 17l-5-5"/>', 18)}<span><b>${esc(a)}</b><small>${esc(b)}</small></span></li>`).join('')}</ul><button class="btn ghost full" data-a="close-sheet">${esc(t().done)}</button></div>`);
 }
 const SAMPLE_SELL = [
   { id: 's1', st: 'new', deal: 'sale', type: 'flat', rooms: 4, sqm: 105, floor: 2, street: 'Nahal Dolev', hood: 1, price: 2350000, photo: 'mockimg/p1.jpg', listed: 12, asked: { en: '2 hours ago', he: 'לפני שעתיים' }, off: 1 },

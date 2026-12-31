@@ -1266,3 +1266,22 @@ input[type=checkbox],input[type=radio]{accent-color:var(--ink)}
 .btn.soft:hover{background:#FAFAF9}
 .fcard .artideas{flex-wrap:wrap;overflow:visible}
 .artideas .chip{min-height:44px;font-size:16px;border-radius:10px}
+/* 31 Dec: STUDIO tag styled like the website's AGENTS tag (soft blue fill, light blue edge, blue text) */
+.dtag{background:#EEF3FF;border-color:#B4C9FF;color:#0F4FCC;font-weight:500;letter-spacing:.06em}
+
+/* 31 Dec: plan card = one tappable row (badge, line, chevron); What's in Pro sheet: calm list with blue checks and dividers */
+.card.plan.plan-row{flex-direction:row;align-items:center;gap:12px;padding:16px;width:100%;font:inherit;text-align:start;cursor:pointer}
+.plan-row .pro-t{margin:0;flex:none}
+.plan-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.plan-tx b{font-size:16px;font-weight:500;color:var(--ink)}
+.plan-tx small{font-size:14px;line-height:1.4;color:#57534E}
+.plan-go{flex:none;color:#78716C;display:flex}
+.prosh h2{font-size:22px;font-weight:600;color:var(--ink);margin:2px 2px 4px}
+.prosh-s{margin:0 2px;font-size:15px;color:#57534E}
+.prosh .prolist{margin:14px 0 18px;gap:0}
+.prosh .prolist li{gap:12px;padding:14px 2px;border-top:1px solid #ECEAE6}
+.prosh .prolist li:first-child{border-top:0}
+.prosh .prolist svg{color:#1A66FF;margin-top:1px}
+.prosh .prolist span{gap:3px}
+.prosh .prolist b{font-size:16px;font-weight:600;color:var(--ink)}
+.prosh .prolist small{font-size:14.5px;line-height:1.45;color:#57534E}
