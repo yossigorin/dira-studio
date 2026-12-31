@@ -2117,7 +2117,8 @@ async function render() {
     case 'articles': html = vArticles(); break;
     case 'anew': html = vANew(); break;
     case 'aedit': html = vAEdit((id || '').split('?')[0]); break;
-    case 'buyers': if (!FAKE && Date.now() - (S.breqAt || 0) > 60000) { S.breqAt = Date.now(); loadBuyers(); } html = vBuyers(); break;
+    case 'buyers': if (S.lastR !== 'buyers' && !S.keepLt) S.lt = 'b'; S.keepLt = false;
+      if (!FAKE && Date.now() - (S.breqAt || 0) > 60000) { S.breqAt = Date.now(); loadBuyers(); } html = vBuyers(); break;
     case 'areas': html = vAreas(); break;
     case 'vnew': html = vVidForm(); break;
     case 'vedit': html = vVidForm(id); break;
@@ -2126,7 +2127,7 @@ async function render() {
     default: html = vListings();
   }
   const moved = S.lastH !== h; S.lastH = h; const y = window.scrollY;
-  document.documentElement.classList.toggle('dform', r === 'add' || r === 'edit'); document.documentElement.dataset.r = r || 'listings';
+  document.documentElement.classList.toggle('dform', r === 'add' || r === 'edit'); document.documentElement.dataset.r = r || 'listings'; S.lastR = r;
   dSide(r);
   app().innerHTML = html;
   if (r === 'aedit') document.querySelectorAll('.arttitle').forEach(artGrow);
@@ -2458,7 +2459,7 @@ document.addEventListener('click', async e => {
       <button class="btn pri big full" style="margin-top:8px">${esc(he ? 'יצירת הזמנה' : 'Create invite')}</button>`); }, 'ad-af': () => { S.adAf = el.dataset.v; render(); },
     'ad-remind': async () => { try { await db.adminReqAct('remind', +id); S.ar = await db.adminRequests() ?? S.ar; render(); toast(S.lang === 'he' ? 'התזכורת נשלחה' : 'Reminder sent'); } catch (e) { console.error(e); toast(t().err); } },
     'ad-mdis': async () => { try { await db.adminReqAct('dismiss_mail', +id); if (S.ar) S.ar.mail_fails = (S.ar.mail_fails || []).filter(m => m.id !== +id); render(); } catch (e) { console.error(e); toast(t().err); } },
-    'l-tab': () => { S.lt = el.dataset.v; render(); }, 'b-for': () => { closeSheet(); S.lt = 'b'; S.bf = 'all'; S.bForId = el.dataset.id; go('#/buyers'); }, 'b-for-x': () => { S.bForId = null; render(); }, 'go-sellers': () => { S.lt = 's'; go('#/buyers'); }, 'go-buyers': () => { S.lt = 'b'; S.bForId = null; go('#/buyers'); }, 'plan-sheet': () => planSheet(),
+    'l-tab': () => { S.lt = el.dataset.v; render(); }, 'b-for': () => { closeSheet(); S.lt = 'b'; S.bf = 'all'; S.bForId = el.dataset.id; go('#/buyers'); }, 'b-for-x': () => { S.bForId = null; render(); }, 'go-sellers': () => { S.lt = 's'; S.keepLt = true; go('#/buyers'); }, 'go-buyers': () => { S.lt = 'b'; S.bForId = null; go('#/buyers'); }, 'plan-sheet': () => planSheet(),
     's-offer': () => sellOfferSheet(id), 's-go': async () => { const r = S.sell.find(x => x.id === id), kind = (document.querySelector('input[name=skind]:checked') || {}).value || 'buyer', note = (document.getElementById('snote') || {}).value || ''; el.disabled = true;
       if (!FAKE) { try { await db.contactSeller(id, kind, note, S.actAs || undefined); } catch (e) { console.error(e); el.disabled = false; toast(/full/.test(e.message) ? (S.lang === 'he' ? 'חמישה סוכנים כבר פנו לבעלי הנכס הזה.' : 'Five agents already got in touch with this owner.') : t().err); return; } }
       if (r) { r.st = 'offered'; r.kind = kind; r.off = (r.off || 0) + 1; r.mine = { en: 'Just now', he: 'עכשיו' }; } closeSheet(); render(); toast(SW().oSent); if (!FAKE) loadSellers(); },
