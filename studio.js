@@ -1849,15 +1849,15 @@ function vVideos() {
   // (same as the photo add tile): tap to record, small icon to upload. Bigger section titles, no card boxes, no + Add link.
   const w = t(), V = S.videos, intro = V.find(v => v.kind === 'about'), homes = V.filter(v => v.kind !== 'about'), he = S.lang === 'he';
   const play = `<span class="vtpl">${I('<path d="M8 5.5v13l11-6.5z"/>', 18, 'fill="#fff" stroke="none"')}</span>`;
-  const addTile = (intro1) => `<button class="vadd" data-a="v-add"${intro1 ? ' data-intro="1"' : ''}>${I('<path d="M12 5v14M5 12h14"/>', 24)}<span>${esc(intro1 ? (he ? 'הוספת היכרות' : 'Add intro') : (he ? 'הוספת סרטון' : 'Add video'))}</span></button>`;
+  const addTile = (intro1) => `<button class="vadd" data-a="v-add"${intro1 ? ' data-intro="1"' : ''} aria-label="${esc(intro1 ? (he ? 'הוספת היכרות' : 'Add intro') : (he ? 'הוספת סרטון' : 'Add video'))}">${I('<path d="M12 5v14M5 12h14"/>', 28)}</button>`;
   const info = (txt) => `<p class="vnote">${esc(txt)}</p>`;
   const tile = (v, title, sub) => { const [st, c] = vStatus(v); return `<button class="vg2" data-a="v-menu" data-id="${v.id}"><span class="vtile">${v.poster_url ? `<img src="${esc(v.poster_url)}" alt="">` : ''}${play}</span><b dir="auto">${esc(title)}</b><span class="vst"><span class="dot" style="background:${c}"></span>${esc(sub || st)} · ${esc(w.v_views(v.views || 0))}</span></button>`; };
   const homeTitle = v => { const x = S.listings.find(l => l.id === v.listing_id); return x ? addrLine(x) : (v.title || w.v_noL); };
   return header() + `<main class="vpage"><div class="ptitle"><h1>${esc(w.v_h)}</h1></div>
-  <section class="vsec"><h2 class="vh2">${esc(w.v_inH)}</h2>${info(w.v_inAddP)}
+  <section class="vsec"><h2 class="vh2">${esc(w.v_inH)}</h2>
   <div class="vgrid2">${intro ? tile(intro, intro.title || w.v_inH) : addTile(true)}</div></section>
   <section class="vsec"><h2 class="vh2">${esc(w.v_homeH)}${homes.length ? ` <span class="vcnt">${homes.length}</span>` : ''}</h2>
-  ${info(w.v_homeAddP)}
+  
   <div class="vgrid2">${addTile(false)}${homes.map(v => tile(v, homeTitle(v))).join('')}</div></section>
   </main>` + nav(2);
 }
