@@ -1220,3 +1220,6 @@ main:has(>.bempty)>.bempty{flex:1;justify-content:center;margin:0 auto;padding-b
 .adplan .plan-h b{font-size:16px}
 .btn.ghost.bad-t{color:#B91C1C}
 .propt:not(:has(input[value=date]:checked)) #prodate{display:none}
+
+/* 31 Dec: video empty cards: section label is the title, one line of text */
+.vempty.vone p{margin:0 0 16px;color:var(--ink,#1C1917);font-size:16px;line-height:1.45}
