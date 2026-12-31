@@ -257,6 +257,9 @@ const real = {
   async adminRequests() { const { data, error } = await sb.rpc('admin_requests'); if (error) throw error; return data; },
   async adminReqAct(a, id) { const { error } = await sb.rpc('admin_request_act', { p_action: a, p_id: id }); if (error) throw error; },
   async buyerReqs(aid) { const { data, error } = await sb.rpc('agent_requests', { p_agent: aid }); if (error) throw error; return data || []; },
+  async sellerLeads(aid) { const { data, error } = await sb.rpc('agent_seller_leads', { p_agent: aid }); if (error) throw error; return data; },
+  async contactSeller(id, kind, note, aid) { const { error } = await sb.rpc('agent_contact_seller', { p_listing: id, p_kind: kind, p_note: note || null, p_agent: aid }); if (error) throw error; },
+  async adminSetPlan(aid, plan, until) { const { error } = await sb.rpc('admin_set_plan', { p_agent: aid, p_plan: plan, p_until: until || null }); if (error) throw error; },
   async sendHomes(rid, ids, note, aid) { const { error } = await sb.rpc('agent_send_homes', { p_request: rid, p_listings: ids, p_note: note || null, p_agent: aid }); if (error) throw error; },
   async setAreas(hoods, aid) { const { error } = await sb.rpc('agent_set_areas', { p_hoods: hoods, p_agent: aid }); if (error) throw error; }
 };
@@ -306,7 +309,7 @@ const fake = (() => {
     async adminAgents() { return D.aa || []; }, async adminAgent() { return D.ag || null; },
     async adminSet(what, target, val) { (D.adminLog ||= []).push([what, target, val]); persist(); },
     async adminRequests() { return null; }, async adminReqAct(a, id) { (D.adminLog ||= []).push(['req', a, id]); persist(); },
-    async buyerReqs() { return null; }, async sendHomes() {}, async setAreas(h) { D.agent.req_hoods = h; persist(); }
+    async buyerReqs() { return null; }, async sellerLeads() { return null; }, async contactSeller() {}, async adminSetPlan() {}, async sendHomes() {}, async setAreas(h) { D.agent.req_hoods = h; persist(); }
   };
 })();
 const db = FAKE ? fake : real;
@@ -1421,8 +1424,18 @@ function mapReq(x) {
     homes: sent.map(h => h.listing_id), sent: sent.length, sentAgoTxt: sent.length ? agoT(sent[sent.length - 1].created_at) : '',
     who: x.buyer ? x.buyer.first_name : '', phone: x.buyer?.phone || '', email: x.buyer?.email || '', home: sh?.listing_id };
 }
+const tx = v => v == null ? '' : typeof v === 'string' ? v : v[S.lang === 'he' ? 'he' : 'en'];
+function mapLead(x) {
+  const m = x.mine;
+  return { id: x.id, st: m ? (m.status === 'replied' ? 'chosen' : 'offered') : 'new', kind: m?.kind, price: x.price, street: x.street || '', hood: x.hood, rooms: x.rooms, sqm: x.sqm, floor: x.floor, photo: x.photo || '',
+    listed: Math.max(0, Math.floor((Date.now() - new Date(x.listed_at).getTime()) / 864e5)), asked: agoT(x.open_at), off: x.contacts || 0, mine: m ? agoT(m.created_at) : '',
+    who: x.owner?.first_name || '', phone: x.owner?.whatsapp || x.owner?.phone || '' };
+}
+async function loadSellers() {
+  try { const d = await db.sellerLeads(S.actAs || undefined); if (d) { S.sellPro = !!d.pro; S.sellCount = d.count || 0; S.sell = (d.leads || []).map(mapLead); if (['buyers', 'listings'].includes((location.hash || '#/listings').split('/')[1])) render(); } } catch (e) { console.error(e); }
+}
 async function loadBuyers() {
-  try { const d = await db.buyerReqs(S.actAs || undefined); if (d) { S.breq = d.map(mapReq); S.breqAt = Date.now(); if (['buyers', 'listings'].includes((location.hash || '#/listings').split('/')[1])) render(); } } catch (e) { console.error(e); }
+  try { loadSellers(); const d = await db.buyerReqs(S.actAs || undefined); if (d) { S.breq = d.map(mapReq); S.breqAt = Date.now(); if (['buyers', 'listings'].includes((location.hash || '#/listings').split('/')[1])) render(); } } catch (e) { console.error(e); }
 }
 const MUSTN = { en: { safe_room: 'Safe room', elevator: 'Elevator', parking: 'Parking', balcony: 'Balcony', garden: 'Garden' }, he: { safe_room: 'ממ״ד', elevator: 'מעלית', parking: 'חניה', balcony: 'מרפסת', garden: 'גינה' } };
 const hoodN = id => pn(S.hoods.find(h => h.id === id));
@@ -1454,7 +1467,7 @@ const PRO_LIST = () => S.lang === 'he'
 function proBar() {
   const end = planEnd(S.me); if (!end || S.actAs) return '';
   const he = S.lang === 'he';
-  return `<button class="probar" data-a="plan-sheet"><span class="pro-t">PRO</span><span>${esc(he ? `פרו בחינם עד ${fmtDay(end)}` : `Pro, free until ${fmtDay(end)}`)}</span>${I(he ? '<path d="M15 6l-6 6 6 6"/>' : '<path d="M9 6l6 6-6 6"/>', 16)}</button>`;
+  return `<button class="probar" data-a="plan-sheet"><span class="pro-t">PRO</span><span>${esc(he ? `בחינם עד ${fmtDay(end)}` : `Free until ${fmtDay(end)}`)}</span>${I(he ? '<path d="M15 6l-6 6 6 6"/>' : '<path d="M9 6l6 6-6 6"/>', 16)}</button>`;
 }
 function planCard() {
   const m = S.me || {}, he = S.lang === 'he', pro = isPro(m), end = planEnd(m);
@@ -1491,13 +1504,13 @@ function sellCard(r) {
   const b = SW(), L = S.lang === 'he' ? 'he' : 'en', w = t();
   const meta = [r.rooms ? (S.lang === 'he' ? `${r.rooms} חדרים` : `${r.rooms} rooms`) : '', r.sqm ? `${r.sqm} m²` : '', r.floor != null ? (S.lang === 'he' ? `קומה ${r.floor}` : `Floor ${r.floor}`) : ''].filter(Boolean).join(' · ');
   const waNum = String(r.phone || '').replace(/\D/g, '').replace(/^0/, '972');
-  const foot = r.st === 'chosen' ? `<div class="bint"><div class="bint-h">${I('<path d="M20 6 9 17l-5-5"/>', 18)}<b>${esc(b.chosenH(r.who[L]))}</b></div><p>${esc(b.chosenP)}</p><div class="bint-c"><span class="bph" dir="ltr">${esc(r.phone)}</span><span style="display:flex;gap:8px"><a class="btn sm bwa" href="https://wa.me/${waNum}" target="_blank" rel="noopener">${esc(bw().wa)}</a><a class="btn ghost sm" href="tel:${esc(r.phone.replace(/[^\d+]/g, ''))}">${esc(bw().call)}</a></span></div></div>`
-    : r.st === 'offered' ? `<div class="bfoot"><span class="bsent">${I('<path d="M20 6 9 17l-5-5"/>', 16)}${esc(b.mine(r.mine[L]))} · ${esc(r.kind === 'help' ? b.kHelp : b.kBuyer)}</span><span class="help" style="font-size:14px">${esc(b.waitOwner)}</span></div>`
+  const foot = r.st === 'chosen' ? `<div class="bint"><div class="bint-h">${I('<path d="M20 6 9 17l-5-5"/>', 18)}<b>${esc(b.chosenH(tx(r.who)))}</b></div><p>${esc(b.chosenP)}</p><div class="bint-c"><span class="bph" dir="ltr">${esc(r.phone)}</span><span style="display:flex;gap:8px"><a class="btn sm bwa" href="https://wa.me/${waNum}" target="_blank" rel="noopener">${esc(bw().wa)}</a><a class="btn ghost sm" href="tel:${esc(String(r.phone).replace(/[^\d+]/g, ''))}">${esc(bw().call)}</a></span></div></div>`
+    : r.st === 'offered' ? `<div class="bfoot"><span class="bsent">${I('<path d="M20 6 9 17l-5-5"/>', 16)}${esc(b.mine(tx(r.mine)))} · ${esc(r.kind === 'help' ? b.kHelp : b.kBuyer)}</span><span class="help" style="font-size:14px">${esc(b.waitOwner)}</span></div>`
     : `<div class="bfoot row"><span class="help" style="font-size:14px">${esc(b.offered(r.off, 5))}</span><button class="btn pri sm" data-a="s-offer" data-id="${r.id}">${esc(b.offer)}</button></div>`;
   return `<article class="card breq scard${r.st === 'new' ? ' isnew' : ''}">
-    <div class="bh"><span class="spill sown">${esc(b.byOwner)}</span>${r.st === 'new' ? `<span class="spill new">${esc(bw().isNew)}</span>` : ''}<span class="bago">${esc(b.asked(r.asked[L]))}</span></div>
+    <div class="bh"><span class="spill sown">${esc(b.byOwner)}</span>${r.st === 'new' ? `<span class="spill new">${esc(bw().isNew)}</span>` : ''}<span class="bago">${esc(b.asked(tx(r.asked)))}</span></div>
     <div class="shome"><img src="${esc(r.photo)}" alt=""><span><b class="price" dir="ltr">${esc(fmtIls(r.price))}</b><span class="saddr">${esc(r.street)}, ${esc(hoodN(r.hood) || '')}</span><span class="smeta">${esc(meta)}</span><span class="smeta">${esc(b.listed(r.listed))}</span></span></div>
-    ${r.note ? `<p class="bnote">${esc(r.note[L])}</p>` : ''}${foot}</article>`;
+    ${foot}</article>`;
 }
 function sellOfferSheet(id) {
   const b = SW(), r = S.sell.find(x => x.id === id); if (!r) return;
@@ -1508,7 +1521,7 @@ function sellOfferSheet(id) {
 }
 function vSellers() {
   const b = SW(), R = S.sell || [];
-  if (!isPro(S.me)) return `<div class="card slock"><span class="slock-i">${IC.lock}</span><b>${esc(b.lockH)} <span class="pro-t">PRO</span></b><p>${esc(b.lockP)}</p>${R.length ? `<p class="slock-n">${esc(b.lockN(R.length))}</p>` : ''}<button class="plan-l" data-a="plan-sheet">${esc(b.lockL)}</button></div>`;
+  if (!isPro(S.me)) return `<div class="card slock"><span class="slock-i">${IC.lock}</span><b>${esc(b.lockH)} <span class="pro-t">PRO</span></b><p>${esc(b.lockP)}</p>${(S.sellCount || R.length) ? `<p class="slock-n">${esc(b.lockN(S.sellCount || R.length))}</p>` : ''}<button class="plan-l" data-a="plan-sheet">${esc(b.lockL)}</button></div>`;
   return R.length ? `<div class="breqs">${R.map(sellCard).join('')}</div>` : `<div class="bempty"><span class="dmk"></span><h2>${esc(b.emH)}</h2><p class="help">${esc(b.emP)}</p></div>`;
 }
 function vBuyers() {
@@ -2423,16 +2436,19 @@ document.addEventListener('click', async e => {
     'ad-remind': async () => { try { await db.adminReqAct('remind', +id); S.ar = await db.adminRequests() ?? S.ar; render(); toast(S.lang === 'he' ? 'התזכורת נשלחה' : 'Reminder sent'); } catch (e) { console.error(e); toast(t().err); } },
     'ad-mdis': async () => { try { await db.adminReqAct('dismiss_mail', +id); if (S.ar) S.ar.mail_fails = (S.ar.mail_fails || []).filter(m => m.id !== +id); render(); } catch (e) { console.error(e); toast(t().err); } },
     'l-tab': () => { S.lt = el.dataset.v; render(); }, 'go-sellers': () => { S.lt = 's'; go('#/buyers'); }, 'plan-sheet': () => planSheet(),
-    's-offer': () => sellOfferSheet(id), 's-go': () => { const r = S.sell.find(x => x.id === id); if (r) { r.st = 'offered'; r.kind = (document.querySelector('input[name=skind]:checked') || {}).value || 'buyer'; r.off = (r.off || 0) + 1; r.mine = { en: 'Just now', he: 'עכשיו' }; } closeSheet(); render(); toast(SW().oSent); },
+    's-offer': () => sellOfferSheet(id), 's-go': async () => { const r = S.sell.find(x => x.id === id), kind = (document.querySelector('input[name=skind]:checked') || {}).value || 'buyer', note = (document.getElementById('snote') || {}).value || ''; el.disabled = true;
+      if (!FAKE) { try { await db.contactSeller(id, kind, note, S.actAs || undefined); } catch (e) { console.error(e); el.disabled = false; toast(/full/.test(e.message) ? (S.lang === 'he' ? 'חמישה סוכנים כבר פנו לבעלי הנכס הזה.' : 'Five agents already got in touch with this owner.') : t().err); return; } }
+      if (r) { r.st = 'offered'; r.kind = kind; r.off = (r.off || 0) + 1; r.mine = { en: 'Just now', he: 'עכשיו' }; } closeSheet(); render(); toast(SW().oSent); if (!FAKE) loadSellers(); },
     'ad-pro': () => { const he = S.lang === 'he', a = S.aAgent?.agent || {}, d3 = new Date(); d3.setMonth(d3.getMonth() + 3); const iso = x => x.toISOString().slice(0, 10), cur = a.plan === 'member' && a.plan_until ? a.plan_until.slice(0, 10) : iso(d3);
       sheet(`<h2 style="font-size:20px;font-weight:700;margin:2px 2px 4px;color:var(--ink)">${esc(he ? 'מתן פרו ל' + (a.name || '') : 'Give Pro to ' + (a.name || ''))}</h2><p class="help" style="margin:0 2px 12px">${esc(he ? 'בחרו עד מתי. אפשר תמיד להאריך או להסיר.' : 'Choose until when. You can always extend it or remove it.')}</p>
       <div class="propt">${[['3', he ? '3 חודשים' : '3 months', fmtDay(iso(d3))], ['date', he ? 'עד תאריך' : 'Until a date', ''], ['none', he ? 'בלי תאריך סיום' : 'No end date', he ? 'עד שתסירו' : 'Until you remove it']].map(([v, l, sub], i) => `<label class="radio"><input type="radio" name="prop" value="${v}" ${i === (a.plan === 'member' && a.plan_until ? 1 : 0) ? 'checked' : ''}><span><b>${esc(l)}</b>${sub ? `<small>${esc(sub)}</small>` : ''}</span></label>`).join('')}
       <input class="inp" type="date" id="prodate" value="${cur}" style="min-height:48px;padding:0 12px;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:16px"></div>
       <button class="btn pri big full" style="margin-top:12px" data-a="ad-pro-go">${esc(he ? 'שמירה' : 'Save')}</button>`); },
-    'ad-pro-go': () => { const a = S.aAgent?.agent; if (!a) return; const v = (document.querySelector('input[name=prop]:checked') || {}).value, d3 = new Date(); d3.setMonth(d3.getMonth() + 3);
-      a.plan = 'member'; a.plan_until = v === 'none' ? null : v === 'date' ? new Date(document.getElementById('prodate').value + 'T23:59:00').toISOString() : d3.toISOString(); closeSheet(); render(); toast(t().saved); },
-    'ad-pro-off': () => { const a = S.aAgent?.agent; if (!a) return; a.plan = 'free'; a.plan_until = null; render(); toast(t().saved); },
-    'ad-sendas': () => { const he = S.lang === 'he', L = (S.aAgents || []).filter(a => a.listings && !a.suspended); sheet(`<h2 style="font-size:20px;font-weight:600;margin:2px 2px 4px;color:var(--ink)">${esc(he ? 'שליחת נכסים בתור סוכן' : 'Send homes as an agent')}</h2><p class="help" style="margin:0 2px 10px">${esc(he ? 'בחרו סוכן. Dira Studio ייפתח בחשבון שלו, בלשונית הקונים.' : "Pick an agent. Dira Studio opens in their account, on the Buyers tab.")}</p><div class="card" style="overflow:hidden">${L.map(a => `<button class="mi" data-a="ad-asgo" data-id="${a.id}" style="padding:12px 14px;gap:12px;width:100%;background:none;border:0;text-align:start">${miniAva(a)}<span style="flex:1;min-width:0;display:flex;flex-direction:column"><b style="font-size:16px">${esc(a.name || '')}</b><span style="font-size:14px;color:var(--t3)">${esc(a.office || '')}</span></span></button>`).join('') || `<div style="padding:14px;color:var(--t3)">${esc(he ? 'אין עדיין סוכנים עם נכסים' : 'No agents with listings yet')}</div>`}</div>`); },
+    'ad-pro-go': async () => { const a = S.aAgent?.agent; if (!a) return; const v = (document.querySelector('input[name=prop]:checked') || {}).value, d3 = new Date(); d3.setMonth(d3.getMonth() + 3);
+      const until = v === 'none' ? null : v === 'date' ? new Date(document.getElementById('prodate').value + 'T23:59:00').toISOString() : d3.toISOString();
+      try { await db.adminSetPlan(a.id, 'member', until); } catch (e) { console.error(e); toast(t().err); return; } a.plan = 'member'; a.plan_until = until; closeSheet(); render(); toast(t().saved); },
+    'ad-pro-off': async () => { const a = S.aAgent?.agent; if (!a) return; try { await db.adminSetPlan(a.id, 'free'); } catch (e) { console.error(e); toast(t().err); return; } a.plan = 'free'; a.plan_until = null; render(); toast(t().saved); },
+    'ad-sendas': () => { const he = S.lang === 'he', L = (S.aAgents || []).filter(a => a.listings && !a.suspended); sheet(`<h2 style="font-size:20px;font-weight:600;margin:2px 2px 4px;color:var(--ink)">${esc(he ? 'שליחת נכסים בתור סוכן' : 'Send homes as an agent')}</h2><p class="help" style="margin:0 2px 10px">${esc(he ? 'בחרו סוכן. Dira Studio ייפתח בחשבון שלו, בלשונית הלידים.' : "Pick an agent. Dira Studio opens in their account, on the Leads tab.")}</p><div class="card" style="overflow:hidden">${L.map(a => `<button class="mi" data-a="ad-asgo" data-id="${a.id}" style="padding:12px 14px;gap:12px;width:100%;background:none;border:0;text-align:start">${miniAva(a)}<span style="flex:1;min-width:0;display:flex;flex-direction:column"><b style="font-size:16px">${esc(a.name || '')}</b><span style="font-size:14px;color:var(--t3)">${esc(a.office || '')}</span></span></button>`).join('') || `<div style="padding:14px;color:var(--t3)">${esc(he ? 'אין עדיין סוכנים עם נכסים' : 'No agents with listings yet')}</div>`}</div>`); },
     'ad-asgo': async () => { closeSheet(); S.loaded = false; render(); try { await loadAll(id); go('#/buyers'); toast((S.lang === 'he' ? 'עובדים בתור ' : 'Working as ') + (S.me.name || '')); } catch (e) { console.error(e); toast(t().err); await loadAll(); render(); } }, 'b-send': () => { S.bpick = null; bSendSheet(id); },
     'b-pick': () => { const P = S.bpick, i = P.sel.indexOf(id); if (i >= 0) P.sel.splice(i, 1); else P.sel.push(id); bSendSheet(P.id); },
     'b-go': async () => { const r = S.breq.find(q => q.n === S.bpick.id), sel = [...S.bpick.sel], note = document.getElementById('bnote')?.value || ''; el.disabled = true;
